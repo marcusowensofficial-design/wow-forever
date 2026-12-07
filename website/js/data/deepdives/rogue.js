@@ -36,7 +36,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
         status: "verified",
         statusLabel: "Beta Change (Oct 2026)",
         badge: "Assassination Synergies",
-        desc: "Mutilate deals +20% bonus damage when striking targets already afflicted by poisons, perfectly synergizing with AP-scaling Instant and Deadly Poisons."
+        desc: "Mutilate deals 100% weapon damage with both hands and +50% bonus damage when striking targets already afflicted by poisons (buffed from 90% / +20% in Dec 4/7 tuning), perfectly synergizing with AP-scaling Instant and Deadly Poisons."
       },
       {
         title: "Party Stealth & Sap Consistency",
@@ -379,7 +379,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
       {
         feature: "Daggerless Mutilate",
         category: "Assassination",
-        details: "Mutilate strikes with both weapons (75% dmg), +20% on poisoned targets; no dagger requirement",
+        details: "Mutilate strikes with both weapons (100% dmg), +50% on poisoned targets; no dagger requirement",
         status: "Verified Live (1.60.1)",
         statusType: "verified",
         source: "Sodapoppin Hands-On Demo & Tooltip"
@@ -651,7 +651,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
               { name: "Deflection", points: "2/3", tree: "Combat (Tier 2)", desc: "Increases your Parry chance by 2%." },
               { name: "Precision", points: "3/3", tree: "Combat (Tier 2)", desc: "Increases your chance to hit with melee weapons by 3%." },
               { name: "Riposte", points: "1/1", tree: "Combat (Tier 3 Keystone)", desc: "A strike that becomes active after parrying an opponent's attack. Deals 150% weapon damage and disarms the target for 6 sec on a 6s cooldown." },
-              { name: "Dual Wield Specialization", points: "5/5", tree: "Combat (Tier 4)", desc: "Increases the damage done by your off-hand weapon by 50%." },
+              { name: "Dual Wield Specialization", points: "2/2", tree: "Combat (Tier 5)", desc: "Increases the damage done by your off-hand weapon by 100%." },
               { name: "Blade Flurry", points: "1/1", tree: "Combat (Tier 5 Keystone)", desc: "Increases attack speed by 20% and causes your attacks to strike an additional nearby opponent for 15 sec on a 2-minute cooldown. Since the Nov 20 hotfix, Shank's damage also cleaves." },
               { name: "Endurance", points: "2/2", tree: "Combat (Tier 3)", desc: "Reduces the cooldown of your Sprint and Evasion abilities by 60%." }
             ],
@@ -680,7 +680,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
             role: "Single-Target Burst & Poison Executioner",
             buildUrl: "/talents/rogue?b=02530300241051--&l=30&tl=5",
             wowheadCalcUrl: "https://www.wowhead.com/forever/talent-calc/rogue/005-02301",
-            tagline: "Vicious burst utilizing Cold Blood (guaranteed 100% crit), +20% Mutilate damage on poisoned targets, 30% bonus Lethality crit damage, and Relentless Strikes energy refunds.",
+            tagline: "Vicious burst utilizing Cold Blood (guaranteed 100% crit), +50% Mutilate damage on poisoned targets, 30% bonus Lethality crit damage, and Relentless Strikes energy refunds.",
             statPriority: "Agility > Attack Power > Melee Crit > Melee Hit",
             bestWeapon: "Outlaw Sabre / Cruel Barb / Meteor Shard",
             talents: [
@@ -695,7 +695,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
             legacyNotes: "Extra points from the Legacy Talented perk unlock Seal Fate (100% chance for an extra combo point on crit) and Vigor (+10 Max Energy).",
             rotation: [
               { label: "Poison Primer", desc: "Ensure Instant Poison is active on main-hand and Deadly Poison on off-hand." },
-              { label: "Mutilate Burst", desc: "Mutilate strikes deal +20% bonus damage on poisoned targets; generate rapid combo points." },
+              { label: "Mutilate Burst", desc: "Mutilate strikes deal +50% bonus damage on poisoned targets; generate rapid combo points." },
               { label: "Cold Blood Execution", desc: "At 5 Combo Points, pop Cold Blood -> Eviscerate for a guaranteed massive critical execute; Relentless Strikes refunds 25 Energy." }
             ],
             bisGear: [

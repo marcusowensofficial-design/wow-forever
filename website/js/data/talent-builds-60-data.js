@@ -1372,19 +1372,19 @@ if (typeof window !== 'undefined') {
             13
           ],
           "talents": {
-            "Improved Wrath": 5,
-            "Genesis": 2,
+            "Starlight Wrath": 5,
+            "Genesis": 5,
             "Moonglow": 3,
-            "Improved Moonfire": 2,
+            "Moon and Stars": 2,
             "Nature's Majesty": 2,
             "Nature's Reach": 2,
             "Nature's Splendor": 1,
             "Insect Swarm": 1,
             "Vengeance": 5,
-            "Improved Starfire": 5,
+            "Improved Starfire": 2,
             "Nature's Grace": 1,
             "Eclipse": 3,
-            "Moonfury": 5,
+            "Dreamstate": 5,
             "Moonkin Form": 1,
             "Nature's Focus": 5,
             "Naturalist": 5,
@@ -1392,7 +1392,7 @@ if (typeof window !== 'undefined') {
           },
           "keyTalents": [
             "Moonkin Form",
-            "Moonfury",
+            "Dreamstate",
             "Nature's Grace",
             "Eclipse"
           ],
@@ -1480,7 +1480,7 @@ if (typeof window !== 'undefined') {
             33
           ],
           "talents": {
-            "Improved Wrath": 5,
+            "Starlight Wrath": 5,
             "Genesis": 5,
             "Moonglow": 2,
             "Nature's Majesty": 2,

@@ -256,7 +256,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
           cast: "Channeled (3 sec)",
           range: "30 Yards",
           status: "verified",
-          desc: "Each instance of damage of Mind Flay deals 20% more damage than its previous instance of damage. (at 2/2; rank 1: 10%)"
+          desc: "Each instance of damage of Mind Flay deals 25% more damage than its previous instance of damage. (at 2/2; rank 1: 18% — buffed from 10/20% in Dec 4/7 tuning)"
         },
         {
           name: "Vampiric Embrace",
@@ -281,7 +281,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
           cast: "Passive Proc",
           duration: "15 sec Duration",
           status: "verified",
-          desc: "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times. (at 3/3; rank 1: 33%, 2%, 15 sec, 5)"
+          desc: "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times. (at 3/3; buffed from 2% per stack in Dec 4/7 tuning)"
         },
         {
           name: "Spirit Tap & Blackout",
@@ -577,7 +577,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
               { name: "Darkness", points: "5/5", tree: "Shadow (Tier 2)", desc: "Increases your Shadow spell damage by 10%." },
               { name: "Shadow Focus", points: "1/5", tree: "Shadow (Tier 2)", desc: "Reduces the chance for targets to resist your Shadow spells by 2%." }
             ],
-            legacyNotes: "Extra points from the Legacy Talented perk unlock Mind Flay at level 20+1 and Improved Mind Flay (each Mind Flay tick deals up to 20% more than the last).",
+            legacyNotes: "Extra points from the Legacy Talented perk unlock Mind Flay at level 20+1 and Improved Mind Flay (each Mind Flay tick deals up to 18/25% more than the last).",
             rotation: [
               { label: "Opener", desc: "Mind Blast from max range -> Shadow Word: Pain -> Devouring Plague." },
               { label: "Execute", desc: "Switch to Wand at low health to ensure Spirit Tap kill trigger proc." }
@@ -647,10 +647,10 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
               { name: "Improved Shadow Word: Pain", points: "2/2", tree: "Shadow (Tier 2)", desc: "Increases the duration of your Shadow Word: Pain spell by 6 sec." },
               { name: "Shadow Reach", points: "2/2", tree: "Shadow (Tier 2)", desc: "Increases the range of your offensive Shadow spells by 20% (36-yard range)." },
               { name: "Mind Flay", points: "1/1", tree: "Shadow (Tier 3 Keystone)", desc: "Assaults the target's mind with Shadow energy, dealing Shadow damage and slowing movement by 50% over 3 sec." },
-              { name: "Improved Mind Flay", points: "2/2", tree: "Shadow (Tier 3)", desc: "Each instance of damage of Mind Flay deals 20% more damage than its previous instance of damage." },
+              { name: "Improved Mind Flay", points: "2/2", tree: "Shadow (Tier 3)", desc: "Each instance of damage of Mind Flay deals 25% more damage than its previous instance of damage." },
               { name: "Dark Inspiration", points: "5/5", tree: "Shadow (Tier 4)", desc: "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 15% for 10 sec." },
               { name: "Vampiric Embrace", points: "1/1", tree: "Shadow (Tier 4 Keystone)", desc: "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec, while you are healed for 20% (party healing halved and self-healing doubled in the Nov 16 hotfix)." },
-              { name: "Shadow Weaving", points: "3/3", tree: "Shadow (Tier 4)", desc: "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times." }
+              { name: "Shadow Weaving", points: "3/3", tree: "Shadow (Tier 4)", desc: "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times." }
             ],
             legacyNotes: "Extra points from the Legacy Talented perk unlock Silence (5-second ranged spell silence) and Shadow Focus for spell hit rating.",
             rotation: [

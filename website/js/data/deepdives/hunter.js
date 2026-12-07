@@ -106,7 +106,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
         "cd": "8 sec Cooldown",
         "cost": "Low Mana",
         "status": "verified",
-        "desc": "A brand new rotational melee strike dealing 100% weapon damage on an 8-second cooldown. Fills a major gap in the Melee Hunter's active button rotation."
+        "desc": "A brand new rotational melee strike dealing 100% weapon damage on an 8-second cooldown (shares a cooldown with Aimed Shot and Multi-Shot since the Dec 4 hotfix). Fills a major gap in the Melee Hunter's active button rotation."
       },
       {
         "name": "Lacerating Strikes",
@@ -171,7 +171,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
         "type": "Playstyle Keystone",
         "cast": "Passive",
         "status": "verified",
-        "desc": "Increases all attack damage by 20% whenever the Hunter has no active pet. Enables a dedicated pet-free sniper fantasy without losing combat throughput."
+        "desc": "Increases all attack damage by 15% (adjusted from 20% in the Dec 4 hotfix) whenever the Hunter has no active pet. Enables a dedicated pet-free sniper fantasy without losing combat throughput."
       },
       {
         "name": "Sniper Shot",
@@ -363,7 +363,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
     {
       "feature": "Strider Kick",
       "category": "Survival (Melee)",
-      "details": "Instant melee attack, 100% weapon damage, 8s cooldown",
+      "details": "Instant melee attack, 100% weapon damage, 8s cooldown (shares CD with Aimed Shot & Multi-Shot)",
       "status": "Verified Live (1.60.1)",
       "statusType": "verified",
       "source": "Sodapoppin Demo & Talent Tree Datamining"
@@ -387,7 +387,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
     {
       "feature": "Lone Wolf",
       "category": "Marksmanship",
-      "details": "+20% all attack damage when no active pet is summoned",
+      "details": "+15% all attack damage when no active pet is summoned (adjusted from 20% on Dec 4)",
       "status": "Verified Live (1.60.1)",
       "statusType": "verified",
       "source": "Sodapoppin Demo & Icy-Veins Talent Calculator"
@@ -678,7 +678,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
             { "name": "Scatter Shot", "points": "1/1", "tree": "Marksmanship (Tier 3 Keystone)", "desc": "A short-range shot that deals 50% weapon damage and disorients the target for 4 sec on an instant cast (30s cooldown)." },
             { "name": "Barrage", "points": "1/3", "tree": "Marksmanship (Tier 4)", "desc": "Increases the damage done by your Multi-Shot, Aimed Shot, and Volley abilities by 5%." }
           ],
-          "legacyNotes": "Extra points from the Legacy Talented perk unlock Trueshot Aura (+20 Ranged Attack Power to party and raid) and 3/3 Barrage (5/10/15%).",
+          "legacyNotes": "Extra points from the Legacy Talented perk unlock Trueshot Aura (+15 Ranged Attack Power at Rank 1, scaling up to 90 at max rank after the Dec 4 hotfix) and 3/3 Barrage (5/10/15%).",
           "rotation": [
             { "label": "41-Yard Opener", "desc": "Hunter's Mark -> Cast Aimed Shot from maximum 41-yard range -> Serpent Sting." },
             { "label": "Auto-Shot Weaving", "desc": "Clip Auto Shot swing timer with Multi-Shot and Arcane Shot; Mortal Shots adds +30% critical damage." },

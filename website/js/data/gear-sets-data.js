@@ -18571,7 +18571,7 @@ window.WOW_GEAR_SETS = [
       {
         "pieces": 5,
         "spellId": 1301488,
-        "text": "Your Frostfire Bolt spell has a 10% increased chance to trigger Missile Barrage, gains 10% increased critical strike chance while your Combustion spell is active, and has a 10% increased chance to trigger Fingers of Frost."
+        "text": "Reduces the cooldown of your Arcane Power ability by 60 sec, causes your Combustion spell to last until you have dealt 4 critical strikes, and increases your chance to trigger Fingers of Frost by 5%."
       }
     ],
     "changedVsEra": false
@@ -18846,7 +18846,7 @@ window.WOW_GEAR_SETS = [
       {
         "pieces": 3,
         "spellId": 1301012,
-        "text": "Reduces the cooldown of your Frost Trap and Freezing Trap abilities by 3 sec."
+        "text": "Reduces the cooldown of all your Trap abilities by 3 sec."
       },
       {
         "pieces": 4,
@@ -18951,7 +18951,7 @@ window.WOW_GEAR_SETS = [
       {
         "pieces": 5,
         "spellId": 1301721,
-        "text": "Reduces the cooldown of your Recklessness ability by 30 sec."
+        "text": "Reduces the cooldown of your Bloodrage ability by 30 sec."
       }
     ],
     "changedVsEra": false
@@ -19036,7 +19036,7 @@ window.WOW_GEAR_SETS = [
       {
         "pieces": 3,
         "spellId": 1301071,
-        "text": "Reduces the cooldown of your Intervene ability by 10 sec."
+        "text": "Reduces the cooldown of your Challenging Shout ability by 5 min."
       },
       {
         "pieces": 4,
@@ -19046,7 +19046,7 @@ window.WOW_GEAR_SETS = [
       {
         "pieces": 5,
         "spellId": 1301722,
-        "text": "Reduces the cooldown of your Shield Wall ability by 30 sec."
+        "text": "Reduces the cooldown of your Last Stand ability by 60 sec."
       }
     ],
     "changedVsEra": false
@@ -19806,7 +19806,7 @@ window.WOW_GEAR_SETS = [
       {
         "pieces": 5,
         "spellId": 1301711,
-        "text": "Reduces the cooldown of your Lava Burst spell by 1 sec."
+        "text": "Reduces the cooldown of your Lightning Mastery ability by 30 sec."
       }
     ],
     "changedVsEra": false
@@ -19891,7 +19891,7 @@ window.WOW_GEAR_SETS = [
       {
         "pieces": 3,
         "spellId": 1301006,
-        "text": "Reduces the cooldown of your Barkskin spell by 10 sec."
+        "text": "Increases the range of your Rebirth spell by 15 yards and reduces its mana cost by 50%."
       },
       {
         "pieces": 4,
@@ -19986,7 +19986,7 @@ window.WOW_GEAR_SETS = [
       {
         "pieces": 3,
         "spellId": 1301005,
-        "text": "Your Rebirth spell is now castable in Bear Form and Dire Bear Form and its cast time is reduced by 2.0 sec while you are in Bear Form or Dire Bear Form."
+        "text": "Reduces the cooldown of your Challenging Roar ability by 5 min."
       },
       {
         "pieces": 4,
@@ -19996,7 +19996,7 @@ window.WOW_GEAR_SETS = [
       {
         "pieces": 5,
         "spellId": 1301249,
-        "text": "Reduces the cooldown of your Berserk ability by 15.0 sec."
+        "text": "Reduces the cooldown of your Barkskin ability by 20 sec."
       }
     ],
     "changedVsEra": false

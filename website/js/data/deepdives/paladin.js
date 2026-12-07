@@ -71,7 +71,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
         status: "exclusive",
         statusLabel: "✦ Forever Exclusive",
         badge: "Spell Progression",
-        desc: "Launch updates introduce refined protection and utility: Righteous Fury is trained at Level 10 (was 16) granting +33% all threat and +90% Holy threat (Blessing of Salvation removed), Divine Precision reduces Silence duration by 10/20% alongside Holy hit, Sacred Duty reduces Forbearance duration, and Shieldsworn empowers Holy Strike to block spells."
+        desc: "Launch updates introduce refined protection and utility: Righteous Fury is trained at Level 10 (was 16) granting +80% all threat (buffed from +33% in Dec 4/7 tuning) and +90% Holy threat (Blessing of Salvation removed), Divine Precision reduces Silence duration by 10/20% alongside Holy hit, Sacred Duty reduces Forbearance duration, and Shieldsworn empowers Holy Strike to block spells."
       },
       {
         title: "Blessing of Freedom & Kings Mutual Exclusion",
@@ -142,14 +142,14 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
           cast: "Instant",
           cd: "10 sec Cooldown",
           status: "verified",
-          desc: "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 110 to 118 healing to an ally."
+          desc: "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 132 to 142 healing to an ally."
         },
         {
           name: "Holy Shock",
           type: "Throughput Keystone",
           cast: "Passive Talent",
           status: "verified",
-          desc: "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 110 to 118 healing to an ally."
+          desc: "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 132 to 142 healing to an ally."
         },
         {
           name: "Illumination (50% Base Mana Refund)",
@@ -194,7 +194,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
           cd: "8 sec Cooldown",
           range: "10 Yards",
           status: "verified",
-          desc: "Fills you with divine fury for 30 sec, causing melee attacks to inflict an additional 9 Holy damage. While a shield is equipped, each attack also grants an absorb shield equal to 50% of the Holy damage dealt. Only one Seal can be active on the Paladin at any one time. Unleashing this Seal's energy inflicts 36.9 Holy damage to an enemy and taunts the target to attack you for 3 sec."
+          desc: "Fills you with divine fury for 30 sec, causing melee attacks to inflict additional Holy damage. While a shield is equipped, each attack also grants an absorb shield equal to 100% of the Holy damage dealt (buffed from 50% in Dec 4/7 tuning). Only one Seal can be active on the Paladin at any one time. Unleashing this Seal's energy inflicts Holy damage to an enemy and taunts the target to attack you for 3 sec."
         },
         {
           name: "Seal of Fury",
@@ -202,7 +202,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
           cast: "Instant",
           duration: "30 sec Duration",
           status: "verified",
-          desc: "Fills you with divine fury for 30 sec, causing melee attacks to inflict an additional 9 Holy damage. While a shield is equipped, each attack also grants an absorb shield equal to 50% of the Holy damage dealt. Only one Seal can be active on the Paladin at any one time. Unleashing this Seal's energy inflicts 36.9 Holy damage to an enemy and taunts the target to attack you for 3 sec."
+          desc: "Fills you with divine fury for 30 sec, causing melee attacks to inflict additional Holy damage. While a shield is equipped, each attack also grants an absorb shield equal to 100% of the Holy damage dealt (buffed from 50% in Dec 4/7 tuning). Only one Seal can be active on the Paladin at any one time. Unleashing this Seal's energy inflicts Holy damage to an enemy and taunts the target to attack you for 3 sec."
         },
         {
           name: "Shield Specialization",
@@ -216,7 +216,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
           type: "Passive Mitigation",
           cast: "Passive",
           status: "verified",
-          desc: "While Righteous Fury is active, all damage taken is reduced by 9%. (at 3/3)"
+          desc: "While Righteous Fury is active, all damage taken is reduced by 12%. (at 3/3; 4/8/12% per rank)"
         },
         {
           name: "Templar's Bulwark",
@@ -677,7 +677,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
               { name: "Precision", points: "3/3", tree: "Protection (Tier 2)", desc: "Increases your chance to hit with melee weapons and spells by 3%." },
               { name: "Guardian's Favor", points: "2/2", tree: "Protection (Tier 2)", desc: "Reduces cooldown of Blessing of Protection by 120s and increases Blessing of Freedom duration by 6s." },
               { name: "Shield Specialization", points: "2/2", tree: "Protection (Tier 2)", desc: "Increases the amount of damage absorbed by your shield by 30% and gives blocks a 100% chance to restore 4% of your maximum Mana." },
-              { name: "Improved Righteous Fury", points: "3/3", tree: "Protection (Tier 3)", desc: "While Righteous Fury is active, all damage taken is reduced by 9%." },
+              { name: "Improved Righteous Fury", points: "3/3", tree: "Protection (Tier 3)", desc: "While Righteous Fury is active, all damage taken is reduced by 12%." },
               { name: "Toughness", points: "3/5", tree: "Protection (Tier 3)", desc: "Increases your armor value from items by 6%." },
               { name: "Improved Hammer of Justice", points: "1/3", tree: "Protection (Tier 4)", desc: "Decreases the cooldown of your Hammer of Justice spell by 5 sec." },
               { name: "Reckoning", points: "1/5", tree: "Protection (Tier 5)", desc: "Gives you a 20% chance after taking damage to gain an extra weapon swing on your next attack. Stores up to 4 charges and triggers on weapon swing." }

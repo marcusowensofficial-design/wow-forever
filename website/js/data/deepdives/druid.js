@@ -168,11 +168,11 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
           desc: "Increases the number of simultaneous rooted targets and allows Entangling Roots to absorb damage without immediately breaking."
         },
         {
-          name: "Improved Wrath",
+          name: "Starlight Wrath",
           type: "Rotational Foundation",
           cast: "Passive",
           status: "verified",
-          desc: "Reduces the cast time of your Wrath spell by 0.5 sec and its Mana cost by 50%. (at 5/5)"
+          desc: "Reduces the cast time of your Wrath and Starfire spells by 0.5 sec and the Mana cost of your Wrath spell by 50%. (at 5/5)"
         }
       ]
     },
@@ -582,8 +582,8 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
             statPriority: "Spell Power > Nature Damage > Intellect > Spirit",
             bestWeapon: "Two-Handed Staff (Staff of Orgrimmar / Staff of Westfall / Emberstone Staff)",
             talents: [
-              { name: "Eclipse", points: "5/5", tree: "Balance (Tier 1)", desc: "Your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec. (at 3/3)" },
-              { name: "Improved Moonfire", points: "5/5", tree: "Balance (Tier 1)", desc: "Increases the damage and critical strike chance of Moonfire by 10%." },
+              { name: "Eclipse", points: "3/3", tree: "Balance (Tier 5)", desc: "Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec." },
+              { name: "Moon and Stars", points: "2/2", tree: "Balance (Tier 2)", desc: "Increases the damage and critical strike chance of Moonfire by 10% and gives Starfire a 100% chance not to lose casting time when taking damage." },
               { name: "Nature's Reach", points: "1/2", tree: "Balance (Tier 2)", desc: "Increases the range of your Wrath, Entangling Roots, Faerie Fire, and Moonfire by 10%." }
             ],
             legacyNotes: "Extra points from the Legacy Talented perk unlock 2/2 Nature's Grace (-0.5s cast after spell crit) and Moonkin Form.",
@@ -698,8 +698,8 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
             statPriority: "Spell Power > Nature / Arcane Damage > Intellect > Spirit",
             bestWeapon: "Rod of the Sleepwalker (BFD) / Staff of the Blessed Seer / Staff of Westfall / Staff of Orgrimmar",
             talents: [
-              { name: "Eclipse", points: "5/5", tree: "Balance (Tier 1)", desc: "Your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec. (at 3/3)" },
-              { name: "Improved Moonfire", points: "5/5", tree: "Balance (Tier 1)", desc: "Increases the damage and critical strike chance of Moonfire by 10%." },
+              { name: "Eclipse", points: "3/3", tree: "Balance (Tier 5)", desc: "Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec." },
+              { name: "Moon and Stars", points: "2/2", tree: "Balance (Tier 2)", desc: "Increases the damage and critical strike chance of Moonfire by 10% and gives Starfire a 100% chance not to lose casting time when taking damage." },
               { name: "Nature's Reach", points: "2/2", tree: "Balance (Tier 2)", desc: "Increases the range of your Wrath, Entangling Roots, Faerie Fire, and Moonfire by 20%." },
               { name: "Nature's Grace", points: "1/1", tree: "Balance (Tier 3 Keystone)", desc: "All non-periodic spell criticals grace you with a blessing of nature, increasing your spellcasting speed and reducing your global cooldown by 10% for 3 sec." },
               { name: "Moonglow", points: "3/3", tree: "Balance (Tier 3)", desc: "Reduces the Mana cost of your damaging spells by 25%." },

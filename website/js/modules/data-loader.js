@@ -6,17 +6,17 @@
 (function () {
   'use strict';
 
-  const CACHE_VERSION = '1.60.1-71037.1122f';
+  const CACHE_VERSION = '1.60.1-71309.1207a';
   // Per-file content hashes for the lazy bundles, written by scripts/stamp-data-versions.mjs.
   // A bundle is only re-downloaded when its own content changes, not on every CACHE_VERSION bump.
   // FILE_VERSIONS:BEGIN
   const FILE_VERSIONS = {
     "js/data/bis-data.js": "949bb94bf8",
-    "js/data/changes-data.js": "78b73a5b06",
-    "js/data/class-progression-data.js": "0c811d2e6c",
-    "js/data/item-database-data.js": "414ba4fd9d",
+    "js/data/changes-data.js": "a0abcef45f",
+    "js/data/class-progression-data.js": "9060c5bfad",
+    "js/data/item-database-data.js": "af0ce77ccf",
     "js/data/market-data.js": "ec1006b149",
-    "js/data/professions-data.js": "8029ddb18a"
+    "js/data/professions-data.js": "f5e9036afc"
   };
   // FILE_VERSIONS:END
   const inflight = new Map();

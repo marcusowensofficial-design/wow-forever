@@ -215,7 +215,7 @@ if (typeof window !== 'undefined') {
       {
         "id": "hunter-macro-30",
         "title": "Drop or call your pet for Lone Wolf",
-        "desc": "Calls your pet or dismisses it so you can fight petless for Lone Wolf's 20% damage; dismissing costs the pet 50 happiness.",
+        "desc": "Calls your pet or dismisses it so you can fight petless for Lone Wolf's 15% damage; dismissing costs the pet 50 happiness.",
         "category": "Pet & Utility",
         "code": "#showtooltip /cast [mod:shift] Revive Pet; [nopet] Call Pet; Dismiss Pet"
       },

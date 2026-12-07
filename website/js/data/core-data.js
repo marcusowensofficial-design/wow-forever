@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Core Dataset
- * Up-to-date as of November 22, 2026 (Live build 1.60.1.71037)
+ * Up-to-date as of December 7, 2026 (Live build 1.60.1.71309)
  * Includes beta schedule, countdowns, news, zones, dungeons, camping, stats, and milestones.
  */
 
@@ -15,14 +15,14 @@ const WOW_FOREVER_DATA = {
     "betaTotalWeeks": 5,
     "launchDate": "November 4, 2026",
     "raidsDate": "December 9, 2026",
-    "currentBetaPhase": "WoW Forever Live Worldwide (Level 60 Progression Active • Tier 1 Raids Unlock Dec 9)",
-    "clientBuild": "1.60.1.71037",
+    "currentBetaPhase": "WoW Forever Live Worldwide (Level 60 Progression Active • Tier 1 Raids Unlock Dec 9 at 3:00 PM PST)",
+    "clientBuild": "1.60.1.71309",
     "engineInfo": "Custom Ray-Traced Engine (Post-Warcraft III: Reforged Continuity)",
     "maxLevel": 60,
     "currentBetaCap": 60,
     "preloadSize": "~50 GB (Battle.net)",
     "legacyPointsAtLaunch": 16,
-    "lastUpdated": "November 22, 2026"
+    "lastUpdated": "December 7, 2026"
   },
   "betaSchedule": {
     "totalDays": 37,
@@ -71,7 +71,7 @@ const WOW_FOREVER_DATA = {
     "nameReservation": "2026-10-27T10:00:00-07:00",
     "nameReservationEnds": "2026-11-03T10:00:00-08:00",
     "globalLaunch": "2026-11-04T15:00:00-08:00",
-    "raidUnlock": "2026-12-09T10:00:00-08:00"
+    "raidUnlock": "2026-12-09T15:00:00-08:00"
   },
   "launchTimezones": [
     { "region": "Americas (West Coast)", "tz": "PST", "date": "Nov 4, 2026", "time": "3:00 PM PST", "utc": "23:00 UTC", "status": "Simultaneous Global Unlock" },
@@ -198,6 +198,136 @@ const WOW_FOREVER_DATA = {
   ],
   "newsFeed": [
     {
+      "id": "news-99",
+      "title": "Class Tuning — December 4 & 7, 2026 & Build 1.60.1.71309: Huge Buffs for Rogue, Shadow Priest, Shaman & Tank Survival + Tier 1 Set Redesigns",
+      "source": "Blizzard Official Blue Post & Build 1.60.1.71309",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 7, 2026",
+      "tag": "Class Tuning",
+      "url": "https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-%E2%80%93-december-4-7/2438971/1",
+      "summary": "Pre-raid class tuning rolling out Dec 4 & Dec 7 ahead of the Dec 9 Tier 1 raid unlock: sweeping buffs to Rogues, Shadow Priests, Elemental & Enhancement Shamans, Holy/Prot Paladins, and Bear Druids (with tank threat retuning), plus redesigned Tier 1 set bonuses in client build 1.60.1.71309.",
+      "content": `Ahead of the December 9 global launch of **Barrow Deeps**, **Hyjal Summit**, and **Onyxia's Lair** (3:00 PM PST), Blizzard deployed a major class tuning wave across **December 4 and Monday, December 7, 2026**, accompanied by **client build 1.60.1.71309** (December 5) baking recent hotfixes and redesigned Tier 1 set bonuses into the client.
+
+• **Druid (Feral Tank):**
+  - *Natural Reaction* Dodge bonus doubled to **2/4/6/8/10%** (was 1/2/3/4/5%).
+  - *Thick Hide* armor per level increased to **1/2/3** (was 0.66/1.33/2).
+  - *Lacerate* weapon damage per stack doubled to **20%** (was 10%).
+  - Threat multipliers re-tuned: *Maul* **1.2x** (was 1.75x), *Lacerate* weapon damage **1.5x** (was 3.33x), *Lacerate* bleed **2.3x** (was 3.33x), *Primal Bite* **2.1x** (was 3x).
+• **Paladin (Protection & Holy):**
+  - *Righteous Fury* bonus to all threat generated raised to **80%** (was 33%).
+  - *Improved Righteous Fury* damage reduction increased to **4/8/12%** (was 3/6/9%).
+  - *Seal of Fury* now converts **100%** of damage dealt into an absorb shield (was 50%).
+  - Damage from *Seal of Fury*, *Judgement of Fury*, and *Holy Shield* reduced by ~**18%**.
+  - **Holy:** *Holy Shock* base healing before modifiers increased by **20%**. *Oath of Light* benefits increased by ~**50%**.
+• **Priest (Shadow):**
+  - *Shadow Weaving* increased to **3%** Shadow damage per stack (was 2%, max 15% at 5 stacks).
+  - *Improved Mind Flay* increased to **18/25%** more damage per subsequent tick (was 10/20%).
+• **Rogue (All Specs):**
+  - **Baseline:** *Eviscerate* **+11%**, *Deadly Poison* **+35%**, *Instant Poison* **+20%**, *Garrote* **+18%**, *Rupture* **+18%**.
+  - **Assassination:** *Mutilate* raised to **100%** weapon damage (was 90%) and deals **+50%** damage to poisoned targets (was +20%).
+  - **Combat:** *Aggression* doubled to **10/20/30%** *Eviscerate* and *Sinister Strike* damage (was 5/10/15%).
+  - **Subtlety:** *Hemorrhage* raised to **145%** weapon damage (was 100%; **210%** with a dagger, was 145%) and boosts your *Rupture* and *Garrote* damage by **40%** (was 15%). *Boot Knife* now also reduces the Energy cost of your next finishing move by **10** when triggered. *Death Mark* stored damage cap increased by **50%**.
+• **Shaman (Elemental & Enhancement):**
+  - **Elemental:** *Call of Thunder* now also cuts *Lightning Bolt* and *Chain Lightning* mana cost by **50%**. *Lightning Mastery* cooldown reduced to **2 minutes** (was 3 minutes).
+  - **Enhancement:** *Maelstrom Weapon* now also grants **+1/3/5/7/9%** Spell Hit chance and **+3/6/9/12/15%** *Lightning Bolt* damage per stack.
+• **Hunter:** All Hunter nerfs from this announcement went live on December 4 (covered in the December 4 hotfix notes below).
+• **Tier 1 Raid Set Bonus Redesigns (Build 1.60.1.71309):**
+  - *Battleplate of Glory* (Prot Warrior): 3pc reduces *Challenging Shout* CD by **5 min** (was *Intervene* 10s); 5pc reduces *Last Stand* CD by **60 sec** (was *Shield Wall* 30s).
+  - *Battlegear of Glory* (DPS Warrior): 5pc reduces *Bloodrage* CD by **30 sec** (was *Recklessness* 30s).
+  - *Manaflare Regalia* (Mage): 5pc reduces *Arcane Power* CD by **60 sec**, makes *Combustion* last until **4 critical strikes**, and increases *Fingers of Frost* trigger chance by **5%**.
+  - *Wildstalker Armor* (Hunter): 3pc now reduces the CD of **all traps** by **3 sec** (was *Frost Trap* and *Freezing Trap* only).
+  - *The Spiritcaller's Storm* (Elemental Shaman): 5pc reduces *Lightning Mastery* CD by **30 sec** (was *Lava Burst* 1s).
+  - *Grovekeeper Rage* (Feral Tank Druid): 3pc reduces *Challenging Roar* CD by **5 min** (was Bear Form *Rebirth*); 5pc reduces *Barkskin* CD by **20 sec** (was *Berserk* 15s).
+  - *Grovekeeper Raiment* (Resto Druid): 3pc increases *Rebirth* range by **15 yds** and cuts its mana cost by **50%** (was *Barkskin* CD -10s).`
+    },
+    {
+      "id": "news-98",
+      "title": "WoW: Forever Hotfixes — December 4, 2026: Sweeping Hunter Damage & PvP Burst Nerfs, Blackmaw Hold Purge & Windsor Sap Fix",
+      "source": "Blizzard Official Hotfixes",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 4, 2026",
+      "tag": "Official Hotfix",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+      "summary": "All Hunter specs receive broad PvE and PvP burst nerfs (Strider Kick shares cooldown with Aimed Shot and Multi-Shot, Arcane Shot -30%, Hunter's Mark 90 RAP, Trueshot Aura 90 RAP, Lone Wolf 15%, Volley 30s CD, Summon Hawk -25%), plus Blackmaw Hold and The Great Masquerade fixes.",
+      "content": `Hotfixes deployed December 4, 2026:
+
+• **Classes — Hunter:**
+  - *Developer note:* Reducing damage across all Hunter specs to rein in overall output and PvP burst potential.
+  - *Strider Kick* now **shares a cooldown** with *Aimed Shot* and *Multi-Shot* (using *Strider Kick* puts them on an 8 sec CD; using them puts *Strider Kick* on a 6 sec CD). Tooltips will update in a future hotfix.
+  - *Arcane Shot* damage reduced by ~**30%** across all ranks (e.g. 196 at Rank 8, was 280).
+  - *Hunter's Mark* now grants **90 Ranged Attack Power** at max rank (was 143), with lower ranks scaled down proportionately.
+  - *Trueshot Aura* now grants **90 Ranged Attack Power** at max rank (was 100), with lower ranks scaled down proportionately.
+  - *Lone Wolf* petless damage bonus reduced to **15%** (was 20%).
+  - *Volley* now has a **30-second cooldown**.
+  - *Summon Hawk* damage reduced by ~**25%** (its RAP scaling drops from 5% to 4%) to offset an unintended pet damage jump from an earlier fix.
+• **Dungeons:**
+  - **Blackmaw Hold:** *Elder Bloodmane*'s *Purge* spell can no longer remove player buffs.
+• **Quests:**
+  - *Reginald Windsor* is now immune to *Sap* and similar crowd control effects during **"The Great Masquerade"**.`
+    },
+    {
+      "id": "news-97",
+      "title": "WoW: Forever Hotfixes — December 3, 2026: Dire Maul Buffs Cleared on Death, Paladin/Rogue/Warlock Fixes & Stranglethorn Fishing",
+      "source": "Blizzard Official Hotfixes",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 3, 2026",
+      "tag": "Official Hotfix",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+      "summary": "Dire Maul Tribute buffs no longer persist through death; fixes for Retribution Eye for an Eye and Sanctified Judgements, Rogue Relentless Strikes and Preparation+Shank, Warlock Demonic Aegis, Stratholme Baron Rivendare's portcullis, Discombobulator Ray, and Stranglethorn Fishing schools.",
+      "content": `Hotfixes deployed December 3, 2026:
+
+• **Classes:**
+  - **General:** Fixed an issue where **Dire Maul Tribute buffs** (*Fengus' Ferocity*, *Mol'dar's Moxie*, *Slip'kik's Savvy*) persisted through death.
+  - **Paladin (Retribution):**
+    - Fixed *Eye for an Eye* dealing damage to the Paladin's current target instead of the attacker, and fixed it triggering when critically healed by a Heal over Time effect.
+    - Fixed *Sanctified Judgements* restoring more Mana than intended when also talented into *Benediction*.
+  - **Rogue:**
+    - **Assassination:** Fixed *Relentless Strikes* always behaving as if it were 5/5.
+    - **Subtlety:** Fixed *Shank*'s cooldown not being reset properly by *Preparation*.
+  - **Warlock (Demonology):** Fixed *Demonic Aegis* causing *Demon Skin* and *Demon Armor* to drop when entering or exiting instances.
+• **Dungeons:**
+  - **Stratholme:** *Baron Rivendare* now opens the outer portcullis upon his death or reset.
+• **World, Items & Events:**
+  - **Stormwind:** A Stormwind Crier now announces the slaying of *Rend Blackhand*, freeing *Major Mattingly* to prepare for news of a certain black dragon's demise.
+  - **Items:** *Discombobulator Ray* now properly dismounts targets again.
+  - **Stranglethorn Fishing Extravaganza:** Tastyfish schools now continue spawning for the remainder of the event even after all winners are declared.
+  - **Quests:** *"A Crumpled-Up Note"* no longer drops for Horde players in Blackrock Depths.`
+    },
+    {
+      "id": "news-96",
+      "title": "WoW: Forever Hotfixes — December 1, 2026: Global Stamina & Consumable Overhaul (+15 HP/Stam), Dungeon/World Scaling & Class Fixes",
+      "source": "Blizzard Official Hotfixes",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 1, 2026",
+      "tag": "Official Hotfix",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+      "summary": "Stamina above 20 now grants 15 HP per point (+25% leveling HP, ~+35% at 60), food/bandages/potions/drinks buffed +25%, outdoor enemy damage +20% and Lv50+ dungeon enemy damage +10%, plus Mage/Priest/Rogue/Shaman/Warlock/Druid/Undead fixes and confirmed Magician's Cord, Don Rodrigo's Band, and recipe updates.",
+      "content": `Hotfixes deployed December 1, 2026:
+
+• **Global Health, Consumables & Difficulty Scaling:**
+  - **Stamina** above 20 points now grants **15 Health per point** (was 10). Typical leveling characters gain ~**25%** health, and level 60 characters in dungeon or Honor gear gain ~**35%** health to reduce overly bursty PvP lethality.
+  - Health restored by **bandages, food, and healing potions** (including rejuvenation and discolored potions) and Mana gained from **drinks** increased by **25%**.
+  - To match larger player health pools, **outdoor world enemies** deal **+20% damage** and **high-level (50+) dungeon enemies** deal **+10% damage** (lower-level dungeons unchanged).
+• **Classes & Races:**
+  - **Druid:** *Demoralizing Roar* now properly taps targets; *Feral Charge (Cat)* no longer breaks *Prowl* on No Path Available or No Line of Sight.
+  - **Mage:** Fixed *Frostfire Bolt* getting double benefit from *Arcane Blast* stacks; fixed *Blizzard* Clearcasting double-rolls; fixed back-to-back *Pyroblast* reusing *Heating Up* stacks; *Fingers of Frost* now rolls **once per Blizzard wave** (not per target); *Frigid Power* is now Magic and dispellable.
+  - **Priest:** *Soulstone* now triggers properly after *Spirit of Redemption* ends; *Shadow Focus* officially increases *Mana Burn* hit chance.
+  - **Rogue:** Fixed *Hack and Slash* failing to reapply after resurrecting in battlegrounds; *Sap* no longer levels weapon skill (since it does not break stealth).
+  - **Shaman:** Fixed *Windfury Totem* failing to grant its Attack Power bonus on the extra attack.
+  - **Warlock:** Fixed *Succubus*/*Incubus* spell crit chance; fixed *Wrack* pushing onto action bars on learn/respec; fixed *Demonic Sacrifice* falling off on login with a *Demonic Pact* pet active; fixed *Bane of Havoc* stopping when changing targets or despawning.
+  - **Warrior (unannounced client diff):** *Weaponmaster* now grants its weapon specializations as passive spells (matching the *Hack and Slash* fix).
+  - **Undead:** *Touch of the Grave* can no longer trigger on targets under breakable CC or roots (such as *Frost Nova*).
+• **Dungeons, World & Items:**
+  - **Dungeons:** *Blackmaw Hold* exterior mobs leash properly; *City of Dalaran* Sewer Grate lever stays active; *Excavation Site: Wetlands* Muculent Rot reduced; *Dire Maul* (*Immol'thar*, *Tsu'zee*), *Scholomance* (*Rattlegore*), and *Stratholme* (*Timmy*, *Ramstein*) respawn properly on reset; *Stratholme* Baron doors work cleanly and *Jarien & Sothos* loot is now party-wide.
+  - **NPCs:** *Blackthorne's Ward* on Summit of Eternity can no longer be dispelled; *Executor Asharell* no longer despawns immediately on death; *Furze* (Timbermaw quest NPC) is non-hostile.
+  - **Items (officially confirmed):** *Magician's Cord* opened to **Priests & Warlocks**; *Don Rodrigo's Band* opened to **all classes** and shares Unique-Equipped with *Don Julio's Band*; *Plated Armorfish* armor no longer scales with Bear/Dire Bear Form; item Bleed procs (*Barman Shanker*, etc.) no longer partially scale with target armor.
+  - **Professions & Quests (officially confirmed):** *Skywall Souffle* (1 *Small Egg*, *Mild Spices*) and *Pincer Bites* (*Mild Spices*); *SAF-T Tabs* and *SAF-T Copper Bomb* use *Linen Cloth*; fixed *Tanaris Field Sampling* bag cleanup and *The Return of the King?* spying credit.`
+    },
+    {
       "id": "news-95",
       "title": "Unannounced Hotfixes — November 24–25, 2026: Magician's Cord & Don Rodrigo's Band Open Up, Judgement of Command Proc Nerf & Cheaper Cooking Reagents",
       "source": "ForeverChanges.pro (client & cache diffs)",
@@ -206,8 +336,8 @@ const WOW_FOREVER_DATA = {
       "date": "November 25, 2026",
       "tag": "Unconfirmed Hotfix",
       "url": "https://foreverchanges.pro/patch-notes",
-      "summary": "Changes community trackers found around the November 25 hotfixes that are not in Blizzard's notes: Magician's Cord and Don Rodrigo's Band can be used by more classes, Judgement of Command no longer triggers weapon procs, Shadow Focus covers Mana Burn and Vampiric Embrace, and several recipes take simpler reagents.",
-      "content": `ForeverChanges.pro lists these changes in live-realm caches and client files from November 24–25. **Blizzard has not posted notes for them**, so treat them as unconfirmed. Several other cache finds from November 24 (Oath of Light, Libram of Law, Blackhand's Breadth, Genesis, The Quick and the Dead, Revelation, poisons and riding) were confirmed in the November 25 hotfix notes.
+      "summary": "Changes community trackers found around the November 25 hotfixes: Magician's Cord, Don Rodrigo's Band, Shadow Focus, and the Cooking/Engineering reagent fixes were later officially confirmed in Blizzard's December 1 notes; Judgement of Command proc nerf and Reagent Economy remain cache-only finds.",
+      "content": `ForeverChanges.pro lists these changes in live-realm caches and client files from November 24–25. **Update (December 1):** Blizzard officially confirmed *Magician's Cord*, *Don Rodrigo's Band* / *Don Julio's Band*, *Shadow Focus* (*Mana Burn*), *Skywall Souffle*, *Pincer Bites*, *SAF-T Tabs*, and *SAF-T Copper Bomb* in the December 1 hotfix notes. The remaining items below have not appeared in official Blizzard notes yet.
 
 • **Classes:**
   - **Paladin (Retribution):** *Judgement of Command* no longer triggers weapon enchantments or chance-on-hit effects.

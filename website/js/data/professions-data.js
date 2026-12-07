@@ -88218,10 +88218,10 @@ window.WOW_PROFESSIONS_DATA = {
         "grey": 30,
         "reagents": [
           {
-            "id": 2570,
+            "id": 2589,
             "count": 1,
-            "name": "Linen Cloak",
-            "icon": "inv_misc_cape_14",
+            "name": "Linen Cloth",
+            "icon": "inv_fabric_linen_01",
             "quality": 1
           },
           {
@@ -88439,10 +88439,10 @@ window.WOW_PROFESSIONS_DATA = {
             "quality": 1
           },
           {
-            "id": 2570,
+            "id": 2589,
             "count": 1,
-            "name": "Linen Cloak",
-            "icon": "inv_misc_cape_14",
+            "name": "Linen Cloth",
+            "icon": "inv_fabric_linen_01",
             "quality": 1
           },
           {
@@ -150830,16 +150830,16 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 6889,
-            "count": 2,
+            "count": 1,
             "name": "Small Egg",
             "icon": "inv_egg_01",
             "quality": 1
           },
           {
-            "id": 10284,
+            "id": 2678,
             "count": 1,
-            "name": "Simple Flour",
-            "icon": "inv_misc_food_wheat_01",
+            "name": "Mild Spices",
+            "icon": "inv_misc_food_wheat_02",
             "quality": 1
           }
         ],
@@ -150971,10 +150971,10 @@ window.WOW_PROFESSIONS_DATA = {
             "quality": 1
           },
           {
-            "id": 10284,
+            "id": 2678,
             "count": 1,
-            "name": "Simple Flour",
-            "icon": "inv_misc_food_wheat_01",
+            "name": "Mild Spices",
+            "icon": "inv_misc_food_wheat_02",
             "quality": 1
           }
         ],

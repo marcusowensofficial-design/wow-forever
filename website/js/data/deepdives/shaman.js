@@ -197,7 +197,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
         "type": "Melee-to-Spell Synergy",
         "cast": "Passive Proc",
         "status": "verified",
-        "desc": "When you deal damage with a melee attack, you have a chance (10 procs per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% per application. Stacks up to 5 times. Lasts 30 sec. (Nov 10 hotfix; Nov 16 fix stops one stack set from benefiting two casts) (at 5/5)"
+        "desc": "Increases spell hit chance by 1/3/5/7/9% and gives melee attacks a chance (up to 10 procs per minute) to reduce the cast time and Mana cost of your next Lightning Bolt by 20% and increase its damage by 3/6/9/12/15% per stack (buffed in Dec 4/7 tuning). Stacks up to 5 times. Lasts 30 sec. (at 5/5)"
       },
       {
         "name": "Shamanistic Focus",
@@ -288,7 +288,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
         "cast": "Passive",
         "cd": "8 sec Cooldown",
         "status": "verified",
-        "desc": "Replaces Lava Burst in the Elemental tree. Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5%."
+        "desc": "Replaces Lava Burst in the Elemental tree. Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5% and reduces their Mana cost by 50% (Dec 4/7 tuning)."
       },
       {
         "name": "Lightning Overload",
@@ -302,7 +302,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
         "type": "Haste Talent",
         "cast": "Passive",
         "status": "verified",
-        "desc": "Reduces the cast time of your Lightning Bolt, Chain Lightning, and Lava Burst spells by 0.50 sec. (at 3/3)"
+        "desc": "Reduces the cast time of your Lightning Bolt and Chain Lightning spells by 0.50 sec. (at 3/3)"
       },
       {
         "name": "Reverberation",
@@ -509,7 +509,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
     {
       "feature": "Call of Thunder + Lightning Mastery",
       "category": "Elemental",
-      "details": "+5% Lightning Bolt/Chain Lightning crit; capstone renames Elemental Mastery to Lightning Mastery",
+      "details": "+5% Lightning Bolt/Chain Lightning crit & -50% mana cost; capstone renames Elemental Mastery to Lightning Mastery (2m CD)",
       "status": "Verified Live (1.60.1)",
       "statusType": "verified",
       "source": "Sodapoppin Hands-On Demo"
@@ -772,7 +772,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
             { "name": "Elemental Focus", "points": "1/1", "tree": "Elemental (Tier 3)", "desc": "Spell crits enter a Clearcasting state, reducing the mana cost of your next damage spell by 100%!" },
             { "name": "Elemental Warding", "points": "3/3", "tree": "Elemental (Tier 3)", "desc": "Reduces damage taken from Fire, Frost, and Nature effects by 10%." },
             { "name": "Earthbound", "points": "1/1", "tree": "Elemental (Tier 4)", "desc": "Your Earthbind Totem Immobilizes nearby targets for 5 sec when cast." },
-            { "name": "Call of Thunder", "points": "1/1", "tree": "Elemental (Tier 5)", "desc": "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5%." }
+            { "name": "Call of Thunder", "points": "1/1", "tree": "Elemental (Tier 5)", "desc": "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5% and reduces their Mana cost by 50%." }
           ],
           "legacyNotes": "Extra points from the Legacy Talented perk unlock Elemental Devastation and Lightning Mastery cast time reduction.",
           "rotation": [

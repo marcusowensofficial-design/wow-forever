@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Interactive Talent Tree Calculator Dataset
- * Talent text verified against live client build 1.60.1.70938 (November 13, 2026).
+ * Talent text verified against live client build 1.60.1.71309 and official hotfixes through December 7, 2026.
  */
 
 if (typeof window !== 'undefined') {
@@ -184,7 +184,7 @@ if (typeof window !== 'undefined') {
         "spellId": 1310222,
         "req": null,
         "descriptions": [
-          "A brutal attack that deals 40% weapon damage. Deals an additional 80% weapon damage against Giants, Dragonkin, and mounted targets. Mounted targets are dismounted."
+          "A brutal attack that deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, and mounted targets. Mounted targets are dismounted."
         ]
       },
       {
@@ -288,8 +288,8 @@ if (typeof window !== 'undefined') {
         "spellId": 12862,
         "req": null,
         "descriptions": [
-          "Reduces the global cooldown and cast time of your Slam ability by 0.25 sec. In addition, Slam no longer interrupts or delays your melee swing and Slam's cooldown is reduced by 2.5 sec.",
-          "Reduces the global cooldown and cast time of your Slam ability by 0.50 sec. In addition, Slam no longer interrupts or delays your melee swing and Slam's cooldown is reduced by 5.0 sec."
+          "Reduces the cooldown of your Slam ability by 2.5 sec, the cast time and global cooldown by 0.25 sec, and Slam no longer interrupts or delays your melee swing.",
+          "Reduces the cooldown of your Slam ability by 5.0 sec, the cast time and global cooldown by 0.50 sec, and Slam no longer interrupts or delays your melee swing."
         ]
       },
       {
@@ -596,8 +596,8 @@ if (typeof window !== 'undefined') {
         "spellId": 1323967,
         "req": 24,
         "descriptions": [
-          "Your Enrage, Berserker Rage, Bloodrage, Death Wish, and Bloodthirst abilities cause your next 3 melee attacks to restore 0.5% of your maximum Health.",
-          "Your Enrage, Berserker Rage, Bloodrage, Death Wish, and Bloodthirst abilities cause your next 3 melee attacks to restore 1.0% of your maximum Health."
+          "Your Enrage, Berserker Rage, Bloodrage, Death Wish, Reckless Swings, and Bloodthirst abilities cause your next 3 melee attacks to restore 0.5% of your maximum Health.",
+          "Your Enrage, Berserker Rage, Bloodrage, Death Wish, Reckless Swings, and Bloodthirst abilities cause your next 3 melee attacks to restore 1.0% of your maximum Health."
         ]
       },
       {
@@ -941,15 +941,15 @@ if (typeof window !== 'undefined') {
         "tree": 1,
         "treeId": 4,
         "name": "Reckless Swings",
-        "icon": "https://render.worldofwarcraft.com/us/icons/56/ability_warrior_decisivestrike.jpg",
-        "iconName": "ability_warrior_decisivestrike",
+        "icon": "https://render.worldofwarcraft.com/us/icons/56/ability_warrior_bloodfrenzy.jpg",
+        "iconName": "ability_warrior_bloodfrenzy",
         "row": 4,
         "col": 2,
         "maxRank": 1,
         "spellId": 1329555,
         "req": null,
         "descriptions": [
-          "15 sec cooldown. Costs 25% of base health. Activates Gore Drinker. Your next 4 melee attacks generate 5 additional Rage. Lasts 8 seconds."
+          "Your next 4 melee attacks generate 5 additional Rage. Lasts 8 sec."
         ]
       },
       {
@@ -1206,7 +1206,7 @@ if (typeof window !== 'undefined') {
         "maxRank": 1,
         "spellId": 1328548,
         "descriptions": [
-          "Swear an Oath to protect target ally for 5 min, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time."
+          "Swear an Oath to protect target ally for 1 hr, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time."
         ],
         "req": null
       },
@@ -1239,7 +1239,7 @@ if (typeof window !== 'undefined') {
         "maxRank": 1,
         "spellId": 1311606,
         "descriptions": [
-          "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 110 to 118 healing to an ally."
+          "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 132 to 142 healing to an ally."
         ],
         "req": null
       },
@@ -1487,9 +1487,9 @@ if (typeof window !== 'undefined') {
         "maxRank": 3,
         "spellId": 20468,
         "descriptions": [
-          "While Righteous Fury is active, all damage taken is reduced by 3%.",
-          "While Righteous Fury is active, all damage taken is reduced by 6%.",
-          "While Righteous Fury is active, all damage taken is reduced by 9%."
+          "While Righteous Fury is active, all damage taken is reduced by 4%.",
+          "While Righteous Fury is active, all damage taken is reduced by 8%.",
+          "While Righteous Fury is active, all damage taken is reduced by 12%."
         ],
         "req": null
       },
@@ -1542,7 +1542,7 @@ if (typeof window !== 'undefined') {
         "maxRank": 1,
         "spellId": 20925,
         "descriptions": [
-          "Increases chance to block by 30% for 10 sec, and deals 75 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges."
+          "Increases chance to block by 30% for 10 sec, and deals 62 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges."
         ],
         "req": null
       },
@@ -2120,7 +2120,7 @@ if (typeof window !== 'undefined') {
         "spellId": 1293241,
         "req": null,
         "descriptions": [
-          "Command a hawk to dive-bomb your targeted enemy, dealing 34 Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot."
+          "Command a hawk to dive-bomb your targeted enemy, dealing 25 Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot."
         ]
       },
       {
@@ -2375,7 +2375,7 @@ if (typeof window !== 'undefined') {
         "spellId": 415370,
         "req": null,
         "descriptions": [
-          "You deal 20% increased damage with all attacks while you do not have an active pet."
+          "You deal 15% increased damage with all attacks while you do not have an active pet."
         ]
       },
       {
@@ -2391,7 +2391,7 @@ if (typeof window !== 'undefined') {
         "spellId": 1299346,
         "req": null,
         "descriptions": [
-          "Increases the Ranged Attack Power of party or raid members within 45 yds by 20."
+          "Increases the Ranged Attack Power of party or raid members within 45 yds by 15."
         ]
       },
       {
@@ -2784,7 +2784,7 @@ if (typeof window !== 'undefined') {
         "spellId": 1317257,
         "req": null,
         "descriptions": [
-          "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec."
+          "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec. Strider Kick shares its cooldown with Aimed Shot and Multi-Shot."
         ]
       },
       {
@@ -2953,11 +2953,11 @@ if (typeof window !== 'undefined') {
         "spellId": 14179,
         "req": null,
         "descriptions": [
-          "Your finishing moves have a 4% chance per combo point to restore 25 Energy.",
-          "Your finishing moves have a 8% chance per combo point to restore 25 Energy.",
-          "Your finishing moves have a 12% chance per combo point to restore 25 Energy.",
-          "Your finishing moves have a 16% chance per combo point to restore 25 Energy.",
-          "Your finishing moves have a 20% chance per combo point to restore 25 Energy."
+          "Your finishing moves have a 4% chance per Combo Point to restore 25 Energy.",
+          "Your finishing moves have a 8% chance per Combo Point to restore 25 Energy.",
+          "Your finishing moves have a 12% chance per Combo Point to restore 25 Energy.",
+          "Your finishing moves have a 16% chance per Combo Point to restore 25 Energy.",
+          "Your finishing moves have a 20% chance per Combo Point to restore 25 Energy."
         ]
       },
       {
@@ -3080,7 +3080,7 @@ if (typeof window !== 'undefined') {
         "spellId": 399956,
         "req": 173,
         "descriptions": [
-          "Instantly attacks with both weapons for 90% weapon damage plus an additional 60 with each weapon. Damage is increased by 20% against Poisoned targets. Awards 2 combo points."
+          "Instantly attacks with both weapons for 100% weapon damage plus an additional 44 with each weapon. Damage increased by 50% against Poisoned targets. Awards 2 Combo Points."
         ]
       },
       {
@@ -3113,9 +3113,9 @@ if (typeof window !== 'undefined') {
         "spellId": 14186,
         "req": null,
         "descriptions": [
-          "Your critical strikes from abilities that add combo points have a 33% chance to add an additional combo point.",
-          "Your critical strikes from abilities that add combo points have a 66% chance to add an additional combo point.",
-          "Your critical strikes from abilities that add combo points have a 100% chance to add an additional combo point."
+          "Your critical strikes from abilities that add Combo Points have a 33% chance to add an additional Combo Point.",
+          "Your critical strikes from abilities that add Combo Points have a 66% chance to add an additional Combo Point.",
+          "Your critical strikes from abilities that add Combo Points have a 100% chance to add an additional Combo Point."
         ]
       },
       {
@@ -3339,8 +3339,8 @@ if (typeof window !== 'undefined') {
         "spellId": 13715,
         "req": null,
         "descriptions": [
-          "Increases the damage done by your off-hand weapon by 25%.",
-          "Increases the damage done by your off-hand weapon by 50%."
+          "Increases the damage done by your off-hand weapon by 50%.",
+          "Increases the damage done by your off-hand weapon by 100%."
         ]
       },
       {
@@ -3356,7 +3356,7 @@ if (typeof window !== 'undefined') {
         "spellId": 13877,
         "req": null,
         "descriptions": [
-          "Increases your melee attack speed by 20% and your melee attacks (including Shank per Nov 20 hotfix) strike an additional nearby opponent. Lasts 15 sec."
+          "Increases your melee attack speed by 20% and your melee attacks strike an additional nearby opponent. Lasts 15 sec."
         ]
       },
       {
@@ -3409,9 +3409,9 @@ if (typeof window !== 'undefined') {
         "spellId": 18427,
         "req": null,
         "descriptions": [
-          "Increases the damage of your Sinister Strike and Eviscerate abilities by 5%.",
           "Increases the damage of your Sinister Strike and Eviscerate abilities by 10%.",
-          "Increases the damage of your Sinister Strike and Eviscerate abilities by 15%."
+          "Increases the damage of your Sinister Strike and Eviscerate abilities by 20%.",
+          "Increases the damage of your Sinister Strike and Eviscerate abilities by 30%."
         ]
       },
       {
@@ -3499,9 +3499,9 @@ if (typeof window !== 'undefined') {
         "spellId": 13983,
         "req": null,
         "descriptions": [
-          "Gives you a 15% chance to add a combo point to your target after dodging their attack or fully resisting one of their spells.",
-          "Gives you a 30% chance to add a combo point to your target after dodging their attack or fully resisting one of their spells.",
-          "Gives you a 45% chance to add a combo point to your target after dodging their attack or fully resisting one of their spells."
+          "Gives you a 15% chance to add a Combo Point to your target after Dodging their attack or fully resisting one of their spells.",
+          "Gives you a 30% chance to add a Combo Point to your target after Dodging their attack or fully resisting one of their spells.",
+          "Gives you a 45% chance to add a Combo Point to your target after Dodging their attack or fully resisting one of their spells."
         ]
       },
       {
@@ -3687,7 +3687,7 @@ if (typeof window !== 'undefined') {
         "spellId": 16511,
         "req": 203,
         "descriptions": [
-          "An instant strike that deals 100% weapon damage (145% if a Dagger is equipped) and causes the target to take 15% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Points."
+          "An instant strike that deals 145% weapon damage (210% if a Dagger is equipped) and causes the target to take 40% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Points."
         ]
       },
       {
@@ -3695,15 +3695,15 @@ if (typeof window !== 'undefined') {
         "tree": 0,
         "treeId": 8,
         "name": "Blood Splatter",
-        "icon": "https://render.worldofwarcraft.com/us/icons/56/ability_rogue_bloodyeye.jpg",
-        "iconName": "ability_rogue_bloodyeye",
+        "icon": "https://render.worldofwarcraft.com/us/icons/56/ability_rogue_rupture.jpg",
+        "iconName": "ability_rogue_rupture",
         "row": 3,
         "col": 2,
         "maxRank": 1,
         "spellId": 1329256,
         "req": null,
         "descriptions": [
-          "Increases the duration of your Rupture ability by 6 seconds and your Garrote ability by 9 seconds."
+          "Increases the duration of your Rupture ability by 6 sec and your Garrote ability by 9 sec."
         ]
       },
       {
@@ -3711,8 +3711,8 @@ if (typeof window !== 'undefined') {
         "tree": 1,
         "treeId": 7,
         "name": "Composure",
-        "icon": "https://render.worldofwarcraft.com/us/icons/56/ability_rogue_stayingfocused.jpg",
-        "iconName": "ability_rogue_stayingfocused",
+        "icon": "https://render.worldofwarcraft.com/us/icons/56/ability_rogue_fleetfooted.jpg",
+        "iconName": "ability_rogue_fleetfooted",
         "row": 3,
         "col": 4,
         "maxRank": 2,
@@ -3728,19 +3728,19 @@ if (typeof window !== 'undefined') {
         "tree": 1,
         "treeId": 7,
         "name": "Flash of Steel",
-        "icon": "https://render.worldofwarcraft.com/us/icons/56/ability_rogue_shadowstrikes.jpg",
-        "iconName": "ability_rogue_shadowstrikes",
+        "icon": "https://render.worldofwarcraft.com/us/icons/56/ability_rogue_restlessblades.jpg",
+        "iconName": "ability_rogue_restlessblades",
         "row": 6,
         "col": 3,
         "maxRank": 5,
         "spellId": 1329284,
         "req": null,
         "descriptions": [
-          "Increases the energy generated by your Shank ability by 3 and reduces its cooldown by 0.4 seconds.",
-          "Increases the energy generated by your Shank ability by 6 and reduces its cooldown by 0.8 seconds.",
-          "Increases the energy generated by your Shank ability by 9 and reduces its cooldown by 1.2 seconds.",
-          "Increases the energy generated by your Shank ability by 12 and reduces its cooldown by 1.6 seconds.",
-          "Increases the energy generated by your Shank ability by 15 and reduces its cooldown by 2.0 seconds."
+          "Increases the Energy generated by your Shank ability by 3 and reduces its cooldown by 0.4 sec.",
+          "Increases the Energy generated by your Shank ability by 6 and reduces its cooldown by 0.8 sec.",
+          "Increases the Energy generated by your Shank ability by 9 and reduces its cooldown by 1.2 sec.",
+          "Increases the Energy generated by your Shank ability by 12 and reduces its cooldown by 1.6 sec.",
+          "Increases the Energy generated by your Shank ability by 15 and reduces its cooldown by 2.0 sec."
         ]
       },
       {
@@ -3748,8 +3748,8 @@ if (typeof window !== 'undefined') {
         "tree": 2,
         "treeId": 9,
         "name": "Quick Getaway",
-        "icon": "https://render.worldofwarcraft.com/us/icons/56/ability_rogue_sprint.jpg",
-        "iconName": "ability_rogue_sprint",
+        "icon": "https://render.worldofwarcraft.com/us/icons/56/ability_rogue_blackjack.jpg",
+        "iconName": "ability_rogue_blackjack",
         "row": 4,
         "col": 4,
         "maxRank": 2,
@@ -3765,19 +3765,19 @@ if (typeof window !== 'undefined') {
         "tree": 2,
         "treeId": 9,
         "name": "Boot Knife",
-        "icon": "https://render.worldofwarcraft.com/us/icons/56/inv_throwingknife_04.jpg",
-        "iconName": "inv_throwingknife_04",
+        "icon": "https://render.worldofwarcraft.com/us/icons/56/inv_sword_32.jpg",
+        "iconName": "inv_sword_32",
         "row": 6,
         "col": 3,
         "maxRank": 5,
         "spellId": 1329286,
         "req": null,
         "descriptions": [
-          "Grants your Shank ability a 20% chance to add 2 Combo Points to the target.",
-          "Grants your Shank ability a 40% chance to add 2 Combo Points to the target.",
-          "Grants your Shank ability a 60% chance to add 2 Combo Points to the target.",
-          "Grants your Shank ability a 80% chance to add 2 Combo Points to the target.",
-          "Grants your Shank ability a 100% chance to add 2 Combo Points to the target."
+          "Grants your Shank ability a 20% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy.",
+          "Grants your Shank ability a 40% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy.",
+          "Grants your Shank ability a 60% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy.",
+          "Grants your Shank ability a 80% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy.",
+          "Grants your Shank ability a 100% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy."
         ]
       },
       {
@@ -3785,15 +3785,15 @@ if (typeof window !== 'undefined') {
         "tree": 2,
         "treeId": 9,
         "name": "Death Mark",
-        "icon": "https://render.worldofwarcraft.com/us/icons/56/spell_shadow_deathmark.jpg",
-        "iconName": "spell_shadow_deathmark",
+        "icon": "https://render.worldofwarcraft.com/us/icons/56/ability_creature_cursed_02.jpg",
+        "iconName": "ability_creature_cursed_02",
         "row": 7,
         "col": 2,
         "maxRank": 1,
         "spellId": 1316709,
         "req": 205,
         "descriptions": [
-          "25 Energy, 20 yd range, Instant, 10 sec cooldown. Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt up to a maximum increased by Attack Power and Critical Strike chance."
+          "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance:\n1 point : 12% stored, (254.93 + 6.18% of attack power) damage cap\n2 points: 24% stored, (412.52 + 12.36% of attack power) damage cap\n3 points: 36% stored, (570.11 + 18.54% of attack power) damage cap\n4 points: 48% stored, (727.7 + 24.72% of attack power) damage cap\n5 points: 60% stored, (885.29 + 30.9% of attack power) damage cap"
         ]
       }
     ]
@@ -4086,7 +4086,7 @@ if (typeof window !== 'undefined') {
         "spellId": 402174,
         "req": null,
         "descriptions": [
-          "Launches a volley of holy light at the target, causing 42 Holy damage to an enemy, or 126 healing to an ally, instantly and every 1 sec for 2 sec."
+          "Launches a volley of holy light at the target, causing 45 Holy damage to an enemy, or 134 healing to an ally, instantly and every 1 sec for 2 sec."
         ]
       },
       {
@@ -4606,8 +4606,8 @@ if (typeof window !== 'undefined') {
         "spellId": 1225139,
         "req": 253,
         "descriptions": [
-          "Each instance of damage of Mind Flay deals 10% more damage than its previous instance of damage.",
-          "Each instance of damage of Mind Flay deals 20% more damage than its previous instance of damage."
+          "Each instance of damage of Mind Flay deals 18% more damage than its previous instance of damage.",
+          "Each instance of damage of Mind Flay deals 25% more damage than its previous instance of damage."
         ]
       },
       {
@@ -4643,7 +4643,7 @@ if (typeof window !== 'undefined') {
         "spellId": 15286,
         "req": null,
         "descriptions": [
-          "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. The casting Priest receives 100% increased healing from this effect, leaving solo healing unchanged. (Nov 16 hotfix)"
+          "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect."
         ]
       },
       {
@@ -4659,9 +4659,9 @@ if (typeof window !== 'undefined') {
         "spellId": 15257,
         "req": null,
         "descriptions": [
-          "Your Shadow damage spells have a 33% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times.",
-          "Your Shadow damage spells have a 67% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times.",
-          "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times."
+          "Your Shadow damage spells have a 33% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times.",
+          "Your Shadow damage spells have a 67% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times.",
+          "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times."
         ]
       },
       {
@@ -4919,9 +4919,9 @@ if (typeof window !== 'undefined') {
         "spellId": 16578,
         "req": null,
         "descriptions": [
-          "Reduces the cast time of your Lightning Bolt, Chain Lightning, and Lava Burst spells by 0.17 sec.",
-          "Reduces the cast time of your Lightning Bolt, Chain Lightning, and Lava Burst spells by 0.33 sec.",
-          "Reduces the cast time of your Lightning Bolt, Chain Lightning, and Lava Burst spells by 0.50 sec."
+          "Reduces the cast time of your Lightning Bolt and Chain Lightning spells by 0.17 sec.",
+          "Reduces the cast time of your Lightning Bolt and Chain Lightning spells by 0.33 sec.",
+          "Reduces the cast time of your Lightning Bolt and Chain Lightning spells by 0.50 sec."
         ]
       },
       {
@@ -4989,7 +4989,7 @@ if (typeof window !== 'undefined') {
         "spellId": 16120,
         "req": null,
         "descriptions": [
-          "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5%."
+          "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5% and reduces their Mana cost by 50%."
         ]
       },
       {
@@ -5051,15 +5051,15 @@ if (typeof window !== 'undefined') {
         "tree": 0,
         "treeId": 19,
         "name": "Lightning Mastery",
-        "icon": "https://render.worldofwarcraft.com/us/icons/56/spell_nature_lightning.jpg",
-        "iconName": "spell_nature_lightning",
+        "icon": "https://render.worldofwarcraft.com/us/icons/56/spell_nature_unrelentingstorm.jpg",
+        "iconName": "spell_nature_unrelentingstorm",
         "row": 7,
         "col": 2,
         "maxRank": 1,
         "spellId": 16166,
         "req": 278,
         "descriptions": [
-          "Gain mastery over Fire and Lightning, reducing the cast time of Lightning Bolt and Lava Burst by 0.5 sec, and removing the cooldown from Chain Lightning. Lasts 15 sec."
+          "Gain mastery over Lightning, reducing the cast time of your Lightning Bolt spell by 0.5 sec, and removing the cooldown from your Chain Lightning spell. Lasts 15 sec."
         ]
       },
       {
@@ -5149,9 +5149,9 @@ if (typeof window !== 'undefined') {
         "spellId": 415140,
         "req": null,
         "descriptions": [
-          "Increases your Attack Power by an amount equal to 50% of your Intellect.",
-          "Increases your Attack Power by an amount equal to 100% of your Intellect.",
-          "Increases your Attack Power by an amount equal to 150% of your Intellect."
+          "Increases your Attack Power by an amount equal to 33% of your Intellect.",
+          "Increases your Attack Power by an amount equal to 66% of your Intellect.",
+          "Increases your Attack Power by an amount equal to 100% of your Intellect."
         ]
       },
       {
@@ -5294,7 +5294,7 @@ if (typeof window !== 'undefined') {
         "spellId": 17364,
         "req": null,
         "descriptions": [
-          "Instantly strike for 100% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec. 8 sec cooldown. (Nov 10 hotfix)"
+          "Instantly strike for 100% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec."
         ]
       },
       {
@@ -5360,11 +5360,11 @@ if (typeof window !== 'undefined') {
         "spellId": 408498,
         "req": null,
         "descriptions": [
-          "When you deal damage with a melee attack, you have a chance (6 procs per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% per application. Stacks up to 5 times. Lasts 30 sec. (Nov 10 hotfix)",
-          "When you deal damage with a melee attack, you have a chance (7 procs per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% per application. Stacks up to 5 times. Lasts 30 sec. (Nov 10 hotfix)",
-          "When you deal damage with a melee attack, you have a chance (8 procs per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% per application. Stacks up to 5 times. Lasts 30 sec. (Nov 10 hotfix)",
-          "When you deal damage with a melee attack, you have a chance (9 procs per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% per application. Stacks up to 5 times. Lasts 30 sec. (Nov 10 hotfix)",
-          "When you deal damage with a melee attack, you have a chance (10 procs per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% per application. Stacks up to 5 times. Lasts 30 sec. (Nov 10 hotfix)"
+          "Increases your chance to hit with spells by 1% and when you deal damage with a melee attack, you have a chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 3%. Stacks up to 5 times. Lasts 30 sec. Activates about 6 times per minute.",
+          "Increases your chance to hit with spells by 3% and when you deal damage with a melee attack, you have a chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 6%. Stacks up to 5 times. Lasts 30 sec. Activates about 7 times per minute.",
+          "Increases your chance to hit with spells by 5% and when you deal damage with a melee attack, you have a chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 9%. Stacks up to 5 times. Lasts 30 sec. Activates about 8 times per minute.",
+          "Increases your chance to hit with spells by 7% and when you deal damage with a melee attack, you have a chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 12%. Stacks up to 5 times. Lasts 30 sec. Activates about 9 times per minute.",
+          "Increases your chance to hit with spells by 9% and when you deal damage with a melee attack, you have a chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 15%. Stacks up to 5 times. Lasts 30 sec. Activates about 10 times per minute."
         ]
       },
       {
@@ -5925,8 +5925,8 @@ if (typeof window !== 'undefined') {
         "spellId": 400588,
         "req": null,
         "descriptions": [
-          "Gives your Arcane Blast spell a 20% chance, and your Arcane Wrath, Fireball, Frostbolt, Frost Blast, and Frostfire Bolt spells a 10% chance to reduce the channeled duration of your next Arcane Missiles spell by 50%, reduce the Mana cost by 100%, and missiles fire every 0.5 sec.",
-          "Gives your Arcane Blast spell a 40% chance, and your Arcane Wrath, Fireball, Frostbolt, Frost Blast, and Frostfire Bolt spells a 20% chance to reduce the channeled duration of your next Arcane Missiles spell by 50%, reduce the Mana cost by 100%, and missiles fire every 0.5 sec."
+          "Gives your Arcane Blast spell a 20% chance, and your Arcane Wrath, Fireball, Frostbolt, and Frostfire Bolt spells a 10% chance to reduce the channeled duration of your next Arcane Missiles spell by 50%, reduce the Mana cost by 100%, and missiles fire every 0.5 sec.",
+          "Gives your Arcane Blast spell a 40% chance, and your Arcane Wrath, Fireball, Frostbolt, and Frostfire Bolt spells a 20% chance to reduce the channeled duration of your next Arcane Missiles spell by 50%, reduce the Mana cost by 100%, and missiles fire every 0.5 sec."
         ]
       },
       {
@@ -6594,7 +6594,7 @@ if (typeof window !== 'undefined') {
         "spellId": 400647,
         "req": 357,
         "descriptions": [
-          "Gives your Chill effects a 15% chance to grant you the Fingers of Frost effect, which treats your next 1 spells cast as if the target were Frozen. Lasts 15 sec.",
+          "Gives your Chill effects a 15% chance to grant you the Fingers of Frost effect, which treats your next 1 spell cast as if the target were Frozen. Lasts 15 sec.",
           "Gives your Chill effects a 15% chance to grant you the Fingers of Frost effect, which treats your next 2 spells cast as if the target were Frozen. Lasts 15 sec."
         ]
       },
@@ -6920,9 +6920,9 @@ if (typeof window !== 'undefined') {
         "spellId": 17804,
         "req": null,
         "descriptions": [
-          "Increases the damage done or health drained by your Drain Life, Drain Soul, and Wrack spells by 4% per each of your other Affliction effects active on the target, up to a maximum increase of 12%.",
-          "Increases the damage done or health drained by your Drain Life, Drain Soul, and Wrack spells by 8% per each of your other Affliction effects active on the target, up to a maximum increase of 24%.",
-          "Increases the damage done or health drained by your Drain Life, Drain Soul, and Wrack spells by 12% per each of your other Affliction effects active on the target, up to a maximum increase of 36%."
+          "Increases the damage done or health drained by your Drain Life, Drain Soul, and Wrack spells by 4% per each of your Corruption, Siphon Life, and Bane of Agony effects active on the target, up to a maximum increase of 12%.",
+          "Increases the damage done or health drained by your Drain Life, Drain Soul, and Wrack spells by 8% per each of your Corruption, Siphon Life, and Bane of Agony effects active on the target, up to a maximum increase of 24%.",
+          "Increases the damage done or health drained by your Drain Life, Drain Soul, and Wrack spells by 12% per each of your Corruption, Siphon Life, and Bane of Agony effects active on the target, up to a maximum increase of 36%."
         ]
       },
       {
@@ -6958,7 +6958,7 @@ if (typeof window !== 'undefined') {
         "spellId": 1316697,
         "req": 380,
         "descriptions": [
-          "Tears the target apart from within for 6 sec, inflicting 25.2 Shadow damage every 1 sec. While channeling, your Siphon Life, Corruption, and Bane of Agony effects on the target deal their periodic damage 100% faster."
+          "Tears the target apart from within for 6 sec, inflicting 60 Shadow damage every 1 sec. While channeling, your Siphon Life, Corruption, and Bane of Agony effects on the target deal their periodic damage 100% faster."
         ]
       },
       {
@@ -7049,8 +7049,8 @@ if (typeof window !== 'undefined') {
         "spellId": 1235316,
         "req": null,
         "descriptions": [
-          "Increases the effectiveness of your Demon Skin and Demon Armor spells by 15%. Removed along with Demon Skin when talents are unlearned. (Nov 20 hotfix)",
-          "Increases the effectiveness of your Demon Skin and Demon Armor spells by 30%. Removed along with Demon Skin when talents are unlearned. (Nov 20 hotfix)"
+          "Increases the effectiveness of your Demon Skin and Demon Armor spells by 15%.",
+          "Increases the effectiveness of your Demon Skin and Demon Armor spells by 30%."
         ]
       },
       {
@@ -7137,7 +7137,7 @@ if (typeof window !== 'undefined') {
         "spellId": 18788,
         "req": null,
         "descriptions": [
-          "When activated, sacrifices your summoned Demon to enhance the opposing aspect of your power, granting you an effect that lasts 2 hours. The effect is canceled if any Demon is summoned. Imp: Increases your Shadow damage by 15%. Voidwalker: Restores 2% of your total Mana every 4 sec. Succubus/Incubus: Increases your Fire damage by 15%. Felhunter: Restores 3% of your total Health every 4 sec."
+          "When activated, sacrifices your summoned Demon to enhance the opposing aspect of your power, granting you an effect that lasts 2 hr. The effect is canceled if any Demon is summoned.\n\nImp: Increases your Shadow damage by 15%.\n\nVoidwalker: Restores 2% of your total Mana every 4 sec.\n\nSuccubus/Incubus: Increases your Fire damage by 15%.\n\nFelhunter: Restores 3% of your total Health every 4 sec."
         ]
       },
       {
@@ -7616,7 +7616,7 @@ if (typeof window !== 'undefined') {
         "id": 419,
         "tree": 0,
         "treeId": 1,
-        "name": "Improved Wrath",
+        "name": "Starlight Wrath",
         "icon": "https://render.worldofwarcraft.com/us/icons/56/spell_nature_abolishmagic.jpg",
         "iconName": "spell_nature_abolishmagic",
         "row": 1,
@@ -7624,11 +7624,11 @@ if (typeof window !== 'undefined') {
         "maxRank": 5,
         "spellId": 16814,
         "descriptions": [
-          "Reduces the cast time of your Wrath spell by 0.1 sec and its Mana cost by 10%.",
-          "Reduces the cast time of your Wrath spell by 0.2 sec and its Mana cost by 20%.",
-          "Reduces the cast time of your Wrath spell by 0.3 sec and its Mana cost by 30%.",
-          "Reduces the cast time of your Wrath spell by 0.4 sec and its Mana cost by 40%.",
-          "Reduces the cast time of your Wrath spell by 0.5 sec and its Mana cost by 50%."
+          "Reduces the cast time of your Wrath and Starfire spells by 0.1 sec and the Mana cost of your Wrath spell by 10%.",
+          "Reduces the cast time of your Wrath and Starfire spells by 0.2 sec and the Mana cost of your Wrath spell by 20%.",
+          "Reduces the cast time of your Wrath and Starfire spells by 0.3 sec and the Mana cost of your Wrath spell by 30%.",
+          "Reduces the cast time of your Wrath and Starfire spells by 0.4 sec and the Mana cost of your Wrath spell by 40%.",
+          "Reduces the cast time of your Wrath and Starfire spells by 0.5 sec and the Mana cost of your Wrath spell by 50%."
         ],
         "req": null
       },
@@ -7674,7 +7674,7 @@ if (typeof window !== 'undefined') {
         "id": 422,
         "tree": 0,
         "treeId": 1,
-        "name": "Improved Moonfire",
+        "name": "Moon and Stars",
         "icon": "https://render.worldofwarcraft.com/us/icons/56/spell_nature_starfall.jpg",
         "iconName": "spell_nature_starfall",
         "row": 2,
@@ -7682,8 +7682,8 @@ if (typeof window !== 'undefined') {
         "maxRank": 2,
         "spellId": 16821,
         "descriptions": [
-          "Increases the damage and critical strike chance of your Moonfire spell by 5%.",
-          "Increases the damage and critical strike chance of your Moonfire spell by 10%."
+          "Increases the damage and critical strike chance of your Moonfire spell by 5% and gives your Starfire spell a 50% chance not to lose casting time from taking damage.",
+          "Increases the damage and critical strike chance of your Moonfire spell by 10% and gives your Starfire spell a 100% chance not to lose casting time from taking damage."
         ],
         "req": null
       },
@@ -7800,14 +7800,11 @@ if (typeof window !== 'undefined') {
         "iconName": "spell_arcane_starfire",
         "row": 4,
         "col": 3,
-        "maxRank": 5,
+        "maxRank": 2,
         "spellId": 16850,
         "descriptions": [
-          "Reduces the cast time of Starfire by 0.1 sec and Starfire has a 3% chance to stun its target for 3 sec.",
-          "Reduces the cast time of Starfire by 0.2 sec and Starfire has a 6% chance to stun its target for 3 sec.",
-          "Reduces the cast time of Starfire by 0.3 sec and Starfire has a 9% chance to stun its target for 3 sec.",
-          "Reduces the cast time of Starfire by 0.4 sec and Starfire has a 12% chance to stun its target for 3 sec.",
-          "Reduces the cast time of Starfire by 0.5 sec and Starfire has a 15% chance to stun its target for 3 sec."
+          "Your Starfire spell has a 8% chance to stun its target for 3 sec.",
+          "Your Starfire spell has a 15% chance to stun its target for 3 sec."
         ],
         "req": null
       },
@@ -7856,9 +7853,9 @@ if (typeof window !== 'undefined') {
         "maxRank": 3,
         "spellId": 408248,
         "descriptions": [
-          "Your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.17 sec. Stores up to 4 charges. Lasts 15 sec.",
-          "Your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.33 sec. Stores up to 4 charges. Lasts 15 sec.",
-          "Your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec."
+          "Increases the critical strike chance of your Wrath spell by 7%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.17 sec. Stores up to 4 charges. Lasts 15 sec.",
+          "Increases the critical strike chance of your Wrath spell by 13%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.33 sec. Stores up to 4 charges. Lasts 15 sec.",
+          "Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec."
         ],
         "req": null
       },
@@ -7866,19 +7863,19 @@ if (typeof window !== 'undefined') {
         "id": 434,
         "tree": 0,
         "treeId": 1,
-        "name": "Moonfury",
-        "icon": "https://render.worldofwarcraft.com/us/icons/56/spell_nature_moonglow.jpg",
-        "iconName": "spell_nature_moonglow",
+        "name": "Dreamstate",
+        "icon": "https://render.worldofwarcraft.com/us/icons/56/ability_druid_dreamstate.jpg",
+        "iconName": "ability_druid_dreamstate",
         "row": 6,
         "col": 2,
         "maxRank": 5,
         "spellId": 16896,
         "descriptions": [
-          "Increases the damage done by your Arcane and Nature spells by 2%.",
-          "Increases the damage done by your Arcane and Nature spells by 4%.",
-          "Increases the damage done by your Arcane and Nature spells by 6%.",
-          "Increases the damage done by your Arcane and Nature spells by 8%.",
-          "Increases the damage done by your Arcane and Nature spells by 10%."
+          "When you cast Innervate on a target other than yourself, you gain 20% of the effect as well.",
+          "When you cast Innervate on a target other than yourself, you gain 40% of the effect as well.",
+          "When you cast Innervate on a target other than yourself, you gain 60% of the effect as well.",
+          "When you cast Innervate on a target other than yourself, you gain 80% of the effect as well.",
+          "When you cast Innervate on a target other than yourself, you gain 100% of the effect as well."
         ],
         "req": null
       },
@@ -7894,7 +7891,7 @@ if (typeof window !== 'undefined') {
         "maxRank": 1,
         "spellId": 24858,
         "descriptions": [
-          "Shapeshift into Moonkin Form, increasing Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\n\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects."
+          "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by 10%, Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\n\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects."
         ],
         "req": null
       },
@@ -8002,9 +7999,9 @@ if (typeof window !== 'undefined') {
         "maxRank": 3,
         "spellId": 16929,
         "descriptions": [
-          "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 178 additional base Armor per level and another 0.67 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.",
-          "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 179 additional base Armor per level and another 1.33 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.",
-          "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 180 additional base Armor per level and another 2.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms."
+          "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 178 additional base Armor per level and another 1.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.",
+          "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 179 additional base Armor per level and another 2.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.",
+          "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 180 additional base Armor per level and another 3.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms."
         ],
         "req": null
       },
@@ -8106,7 +8103,7 @@ if (typeof window !== 'undefined') {
         "maxRank": 1,
         "spellId": 1328617,
         "descriptions": [
-          "Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 10% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target."
+          "Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 20% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target. Its threat multiplier is now 1.5 on its weapon damage and 2.3 on its bleed (both were 3.33)."
         ],
         "req": 442
       },
@@ -8208,11 +8205,11 @@ if (typeof window !== 'undefined') {
         "maxRank": 5,
         "spellId": 417051,
         "descriptions": [
-          "Increases your dodge chance by 1%, and gives you a 20% chance to gain 5 Rage each time you dodge.",
-          "Increases your dodge chance by 2%, and gives you a 40% chance to gain 5 Rage each time you dodge.",
-          "Increases your dodge chance by 3%, and gives you a 60% chance to gain 5 Rage each time you dodge.",
-          "Increases your dodge chance by 4%, and gives you a 80% chance to gain 5 Rage each time you dodge.",
-          "Increases your dodge chance by 5%, and gives you a 100% chance to gain 5 Rage each time you dodge."
+          "Increases your dodge chance by 2%, and gives you a 20% chance to gain 5 Rage each time you dodge.",
+          "Increases your dodge chance by 4%, and gives you a 40% chance to gain 5 Rage each time you dodge.",
+          "Increases your dodge chance by 6%, and gives you a 60% chance to gain 5 Rage each time you dodge.",
+          "Increases your dodge chance by 8%, and gives you a 80% chance to gain 5 Rage each time you dodge.",
+          "Increases your dodge chance by 10%, and gives you a 100% chance to gain 5 Rage each time you dodge."
         ],
         "req": null
       },
@@ -8228,7 +8225,7 @@ if (typeof window !== 'undefined') {
         "maxRank": 1,
         "spellId": 407995,
         "descriptions": [
-          "Bite the target, dealing 100% normal damage plus 42 and generating a high amount of threat."
+          "Bite the target, dealing 100% normal damage plus 42 and generating a high amount of threat. Its threat multiplier is now 2.1 (was 3)."
         ],
         "req": 450
       },
@@ -8535,7 +8532,7 @@ if (typeof window !== 'undefined') {
         "maxRank": 1,
         "spellId": 408120,
         "descriptions": [
-          "Heals the target and their party for 336 over 7 sec. Party members must be within 43.5 yards of target. The amount healed is applied quickly at first, and slows down as Wild Growth reaches its full duration. Cannot be cast while moving; spell healing coefficient 6.6% and all ranks share cooldown. (Nov 13/16 hotfixes)"
+          "Heals the target and their party for 336 over 7 sec. Party members must be within 43.5 yards of target. The amount healed is applied quickly at first, and slows down as Wild Growth reaches its full duration."
         ],
         "req": 467
       }

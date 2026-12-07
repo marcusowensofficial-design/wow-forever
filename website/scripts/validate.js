@@ -535,8 +535,8 @@ check('Addon spotlight cards in index.html have live download links and synced v
   }
 });
 
-check('Live Build 1.60.1.71037 consistency across core-data.js, index.html, and bis-60-data.js without stale builds', () => {
-  const VALID_LIVE_BUILDS = ['1.60.1.71037', '1.60.1.70959', '1.60.1.70938', '1.60.1.70707'];
+check('Live Build 1.60.1.71309 consistency across core-data.js, index.html, and bis-60-data.js without stale builds', () => {
+  const VALID_LIVE_BUILDS = ['1.60.1.71309', '1.60.1.71139', '1.60.1.71091', '1.60.1.71037', '1.60.1.70959', '1.60.1.70938', '1.60.1.70707'];
   const coreCode = fs.readFileSync(path.join(ROOT, 'js', 'data', 'core-data.js'), 'utf8');
   const clientBuildMatch = coreCode.match(/"clientBuild":\s*"([^"]+)"/);
   if (!clientBuildMatch || !VALID_LIVE_BUILDS.includes(clientBuildMatch[1])) {
@@ -557,7 +557,7 @@ check('Live Build 1.60.1.71037 consistency across core-data.js, index.html, and 
 
   const bisCode = fs.readFileSync(path.join(ROOT, 'js', 'data', 'bis-data.js'), 'utf8');
   const bisVersionMatch = bisCode.match(/"version":\s*"([^"]+)"/);
-  if (!bisVersionMatch || !['1.60.1.71037', '1.60.1.70959', '1.60.1.70938', '1.60.1.70707', '1.60.1.70425'].includes(bisVersionMatch[1])) {
+  if (!bisVersionMatch || !['1.60.1.71309', '1.60.1.71139', '1.60.1.71091', '1.60.1.71037', '1.60.1.70959', '1.60.1.70938', '1.60.1.70707', '1.60.1.70425'].includes(bisVersionMatch[1])) {
     throw new Error(`Expected bis-data.js version to be a valid 1.60.1 build, got '${bisVersionMatch ? bisVersionMatch[1] : 'missing'}'`);
   }
   if (bisCode.includes('71890') || bisCode.includes('72140')) {
@@ -645,7 +645,10 @@ check('Absence of removed talents in active specialization trees in talents-data
     'Berserk',
     'Voice of Truth',
     'Instrument of Law',
-    'Twist of Light'
+    'Twist of Light',
+    'Moonfury',
+    'Improved Wrath',
+    'Improved Moonfire'
   ];
 
   for (const [cls, cData] of Object.entries(talentsData)) {
