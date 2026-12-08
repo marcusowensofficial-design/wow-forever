@@ -7395,7 +7395,7 @@ input:checked + .toggle-slider:before {
   max-height: 485px;
   display: block;
   object-fit: cover;
-  object-position: center center;
+  object-position: center 48%;
   margin: 0 auto;
 }
 
@@ -8044,7 +8044,7 @@ input:checked + .toggle-slider:before {
 /* Battlement Parapet Footer */
 .hub-battlement-footer {
   height: 84px;
-  background: url('../images/branding/hub/hub-battlement-footer.jpg') center 32% / cover no-repeat;
+  background: url('../images/branding/hub/hub-battlement-footer.jpg') center 46% / cover no-repeat;
   border-top: 1.5px solid rgba(212, 175, 55, 0.45);
   position: relative;
 }
