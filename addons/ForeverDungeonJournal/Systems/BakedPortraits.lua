@@ -56,6 +56,10 @@ FDJ.BAKED_PORTRAITS = {
     [15997]=2, [16003]=2, [16018]=2, [144378]=2,
     [144188]=2, [144189]=2, [144209]=2, [144210]=2, [144224]=2, [144356]=true, [144475]=2, [144487]=2, [144511]=2, [144514]=2, [144515]=2, [145398]=true,
     [145404]=true, [145787]=2, [145808]=2, [145809]=true, [147098]=2,
+    -- via DungeonJournal 2.1.7 (his /dj bake, 20-25 Nov 2026, both sizes):
+    -- Tunk and Zalfan Moonshadow (Krol'dok quest mobs), Isalien (Dire Maul
+    -- East), Sabella No-Eyes and Mopes (Blackmaw Hold), King Op (Shaper's Terrace).
+    [144671]=2, [145448]=2, [16000]=2, [6829]=2, [130499]=2, [143129]=2,
 }
 local BAKED = FDJ.BAKED_PORTRAITS
 

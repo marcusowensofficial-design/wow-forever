@@ -1654,8 +1654,10 @@ check('Market helpers: deals, sell hints and shopping-list export behave', () =>
   t.shopping.add(10940, 20, 99);
   t.shopping.add(10940, 5, 0);
   t.shopping.add(14047, 40, 691);
+  const dust = w.WOW_MARKET_SCAN_DATA.prices[10940];
+  const dustMax = Math.max(99, dust ? Math.round(Math.max(dust.minBuyout, dust.med14 || 0)) : 0);
   const s = t.shopping.exportString();
-  if (s !== 'FMSL1:10940,25,99;14047,40,691') throw new Error(`Unexpected shopping export: ${s}`);
+  if (s !== `FMSL1:10940,25,${dustMax};14047,40,691`) throw new Error(`Unexpected shopping export: ${s}`);
 });
 
 // check() is synchronous, so load the parser first (top-level await) and keep the check sync.

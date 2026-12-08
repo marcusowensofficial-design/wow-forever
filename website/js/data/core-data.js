@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Core Dataset
- * Up-to-date as of December 7, 2026 (Live build 1.60.1.71309)
+ * Up-to-date as of December 8, 2026 (Live build 1.60.1.71309)
  * Includes beta schedule, countdowns, news, zones, dungeons, camping, stats, and milestones.
  */
 
@@ -22,7 +22,7 @@ const WOW_FOREVER_DATA = {
     "currentBetaCap": 60,
     "preloadSize": "~50 GB (Battle.net)",
     "legacyPointsAtLaunch": 16,
-    "lastUpdated": "December 7, 2026"
+    "lastUpdated": "December 8, 2026"
   },
   "betaSchedule": {
     "totalDays": 37,
@@ -197,6 +197,37 @@ const WOW_FOREVER_DATA = {
     }
   ],
   "newsFeed": [
+    {
+      "id": "news-100",
+      "title": "WoW: Forever Hotfixes — December 7, 2026: Class Tuning Confirmed Live, Dire Maul Tribute BoP Lock, Demon/Beast Slaying RAP Fix & Onyxia Retuning",
+      "source": "Blizzard Official Hotfixes & ForeverChanges.pro",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 7, 2026",
+      "tag": "Official Hotfix",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+      "summary": "Blizzard confirms the Dec 4/5 class tuning wave is live, refunds unintentionally accessible early-dev Priest/Hunter talents, restricts BoP encounter loot (including the Dire Maul Tribute chest) to players present for the boss kill, fixes Demon/Beast Slaying RAP and Cenarion Herb Bag, while datamining shows Onyxia retuned for level 60 with a 10-minute enrage timer.",
+      "content": `Hotfixes deployed December 7, 2026 (posted December 8):
+
+• **Classes:**
+  - Fixed an issue where some early-development **Priest** and **Hunter** talents were unintentionally accessible; talent points spent on those talents have been refunded.
+  - Officially confirms the full December 4–5 **Class Tuning** pass across **Druid**, **Paladin**, **Priest**, **Rogue**, and **Shaman** is live (detailed in the Class Tuning entry below).
+• **Dungeons:**
+  - **Bind-on-Pickup encounter rewards** are now restricted to players who were present when the boss was defeated — explicitly including the **Dire Maul Tribute chest**.
+• **Items:**
+  - *Potion of Demon Slaying* and *Potion of Beast Slaying* now properly grant **Ranged Attack Power** against Demons and Beasts respectively.
+  - Fixed a visual bug where some items failed to display the **Expertise** they granted (e.g., the 5-piece bonus on the *Deathbone* set).
+  - *Draconic Infused Emblem* no longer activates off every *Soul Link* damage transfer when the transfer is 0.
+  - *Whitemane's Chapeau* now correctly reduces the cast time of the Druid spell *Revive*.
+• **Professions (Tailoring):**
+  - Fixed *Pattern: Cenarion Herb Bag* not appearing on *Mishta*'s vendor list.
+• **Quests:**
+  - **Burning Steppes:** *Black Dragonflight Molt* now drops for **all party members** from *Frenzied Black Drake* during *"A Taste of Flame"*.
+  - **Badlands:** *"Badlands Reagent Run"* now displays more buzzard locations and spawns additional buzzards in the zone.
+• **Unannounced Game-Data Changes (ForeverChanges.pro, Dec 7):**
+  - **Raids — Onyxia Retuned:** Ahead of the December 9 Tier 1 launch, *Onyxia* received new level 60 scaling, updated base values on *Flame Breath*, *Wing Buffet*, *Fireball*, *Lava Eruption*, and *Deep Breath*, and a **new 10-minute Enrage timer** (+500 base Physical damage, +50% attack speed).
+  - **Vendor & Economy Adjustments:** *Lich's Index Finger*, *Golem Heart*, *Maker's Spark*, *Essence of Anarchy*, *Undeath Engine*, and *Bottled Screams* now vendor for **50s** (was 2g 50s). *Golden Statue*, *Gold Ring*, *Silver Necklace*, *Huge Quartz Gem*, and *Gold Nugget* are now **Bind on Pickup**.`
+    },
     {
       "id": "news-99",
       "title": "Class Tuning — December 4 & 7, 2026 & Build 1.60.1.71309: Huge Buffs for Rogue, Shadow Priest, Shaman & Tank Survival + Tier 1 Set Redesigns",

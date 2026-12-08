@@ -15,3 +15,4 @@ core.lua
 ui.lua
 config.lua
 insights.lua
+ahsales.lua

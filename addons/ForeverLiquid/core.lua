@@ -112,11 +112,13 @@ local DEFAULT_SETTINGS = {
         ahJackpotToast = true, -- Alert on lucrative AH drops
         ahJackpotMinGold = 5, -- Min gold threshold for jackpot toast (in whole gold)
         ahJackpotMultiplier = 5, -- 5x vendor price multiplier
+        showAHSaleToasts = true, -- Subtle neon toast + chime when an auction sells
         recentWindowMinutes = 15, -- window for the rolling "recent" XP/Gold per hour rates
         autoPauseMinutes = 0, -- 0 = off; otherwise auto-pause the session after N idle minutes
     },
     history = {}, -- archived finished sessions (newest first, capped)
     savedSession = {}, -- [realmKey][playerKey] = { ... }
+    ahListings = {}, -- [realmKey][playerKey] = active AH listings ledger (persists across resets)
     roster = {}, -- [realmKey][playerKey] = { level, class, gold, restedXP, maxXP, location, isResting, lastSeen }
     lockouts = {}, -- [timestamps] for 5/hr instance lockout tracking
     instanceHistory = {}, -- [{ name, duration, xpGained, moneyDelta, kills, date }]
@@ -199,6 +201,12 @@ local session = {
     lastLevel = 1,
     lastManaTick = 0,
     lastManaVal = 0,
+
+    -- Isolated AH Sales Session Telemetry (never mixed into main Session Gold / Gold per hr)
+    ahSales = {},
+    ahSalesCount = 0,
+    ahSalesGross = 0,
+    ahSalesNet = 0,
 }
 FL.session = session
 
@@ -1115,6 +1123,10 @@ function FL:SaveSession(isExplicitPause)
         instanceRuns = session.instanceRuns or {},
         transfers = session.transfers or 0,
         deaths = session.deaths or 0,
+        ahSales = session.ahSales or {},
+        ahSalesCount = session.ahSalesCount or 0,
+        ahSalesGross = session.ahSalesGross or 0,
+        ahSalesNet = session.ahSalesNet or 0,
         
         saveTimestamp = time(),
         isPaused = isExplicitPause or session.isPaused or false,
@@ -1182,6 +1194,10 @@ function FL:RestoreSession(force)
     end
     session.transfers = saved.transfers or 0
     session.deaths = saved.deaths or 0
+    session.ahSales = saved.ahSales or {}
+    session.ahSalesCount = saved.ahSalesCount or #session.ahSales
+    session.ahSalesGross = saved.ahSalesGross or 0
+    session.ahSalesNet = saved.ahSalesNet or 0
     session.isPaused = saved.isPaused or false
     -- A session restored in the paused state needs a pause anchor, otherwise the timer keeps running.
     session.pauseStart = session.isPaused and GetTime() or nil
@@ -1269,6 +1285,10 @@ function FL:ResetSession()
     session.lootedVendorValue = 0
     session.lootedMarketValue = 0
     session.recentDrops = {}
+    session.ahSales = {}
+    session.ahSalesCount = 0
+    session.ahSalesGross = 0
+    session.ahSalesNet = 0
     
     -- Clear saved session
     local playerName = UnitName("player")

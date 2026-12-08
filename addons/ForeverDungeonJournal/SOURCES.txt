@@ -566,3 +566,65 @@ The Drowned City
 - Its boss loot was already complete (merged in by Data/QuestUpdates.lua,
   drownedloot) and matches the guide. Deathless Marrow gets NPC 269586,
   Min'loth 260243 (was the unconfirmed 260274). Level 35-40 -> 35-42.
+
+2026-11-26 Merge from DungeonJournal 2.1.7 (the original author's version)
+===========================================================================
+Three-way merge: his 2.0.12 (DungeonJournal2.0.12.zip, the base of the
+2026-11-18 merge) against his 2.1.7 (Desktop\FDJ\ForeverDungeonJournal, same
+as DungeonJournal2.1.7.zip), applied on ours, so only what he changed since
+2.0.12 came over and our own fixes stayed. His sources, as he cites them in
+his SOURCES.txt (Wowhead Forever npc / item / quest pages, Icy Veins Forever,
+warcraft.wiki.gg, wowtbc.gg's Forever loot tables, the Forever client's spawn
+and quest tables, and his tester's in-game reports and screenshots, 19-26 Nov):
+- New rares: Sabella No-Eyes (Blackmaw Hold, NPC 269151: Truesight Rifle,
+  Furbolg Rib Protector), King Op (Shaper's Terrace, NPC 261993: Crownroar
+  Chestplate, Albinofur Grips), Isalien (Dire Maul East, Tier 0.5 boss, NPC
+  16097) with her loot; Mopes gets his description. Portraits for these and
+  Krol'dok's quest mobs Tunk / Zalfan Moonshadow (his /dj bake, both sizes).
+- New drops: Marduk Blackpool (Gravetoll Gavel, The Black Helm), Vectus (Band of
+  the Damned, Soulwoven Drape), Pusillin (Demondash Spaulders), Zevrim Thornhoof
+  (Clever Hat, Gloves of Shadowy Mist), Lethtendris (Lethtendris's Wand), Baron
+  Rivendare (Deathcharger's Reins: wowhead.com/forever/item=13335), Avatar of
+  Hakkar (Pattern: Mender's Leather Gauntlets, his loot-roll screenshot), Alcaz
+  Prison trash (Escape Plan, 287026), Shaper's Terrace trash (Pattern: Blue
+  Dragonscale Helm), Vitrix's full Wowhead list (npc=272561); Blackmaw Hold's
+  Spearfisher's Waders / Demon Worshipper's Necklace now confirmed drops.
+  Revelosh's four pieces and the Cragfists marked random-enchant; Ragglesnout
+  level 40.
+- Quests: The Talisman of Kazdor (rogue, ZF, quest 80411) and its unlock chain;
+  Materials of Significance (Alliance paladin, Maraudon + BRD, quest 81790) with
+  the whole Brother In Need storyline; The Darkreaver Menace is Forever's 8258
+  (Skyfury Helm / Gauntlets choice) plus the Alliance's 97169 / Material
+  Assistance 97168; Mor'zul Bloodbringer (7562) starts Imp Delivery; State
+  Secrets (96376 / 96377, Alcaz Prison); The Restless Souls (5281) is a required
+  step of Egan's 5282; The Medallion of Faith also listed as repeatable; Nostro's
+  Compendium is Warrior AND Paladin (classOnly can now be a list).
+- Warnings / notes: Uldaman's outside-the-instance quests (Shattered Necklace,
+  Agmond's Fate, Power Stones, Magenta Fungus, Solution to Doom, Reclaimed
+  Treasures, A Sign of Hope, Amulet of Secrets), Find the Gems, The Altar of Zul,
+  A Host of Evil, Shadowshard Fragments, Agamaggan's Blood (done outside RFD),
+  The Coldbringer's Eye (click the Eye on the floor), the four Drowned City
+  tablets' places, Key Ingredients' key (a shortcut to the last boss).
+- Show on Map pins for many chain steps (Alliance / Horde Krol'dok, RFD, SM, ZF,
+  Uldaman, Sunken Temple, BRD, Dalaran, Drowned City), Hammertoe Grez's real
+  spot, Stormwind givers on Forever's Stormwind map (swmap).
+- Dungeon maps: Shadowfang Keep's new clean maps (Media\Maps\ShadowfangKeep1Fresh,
+  313Fresh, 6Fresh) with the round tower as Level 3 and Commander Springvale's
+  pin; Blackmaw Hold's 7 levels with boss pins and ladders; Shaper's Terrace boss
+  pins and entrance (Ed's numbered map on Discord, 21 Nov 2026); Krol'dok
+  (Nar'gurk moved, Tunk and Zalfan as quest mobs); SM Library entrance; BRD
+  entrance arrow and throne pins; Uldaman's Obsidian Sentinel; Zul'Farrak's
+  Sergeant Bly / Theka / Velratha (Dustwraith off the map); The Stockade's boss
+  pins from a player's marked map (2.0.10, not taken in the last merge). Dungeon
+  quest pins: Uldaman, RFC, SFK, Gnomeregan, Hall of Thanes, Blackmaw Hold.
+- Translations: his content translations (quest texts, warnings, places, item
+  notes) and the "Paladin / Warlock Mount Quest Boss" and "0.5 Quest Event"
+  boss labels (now shown in place of "Rare").
+Not taken: his own UI features and their strings (walking arrow / Route,
+run tracker and Character Logs, PvP pages, Tier Sets, Onyxia page, controller
+support, Edit Mode, character export), Sunken Temple quest pins (his own map
+art, ours is the game's), Blackfathom / Stockade alternate-spawn pins and
+Zul'Farrak pin spreading (this journal draws neither), Gill's walk path, 9 PvP
+vendor portraits, his Agamaggan's "tent nearest the last boss" note (he dropped
+it too). Route-only fields inside the blocks that were taken stay unused.
+Not verified in game yet.

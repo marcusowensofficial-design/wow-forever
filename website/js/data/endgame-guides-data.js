@@ -28,7 +28,7 @@
     summary: 'Every step of the Drakefire Amulet chain for both factions. Every raider needs the amulet in their bags to enter Onyxia\'s Lair when it opens on December 9, so start now.',
     content: `### Overview: Why Start Now
 
-**Onyxia's Lair** (40-player, Dustwallow Marsh) opens on **December 9, 2026** with the other Tier 1 raids. Blizzard requires **each member of the raid to carry the Drakefire Amulet** to enter. It only has to be in your bags, not equipped. The chain sends you through Blackrock Depths and Blackrock Spire several times, so most players need a week or two of runs.
+**Onyxia's Lair** (40-player, Dustwallow Marsh) opens on **December 9, 2026 at 3:00 PM PST** with the other Tier 1 raids. Blizzard requires **each member of the raid to carry the Drakefire Amulet** to enter. It only has to be in your bags, not equipped. The chain sends you through Blackrock Depths and Blackrock Spire several times, so most players need a week or two of runs.
 
 | Parameter | Drakefire Amulet Attunement |
 |---|---|
@@ -122,7 +122,7 @@ Each skull drops for everyone on the quest, so one group can finish all four tog
     summary: 'Just hit 60? The priority order for the weeks before raids: Onyxia attunement, riding, pre-raid gear, fire resistance, reputations, Legacy points and gold.',
     content: `### Overview: The Order That Matters
 
-Barrow Deeps (10-player), Hyjal Summit (20-player) and Onyxia's Lair (40-player) all open on **December 9, 2026** and reset weekly. Barrow Deeps and Hyjal Summit only need level 60. Onyxia needs an attunement, so it comes first.
+Barrow Deeps (10-player), Hyjal Summit (20-player) and Onyxia's Lair (40-player) all open on **December 9, 2026 at 3:00 PM PST** and reset weekly. Barrow Deeps and Hyjal Summit only need level 60. Onyxia needs an attunement, so it comes first.
 
 | Priority | Task | Why now |
 |---|---|---|
@@ -167,7 +167,8 @@ Every trainer, the Honored discount and the free first mount: ${g('guide-riding-
 ### 4. Fire Resistance & Consumables
 
 - **Fire resistance:** Blizzard advises building it before Onyxia but has not given a target. The Drakefire Amulet adds +15. Crafted fire resistance gear and the cloak enchant are the easiest additions.
-- **World buffs:** they still work in the open world but have **no effect inside raids**. Spend that time on flasks, elixirs and food instead, and bring spares for wipes.
+- **World buffs:** they still work in the open world but have **no effect inside raids**. Since Dec 3, Dire Maul Tribute buffs also clear on death, and since Dec 7, BoP encounter rewards (including the Tribute chest) require being present for the boss kill. Spend that time on flasks, elixirs and food instead, and bring spares for wipes.
+- **Health & consumables (Dec 1 hotfix):** Stamina above 20 now grants **15 health per point** (was 10), raising typical level 60 health pools by ~35%, and healing potions, bandages, food, and drinks restore **+25%** more.
 - **Camp buffs:** player campfires still matter. The Permanence and Gourmand Legacy perks make party and food buffs last longer (see ${g('guide-camping-master', 'Camping')}).
 
 ---
@@ -243,7 +244,7 @@ See the ${g('guide-legacy-talents', 'Legacy System guide')} for the perk trees.
     summary: 'Everything we can confirm before the two new Mount Hyjal raids open: sizes, entrances, boss names from the game files, the Hyjal-only flasks with recipes and live prices, and a prep checklist. Mechanics and loot are added after launch.',
     content: `### Overview: What We Know and What We Don't
 
-The two brand-new Tier 1 raids, **The Barrow Deeps** (10-player) and **Hyjal Summit** (20-player), open on **December 9, 2026** alongside ${g('guide-onyxia-encounter', 'Onyxia\'s Lair')}. Neither is a Classic raid, so there is no old guide to copy. Blizzard has not published boss abilities or loot tables.
+The two brand-new Tier 1 raids, **The Barrow Deeps** (10-player) and **Hyjal Summit** (20-player), open on **December 9, 2026 at 3:00 PM PST** alongside ${g('guide-onyxia-encounter', 'Onyxia\'s Lair')}. Neither is a Classic raid, so there is no old guide to copy. Blizzard has not published boss abilities or loot tables.
 
 This guide only states what can be checked today, and labels everything:
 
@@ -352,7 +353,7 @@ After the raids open on December 9, this guide will be updated in this order:
 
 **Onyxia's Lair** (40-player, Dustwallow Marsh) is the one Tier 1 raid with a Classic history. Every raider needs the **Drakefire Amulet** (${g('guide-onyxia-attunement', 'attunement guide')}).
 
-⚠️ **Classic baseline:** Blizzard has not published Forever's version of the fight. Everything below is 📜 how Onyxia worked in Classic. Expect the structure to hold, but numbers and timings may change. We update this page after December 9.
+⚠️ **Classic baseline + Dec 7 retuning:** Blizzard has not published full encounter notes for Forever's version, so the phase outline below is 📜 how Onyxia worked in Classic. However, **December 7 game data** shows Onyxia was **retuned for level 60** with updated base values on *Flame Breath*, *Wing Buffet*, *Fireball*, *Lava Eruption*, and *Deep Breath*, plus a **new 10-minute Enrage timer** (+500 base Physical damage, +50% attack speed). We will update full numbers after December 9.
 
 ${LEGEND}
 
@@ -362,6 +363,7 @@ ${LEGEND}
 | **Entry** | ✅ Drakefire Amulet in your bags |
 | **Lockout** | ✅ Weekly |
 | **World buffs** | ✅ No effect inside raids |
+| **Enrage timer** | 📋 New 10-minute enrage (+50% attack speed, +500 base Physical damage, Dec 7 data) |
 | **Fire resistance target** | ❓ Blizzard advises building some, with no number given |
 | **Loot** | ❓ Not published for Forever |
 | **Legacy challenge** | 📋 Conqueror of the Lair |
@@ -436,7 +438,7 @@ World buffs do nothing inside Forever raids, so consumables are the main way to 
 
 - **Don't drink them early.** Buy or craft now while prices are low, then save them for raid night.
 - **Prices:** each item shows its live AH price from this site's latest scan.
-- **Stats** were checked against Wowhead Forever's item data on November 23, 2026.
+- **Stats** were checked against Forever's live client tooltips and hotfixes through **December 8, 2026** (including the Dec 1 **+25%** healing potion, bandage, food, and drink buff).
 
 | Tier | What to bring |
 |---|---|
@@ -527,7 +529,7 @@ World buffs do nothing inside Forever raids, so consumables are the main way to 
 | ${it(20004, 'Major Troll\'s Blood Elixir')} | 20 health every 5 sec, 1 hr |
 | ${it(21023, 'Dirge\'s Kickin\' Chimaerok Chops')} | Well Fed: +25 Stamina (best Stamina food) |
 | 🆕 ${it(250068, 'Savory Turtle Stew')} | Well Fed: +20 Stamina (cheaper option) |
-| 🆕 ${it(286152, 'Plated Armorfish')} | Well Fed: +150 armor |
+| 🆕 ${it(286152, 'Plated Armorfish')} | Well Fed: +150 armor (no longer multiplied by Bear/Dire Bear Form since Dec 1) |
 | ${it(13455, 'Greater Stoneshield Potion')} | +2,000 armor for 2 min |
 | ${it(13510, 'Flask of the Titans')} | +1,200 max health, 2 hr (max tier) |
 
@@ -538,8 +540,8 @@ World buffs do nothing inside Forever raids, so consumables are the main way to 
 | Item | Effect | Notes |
 |---|---|---|
 | ${it(13457, 'Greater Fire Protection Potion')} | Absorbs 1,950–3,250 fire damage | **Onyxia**. Tanks and healers especially |
-| ${it(13446, 'Major Healing Potion')} | Restores 1,050–1,750 health | Emergency |
-| 🆕 ${it(241650, 'Major Discolored Healing Potion')} | Restores 2,625–2,975 health, then you lose 75% of it over time | A big heal that buys time for healers |
+| ${it(13446, 'Major Healing Potion')} | Restores 1,312–2,188 health (+25% Dec 1 buff) | Emergency |
+| 🆕 ${it(241650, 'Major Discolored Healing Potion')} | Restores 3,281–3,719 health (+25% Dec 1 buff), then you lose 75% of it over time | A big heal that buys time for healers |
 | ${it(9421, 'Major Healthstone')} | Restores health, on its own cooldown | Ask a warlock |
 | ${it(5634, 'Free Action Potion')} | Immune to stun and movement impairing effects, 30 sec | Situational |
 | ${it(3387, 'Limited Invulnerability Potion')} | Immune to physical attacks for 6 sec | Dropping aggro, or surviving a bad pull |
@@ -549,7 +551,7 @@ World buffs do nothing inside Forever raids, so consumables are the main way to 
 
 **Hyjal Summit and Barrow Deeps only:** the four new Hyjal flasks (+30 Stamina, +2% Hit, Crit, Haste or Precision). Their bonus only works in Mount Hyjal and its two raids. See ${g('guide-tier1-barrow-deeps-hyjal-prep', 'Barrow Deeps & Hyjal Summit prep')}.
 
-**Check after December 9 ❓:** 🆕 ${it(250954, 'Potion of Elemental Purging')} (+105 spell damage against Elementals, 5 min) and 🆕 ${it(250955, 'Potion of Beast Slaying')} (+180 attack power against Beasts, 5 min) are huge if a boss is the right creature type. Hyjal's boss types aren't known yet.
+**Check after December 9 ❓:** 🆕 ${it(250954, 'Potion of Elemental Purging')} (+105 spell damage against Elementals, 5 min) and 🆕 ${it(250955, 'Potion of Beast Slaying')} (+180 melee & ranged attack power against Beasts — Ranged AP fixed Dec 7, 5 min) are huge if a boss is the right creature type. Hyjal's boss types aren't known yet.
 
 ---
 
@@ -598,7 +600,7 @@ These are Classic rules. We'll confirm them in Forever raids after launch.
 | **World buffs** | ✅ No effect inside Forever raids, including Dire Maul tributes and Darkmoon Faire |
 | **Juju & Blasted Lands buffs** | ❓ Juju Power, R.O.I.D.S. and similar items aren't in Forever's crafting data yet. Unknown whether they exist |
 
-📦 Sources: every item's effect comes from Wowhead Forever's tooltips, checked November 23, 2026. Prices come from this site's latest AH scan. The role picks follow community raid-prep lists, and we checked every item against game data.`
+📦 Sources: item effects come from live Forever tooltips and Blizzard hotfixes through December 8, 2026. Prices come from this site's latest AH scan. The role picks follow community raid-prep lists, and we checked every item against game data.`
   };
 
   const GUIDES = [ONYXIA, CHECKLIST, HYJAL_RAIDS, ONYXIA_FIGHT, CONSUMABLES];

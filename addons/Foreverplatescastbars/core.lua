@@ -140,7 +140,8 @@ local DEFAULTS = {
     enemyShowBorder            = true,
     enemyBorderThickness       = 1,
     enemyBorderColorKey        = "DARK",
-    enemyShieldBorderColorKey  = "SILVER",
+    enemyShieldBorderColorKey  = "RED",
+    enemyUninterruptibleOutline = true,
     
     -- Player Cast Bar
     showPlayerBar         = true,
@@ -214,7 +215,7 @@ local DEFAULTS = {
     outlineColorKey       = "DARK",
     outlineColor          = {0.12, 0.12, 0.14, 1},
     outlineThickness      = 1,
-    shieldBorderColorKey  = "SILVER",
+    shieldBorderColorKey  = "RED",
 
     barBgColor            = {0.06, 0.07, 0.09, 0.95},
 
@@ -242,7 +243,7 @@ FP_CB.DEFAULTS = DEFAULTS
 local CFG = {}
 FP_CB.CFG = CFG
 
-local CONFIG_VERSION = 7
+local CONFIG_VERSION = 8
 
 local function DeepCopy(t)
     if type(t) ~= "table" then return t end
@@ -332,6 +333,21 @@ local function LoadConfig()
     -- Match Health Width off keeps a custom width that actually applies.
     if ForeverPlatesCastBarsDB._configVersion < 7 then
         ForeverPlatesCastBarsDB.enemyCastFlushEdges = true
+        ForeverPlatesCastBarsDB._configVersion = 7
+    end
+
+    -- Migration v8: Default uninterruptible cast bar outline to Blood Red
+    -- so non-kickable spells stand out immediately.
+    if ForeverPlatesCastBarsDB._configVersion < 8 then
+        if ForeverPlatesCastBarsDB.enemyShieldBorderColorKey == nil or ForeverPlatesCastBarsDB.enemyShieldBorderColorKey == "SILVER" then
+            ForeverPlatesCastBarsDB.enemyShieldBorderColorKey = "RED"
+        end
+        if ForeverPlatesCastBarsDB.shieldBorderColorKey == nil or ForeverPlatesCastBarsDB.shieldBorderColorKey == "SILVER" then
+            ForeverPlatesCastBarsDB.shieldBorderColorKey = "RED"
+        end
+        if ForeverPlatesCastBarsDB.enemyUninterruptibleOutline == nil then
+            ForeverPlatesCastBarsDB.enemyUninterruptibleOutline = true
+        end
         ForeverPlatesCastBarsDB._configVersion = CONFIG_VERSION
     end
 
@@ -403,6 +419,36 @@ local function CreatePixelBorder(parent, inset, r, g, b, a)
         bottom:SetVertexColor(nr, ng, nb, na or 1.0)
         left:SetVertexColor(nr, ng, nb, na or 1.0)
         right:SetVertexColor(nr, ng, nb, na or 1.0)
+    end
+
+    function border:SetAlpha(na)
+        top:SetAlpha(na)
+        bottom:SetAlpha(na)
+        left:SetAlpha(na)
+        right:SetAlpha(na)
+    end
+
+    function border:SetColorFromBoolean(cond, trueColor, falseColor)
+        if top.SetVertexColorFromBoolean then
+            top:SetVertexColorFromBoolean(cond, trueColor, falseColor)
+            bottom:SetVertexColorFromBoolean(cond, trueColor, falseColor)
+            left:SetVertexColorFromBoolean(cond, trueColor, falseColor)
+            right:SetVertexColorFromBoolean(cond, trueColor, falseColor)
+        else
+            local c = cond and trueColor or falseColor
+            border:SetColor(c.r, c.g, c.b, c.a or 1.0)
+        end
+    end
+
+    function border:SetAlphaFromBoolean(cond, aTrue, aFalse)
+        if top.SetAlphaFromBoolean then
+            top:SetAlphaFromBoolean(cond, aTrue, aFalse)
+            bottom:SetAlphaFromBoolean(cond, aTrue, aFalse)
+            left:SetAlphaFromBoolean(cond, aTrue, aFalse)
+            right:SetAlphaFromBoolean(cond, aTrue, aFalse)
+        else
+            border:SetAlpha(cond and aTrue or aFalse)
+        end
     end
 
     function border:SetThickness(thick)
@@ -720,6 +766,15 @@ local function ShouldIgnoreCastEvent(castGUID, activeCast)
 end
 FP_CB.ShouldIgnoreCastEvent = ShouldIgnoreCastEvent
 
+local function NormalizeNotInterruptible(raw)
+    if IsSecret(raw) then
+        -- Preserve raw secret bool for C-side *FromBoolean APIs; keep plain bool false for Lua checks
+        return false, raw
+    end
+    local shielded = (raw == true)
+    return shielded, shielded
+end
+
 local function GetSafeCastData(unit)
     if not unit or not UnitExists(unit) then return nil end
 
@@ -754,24 +809,22 @@ local function GetSafeCastData(unit)
             end
         end
 
-        local isShielded = false
-        pcall(function()
-            if notIntC == true then isShielded = true end
-        end)
+        local isShielded, notInterruptible = NormalizeNotInterruptible(notIntC)
 
         return {
-            name        = sName,
-            texture     = tex or "Interface\\Icons\\INV_Misc_QuestionMark",
-            startTime   = startTime,
-            endTime     = endTime,
-            duration    = duration,
-            durationObj = durationObj,
-            isChannel   = false,
-            isEmpower   = false,
-            isShielded  = isShielded,
-            isSecret    = isSecretTimes,
-            spellID     = spellID,
-            castGUID    = castGUID,
+            name             = sName,
+            texture          = tex or "Interface\\Icons\\INV_Misc_QuestionMark",
+            startTime        = startTime,
+            endTime          = endTime,
+            duration         = duration,
+            durationObj      = durationObj,
+            isChannel        = false,
+            isEmpower        = false,
+            isShielded       = isShielded,
+            notInterruptible = notInterruptible,
+            isSecret         = isSecretTimes,
+            spellID          = spellID,
+            castGUID         = castGUID,
         }
     end
 
@@ -808,10 +861,7 @@ local function GetSafeCastData(unit)
             end
         end
 
-        local isShielded = false
-        pcall(function()
-            if notIntCh == true then isShielded = true end
-        end)
+        local isShielded, notInterruptible = NormalizeNotInterruptible(notIntCh)
 
         local isEmpower = false
         pcall(function()
@@ -824,17 +874,18 @@ local function GetSafeCastData(unit)
         end
 
         return {
-            name        = chName,
-            texture     = chTex or "Interface\\Icons\\INV_Misc_QuestionMark",
-            startTime   = startTime,
-            endTime     = endTime,
-            duration    = duration,
-            durationObj = chDurationObj,
-            isChannel   = not isEmpower,
-            isEmpower   = isEmpower,
-            isShielded  = isShielded,
-            isSecret    = isSecretTimes,
-            spellID     = chSpellID,
+            name             = chName,
+            texture          = chTex or "Interface\\Icons\\INV_Misc_QuestionMark",
+            startTime        = startTime,
+            endTime          = endTime,
+            duration         = duration,
+            durationObj      = chDurationObj,
+            isChannel        = not isEmpower,
+            isEmpower        = isEmpower,
+            isShielded       = isShielded,
+            notInterruptible = notInterruptible,
+            isSecret         = isSecretTimes,
+            spellID          = chSpellID,
         }
     end
 
@@ -889,8 +940,8 @@ FP_CB.GetEnemyBarColor = GetEnemyBarColor
 
 local function GetEnemyBorderColor(isShielded)
     if isShielded then
-        local cKey = CFG.enemyShieldBorderColorKey or CFG.shieldBorderColorKey or "SILVER"
-        local c = OUTLINE_PALETTES[cKey] or COLOR_PALETTES[cKey] or { r = 0.85, g = 0.88, b = 0.95 }
+        local cKey = CFG.enemyShieldBorderColorKey or CFG.shieldBorderColorKey or "RED"
+        local c = COLOR_PALETTES[cKey] or OUTLINE_PALETTES[cKey] or { r = 1.00, g = 0.15, b = 0.15 }
         return c.r, c.g, c.b
     else
         local cKey = CFG.enemyBorderColorKey or CFG.outlineColorKey or "DARK"
@@ -907,6 +958,124 @@ local function GetEnemyBorderColor(isShielded)
     end
 end
 FP_CB.GetEnemyBorderColor = GetEnemyBorderColor
+
+-- Reusable ColorMixin objects for C-side *FromBoolean secret evaluation (zero per-cast allocation)
+local function NewColorObj(r, g, b, a)
+    if CreateColor then
+        return CreateColor(r, g, b, a)
+    end
+    return { r = r, g = g, b = b, a = a or 1, SetRGBA = function(self, nr, ng, nb, na) self.r, self.g, self.b, self.a = nr, ng, nb, na or 1 end }
+end
+local scratchTrueColor  = NewColorObj(1, 0.15, 0.15, 1)
+local scratchFalseColor = NewColorObj(0.12, 0.12, 0.14, 1)
+local scratchBarTrue    = NewColorObj(0.70, 0.74, 0.82, 1)
+local scratchBarFalse   = NewColorObj(1.00, 0.72, 0.00, 1)
+
+local function ApplyBorderShieldState(border, notInt, showNormalBorder, showUnintOutline, sr, sg, sb, nr, ng, nb)
+    if not border then return end
+    if showNormalBorder and showUnintOutline then
+        border:SetShown(true)
+        border:SetAlpha(1.0)
+        if IsSecret(notInt) then
+            scratchTrueColor:SetRGBA(sr, sg, sb, 1.0)
+            scratchFalseColor:SetRGBA(nr, ng, nb, 1.0)
+            border:SetColorFromBoolean(notInt, scratchTrueColor, scratchFalseColor)
+        elseif notInt == true then
+            border:SetColor(sr, sg, sb, 1.0)
+        else
+            border:SetColor(nr, ng, nb, 1.0)
+        end
+    elseif showNormalBorder then
+        border:SetShown(true)
+        border:SetAlpha(1.0)
+        border:SetColor(nr, ng, nb, 1.0)
+    elseif showUnintOutline then
+        if IsSecret(notInt) then
+            border:SetShown(true)
+            border:SetColor(sr, sg, sb, 1.0)
+            border:SetAlphaFromBoolean(notInt, 1.0, 0.0)
+        elseif notInt == true then
+            border:SetShown(true)
+            border:SetAlpha(1.0)
+            border:SetColor(sr, sg, sb, 1.0)
+        else
+            border:SetAlpha(1.0)
+            border:SetShown(false)
+        end
+    else
+        border:SetAlpha(1.0)
+        border:SetShown(false)
+    end
+end
+
+local function GetCastNotInterruptible(cast)
+    if not cast then return false end
+    local raw = cast.notInterruptible
+    if IsSecret(raw) then
+        return raw
+    end
+    if raw ~= nil then
+        return raw == true
+    end
+    return cast.isShielded == true
+end
+
+local function ApplyEnemyCastShieldVisuals(obj)
+    if not obj then return end
+    local cast = obj.activeCast
+    local notInt = GetCastNotInterruptible(cast)
+    local isChannel = cast and cast.isChannel or false
+
+    local showB = (CFG.enemyShowBorder ~= false) and (CFG.showBorder ~= false)
+    local showUnintOutline = (CFG.enemyUninterruptibleOutline ~= false)
+    local showIcon = (CFG.showEnemyCastIcon ~= false)
+
+    local nr, ng, nb = GetEnemyBorderColor(false)
+    local sr, sg, sb = GetEnemyBorderColor(true)
+    ApplyBorderShieldState(obj.border, notInt, showB, showUnintOutline, sr, sg, sb, nr, ng, nb)
+    if obj.iconBorder then
+        if showIcon then
+            ApplyBorderShieldState(obj.iconBorder, notInt, showB, showUnintOutline, sr, sg, sb, nr, ng, nb)
+        else
+            obj.iconBorder:SetAlpha(1.0)
+            obj.iconBorder:SetShown(false)
+        end
+    end
+
+    if cast and not cast.interrupted then
+        local fr, fg, fb = GetEnemyBarColor(false, isChannel)
+        local tr, tg, tb = GetEnemyBarColor(true, isChannel)
+        if IsSecret(notInt) and C_CurveUtil and C_CurveUtil.EvaluateColorFromBoolean then
+            scratchBarTrue:SetRGBA(tr, tg, tb, 1.0)
+            scratchBarFalse:SetRGBA(fr, fg, fb, 1.0)
+            local evalC = C_CurveUtil.EvaluateColorFromBoolean(notInt, scratchBarTrue, scratchBarFalse)
+            if evalC and evalC.GetRGB then
+                obj.bar:SetStatusBarColor(evalC:GetRGB())
+            else
+                obj.bar:SetStatusBarColor(fr, fg, fb, 1)
+            end
+        elseif not IsSecret(notInt) and notInt == true then
+            obj.bar:SetStatusBarColor(tr, tg, tb, 1)
+        else
+            obj.bar:SetStatusBarColor(fr, fg, fb, 1)
+        end
+    end
+
+    if obj.shield then
+        if IsSecret(notInt) then
+            if obj.shield.SetAlphaFromBoolean then
+                obj.shield:Show()
+                obj.shield:SetAlphaFromBoolean(notInt, 1.0, 0.0)
+            else
+                obj.shield:Hide()
+            end
+        else
+            obj.shield:SetAlpha(1.0)
+            obj.shield:SetShown(notInt == true)
+        end
+    end
+end
+FP_CB.ApplyEnemyCastShieldVisuals = ApplyEnemyCastShieldVisuals
 
 local function GetUnitBarColor(unit, isShielded, isChannel)
     if (unit == "target" or unit == "focus") and isShielded then
@@ -1055,19 +1224,12 @@ local function ApplyEnemyCastBarLayout(unitFrame, obj)
         obj.bg:SetVertexColor(bc[1] or 0, bc[2] or 0, bc[3] or 0, bc[4] or 0.95)
     end
 
-    -- Pixel Border
+    -- Pixel Border & Icon Border (secret-safe non-kickable outline)
     obj.border:SetThickness(thick)
-    obj.border:SetShown(showB)
-    local isShielded = obj.activeCast and obj.activeCast.isShielded
-    local b_r, b_g, b_b = GetEnemyBorderColor(isShielded)
-    obj.border:SetColor(b_r, b_g, b_b, 1.0)
-
-    -- Icon Holder & Border
     if ih and obj.iconBorder then
         obj.iconBorder:SetThickness(thick)
-        obj.iconBorder:SetShown(showB and showIcon)
-        obj.iconBorder:SetColor(b_r, b_g, b_b, 1.0)
     end
+    ApplyEnemyCastShieldVisuals(obj)
 
     -- Shield
     obj.shield:ClearAllPoints()
@@ -1259,9 +1421,10 @@ local function GetOrCreatePlateCastBar(unitFrame, plate, unit)
                 end
                 if still and curUnit then
                     local updatedData = GetSafeCastData(curUnit)
-                    if updatedData and updatedData.endTime > now then
+                    if updatedData and not updatedData.isSecret and updatedData.endTime > now then
                         obj.activeCast = updatedData
                         cast = updatedData
+                        ApplyEnemyCastShieldVisuals(obj)
                     else
                         self:SetValue(cast.isChannel and 0 or 1)
                         if CFG.showEnemyCastTimer then
@@ -1413,19 +1576,8 @@ local function UpdatePlateCast(unit)
     -- Spell Text
     obj.spellText:SetText(castData.name or "")
 
-    -- Colors & Shield
-    local r, g, b = GetEnemyBarColor(castData.isShielded, castData.isChannel)
-    obj.bar:SetStatusBarColor(r, g, b, 1)
-
-    local b_r, b_g, b_b = GetEnemyBorderColor(castData.isShielded)
-    obj.border:SetColor(b_r, b_g, b_b, 1.0)
-    obj.iconBorder:SetColor(b_r, b_g, b_b, 1.0)
-
-    if castData.isShielded then
-        obj.shield:Show()
-    else
-        obj.shield:Hide()
-    end
+    -- Colors, Non-Kickable Outline & Shield (secret-safe)
+    ApplyEnemyCastShieldVisuals(obj)
 
     obj.bar:Show()
     if _G.ForeverPlates and _G.ForeverPlates.AdjustAuraFrames then
@@ -1441,17 +1593,9 @@ local function SetPlateCastShielded(unit, isShielded)
     local uf = plate.UnitFrame or plate.unitFrame or plate
     local obj = uf and plateCastBars[uf]
     if obj and obj.activeCast then
-        obj.activeCast.isShielded = isShielded
-        local r, g, b = GetEnemyBarColor(isShielded, obj.activeCast.isChannel)
-        obj.bar:SetStatusBarColor(r, g, b, 1)
-        local b_r, b_g, b_b = GetEnemyBorderColor(isShielded)
-        obj.border:SetColor(b_r, b_g, b_b, 1.0)
-        obj.iconBorder:SetColor(b_r, b_g, b_b, 1.0)
-        if isShielded then
-            obj.shield:Show()
-        else
-            obj.shield:Hide()
-        end
+        obj.activeCast.isShielded = isShielded and true or false
+        obj.activeCast.notInterruptible = isShielded and true or false
+        ApplyEnemyCastShieldVisuals(obj)
     end
 end
 FP_CB.SetPlateCastShielded = SetPlateCastShielded
@@ -1541,6 +1685,53 @@ local UNIT_LABELS = { player = "Player", target = "Target", focus = "Focus" }
 FP_CB.moveMode = false
 local function IsMovable(unit)
     return FP_CB.moveMode and not CFG[unit .. "Locked"]
+end
+
+local function ApplyUnitCastShieldVisuals(unit, obj)
+    if not obj then return end
+    local cast = obj.activeCast
+    local isHostileUnit = (unit == "target" or unit == "focus")
+    local notInt = false
+    if isHostileUnit then
+        notInt = GetCastNotInterruptible(cast)
+    end
+    local isChannel = cast and cast.isChannel or false
+
+    local U = unit:sub(1,1):upper() .. unit:sub(2)
+    local showIcon = CFG["show" .. U .. "Icon"] ~= false
+    local showB = (CFG[unit .. "ShowBorder"] ~= false) and (CFG.showBorder ~= false)
+    local showUnintOutline = isHostileUnit and (CFG.enemyUninterruptibleOutline ~= false)
+
+    local ubr, ubg, ubb = GetUnitBorderColor(unit)
+    local sr, sg, sb = GetEnemyBorderColor(true)
+    ApplyBorderShieldState(obj.border, notInt, showB, showUnintOutline, sr, sg, sb, ubr, ubg, ubb)
+    if obj.iconBorder then
+        if showIcon then
+            ApplyBorderShieldState(obj.iconBorder, notInt, showB, showUnintOutline, sr, sg, sb, ubr, ubg, ubb)
+        else
+            obj.iconBorder:SetAlpha(1.0)
+            obj.iconBorder:SetShown(false)
+        end
+    end
+
+    if cast and not cast.interrupted then
+        local fr, fg, fb = GetUnitBarColor(unit, false, isChannel)
+        local tr, tg, tb = GetUnitBarColor(unit, true, isChannel)
+        if isHostileUnit and IsSecret(notInt) and C_CurveUtil and C_CurveUtil.EvaluateColorFromBoolean then
+            scratchBarTrue:SetRGBA(tr, tg, tb, 1.0)
+            scratchBarFalse:SetRGBA(fr, fg, fb, 1.0)
+            local evalC = C_CurveUtil.EvaluateColorFromBoolean(notInt, scratchBarTrue, scratchBarFalse)
+            if evalC and evalC.GetRGB then
+                obj.statusBar:SetStatusBarColor(evalC:GetRGB())
+            else
+                obj.statusBar:SetStatusBarColor(fr, fg, fb, 1)
+            end
+        elseif isHostileUnit and not IsSecret(notInt) and notInt == true then
+            obj.statusBar:SetStatusBarColor(tr, tg, tb, 1)
+        else
+            obj.statusBar:SetStatusBarColor(fr, fg, fb, 1)
+        end
+    end
 end
 
 local function CreateSingleCastBar(unit)
@@ -1680,6 +1871,7 @@ local function CreateSingleCastBar(unit)
         statusBar:SetValue(1)
         local r, g, b = GetUnitBarColor(unit, false, false)
         statusBar:SetStatusBarColor(r, g, b, 0.35)
+        ApplyUnitCastShieldVisuals(unit, obj)
         spellText:SetText((UNIT_LABELS[unit] or U) .. " Cast Bar - drag to move")
         timerText:SetText("")
         spark:Hide()
@@ -1762,16 +1954,16 @@ local function CreateSingleCastBar(unit)
         local thick = CFG[unit .. "BorderThickness"] or CFG.outlineThickness or 1
         border:SetThickness(thick)
         iconBorder:SetThickness(thick)
-        border:SetShown(showB)
-        iconBorder:SetShown(showB and showIcon)
-
-        local br, bgc, bb = GetUnitBorderColor(unit)
-        border:SetColor(br, bgc, bb, 1.0)
-        iconBorder:SetColor(br, bgc, bb, 1.0)
-
-        if obj.isTest and obj.activeCast then
-            local r, g, b = GetUnitBarColor(unit, obj.activeCast.isShielded, false)
-            statusBar:SetStatusBarColor(r, g, b, 1)
+        if obj.activeCast then
+            ApplyUnitCastShieldVisuals(unit, obj)
+        else
+            border:SetAlpha(1.0)
+            iconBorder:SetAlpha(1.0)
+            border:SetShown(showB)
+            iconBorder:SetShown(showB and showIcon)
+            local br, bgc, bb = GetUnitBorderColor(unit)
+            border:SetColor(br, bgc, bb, 1.0)
+            iconBorder:SetColor(br, bgc, bb, 1.0)
         end
 
         spark:SetHeight(h * 2)
@@ -1832,6 +2024,7 @@ local function CreateSingleCastBar(unit)
                     if updatedData and not updatedData.isSecret and updatedData.endTime > now then
                         obj.activeCast = updatedData
                         cast = updatedData
+                        ApplyUnitCastShieldVisuals(unit, obj)
                     else
                         statusBar:SetValue(cast.isChannel and 0 or 1)
                         if CFG["show" .. U .. "Timer"] ~= false then
@@ -1930,13 +2123,8 @@ local function UpdateSingleCast(unit)
     -- Spell Text
     obj.spellText:SetText(castData.name or "")
 
-    -- Dedicated Colors & Borders per unit
-    local r, g, b = GetUnitBarColor(unit, castData.isShielded, castData.isChannel)
-    obj.statusBar:SetStatusBarColor(r, g, b, 1)
-
-    local ubr, ubg, ubb = GetUnitBorderColor(unit)
-    obj.border:SetColor(ubr, ubg, ubb, 1.0)
-    obj.iconBorder:SetColor(ubr, ubg, ubb, 1.0)
+    -- Dedicated Colors & Borders per unit (secret-safe for target/focus)
+    ApplyUnitCastShieldVisuals(unit, obj)
 
     -- Latency Bar (Player only)
     if unit == "player" and obj.latencyBar then
@@ -2108,13 +2296,14 @@ local function ShowTestAll()
                 obj.isTest = true
                 obj.isPlaceholder = false
                 obj.activeCast = {
-                    name       = data.name,
-                    texture    = data.tex,
-                    startTime  = GetTime(),
-                    endTime    = GetTime() + data.dur,
-                    duration   = data.dur,
-                    isChannel  = false,
-                    isShielded = data.isShielded,
+                    name             = data.name,
+                    texture          = data.tex,
+                    startTime        = GetTime(),
+                    endTime          = GetTime() + data.dur,
+                    duration         = data.dur,
+                    isChannel        = false,
+                    isShielded       = data.isShielded,
+                    notInterruptible = data.isShielded,
                 }
                 obj:UpdateLayout()
                 obj.icon:SetTexture(data.tex)
@@ -2122,11 +2311,7 @@ local function ShowTestAll()
                 obj.spellText:SetText(data.name)
                 obj.spellText:SetShown(CFG["show" .. U .. "Spell"] ~= false)
                 obj.timerText:SetShown(CFG["show" .. U .. "Timer"] ~= false)
-                local r, g, b = GetUnitBarColor(unit, data.isShielded, false)
-                obj.statusBar:SetStatusBarColor(r, g, b, 1)
-                local ubr, ubg, ubb = GetUnitBorderColor(unit)
-                obj.border:SetColor(ubr, ubg, ubb, 1.0)
-                obj.iconBorder:SetColor(ubr, ubg, ubb, 1.0)
+                ApplyUnitCastShieldVisuals(unit, obj)
                 obj.anchor:Show()
             else
                 obj.isTest = false
@@ -2494,23 +2679,20 @@ local function SimulateCast(isShielded, unit)
     obj.isTest = true
     obj.isPlaceholder = false
     obj.activeCast = {
-        once       = true,
-        name       = isShielded and "Shielded Cast" or "Kickable Cast",
-        texture    = isShielded and "Interface\\Icons\\Spell_Holy_PowerInfusion" or "Interface\\Icons\\Spell_Fire_FlameShock",
-        startTime  = GetTime(),
-        endTime    = GetTime() + 4.0,
-        duration   = 4.0,
-        isChannel  = false,
-        isShielded = isShielded or false,
+        once             = true,
+        name             = isShielded and "Shielded Cast" or "Kickable Cast",
+        texture          = isShielded and "Interface\\Icons\\Spell_Holy_PowerInfusion" or "Interface\\Icons\\Spell_Fire_FlameShock",
+        startTime        = GetTime(),
+        endTime          = GetTime() + 4.0,
+        duration         = 4.0,
+        isChannel        = false,
+        isShielded       = isShielded or false,
+        notInterruptible = isShielded or false,
     }
     obj:UpdateLayout()
     obj.icon:SetTexture(obj.activeCast.texture)
     obj.spellText:SetText(obj.activeCast.name)
-    local r, g, b = GetUnitBarColor(unit, isShielded, false)
-    obj.statusBar:SetStatusBarColor(r, g, b, 1)
-    local ubr, ubg, ubb = GetUnitBorderColor(unit)
-    obj.border:SetColor(ubr, ubg, ubb, 1.0)
-    obj.iconBorder:SetColor(ubr, ubg, ubb, 1.0)
+    ApplyUnitCastShieldVisuals(unit, obj)
     obj.anchor:Show()
 end
 FP_CB.SimulateCast = SimulateCast
@@ -2752,7 +2934,8 @@ local function HandleSlash(msg)
             local shown = obj.bar:IsShown() and "|cff00ff00SHOWN|r" or "|cffff4444HIDDEN|r"
             print(string.format("  Addon-Owned FP CastBar: Found! Size=%.0fx%.0f, Status=%s", w or 0, h or 0, shown))
             if obj.activeCast then
-                print(string.format("    Active Spell: %s (Shielded=%s)", tostring(obj.activeCast.name), tostring(obj.activeCast.isShielded)))
+                local shieldStr = IsSecret(obj.activeCast.notInterruptible) and "SECRET (C-side)" or tostring(obj.activeCast.isShielded)
+                print(string.format("    Active Spell: %s (Non-Kickable=%s)", tostring(obj.activeCast.name), shieldStr))
             end
         else
             print("  Addon-Owned FP CastBar: Not initialized yet (will create on first cast).")

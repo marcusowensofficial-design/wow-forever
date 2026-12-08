@@ -151,6 +151,7 @@ local function GetQualityColor(quality)
     end
     return { r = color.r or 1, g = color.g or 1, b = color.b or 1, hex = hex }
 end
+FL.GetQualityColor = GetQualityColor
 
 local function GetSmartTooltipAnchor(frame)
     local hud = FL.HUD or frame
@@ -354,6 +355,7 @@ local function SkinNeonScrollbar(scrollFrame, theme)
         thumb:SetWidth(4)
     end
 end
+FL.SkinNeonScrollbar = SkinNeonScrollbar
 
 local function EnableScrollFrameMouseWheel(scrollFrame, step)
     if not scrollFrame then return end
@@ -2401,17 +2403,17 @@ function FL:CreateDashboard()
     clockText:SetPoint("RIGHT", optBtn, "LEFT", -8, 0)
     
     ---------------------------------------------------------------------------
-    -- Tabs: [ 1. Analytics ] [ 2. Recent Loot ] [ 3. Dungeon Runs ] [ 4. Alt Roster ]
+    -- Tabs: [ 1. Analytics ] [ 2. Loot ] [ 3. Runs ] [ 4. Roster ] [ 5. AH Sales ]
     ---------------------------------------------------------------------------
     dash.currentTab = 1
     local tabButtons = {}
     local tabFrames = {}
     
-    local tabNames = { "1. Analytics", "2. Recent Loot", "3. Runs", "4. Alt Roster" }
+    local tabNames = { "1. Analytics", "2. Loot", "3. Runs", "4. Roster", "5. AH Sales" }
     for i, name in ipairs(tabNames) do
         local btn = CreateFrame("Button", nil, dash)
-        btn:SetSize(99, 22)
-        btn:SetPoint("TOPLEFT", dash, "TOPLEFT", 12 + (i - 1) * 105, -32)
+        btn:SetSize(80, 22)
+        btn:SetPoint("TOPLEFT", dash, "TOPLEFT", 12 + (i - 1) * 84, -32)
         
         local btnBg = btn:CreateTexture(nil, "BACKGROUND")
         btnBg:SetAllPoints(true)
@@ -2422,7 +2424,7 @@ function FL:CreateDashboard()
         CreatePixelBorder(btn, theme.cardBorder)
         
         local btnText = btn:CreateFontString(nil, "OVERLAY")
-        btnText:SetFont(FONT_MAIN, 9.5, "OUTLINE")
+        btnText:SetFont(FONT_MAIN, 9, "OUTLINE")
         btnText:SetPoint("CENTER", btn, "CENTER", 0, 0)
         btnText:SetText(name)
         btn.text = btnText
@@ -3003,6 +3005,10 @@ function FL:CreateDashboard()
     rosterFrame.content = rosterContent
     rosterFrame.cards = {}
     
+    if self.BuildAHSalesTab and tabFrames[5] then
+        self:BuildAHSalesTab(tabFrames[5])
+    end
+    
     self.Dashboard = dash
     self:SetDashboardTab(1)
 end
@@ -3046,7 +3052,7 @@ function FL:SetDashboardTab(tabIndex)
     self.Dashboard.currentTab = tabIndex
     local theme = self:GetActiveTheme()
     
-    for i = 1, 4 do
+    for i = 1, #self.Dashboard.tabButtons do
         local btn = self.Dashboard.tabButtons[i]
         local frame = self.Dashboard.tabFrames[i]
         if i == tabIndex then
@@ -3072,6 +3078,12 @@ function FL:UpdateDashboard()
     
     local theme = self:GetActiveTheme()
     local tab = dash.currentTab or 1
+
+    local ahTabBtn = dash.tabButtons and dash.tabButtons[5]
+    if ahTabBtn and ahTabBtn.text then
+        local ahCount = (FL.session and FL.session.ahSalesCount) or 0
+        ahTabBtn.text:SetText(ahCount > 0 and string.format("5. AH (%d)", ahCount) or "5. AH Sales")
+    end
     
     if tab == 1 then
         -- Tab 1: Analytics, Goal & Ledger
@@ -3802,6 +3814,10 @@ function FL:UpdateDashboard()
                 card:Hide()
             end
         end
+    elseif tab == 5 then
+        if self.UpdateAHSalesTab and dash.tabFrames[5] then
+            self:UpdateAHSalesTab(dash.tabFrames[5])
+        end
     end
 end
 
@@ -3981,6 +3997,122 @@ function FL:SpawnLootToast(dropEntry)
     
     if ForeverLiquidDB.profile.playLootSound then
         PlaySound(SOUNDKIT.UI_BONUS_LOOT_ROLL_END or SOUNDKIT.IG_MAINMENU_OPEN)
+    end
+end
+
+function FL:SpawnAHSaleToast(saleEntry)
+    if not saleEntry then return end
+    local profile = ForeverLiquidDB and ForeverLiquidDB.profile
+    if profile and profile.showAHSaleToasts == false then return end
+    if FL.inCombat and profile and profile.suppressToastsInCombat then return end
+
+    local theme = self:GetActiveTheme()
+    local toast = nil
+    for _, t in ipairs(toastPool) do
+        if not t:IsShown() then
+            toast = t
+            break
+        end
+    end
+
+    if not toast then
+        toast = CreateFrame("Frame", nil, UIParent, "BackdropTemplate")
+        toast:SetSize(240, 36)
+        toast:SetFrameStrata("HIGH")
+
+        local bg = toast:CreateTexture(nil, "BACKGROUND")
+        bg:SetAllPoints(true)
+        bg:SetTexture(BACKDROP_PIXEL)
+        bg:SetVertexColor(C_OBSIDIAN.r, C_OBSIDIAN.g, C_OBSIDIAN.b, 0.95)
+
+        CreatePixelBorder(toast, theme.accent)
+
+        local icon = toast:CreateTexture(nil, "ARTWORK")
+        icon:SetSize(24, 24)
+        icon:SetPoint("LEFT", toast, "LEFT", 6, 0)
+        toast.icon = icon
+
+        local nameText = toast:CreateFontString(nil, "OVERLAY")
+        nameText:SetFont(FONT_MAIN, 10, "OUTLINE")
+        nameText:SetPoint("TOPLEFT", icon, "TOPRIGHT", 6, -1)
+        nameText:SetPoint("RIGHT", toast, "RIGHT", -6, 0)
+        nameText:SetJustifyH("LEFT")
+        toast.nameText = nameText
+
+        local valText = toast:CreateFontString(nil, "OVERLAY")
+        valText:SetFont(FONT_MAIN, 9, "OUTLINE")
+        valText:SetPoint("BOTTOMLEFT", icon, "BOTTOMRIGHT", 6, 1)
+        valText:SetPoint("RIGHT", toast, "RIGHT", -6, 0)
+        valText:SetJustifyH("LEFT")
+        toast.valText = valText
+
+        table.insert(toastPool, toast)
+    end
+
+    local activeToasts = 0
+    for _, t in ipairs(toastPool) do
+        if t:IsShown() and t ~= toast then
+            activeToasts = activeToasts + 1
+        end
+    end
+
+    local hud = FL.HUD
+    if hud then
+        toast:ClearAllPoints()
+        local top = hud:GetTop() or 0
+        local screenH = (GetScreenHeight and GetScreenHeight()) or 768
+        local isDockTop = profile and profile.layoutMode == "DOCK_TOP"
+        if isDockTop or top > (screenH * 0.75) then
+            toast:SetPoint("TOP", hud, "BOTTOM", 0, -10 - (activeToasts * 40))
+        else
+            toast:SetPoint("BOTTOM", hud, "TOP", 0, 10 + (activeToasts * 40))
+        end
+    else
+        toast:SetPoint("CENTER", UIParent, "CENTER", 0, 100)
+    end
+
+    toast.icon:SetTexture(saleEntry.icon or 133784)
+    toast:SetBorderColor(1.0, 0.84, 0.0, 0.95)
+
+    local qColor = GetQualityColor(saleEntry.quality)
+    local qtyStr = (saleEntry.quantity and saleEntry.quantity > 1) and string.format(" x%d", saleEntry.quantity) or ""
+    local displayName = saleEntry.link or string.format("%s%s|r", qColor.hex, saleEntry.name or "Auction Item")
+    toast.nameText:SetText(string.format("|cffffd700AH SOLD|r %s%s", displayName, qtyStr))
+
+    local deduct = not profile or profile.ahDeductCut ~= false
+    local priceVal = deduct and (saleEntry.netPrice or 0) or (saleEntry.grossPrice or 0)
+    if priceVal > 0 then
+        local tag = ""
+        if saleEntry.priceSource == "EST" then
+            tag = " |cff88aacc(est.)|r"
+        elseif saleEntry.isCommodity and not saleEntry.confirmed then
+            tag = " |cff88aacc(stack)|r"
+        end
+        toast.valText:SetText(string.format("|cff00ff7f+%s|r%s", FL.FormatMoney(priceVal, true), tag))
+    else
+        toast.valText:SetText("|cff8fa397Sold on AH — check mail for payout|r")
+    end
+
+    toast:SetAlpha(0)
+    toast:Show()
+
+    local animElapsed = 0
+    toast:SetScript("OnUpdate", function(self, d)
+        animElapsed = animElapsed + d
+        if animElapsed <= 0.25 then
+            self:SetAlpha(animElapsed / 0.25)
+        elseif animElapsed <= 3.0 then
+            self:SetAlpha(1.0)
+        elseif animElapsed <= 3.5 then
+            self:SetAlpha(math.max(0, (3.5 - animElapsed) / 0.5))
+        else
+            self:Hide()
+            self:SetScript("OnUpdate", nil)
+        end
+    end)
+
+    if not profile or profile.playLootSound ~= false then
+        PlaySound(SOUNDKIT.LOOT_WINDOW_COIN_SOUND or SOUNDKIT.MONEY_FRAME_OPEN or 120)
     end
 end
 

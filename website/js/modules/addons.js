@@ -38,7 +38,7 @@
       btn.addEventListener('click', () => {
         const addonName = btn.getAttribute('data-addon-name') || 'Addon';
         if (window.showToast) {
-          window.showToast(`Downloading ${addonName}... Extract to World of Warcraft/_camelot_/Interface/AddOns/`, 'info');
+          window.showToast(`Downloading ${addonName}... Extract to World of Warcraft/_forever_/Interface/AddOns/`, 'info');
         }
       });
     });
@@ -47,7 +47,7 @@
     const pathCopyBtn = document.getElementById('btn-copy-install-path');
     if (pathCopyBtn) {
       pathCopyBtn.addEventListener('click', () => {
-        const pathText = pathCopyBtn.getAttribute('data-path') || 'World of Warcraft\\_camelot_\\Interface\\AddOns\\';
+        const pathText = pathCopyBtn.getAttribute('data-path') || 'World of Warcraft\\_forever_\\Interface\\AddOns\\';
         const copyFn = window.copyTextToClipboard || ((t, fn) => navigator.clipboard?.writeText(t).then(fn));
         copyFn(pathText, () => {
           pathCopyBtn.innerHTML = `<span>✓</span> Path Copied!`;

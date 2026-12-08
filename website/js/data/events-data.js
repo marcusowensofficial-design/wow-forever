@@ -1213,7 +1213,7 @@
     {
       "slug": "stranglethorn-fishing-extravaganza",
       "name": "Stranglethorn Fishing Extravaganza",
-      "desc": "A fishing tournament, held along the coasts of Stranglethorn Vale. Catch as many tastyfish as you can!\n\nWill you be the master fisherman who catches forty fish first and wins the grand prize?",
+      "desc": "A fishing tournament, held along the coasts of Stranglethorn Vale. Catch as many tastyfish as you can!\n\nWill you be the master fisherman who catches forty fish first and wins the grand prize?\n\nForever update (Dec 3, 2026): Tastyfish schools now continue to spawn for the remainder of the 2-hour event even after all winners have been declared.",
       "kind": "weekly",
       "icon": 136245,
       "isNewInForever": false,

@@ -17,8 +17,14 @@ FDJ.QUEST_START_MAPS = {
     [92422] = { mapID = 1420, x = 0.6520, y = 0.6020, label = "Deathguard Kristof — southeast of Brill" },
 
     [214]  = { mapID = 1436, x = 0.5667, y = 0.4735, label = "Scout Riell" },
-    [168]  = { mapID = 1453, x = 0.6680, y = 0.4380, label = "Wilder Thistlenettle" },
-    [167]  = { mapID = 1453, x = 0.6680, y = 0.4380, label = "Wilder Thistlenettle" },
+    -- swmap (2.0.9): the Stormwind markers moved to Forever's Stormwind map
+    -- (they were at their places on the old map): Wilder Thistlenettle,
+    -- Nikova Raskol, Brohann Caskbelly, Shylamiir, Lord Grayson
+    -- Shadowbreaker (here and in QuestChains.lua), Highlord Bolvar
+    -- Fordragon, Grimand Elmore, Furen Longbeard (QuestUpdates.lua). Forever
+    -- client tables (their spawns).
+    [168]  = { mapID = 1453, x = 0.703, y = 0.408, label = "Wilder Thistlenettle" },
+    [167]  = { mapID = 1453, x = 0.703, y = 0.408, label = "Wilder Thistlenettle" },
     [2040] = { mapID = 1453, x = 0.6300, y = 0.3400, label = "Shoni the Shilent — Dwarven District, Stormwind", targetName = "Shoni the Shilent" },
     [166]  = { mapID = 1436, x = 0.5640, y = 0.4750, label = "Gryan Stoutmantle" },
 
@@ -127,12 +133,16 @@ FDJ.QUEST_START_MAPS = {
     [3907] = { mapID = 1418, x = 0.034, y = 0.482, label = "Thunderheart — Badlands", targetName = "Thunderheart" },
     [3981] = { mapID = 1418, x = 0.058, y = 0.474, label = "Galamav the Marksman — Badlands", targetName = "Galamav the Marksman" },
     [4003] = { mapID = 1454, x = 0.320, y = 0.378, label = "Thrall — Orgrimmar", targetName = "Thrall" },
-    [4024] = { mapID = 1428, x = 0.948, y = 0.316, label = "Cyrus Therepentous — Burning Steppes", targetName = "Cyrus Therepentous" },
+    -- (slitherrock, 2.1.7: the straight line up Terror Wing Path, Data/QuestUpdates.lua)
+    [4024] = { mapID = 1428, x = 0.948, y = 0.316, label = "Cyrus Therepentous — Burning Steppes", targetName = "Cyrus Therepentous", direct = { { 0.78, 0.48, 0.97, 0.72 }, { 0.84, 0.25, 0.99, 0.48 } } },
     [4063] = { mapID = 1418, x = 0.258, y = 0.450, label = "Lotwil Veriatus — Badlands", targetName = "Lotwil Veriatus" },
     [4081] = { mapID = 1418, x = 0.038, y = 0.475, label = "WANTED poster — Kargath, Badlands", targetName = "WANTED" },
     [4082] = { mapID = 1418, x = 0.040, y = 0.468, label = "KILL ON SIGHT poster — Kargath, Badlands", targetName = "KILL ON SIGHT" },
     [4123] = { mapID = 1428, x = 0.652, y = 0.238, label = "Maxwort Uberglint — Burning Steppes", targetName = "Maxwort Uberglint" },
-    [4126] = { mapID = 1426, x = 0.468, y = 0.524, label = "Ragnar Thunderbrew — Dun Morogh", targetName = "Ragnar Thunderbrew" },
+    -- ragnarkharanos (2.1.7, M 25 Nov 2026, Hurley Blackbreath taken in
+    -- Ironforge: "This quest should say where the guy is. So it should say
+    -- Kharanos"): the town in the label, so the arrow says "Get to Kharanos".
+    [4126] = { mapID = 1426, x = 0.468, y = 0.524, label = "Ragnar Thunderbrew — Kharanos, Dun Morogh", targetName = "Ragnar Thunderbrew" },
     [4132] = { mapID = 1418, x = 0.058, y = 0.474, label = "Warlord Goretooth — Badlands", targetName = "Warlord Goretooth" },
     [4134] = { mapID = 1418, x = 0.030, y = 0.476, label = "Shadowmage Vivian Lagrave — Badlands", targetName = "Shadowmage Vivian Lagrave" },
     [4136] = { mapID = 1428, x = 0.660, y = 0.220, label = "Yuka Screwspigot — Burning Steppes", targetName = "Yuka Screwspigot" },
@@ -225,14 +235,15 @@ FDJ.QUEST_START_MAPS = {
     [7643] = { mapID = 1453, x = 0.494, y = 0.476, label = "Lord Grayson Shadowbreaker — Stormwind", targetName = "Lord Grayson Shadowbreaker" },
     [7631] = { mapID = 1428, x = 0.126, y = 0.314, label = "Mor'zul Bloodbringer — Burning Steppes", targetName = "Mor'zul Bloodbringer" },
     [7629] = { mapID = 1428, x = 0.124, y = 0.314, label = "Gorzeeki Wildeyes — Burning Steppes", targetName = "Gorzeeki Wildeyes" },
-    [7647] = { mapID = 1453, x = 0.494, y = 0.476, label = "Lord Grayson Shadowbreaker — Stormwind", targetName = "Lord Grayson Shadowbreaker" },
-    [7668] = { mapID = 1454, x = 0.384, y = 0.360, label = "Sagorne Creststrider — Orgrimmar", targetName = "Sagorne Creststrider" },
+    [7647] = { mapID = 1453, x = 0.484, y = 0.502, label = "Lord Grayson Shadowbreaker — Stormwind", targetName = "Lord Grayson Shadowbreaker" },
+    [8258] = { mapID = 1454, x = 0.384, y = 0.360, label = "Sagorne Creststrider — Orgrimmar", targetName = "Sagorne Creststrider" },
+    [97169] = { mapID = 1455, x = 0.471, y = 0.138, label = "Eldrun Stormbreaker — Ironforge", targetName = "Eldrun Stormbreaker" }, -- darkreaverally (2.1.4)
     [5463] = { mapID = 1423, x = 0.739, y = 0.490, label = "Leonid Barthalomew the Revered — Eastern Plaguelands", targetName = "Leonid Barthalomew the Revered" },
     [707] = { mapID = 1455, x = 0.747, y = 0.117, label = "Prospector Stormpike — Ironforge", targetName = "Prospector Stormpike" },
     [8415] = { mapID = 1453, x = 0.494, y = 0.476, label = "Lord Grayson Shadowbreaker — Stormwind", targetName = "Lord Grayson Shadowbreaker" },
     [5281] = { mapID = 1423, x = 0.718, y = 0.544, label = "Caretaker Alen — Eastern Plaguelands", targetName = "Caretaker Alen" },
     [5961] = { mapID = 1458, x = 0.580, y = 0.916, label = "Lady Sylvanas Windrunner — Undercity", targetName = "Lady Sylvanas Windrunner" },
-    [722] = { mapID = 1418, x = 0.443, y = 0.120, label = "Hammertoe Grez — Uldaman excavation (outside the instance)", detail = "Outer excavation caves, before the instance portal. This is his WoW Classic (2019) spot and he may have moved in Forever: if he is not here, check the Wowhead comments or coordinates. Enter the Uldaman excavation cave. In the big hall go forward (jump down or go around) and head down, deeper into the cave. Hug the wall on your right: just before the Dig One hall you make a 180-degree turn to the right, and Hammertoe Grez is there. Level ~36 elites stand along the way." },
+    [722] = { mapID = 1418, x = 0.379, y = 0.106, label = "Hammertoe Grez — Uldaman excavation (outside the instance)", detail = "Hammertoe is in the outer excavation caves, before the instance portal" },
     -- Starter locations from the Forever starter-location guide (safety net).
     [132] = { mapID = 1433, x = 0.214, y = 0.452, label = "Wiley the Black — Lakeshire, Redridge Mountains", targetName = "Wiley the Black", detail = "He moves between the Lakeshire buildings: 21.4, 45.2 or 26.6, 45.2" },
     [135] = { mapID = 1436, x = 0.563, y = 0.475, label = "Gryan Stoutmantle — Westfall", targetName = "Gryan Stoutmantle", detail = "Gryan Stoutmantle: Sentinel Hill, Westfall" },
@@ -366,7 +377,9 @@ end
 -- step's own quest).
 FDJ.MAP_QUEST_PINS = {
     ["Hall of Thanes"] = {
-        { floor = 1, x = 0.510, y = 0.820, spots = {
+        -- DungeonJournal 2.1.7 (hotattendant, a player's marked map, 26 Nov
+        -- 2026): the Ghostly Attendant stands left of Faldrim Anvilmar (was 0.510, 0.820).
+        { floor = 1, x = 0.427, y = 0.647, spots = {
             { name = "Ghostly Attendant", quests = {
                 { id = 96395, name = "An Ancient Grudge", dungeon = "Hall of Thanes", acts = { "start", "end" } },
             } },
@@ -447,11 +460,8 @@ FDJ.MAP_QUEST_PINS = {
                 { id = 4083, name = "The Spectral Chalice", dungeon = "Blackrock Depths", acts = { "start", "end" } },
             } },
         } },
-        { floor = 2, x = 0.693, y = 0.370, spots = {
-            { name = "Core Fragment", quests = {
-                { id = 7848, name = "Attunement to the Core", dungeon = "Blackrock Depths", acts = { "loot" }, item = 18412, itemName = "Core Fragment" },
-            } },
-        } },
+        -- nocorefrag (2.1.7, M 25 Nov 2026: "remove core fragment from the
+        -- map"): the Core Fragment's pin (Attunement to the Core) is gone.
         { floor = 2, x = 0.514, y = 0.591, spots = {
             { name = "Mistress Nagmara", quests = {
                 { id = 4201, name = "The Love Potion", dungeon = "Blackrock Depths", acts = { "start", "end" } },
@@ -539,12 +549,22 @@ FDJ.MAP_QUEST_PINS = {
         } },
     },
     ["Gnomeregan"] = {
-        { floor = 1, x = 0.427, y = 0.660, spots = {
+        -- gnomepins (2.1.7, M 26 Nov 2026: "this quest should basically be
+        -- kind of where the stairs are, where the ladder is to level 2, to the
+        -- left of the ladder. Also ... the escort quest ... on the green dot
+        -- in the dormitory"): the Sparklematic 5200 just left of the Dormitory's
+        -- way down; Kernobee (A Fine Mess) in the Dormitory on Level 2.
+        { floor = 1, x = 0.452, y = 0.877, spots = {
             { name = "The Sparklematic 5200", quests = {
                 { id = 2951, name = "The Sparklematic 5200!", dungeon = "Gnomeregan", acts = { "start", "end" } },
                 { id = 2945, name = "Grime-Encrusted Ring", dungeon = "Gnomeregan", main = 2948, acts = { "end" } },
                 { id = 2947, name = "Return of the Ring", dungeon = "Gnomeregan", main = 2948, acts = { "start" } },
                 { id = 2949, name = "Return of the Ring", dungeon = "Gnomeregan", main = 2950, acts = { "start" } },
+            } },
+        } },
+        { floor = 2, x = 0.776, y = 0.797, spots = {
+            { name = "Kernobee", quests = {
+                { id = 2904, name = "A Fine Mess", dungeon = "Gnomeregan", acts = { "start" } },
             } },
         } },
         { floor = 4, x = 0.354, y = 0.177, spots = {
@@ -554,7 +574,12 @@ FDJ.MAP_QUEST_PINS = {
         } },
     },
     ["Ragefire Chasm"] = {
-        { floor = 1, x = 0.618, y = 0.387, spots = {
+        -- rfcsatchel (2.1.7, M 26 Nov 2026, the ! / ? out east of Oggleflint's
+        -- room: "It should be in the same spot as the boss ... Try to put a pin
+        -- in the same boss room, but make it clean"): on Oggleflint's spot, a
+        -- touch up and right, so pinclear (Systems/MapMarkers.lua) sets it
+        -- against the top right of his ring at any zoom, like a badge.
+        { floor = 1, x = 0.571, y = 0.363, spots = {
             { name = "Maur Grimtotem", quests = {
                 { id = 5724, name = "Returning the Lost Satchel", dungeon = "Ragefire Chasm", acts = { "start" } },
                 { id = 5722, name = "Searching for the Lost Satchel", dungeon = "Ragefire Chasm", main = 5724, acts = { "end" } },
@@ -626,9 +651,31 @@ FDJ.MAP_QUEST_PINS = {
                 { id = 1098, name = "Deathstalkers in Shadowfang", dungeon = "Shadowfang Keep", acts = { "end" } },
             } },
         } },
-        { floor = 3, x = 0.472, y = 0.793, spots = {
+        -- urbook (2.1.7, M 26 Nov 2026: "The book of Ur quest is in the wrong
+        -- room. It should be in the level 3, to the left of Fenrus, against the
+        -- wall"): in the round room, just inside its west wall at Fenrus's height.
+        { floor = 3, x = 0.451, y = 0.538, spots = {
             { name = "The Book of Ur", quests = {
                 { id = 1013, name = "The Book of Ur", dungeon = "Shadowfang Keep", acts = { "loot" }, item = 6283, itemName = "The Book of Ur" },
+            } },
+        } },
+    },
+    -- bmhpins5 (2.1.7, M 26 Nov 2026, his Level 5 map of Blackmaw Hold: "green
+    -- dot is totem of ursoc quest piece"): The Twin Bears' Totem of Ursoc
+    -- (item 249694, forever-db), in the Depths of the Burrow.
+    -- bmhursol (same night, his Level 4 map with a red dot just below
+    -- Elder Shaman Bloodmane: "the other part of the totem ... totem of
+    -- Ursol. It's in this room as well ... near the boss"): the Totem of
+    -- Ursol (item 249693, forever-db), in the Depths of the Elders.
+    ["Blackmaw Hold"] = {
+        { floor = 5, x = 0.431, y = 0.445, spots = { -- (bmhlevels: the Depths of the Elders are Level 5 now)
+            { name = "Totem of Ursol", quests = {
+                { id = 92066, name = "The Twin Bears", dungeon = "Blackmaw Hold", acts = { "loot" }, item = 249693, itemName = "Totem of Ursol" },
+            } },
+        } },
+        { floor = 6, x = 0.474, y = 0.513, spots = { -- (bmhlevels: the Depths of the Burrow are Level 6 now)
+            { name = "Totem of Ursoc", quests = {
+                { id = 92066, name = "The Twin Bears", dungeon = "Blackmaw Hold", acts = { "loot" }, item = 249694, itemName = "Totem of Ursoc" },
             } },
         } },
     },
@@ -693,7 +740,10 @@ FDJ.MAP_QUEST_PINS = {
         } },
     },
     ["Uldaman"] = {
-        { floor = 1, x = 0.207, y = 0.341, spots = {
+        -- pinclear (2.1.3, M 21 Nov 2026: "The tablet of will is also next to
+        -- Galgann Firehammer. So you can put it a bit more to his left, but
+        -- still inside the room"; was 0.207, 0.341)
+        { floor = 1, x = 0.253, y = 0.327, spots = {
             { name = "Tablet of Will", quests = {
                 { id = 1139, name = "The Lost Tablets of Will", dungeon = "Uldaman", acts = { "loot" }, item = 5824, itemName = "Tablet of Will" },
             } },
@@ -714,12 +764,18 @@ FDJ.MAP_QUEST_PINS = {
                 { id = 722, name = "Amulet of Secrets", dungeon = "Uldaman", acts = { "start" } },
             } },
         } },
-        { floor = 1, x = 0.316, y = 0.719, spots = {
+        -- pinclear (2.1.3, M 21 Nov 2026: "the hidden chamber question mark is
+        -- wrong. It should be literally on the same spot as Ironaya ... in the
+        -- same room": beside her, on the right; was 0.316, 0.719)
+        { floor = 1, x = 0.388, y = 0.739, spots = {
             { quests = {
                 { id = 2240, name = "The Hidden Chamber", dungeon = "Uldaman", acts = { "explore" } },
             } },
         } },
-        { floor = 1, x = 0.638, y = 0.948, spots = {
+        -- pinclear (2.1.3, M 21 Nov 2026: The Lost Dwarves' ? "on the lost
+        -- dwarf pin a little bit more to the left ... the same room"; was
+        -- 0.638, 0.948)
+        { floor = 1, x = 0.5665, y = 0.920, spots = {
             { name = "Baelog", quests = {
                 { id = 2398, name = "The Lost Dwarves", dungeon = "Uldaman", acts = { "end" } },
                 { id = 2240, name = "The Hidden Chamber", dungeon = "Uldaman", acts = { "start" } },

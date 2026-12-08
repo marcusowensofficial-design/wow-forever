@@ -216,7 +216,6 @@ function resolveInputs(argv) {
       const dir = path.resolve(argv[++a] || '');
       if (!fs.existsSync(dir)) throw new Error(`--dir folder not found: ${dir}`);
       const found = fs.readdirSync(dir).filter((f) => f.toLowerCase().endsWith('.lua')).map((f) => path.join(dir, f));
-      if (found.length === 0) throw new Error(`No .lua scan files in ${dir}`);
       files.push(...found);
     } else {
       files.push(arg);

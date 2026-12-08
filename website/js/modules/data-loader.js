@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VERSION = '1.60.1-71309.1207a';
+  const CACHE_VERSION = '1.60.1-71309.1208a';
   // Per-file content hashes for the lazy bundles, written by scripts/stamp-data-versions.mjs.
   // A bundle is only re-downloaded when its own content changes, not on every CACHE_VERSION bump.
   // FILE_VERSIONS:BEGIN
@@ -15,7 +15,7 @@
     "js/data/changes-data.js": "a0abcef45f",
     "js/data/class-progression-data.js": "9060c5bfad",
     "js/data/item-database-data.js": "af0ce77ccf",
-    "js/data/market-data.js": "ec1006b149",
+    "js/data/market-data.js": "b9136d1ff1",
     "js/data/professions-data.js": "f5e9036afc"
   };
   // FILE_VERSIONS:END

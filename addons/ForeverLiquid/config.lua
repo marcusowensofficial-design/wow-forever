@@ -738,7 +738,8 @@ local cbToast = CreateCheckbox("Display Neon Toast for rare loot drops", "showLo
 local cbSound = CreateCheckbox("Play audio fanfare on Level Up & milestones", "playMilestoneSound", cbToast, 0, -4)
 local cbAHCut = CreateCheckbox("Deduct 5% Auction House cut from market values", "ahDeductCut", cbSound, 0, -4)
 local cbAHJackpot = CreateCheckbox("Display Neon Toast for AH Market Jackpots", "ahJackpotToast", cbAHCut, 0, -4)
-local sliderJackpotMin = CreateSlider("ForeverLiquidJackpotMinSlider", "AH Jackpot Min Gold Threshold", 1, 50, 1, "%d Gold", "ahJackpotMinGold", cbAHJackpot, 0, -22, 220)
+local cbAHSaleToast = CreateCheckbox("Display Neon Toast & chime when an auction sells", "showAHSaleToasts", cbAHJackpot, 0, -4)
+local sliderJackpotMin = CreateSlider("ForeverLiquidJackpotMinSlider", "AH Jackpot Min Gold Threshold", 1, 50, 1, "%d Gold", "ahJackpotMinGold", cbAHSaleToast, 0, -22, 220)
 
 cbAHCut:SetScript("OnClick", function(self)
     local checked = self:GetChecked() and true or false
@@ -752,6 +753,11 @@ end)
 cbAHJackpot:SetScript("OnClick", function(self)
     local checked = self:GetChecked() and true or false
     ForeverLiquidDB.profile.ahJackpotToast = checked
+end)
+
+cbAHSaleToast:SetScript("OnClick", function(self)
+    local checked = self:GetChecked() and true or false
+    ForeverLiquidDB.profile.showAHSaleToasts = checked
 end)
 
 cbPerf:SetScript("OnClick", function(self)
@@ -847,6 +853,7 @@ local function SyncOptions()
     cbSound:SetChecked(p.playMilestoneSound)
     cbAHCut:SetChecked(p.ahDeductCut ~= false)
     cbAHJackpot:SetChecked(p.ahJackpotToast ~= false)
+    cbAHSaleToast:SetChecked(p.showAHSaleToasts ~= false)
     sliderJackpotMin:SetValue(p.ahJackpotMinGold or 5)
     
     sliderScale:SetValue(p.scale or 1.0)

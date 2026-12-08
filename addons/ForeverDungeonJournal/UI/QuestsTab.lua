@@ -520,11 +520,41 @@ local function GetQuestPrereqChain(quest)
     return nil
 end
 
+-- classOnly is one class ("PALADIN") or, since the DungeonJournal 2.1.7 merge,
+-- a list of them ({ "WARRIOR", "PALADIN" }: Nostro's Compendium). True when
+-- the class token is one of them.
+function FDJ.QuestClassMatches(classOnly, token)
+    if not classOnly then return true end
+    if type(token) ~= "string" then return false end
+    token = token:upper()
+    if type(classOnly) == "table" then
+        for _, c in ipairs(classOnly) do
+            if tostring(c):upper() == token then return true end
+        end
+        return false
+    end
+    return tostring(classOnly):upper() == token
+end
+
 local function GetQuestClassRestriction(quest)
     if not quest or not quest.classOnly then return nil end
 
-    local token = tostring(quest.classOnly):upper()
-    local className = token:sub(1, 1) .. token:sub(2):lower()
+    -- Several classes: all their names, with the colour and icon of the
+    -- player's own class when it is one of them (else the first one's).
+    local list = type(quest.classOnly) == "table" and quest.classOnly or { quest.classOnly }
+    local player
+    if UnitClass then
+        local ok, _, t = pcall(UnitClass, "player")
+        if ok and type(t) == "string" and not (type(issecretvalue) == "function" and issecretvalue(t)) then player = t:upper() end
+    end
+    local token = tostring(list[1]):upper()
+    local names = {}
+    for _, c in ipairs(list) do
+        local t = tostring(c):upper()
+        if player and t == player then token = t end
+        names[#names + 1] = t:sub(1, 1) .. t:sub(2):lower()
+    end
+    local className = table.concat(names, " / ")
     local r, g, b = 1, 1, 1
 
     if RAID_CLASS_COLORS and RAID_CLASS_COLORS[token] then

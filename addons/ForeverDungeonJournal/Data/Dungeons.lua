@@ -748,6 +748,9 @@ DB["The Deadmines"] = {
         warning = "This is a chain quest with a step in The Deadmines",
         objective = "Use the Moonsilver Blade to destroy Old-Fire Eye in Silverpine Forest.",
         rewardSummary = "Undercity +150  •  Earthen Ring +150  •  Orgrimmar +75",
+        -- firenotinside (2.1.1, M 20 Nov 2026: "obviously not inside the
+        -- dungeon"): Old Fire-Eye is killed in Silverpine Forest: no tint
+        dungeonStep = false,
         id = 95140,
         note = "Paladin class quest for undead and tauren. In this dungeon: Whitestone Oak Lumber drops from Goblin Woodcarvers. The other parts are the Enchanted Silver Ingot (Shadowfang Keep) and the Purified Kor Gem (Blackfathom Deeps).",
         liveXPFallback = 2650,
@@ -1096,6 +1099,9 @@ DB["Blackfathom Deeps"] = {
         warning = "This is a chain quest with a step in Blackfathom Deeps",
         objective = "Use the Moonsilver Blade to destroy Old-Fire Eye in Silverpine Forest.",
         rewardSummary = "Undercity +150  •  Earthen Ring +150  •  Orgrimmar +75",
+        -- firenotinside (2.1.1, M 20 Nov 2026: "obviously not inside the
+        -- dungeon"): Old Fire-Eye is killed in Silverpine Forest: no tint
+        dungeonStep = false,
         id = 95140,
         note = "Paladin class quest for undead and tauren. In this dungeon: the Corrupted Kor Gem drops from Blackfathom Sea Witches inside, and from Blackfathom Tide Priestesses and Oracles at the entrance in Ashenvale, once you have Seeking the Kor Gem from Ulric Frostveil at Zoram'gar Outpost. He purifies it. The other parts are Whitestone Oak Lumber (The Deadmines) and the Enchanted Silver Ingot (Shadowfang Keep).",
         liveXPFallback = 2650,
@@ -1558,6 +1564,9 @@ DB["Shadowfang Keep"] = {
         warning = "This is a chain quest with a step in Shadowfang Keep",
         objective = "Use the Moonsilver Blade to destroy Old-Fire Eye in Silverpine Forest.",
         rewardSummary = "Undercity +150  •  Earthen Ring +150  •  Orgrimmar +75",
+        -- firenotinside (2.1.1, M 20 Nov 2026: "obviously not inside the
+        -- dungeon"): Old Fire-Eye is killed in Silverpine Forest: no tint
+        dungeonStep = false,
         id = 95140,
         note = "Paladin class quest for undead and tauren. In this dungeon: the Enchanted Silver Ingot lies on a table in Archmage Arugal's room, after you kill him. The other parts are Whitestone Oak Lumber (The Deadmines) and the Purified Kor Gem (Blackfathom Deeps).",
         liveXPFallback = 2650,
@@ -2289,7 +2298,6 @@ FDJ.DB["City of Dalaran"] = {
         rewardSummary = "",
         rewardChoice = true,
         rewardItems = {{279835, "Vine Pruner's Cloak", 3}, {279836, "Thorn Protecting Girdle", 3}},
-        
         startMap = { mapID = 1453, x = 0.314, y = 0.628, label = "Shylamiir — Stormwind City", targetName = "Shylamiir" }, -- The Park; Forever harbor-layout map (Classic was 0.149, 0.496)
     }, {
         id = 92489,
@@ -2304,7 +2312,6 @@ FDJ.DB["City of Dalaran"] = {
         rewardSummary = "1g",
         rewardChoice = true,
         rewardItems = {{251962, "Violet Sash", 3}, {279849, "Runebound Gloves", 3}},
-        
         startMap = { mapID = 1453, x = 0.488, y = 0.876, label = "High Sorcerer Andromath — Stormwind City", targetName = "High Sorcerer Andromath" }, -- Wizard's Sanctum; Forever harbor-layout map (Classic was 0.375, 0.817)
     }, {
         id = 92457,
@@ -2368,7 +2375,7 @@ FDJ.DB["City of Dalaran"] = {
         rewardSummary = "",
         rewardChoice = true,
         rewardItems = {{279845, "Item 279845", 3}, {279846, "Item 279846", 3}},
-        
+        note = "This quest is done at the library, in the Alliance portal area of Wrath of the Lich King's Dalaran.",
     }, {
         id = 96988,
         name = "Source of Power",
@@ -2382,7 +2389,6 @@ FDJ.DB["City of Dalaran"] = {
         rewardSummary = "",
         rewardChoice = true,
         rewardItems = {{279847, "Unstable Power Core", 3}, {279848, "Construct Cloak", 3}},
-        
         startMap = { mapID = 1458, x = 0.466, y = 0.741, label = "Doctor Martin Felben — Undercity", targetName = "Doctor Martin Felben" },
     }, {
         id = 96986,
@@ -2678,6 +2684,10 @@ FDJ.DB["Gnomeregan"] = {
         rewardSummary = "Nogg's Gold Ring",
         id = 2950,
         requires = 28,
+        -- routebuy (2.0.10): the Route sends you to the auction house for
+        -- these while they are missing; a delivery, no run of its own
+        routeBuy = { {2842, "Silver Bar", 1}, {1206, "Moss Agate", 1} },
+        routeNoRun = true,
         name = "Nogg's Ring Redo",
         startsInDungeon = true,
         faction = "Horde",
@@ -3513,6 +3523,10 @@ FDJ.DB["Scarlet Monastery: Library"] = {
         liveXPFallback = 3550,
     }, {
         warning = "This is a long chain that has a step in the Library",
+        -- notdungeon (2.1.1, M 20 Nov 2026: "this quest should not get the
+        -- faded color because this last part is not in the dungeon"): only
+        -- its Library step is done inside.
+        dungeonStep = false,
         objective = "Speak to Dorn Plainstalker in Thousand Needles.",
         rewardSummary = "",
         id = 1394,
@@ -3952,7 +3966,7 @@ FDJ.DB["Scarlet Monastery: Cathedral"] = {
         level = 40,
         requires = 35,
         rewardItems = {{277236, "Pauldrons of Vindication", 3}},
-        note = "The end of the chain, after By The Light's Grace.",
+        note = "After By The Light's Grace. The chain goes on in Stormwind with Some Good News, all the way to Materials of Significance (Maraudon, Blackrock Depths).",
         turnin = "Aeonas, Cathedral of Light, Stormwind",
     },
     },
@@ -4095,6 +4109,7 @@ FDJ.DB["Razorfen Downs"] = {
         rewardSummary = "",
         id = 3525,
         name = "Extinguishing the Idol",
+        warning = "Make sure every player in your group has completed the previous step before starting this quest.", -- idolwarn (2.1.0; worded by M 20 Nov 2026)
         faction = "Both",
         pickup = "Belnistrasz, Razorfen Downs",
         startsInDungeon = true,
@@ -4286,6 +4301,11 @@ FDJ.DB["Razorfen Downs"] = {
             name = "Ragglesnout",
             npcID = 7354,
             rare = true,
+            -- raresig (2.1.7, M 25 Nov 2026, his frame in the game: level 40, the
+            -- gold elite dragon, not the silver rare one): told apart where names
+            -- and IDs are hidden (Systems/RunLog.lua); the only level 40 elite
+            -- humanoid of the Downs that isn't a boss
+            rareSig = { level = 40, type = "Humanoid", cls = "elite" },
             aliases = {"Ragglesnout"},
             description = "Rare spawn, near the top of the Downs.",
             -- Wowhead Forever's drop table (Nov 2026).
@@ -4506,7 +4526,6 @@ FDJ.DB["Uldaman"] = {
         requires = 30,
         rewardChoice = true,
         rewardItems = {{9522, "Energized Stone Circle", 2}, {10358, "Duracin Bracers", 2}, {10359, "Everlast Boots", 2}, {270055, "Charged Leather Bracers", 2}},
-        note = "The power stones drop from Shadowforge dwarves in the outer cave.",
         turnin = "Rigglefuzz, Badlands",
         liveXPFallback = 3500,
     },
@@ -4696,10 +4715,10 @@ FDJ.DB["Uldaman"] = {
             aliases = {"Revelosh"},
             description = "In the cave before Ironaya's chamber. Drops The Shaft of Tsol for Staff of Prehistoria.",
             loot = {
-                {9389, "Revelosh's Spaulders", "Shoulder, Leather", 3},
-                {9388, "Revelosh's Armguards", "Wrist, Mail", 3},
-                {9387, "Revelosh's Boots", "Feet, Plate", 3},
-                {9390, "Revelosh's Gloves", "Hands, Cloth", 3},
+                {9389, "Revelosh's Spaulders", "Shoulder, Leather", 3, "", "RANDOM_ENCHANT"},
+                {9388, "Revelosh's Armguards", "Wrist, Mail", 3, "", "RANDOM_ENCHANT"},
+                {9387, "Revelosh's Boots", "Feet, Plate", 3, "", "RANDOM_ENCHANT"},
+                {9390, "Revelosh's Gloves", "Hands, Cloth", 3, "", "RANDOM_ENCHANT"},
             },
         },
         {
@@ -4740,6 +4759,10 @@ FDJ.DB["Uldaman"] = {
             name = "Obsidian Sentinel",
             npcID = 7023,
             aliases = {"Obsidian Sentinel"},
+            -- lootback (2.1.5, M 24 Nov 2026: "obsidian sentinel is now
+            -- dropping loot again"): the red line and the greyed-out loot of
+            -- lootremoved (2.1.3) are gone. To take its loot away again:
+            -- lootNote = "LOOT_NOTE_LOOT_REMOVED", lootRemoved = true.
             description = "Level 42 mechanical guardian near the back entrance to Uldaman, after Ironaya. Drops the Obsidian Power Source for the Mage quest Power in Uldaman.",
             loot = {
                 {274430, "Rock Sentinel Slicer", "Two-Hand, Axe", 3},
@@ -4755,7 +4778,7 @@ FDJ.DB["Uldaman"] = {
             aliases = {"Ancient Stone Keeper"},
             description = "In the Temple Hall.",
             loot = {
-                {9410, "Cragfists", "Hands, Plate", 3},
+                {9410, "Cragfists", "Hands, Plate", 3, "", "RANDOM_ENCHANT"},
                 {9411, "Rockshard Pauldrons", "Shoulder, Mail", 3},
                 {274431, "Sandstorm Staff", "Two-Hand, Staff", 3}, -- Wowhead Forever: Ancient Stone Keeper 61/179
             },
@@ -5023,6 +5046,29 @@ FDJ.DB["Zul'Farrak"] = {
             {221359, "Pristine Owlbeast Quill", 1, "Dropped by Vicious, Primitive and Savage Owlbeasts in The Hinterlands", map = { mapID = 1425, x = 0.540, y = 0.452, label = "Owlbeasts — The Hinterlands", detail = "Dropped by Vicious, Primitive and Savage Owlbeasts in The Hinterlands" }},
             {221361, "Zukk'ash Resin", 1, "Dropped by the Zukk'ash silithid in Feralas, south of Camp Mojache (around 73, 63)", count = 5, map = { mapID = 1444, x = 0.730, y = 0.630, label = "Zukk'ash silithid — Feralas", detail = "Dropped by the Zukk'ash silithid south of Camp Mojache (around 73, 63)" }},
             {221360, "Farraki Papyrus", 1, "Dropped by the Zul'Farrak Zombies that rise from the graves in Zul'Farrak", count = 8},
+        },
+    },
+    {
+        -- roguetalisman (2.1.0, M 19 Nov 2026): Wowhead Forever quest 80411
+        -- (level 50, requires 45, rogue, both sides, Fahrad, not sharable,
+        -- 4,700 XP and 1g 4s 12c). Its chain (How to unlock): Data/QuestUpdates.lua.
+        classOnly = "ROGUE",
+        warning = "Solo job: you must do it alone, outside any group.",
+        objective = "Find The Talisman of Kazdor inside of Zul'Farrak. Then, bring it to Fahrad at Ravenholdt Manor. You must complete the job alone.",
+        rewardSummary = "1g 4s 12c",
+        id = 80411,
+        name = "The Talisman of Kazdor",
+        faction = "Both",
+        pickup = "Fahrad, Ravenholdt Manor, Alterac Mountains",
+        startMap = { mapID = 1416, x = 0.845, y = 0.803, label = "Fahrad — Ravenholdt Manor", targetName = "Fahrad" },
+        turninMap = { mapID = 1416, x = 0.845, y = 0.803, label = "Fahrad — Ravenholdt Manor", targetName = "Fahrad" },
+        level = 50,
+        requires = 45,
+        note = "Rogues: complete The Manor, Ravenholdt, The Horn of Xelthos, and The Eye of Bhossca. At level 45, return to a major city for Fahrad's letter. At Ravenholdt Manor, complete Fool Me Twice by speaking to Fahrad; he then offers The Talisman of Kazdor. Enter Zul'Farrak alone.",
+        turnin = "Fahrad, Ravenholdt Manor, Alterac Mountains",
+        liveXPFallback = 4700,
+        requiredItems = {
+            {217609, "Talisman of Kazdor", 1, "Found inside Zul'Farrak, on your solo run"},
         },
     },
     },
@@ -5390,10 +5436,10 @@ FDJ.DB["The Drowned City"] = {
         liveXPFallback = 8450,
         rewardSummary = "",
         requiredItems = {
-            {270308, "The First Tablet of I'lalai", 1, "Rubbing of the first tablet, inside the Drowned City"},
-            {270309, "The Second Tablet of I'lalai", 1, "Rubbing of the second tablet, inside the Drowned City"},
-            {270310, "The Third Tablet of I'lalai", 1, "Rubbing of the third tablet, inside the Drowned City"},
-            {270311, "The Fourth Tablet of I'lalai", 1, "Rubbing of the fourth tablet, inside the Drowned City"},
+            {270308, "The First Tablet of I'lalai", 1, "Down the stairs after the first boss, on the left"},
+            {270309, "The Second Tablet of I'lalai", 1, "Next to the boss Var'Taka"}, -- tabletnotes (2.1.6)
+            {270310, "The Third Tablet of I'lalai", 1, "In Captain Dreadrise's area"},
+            {270311, "The Fourth Tablet of I'lalai", 1, "Next to the last boss, Min'loth the Serpent"},
         },
     }, {
         -- Follow-up to The Drowned City (Wowhead Forever quest 96078; a
@@ -5758,7 +5804,11 @@ FDJ.DB["Krol'dok Stronghold"] = {
         -- Krol'dok Moulding looted inside starts the first.
         id = 94981,
         name = "Key Ingredients",
-        warning = "The key from this quest unlocks the upper side of the dungeon.",
+        warning = "The key from this quest opens a shortcut to the last boss.",
+        -- notdungeon (2.1.1, M 20 Nov 2026: "to turn it in, I gotta go back
+        -- to Farholde Keep ... the key ingredient step is not a dungeon
+        -- step"): no teal tint on its page.
+        dungeonStep = false,
         level = 41,
         requires = 38,
         faction = "Alliance",
@@ -5776,7 +5826,11 @@ FDJ.DB["Krol'dok Stronghold"] = {
     }, {
         id = 94974,
         name = "Key Ingredients",
-        warning = "The key from this quest unlocks the upper side of the dungeon.",
+        warning = "The key from this quest opens a shortcut to the last boss.",
+        -- notdungeon (2.1.1, M 20 Nov 2026: "to turn it in, I gotta go back
+        -- to Farholde Keep ... the key ingredient step is not a dungeon
+        -- step"): no teal tint on its page.
+        dungeonStep = false,
         level = 41,
         requires = 38,
         faction = "Horde",
@@ -6050,7 +6104,12 @@ FDJ.DB["Alcaz Prison"] = {
                 {287022, "Spaulders of Containment", "Shoulder, Mail", 3},
                 {287023, "Iron-Wrought Cuffs", "Wrist, Plate", 3},
                 {287024, "Mark of Captivity", "Neck", 3},
-                {287025, "Enchantresses' Spire", "Two-Hand, Staff", 3, "Strashaz Enchantress"},
+                {287025, "Enchantresses' Spire", "Two-Hand, Staff", 3, "Strashaz Enchantress"}, -- Wowhead Forever: Strashaz Enchantress 5.78%
+                -- escapeplan (2.1.4, M 23 Nov 2026: "add this loot to alcaz
+                -- trash"): Escape Plan, gun, item level 54, needs 49, a zone
+                -- drop in Alcaz Prison (Wowhead Forever's Alcaz Prison drops;
+                -- SOURCES.txt, escapeplan)
+                {287026, "Escape Plan", "Ranged, Gun", 3},
             },
         },
     },
@@ -6154,7 +6213,8 @@ FDJ.DB["Blackmaw Hold"] = {
         objective = "Find the owner of the Feathered Charm Necklace.",
         turnin = "Unele, Ursolan, Azshara (43.4, 17.4)",
         rewardItems = {{279893, "Nama's Cherished Necklace", 3}},
-        note = "Item-start quest. The necklace is a handmade furbolg keepsake. The exact NPC and hand-in location are still being verified.",
+        repNeeds = { { faction = 576, name = "Timbermaw Hold", standing = 4 } }, -- repneeds (2.0.13, M 19 Nov 2026)
+        note = "Requires Neutral with Timbermaw Hold.",
     }},
     bosses = {
         {
@@ -6309,14 +6369,35 @@ FDJ.DB["Blackmaw Hold"] = {
             },
         },
         {
-            -- A rare (Wowhead Forever guide, read 2026-11-25; NPC 247412).
+            -- sabella (2.1.2, M 20 Nov 2026: "add this rare boss to
+            -- blackmaw"): rare elite beast (NPC 269151, Wowhead Forever; a
+            -- player there: it appeared at the entrance of the cave inside
+            -- the dungeon and dropped the mail chest). Loot: Wowhead
+            -- Forever's drops (28 kills).
+            name = "Sabella No-Eyes",
+            npcID = 269151,
+            aliases = {"Sabella No-Eyes", "Sabella"},
+            description = "Rare spawn.",
+            rare = true,
+            loot = {
+                {280083, "Truesight Rifle", "Ranged, Gun", 3}, -- 16/28
+                {280084, "Furbolg Rib Protector", "Chest, Mail", 3}, -- 12/28
+            },
+        },
+        {
+            -- mopes (2.1.6, M 24 Nov 2026: "add this rare to Blackmaw Hold.
+            -- Same thing with another level"): rare elite demon, level not
+            -- known. Wowhead Forever npc=247412: its two Blackmaw Hold drops
+            -- (22 loots); its Blackmaw Pouch (the furbolgs' quest item) and
+            -- Mote of Unstable Magic left out, as for Vitrix.
             name = "Mopes",
             npcID = 247412,
             aliases = {"Mopes"},
+            description = "Rare spawn.",
             rare = true,
             loot = {
-                {280081, "Sad-Sack Sandals", "Feet, Cloth", 3},
-                {280082, "Staff of Sorrow", "Two-Hand, Staff", 3},
+                {280082, "Staff of Sorrow", "Two-Hand, Staff", 3}, -- 13/22
+                {280081, "Sad-Sack Sandals", "Feet, Cloth", 3}, -- 9/22
             },
         },
         {
@@ -6580,6 +6661,14 @@ FDJ.DB["Blackmaw Hold"] = {
                 {287030, "Blackmaw Bindings", "Wrist, Mail", 3, "Legashi Subjugator"},
                 {287033, "Furbolg Berserker's Boots", "Feet, Plate", 3, "Blackmaw Devotee / Blackmaw Berserker / Legashi Slayer"},
                 {252893, "Pattern: Timbermaw Tunic", "Recipe, Leatherworking", 4, "Blackmaw Druid"},
+                -- trashconfirm (2.1.2, M 21 Nov 2026: "confirm the two trash
+                -- drops"): no longer "probably drops". Wowhead Forever's
+                -- "Dropped by": the Waders from Blackmaw Thralls and Swarming
+                -- Imps; the Necklace from most of the trash (Blackmaw
+                -- Berserker, Champion, Headhunter and Thrall, Legashi Slayer
+                -- and Subjugator, Depraved Owlbeast).
+                {287031, "Spearfisher's Waders", "Legs, Mail", 3, "Blackmaw Thrall / Swarming Imp"},
+                {287035, "Demon Worshipper's Necklace", "Neck", 3, "Blackmaw Hold trash"},
             },
         },
     },
@@ -6804,8 +6893,21 @@ FDJ.DB["Shaper's Terrace"] = {
             name = "Vitrix",
             npcID = 272561,
             aliases = {"Vitrix"},
+            -- vitrixloot (2.0.13, M 19 Nov 2026): Vitrix's whole drop list from
+            -- Wowhead Forever (npc=272561), in Wowhead's order (its Mote of Unstable
+            -- Magic left out: M, 19 Nov 2026). The
+            -- Wand, Gauntlets and Eyeball were also seen in Loot Rolls from
+            -- Vitrix (screenshots, 10, 12 and 15 Nov 2026).
             loot = {
-                -- Player-confirmed drop, 10 Nov 2026 (screenshot).
+                {280032, "Bolt's Charged Eyeball", "Trinket", 3, tip = {
+                    "Binds when picked up",
+                    "Unique-Equipped",
+                    "Trinket",
+                    "|cff1eff00Equip: Dealing damage has a chance to deal 60 Nature damage to you or your current target. Deals 3 times as much damage to Dinosaurs.|r",
+                    "Requires Level 58",
+                    "Sell Price: 2|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 37|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 7|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
+                }},
+                {280026, "Albinofur Grips", "Hands, Mail", 3},
                 {280031, "Sparklance Wand", "Ranged, Wand", 3, tip = {
                     "Binds when picked up",
                     {"Ranged", "Wand"},
@@ -6817,8 +6919,27 @@ FDJ.DB["Shaper's Terrace"] = {
                     "Requires Level 58",
                     "Sell Price: 4|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 42|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 96|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
                 }},
-                -- Seen in a Loot Roll from Vitrix (player screenshot, 12 Nov 2026).
-                -- Cinder drops it too (Wowhead Forever: Cinder 5/7).
+                {280029, "Cinderedge Crescent", "One-Hand, Axe", 3, tip = {
+                    "Binds when picked up",
+                    {"One-Hand", "Axe"},
+                    {"69 - 129 Damage", "Speed 2.40"},
+                    "(41.2 damage per second)",
+                    "+10 Stamina",
+                    "|cff1eff00Equip: Improves your chance to get a critical strike by 0.5%.|r",
+                    "|cff1eff00Equip: +14 Attack Power.|r",
+                    "Requires Level 58",
+                    "Sell Price: 5|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 86|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 36|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
+                }},
+                {280027, "Crownroar Chestplate", "Chest, Plate", 3, tip = {
+                    "Binds when picked up",
+                    {"Chest", "Plate"},
+                    "657 Armor",
+                    "+21 Spirit",
+                    "|cff1eff00Equip: Improves your chance to get a critical strike by 1.0%.|r",
+                    "|cff1eff00Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects.|r",
+                    "Requires Level 58",
+                    "Sell Price: 4|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 7|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 51|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
+                }},
                 {280028, "Heartflame Gauntlets", "Hands, Plate", 3, tip = {
                     "Binds when picked up",
                     {"Hands", "Plate"},
@@ -6829,20 +6950,6 @@ FDJ.DB["Shaper's Terrace"] = {
                     "Requires Level 58",
                     "Sell Price: 2|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 5|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 67|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
                 }},
-                -- via DungeonJournal 2.0.12: recorded on Wowhead Forever / Icy Veins Forever.
-                {280032, "Bolt's Charged Eyeball", "Trinket", 3, tip = {
-                    "Binds when picked up",
-                    "Unique-Equipped",
-                    "Trinket",
-                    "|cff1eff00Equip: Dealing damage has a chance to deal 60 Nature damage to you or your current target. Deals 3 times as much damage to Dinosaurs.|r",
-                    "Requires Level 58",
-                    "Sell Price: 2|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 37|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 7|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
-                }},
-                -- Wowhead Forever guide (25 Nov 2026): Vitrix shares the loot
-                -- of the other crystal bosses (Snowtalon, Cinder, Bolt).
-                {280026, "Albinofur Grips", "Hands, Mail", 3},
-                {280027, "Crownroar Chestplate", "Chest, Plate", 3},
-                {280029, "Cinderedge Crescent", "One-Hand, Axe", 3},
             },
         },
         {
@@ -6922,6 +7029,30 @@ FDJ.DB["Shaper's Terrace"] = {
             },
         },
         {
+            -- kingop (2.1.6, M 24 Nov 2026: "we need to add this rare mob in
+            -- Shaper Terrace. Unfortunately, I don't know his level"): a rare
+            -- elite beast. Wowhead Forever npc=261993: found in The Shaper's
+            -- Terrace, its two drops (11 loots: the Chestplate 6, the Grips 5).
+            -- Where he stands is not known yet (no map pin).
+            name = "King Op",
+            npcID = 261993,
+            aliases = {"King Op"},
+            rare = true,
+            loot = {
+                {280027, "Crownroar Chestplate", "Chest, Plate", 3, tip = {
+                    "Binds when picked up",
+                    {"Chest", "Plate"},
+                    "657 Armor",
+                    "+21 Spirit",
+                    "|cff1eff00Equip: Improves your chance to get a critical strike by 1.0%.|r",
+                    "|cff1eff00Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects.|r",
+                    "Requires Level 58",
+                    "Sell Price: 4|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 7|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 51|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
+                }},
+                {280026, "Albinofur Grips", "Hands, Mail", 3},
+            },
+        },
+        {
             -- Only dungeon-specific non-boss drops belong here.
             name = "Trash Drops",
             trash = true,
@@ -6942,6 +7073,9 @@ FDJ.DB["Shaper's Terrace"] = {
                 -- via DungeonJournal 2.0.12: recorded on Wowhead Forever / Icy Veins Forever.
                 {287044, "Predator's Shroud", "Back", 3, "Stegodon Young"},
                 {287045, "Ancient Mattock", "One-Hand, Axe", 3, "Ravasaur Juvenile"},
+                -- stpattern (2.0.13, M 19 Nov 2026): Wowhead Forever item=252938,
+                -- epic, "Dropped by" Azurepetal Trapper and Emerald Flayer (elites).
+                {252938, "Pattern: Blue Dragonscale Helm", "Recipe, Leatherworking", 4, "Azurepetal Trapper / Emerald Flayer"},
             },
         },
     },
@@ -7385,6 +7519,7 @@ FDJ.DB["Sunken Temple"] = {
         }, {
             name = "Avatar of Hakkar",
             npcID = 8443,
+            optional = true, -- only there with the Filled Egg of Hakkar (via DungeonJournal 2.1.7)
             aliases = {"Avatar of Hakkar"},
             description = "Summoned at the central altar with the Filled Egg of Hakkar (The God Hakkar).",
             loot = {{12462, "Embrace of the Wind Serpent", "Chest, Cloth", 4, tip = {
@@ -7397,7 +7532,10 @@ FDJ.DB["Sunken Temple"] = {
                     "|cff1eff00Equip: Increases healing done by up to 33 and damage done by up to 11 for all magical spells and effects.|r",
                     "Requires Level 50",
                     "Sell Price: 2|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 2|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 3|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
-                }}, {10838, "Might of Hakkar", "Main Hand, Mace", 3}, {10842, "Windscale Sarong", "Legs, Leather", 3}, {10843, "Featherskin Cape", "Back", 3}, {10844, "Spire of Hakkar", "Two-Hand, Staff", 3}, {10845, "Warrior's Embrace", "Chest, Plate", 3}, {10846, "Bloodshot Greaves", "Feet, Mail", 3}, {10663, "Essence of Hakkar", "Quest Item", 1}, },
+                }}, {10838, "Might of Hakkar", "Main Hand, Mace", 3}, {10842, "Windscale Sarong", "Legs, Leather", 3}, {10843, "Featherskin Cape", "Back", 3}, {10844, "Spire of Hakkar", "Two-Hand, Staff", 3}, {10845, "Warrior's Embrace", "Chest, Plate", 3}, {10846, "Bloodshot Greaves", "Feet, Mail", 3},
+                -- via DungeonJournal 2.1.7 (his loot roll screenshot at the dead Avatar, 25 Nov 2026)
+                {252871, "Pattern: Mender's Leather Gauntlets", "Recipe, Leatherworking", 3},
+                {10663, "Essence of Hakkar", "Quest Item", 1}, },
         },
            -- Trash Drops (via DungeonJournal 2.0.12)
            {
@@ -7645,15 +7783,44 @@ FDJ.DB["Scholomance"] = {
         classOnly = "SHAMAN",
         objective = "Use the Divination Scryer in the heart of the Great Ossuary's basement in the Scholomance. Doing so will bring forth spirits you must fight. Defeating these spirits will summon forth Death Knight Darkreaver; defeat him. Bring Darkreaver's Head to Sagorne Creststrider in the Valley of Wisdom, Orgrimmar.",
         rewardSummary = "",
-        id = 7668,
+        -- darkreaver (2.1.4, Aurheim on Discord, 23 Nov 2026: "Quest on
+        -- Forever is ID 8258 ... you pick between Skyfury Helm and Skyfury
+        -- Gauntlets. Both are epic"): Forever's quest is 8258, not the old
+        -- 7668 (Helm of Latent Power); SOURCES.txt, darkreaver. (lvl58, M 23
+        -- Nov 2026: "it's available from level 58 ... go back to showing
+        -- XP": level 58 as on Wowhead Forever, and its XP again.)
+        id = 8258,
         name = "The Darkreaver Menace",
         faction = "Horde",
         pickup = "Sagorne Creststrider, Valley of Wisdom, Orgrimmar",
         level = 60,
         requires = 58,
-        rewardItems = {{18807, "Helm of Latent Power", 3}},
+        rewardChoice = true,
+        rewardItems = {{20134, "Skyfury Helm", 4}, {20133, "Skyfury Gauntlets", 4}},
         note = "Shaman quest. Clear Rattlegore's basement, use the scryer and defeat Death Knight Darkreaver; return his head.",
         turnin = "Sagorne Creststrider, Valley of Wisdom, Orgrimmar",
+        liveXPFallback = 9950,
+    },
+    {
+        -- darkreaverally (2.1.4, M 23 Nov 2026: "alliance also has this chain,
+        -- make sure you apply accordingly to the alliance npcs"): the
+        -- Alliance's own, 97169 from Eldrun Stormbreaker in Ironforge's
+        -- Forlorn Cavern (after his Material Assistance, 97168); the same
+        -- event, level and rewards as the Horde's 8258 (SOURCES.txt,
+        -- darkreaverally).
+        classOnly = "SHAMAN",
+        objective = "Use the Divination Scryer in the heart of the Great Ossuary's basement in the Scholomance. Doing so will bring forth spirits you must fight. Defeating these spirits will summon forth Death Knight Darkreaver; defeat him. Bring Darkreaver's Head to Eldrun Stormbreaker in the Forlorn Caverns, Ironforge.",
+        rewardSummary = "",
+        id = 97169,
+        name = "The Darkreaver Menace",
+        faction = "Alliance",
+        pickup = "Eldrun Stormbreaker, Forlorn Cavern, Ironforge",
+        level = 60,
+        requires = 58,
+        rewardChoice = true,
+        rewardItems = {{20134, "Skyfury Helm", 4}, {20133, "Skyfury Gauntlets", 4}},
+        note = "Shaman quest. Clear Rattlegore's basement, use the scryer and defeat Death Knight Darkreaver; return his head.",
+        turnin = "Eldrun Stormbreaker, Forlorn Cavern, Ironforge",
         liveXPFallback = 9950,
     },
     },
@@ -7661,7 +7828,7 @@ FDJ.DB["Scholomance"] = {
         {
             name = "Kirtonos the Herald",
             npcID = 10506,
-            aliases = {"Kirtonos the Herald"},
+            aliases = {"Kirtonos the Herald", "Kirtonos"}, -- scholoids (2.1.2): the game's name of his fight
             description = "Summoned on the porch with the Blood of Innocents (Kirtonos the Herald).",
             loot = {
                 -- Kirtonos boss-specific drops (Forever Wowhead NPC 10506).
@@ -7715,6 +7882,9 @@ FDJ.DB["Scholomance"] = {
             loot = {
                 {14576, "Ebon Hilt of Marduk", "Main Hand, Sword", 3},
                 {18692, "Death Knight Sabatons", "Feet, Plate", 3},
+                -- marduknew (2.1.1, M 20 Nov 2026): his Forever drops (Wowhead Forever, binds when picked up)
+                {276069, "Gravetoll Gavel", "Two-Hand, Mace", 3},
+                {276071, "The Black Helm", "Head, Plate", 3},
             },
         },
         {
@@ -7725,14 +7895,16 @@ FDJ.DB["Scholomance"] = {
             loot = {
                 {14577, "Skullsmoke Pants", "Legs, Cloth", 3},
                 {18691, "Dark Advisor's Pendant", "Neck", 3},
-                -- via DungeonJournal 2.0.12: recorded on Wowhead Forever / Icy Veins Forever.
-                {273121, "Blueprint: Sewing Machine", "Blueprint", 2},
+                -- vectusnew (2.1.1, M 20 Nov 2026): his Forever drops (Wowhead Forever, binds when picked up)
+                {276073, "Band of the Damned", "Finger", 3},
+                {276072, "Soulwoven Drape", "Back", 3},
+                {273121, "Blueprint: Sewing Machine", "Blueprint", 2}, -- bpaudit (2.0.9): Wowhead Forever: 1 drop in 17 loots
             },
         },
         {
             name = "Ras Frostwhisper",
             npcID = 10508,
-            aliases = {"Ras Frostwhisper"},
+            aliases = {"Ras Frostwhisper", "Ras Frostwhisperer"}, -- scholoids (2.1.2): the game's name of his fight
             description = "Lich in the Barov family vault. Use the Soulbound Keepsake on him for The Lich, Ras Frostwhisper.",
             loot = {
                 {16689, "Magister's Mantle", "Shoulder, Cloth", 3},
@@ -8102,7 +8274,6 @@ FDJ.DB["Maraudon"] = {
         level = 48,
         requires = 39,
         rewardItems = {{17774, "Mark of the Chosen", 2}},
-        note = "Loot the Amulet of Spirits from the Nameless Prophet in the outer caves, then use it to fight the five Khans: three in the outer caves, one on the purple route and one on the orange route. Combine their gems with the amulet.",
         turnin = "Centaur Pariah, southern Desolace",
         liveXPFallback = 5450,
     },
@@ -8564,6 +8735,8 @@ FDJ.DB["Dire Maul: East"] = {
             description = "The imp you chase through the Warpwood Quarter; he fights at the end and drops the Crescent Key.",
             loot = {
                 {18316, "Obsidian Bauble", "Off Hand", 3},
+                -- lootadd (2.1.1, M 20 Nov 2026): Wowhead Forever drops; wowtbc.gg Forever DM East loot table: 57/322
+                {18320, "Demondash Spaulders", "Shoulder, Mail", 3},
                 {18267, "Recipe: Runn Tum Tuber Surprise", "Recipe, Cooking", 2},
             },
         },
@@ -8577,6 +8750,9 @@ FDJ.DB["Dire Maul: East"] = {
                 {18323, "Satyr's Bow", "Ranged, Bow", 3},
                 -- It drops with a random enchantment ("of Frost Resistance"...).
                 {18319, "Fervent Helm", "Head, Mail", 3, "", "RANDOM_ENCHANT"},
+                -- lootadd (2.1.1, M 20 Nov 2026): Wowhead Forever drops; wowtbc.gg Forever DM East loot table: 71/378, 70/378
+                {18308, "Clever Hat", "Head, Leather", 3},
+                {18306, "Gloves of Shadowy Mist", "Hands, Cloth", 3},
             },
         },
         {
@@ -8602,7 +8778,9 @@ FDJ.DB["Dire Maul: East"] = {
             loot = {
                 {18325, "Felhide Cap", "Head, Leather", 3},
                 {18311, "Quel'dorai Channeling Rod", "Two-Hand, Staff", 3},
-                -- via DungeonJournal 2.0.12: recorded on Wowhead Forever / Icy Veins Forever.
+                -- lootadd (2.1.1, M 20 Nov 2026): Wowhead Forever drops; wowtbc.gg Forever DM East loot table: 94/344
+                {18301, "Lethtendris's Wand", "Ranged, Wand", 3},
+                -- lootaudit (2.0.8, M 15 Nov 2026: his non-recipe loot audit, Wowhead Forever drops; Icy Veins Forever): Band of Vigor 11/54; Pimgib's Collar from her pet Pimgib (14349), 1/8
                 {18302, "Band of Vigor", "Finger", 3},
                 {18354, "Pimgib's Collar", "Trinket", 3},
             },
@@ -8626,6 +8804,31 @@ FDJ.DB["Dire Maul: East"] = {
             },
         },
         -- Trash Drops (via DungeonJournal 2.0.12)
+        {
+            -- isalien (2.1.1, M 20 Nov 2026: "add isalien with the usual text
+            -- for the tier 0.5"): the Dungeon Set 2 boss of this wing, summoned
+            -- in Alzzin the Wildshaper's hall with the Brazier (warcraft.wiki.gg:
+            -- her ghost haunts the hall where Alzzin resides). Optional: not on
+            -- the Dungeon Tracker. Loot: Wowhead Forever's drops (5 kills) and
+            -- wowtbc.gg's Forever DM East loot table.
+            name = "Isalien",
+            npcID = 16097,
+            rare = true,
+            rareLabel = "0.5 Quest Event", -- same label as Theldren, Kormok, Mor Grayhoof, Jarien and Sothos and Lord Valthalak
+            aliases = {"Isalien"},
+            description = "Summoned in Alzzin the Wildshaper's hall with the Brazier from the Dungeon Set 2 quests: one of the four bosses that drop a piece of Lord Valthalak's Amulet.",
+            trackerHidden = true,
+            loot = {
+                {22314, "Huntsman's Harpoon", "Two-Hand, Polearm", 3}, -- 2/5
+                {22472, "Boots of Ferocity", "Feet, Leather", 3}, -- 1/5
+                {22315, "Hammer of Revitalization", "Main Hand, Mace", 3}, -- 1/5
+                {22304, "Ironweave Gloves", "Hands, Cloth", 3}, -- 1/5
+                {22401, "Libram of Hope", "Relic, Libram", 3}, -- 1/5
+                {22345, "Totem of Tides", "Relic, Totem", 3}, -- 1/5
+                {21984, "Left Piece of Lord Valthalak's Amulet", "Quest Item", 1}, -- 2/5
+                {22046, "Right Piece of Lord Valthalak's Amulet", "Quest Item", 1}, -- 2/5
+            },
+        },
         {
             -- lootaudit (2.0.8, M 15 Nov 2026: his non-recipe loot audit,
             -- Wowhead Forever drops; Icy Veins Forever): the wing's first
@@ -8849,6 +9052,11 @@ FDJ.DB["Dire Maul: West"] = {
             -- left off the Dungeon Tracker and not needed to complete a run.
             trackerHidden = true,
             optional = true,
+            -- warlockmount (2.1.2, M 21 Nov 2026: "the same text that we had
+            -- for the Paladin mount boss"): like Death Knight Darkreaver, his
+            -- own label in place of "Rare".
+            rare = true,
+            rareLabel = "Warlock Mount Quest Boss", -- in every language (FDJ.RareLabelText)
             aliases = {"Lord Hel'nurath"},
             description = "Summoned by warlocks in the pentagram near Immol'thar (Dreadsteed of Xoroth).",
             -- Red line under his name on the loot page.
@@ -9125,6 +9333,7 @@ FDJ.DB["Dire Maul: North"] = {
         liveXPFallback = 6600,
     },
     {
+        classOnly = { "WARRIOR", "PALADIN" }, -- (twoclasses: Ziefog on Discord, 19 Nov 2026)
         objective = "Return Nostro's Compendium of Dragon Slaying to the Athenaeum.",
         rewardSummary = "",
         id = 7507,
@@ -9472,11 +9681,13 @@ FDJ.DB["Stratholme: Living"] = {
         level = 60,
         requires = 55,
         note = "Malor's Strongbox in the Scarlet Bastion holds the medallion. Give it to Aurius in the chapel before fighting the Baron.",
+        -- leadsdungeon (2.0.13, M 18 Nov 2026): "leads to: Aurius' Reckoning"
+        leadsToQuestLink = { id = 5125, name = "Aurius' Reckoning", dungeon = "Stratholme: Undead" },
         turnin = "Aurius, Stratholme",
     },
     {
-        note = "Introductory step leading to The Restless Souls.",
-        warning = "OPTIONAL, not required",
+        -- restlesssouls (2.1.3): a required step of Egan's The Restless Souls
+        -- (Data/QuestUpdates.lua), no longer an optional introduction.
         objective = "Find Egan. You only know that he was last seen around Stratholme.",
         rewardSummary = "",
         id = 5281,
@@ -9498,8 +9709,6 @@ FDJ.DB["Stratholme: Living"] = {
         level = 60,
         requires = 55,
         rewardItems = {{13315, "Testament of Hope", 2}},
-        note = "Optional introductory quest:",
-        noteQuestLink = { id = 5281, name = "The Restless Souls" },
         turnin = "Egan, Terrordale, Eastern Plaguelands",
         liveXPFallback = 8300,
     },
@@ -9772,8 +9981,8 @@ FDJ.DB["Stratholme: Undead"] = {
         liveXPFallback = 6600,
     },
     {
-        note = "Introductory step leading to The Restless Souls.",
-        warning = "OPTIONAL, not required",
+        -- restlesssouls (2.1.3): a required step of Egan's The Restless Souls
+        -- (Data/QuestUpdates.lua), no longer an optional introduction.
         objective = "Find Egan. You only know that he was last seen around Stratholme.",
         rewardSummary = "",
         id = 5281,
@@ -9795,8 +10004,6 @@ FDJ.DB["Stratholme: Undead"] = {
         level = 60,
         requires = 55,
         rewardItems = {{13315, "Testament of Hope", 2}},
-        note = "Optional introductory quest:",
-        noteQuestLink = { id = 5281, name = "The Restless Souls" },
         turnin = "Egan, Terrordale, Eastern Plaguelands",
         liveXPFallback = 8300,
     },
@@ -10003,8 +10210,18 @@ FDJ.DB["Stratholme: Undead"] = {
                 {16719, "Wildheart Kilt", "Legs, Leather", 3},
                 {16728, "Lightforge Legplates", "Legs, Plate", 3},
                 {16732, "Legplates of Valor", "Legs, Plate", 3},
-                {13251, "Head of Baron Rivendare", "Quest Item", 1},
-                {13505, "Runeblade of Baron Rivendare", "Two-Hand, Sword", 4},
+                {13251, "Head of Baron Rivendare", "Quest Item", 1}, -- Above and Beyond
+                -- 2.0.6: epic two-hand sword, Wowhead Forever: dropped by Baron
+                -- Rivendare (9 of 8730 kills, its Classic Era drop data).
+                {13505, "Runeblade of Baron Rivendare", "Two-Hand, Sword", 4, lootFirst = 2},
+                -- deathcharger (2.1.3, M 21 Nov 2026: "ADD this", Wowhead
+                -- Forever's Deathcharger's Reins page): his mount, a very rare
+                -- drop (about 1 in 5,000 in Classic, Wowhead's comments). Rare
+                -- quality; on Forever account-wide and needs Journeyman Riding.
+                -- (lootfirst, M: "put it on the top left, and then just put the
+                -- epic sword at the top right column ... and give it the
+                -- extremely rare drop disclaimer that we already use")
+                {13335, "Deathcharger's Reins", "Mount", 3, dropNote = "EXTREMELY_RARE_DROP", lootFirst = 1},
             },
         },
         -- Trash Drops (via DungeonJournal 2.0.12)
@@ -11752,8 +11969,8 @@ FDJ.ORDER = {
     "Wailing Caverns",
     "Shadowfang Keep",
     "Blackfathom Deeps",
+    "The Stockade", -- (2.0.13, M 19 Nov 2026: before the Excavation Site, its level range is lower)
     "Excavation Site: Wetlands",
-    "The Stockade",
     "City of Dalaran",
     "Gnomeregan",
     "Razorfen Kraul",

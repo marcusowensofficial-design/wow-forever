@@ -9,6 +9,13 @@
   'use strict';
   if (typeof window === 'undefined') return;
   const DATES = {
+    '2026-12-08': [
+      'guide-level-60-checklist',
+      'guide-onyxia-attunement',
+      'guide-onyxia-encounter',
+      'guide-tier1-barrow-deeps-hyjal-prep',
+      'guide-tier1-raid-consumables'
+    ],
     '2026-11-24': [
       'guide-alcaz-prison',
       'guide-bags-storage',
@@ -23,11 +30,6 @@
       'guide-sunken-temple-class-quests',
       'guide-the-drowned-city',
       'guide-weapon-skills-trainers'
-    ],
-    '2026-11-23': [
-      'guide-onyxia-encounter',
-      'guide-tier1-barrow-deeps-hyjal-prep',
-      'guide-tier1-raid-consumables'
     ],
     '2026-11-22': [
       'guide-class-druid-60',
@@ -54,8 +56,6 @@
       'guide-dungeon-upper-blackrock-spire',
       'guide-dungeon-zul-farrak',
       'guide-gold-making-60',
-      'guide-level-60-checklist',
-      'guide-onyxia-attunement',
       'guide-zone-mount-hyjal',
       'guide-zone-riverglades',
       'guide-zone-shendralas'

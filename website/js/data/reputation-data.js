@@ -23,7 +23,7 @@
     "build": "1.60.1.70959",
     "updatedAt": "2026-11-20",
     "rewardsSource": "js/data/vendors-data.js (reputation-gated vendor items)",
-    "totalRewards": 551
+    "totalRewards": 569
   },
   "factions": [
     {
@@ -1684,7 +1684,7 @@
           "name": "Jekyll Flandring",
           "zone": "Alterac Mountains",
           "x": 62.8,
-          "y": 59.4,
+          "y": 59.5,
           "side": "Horde",
           "source": "forever"
         },
@@ -1716,7 +1716,7 @@
           "source": "classic"
         }
       ],
-      "rewardsCount": 32,
+      "rewardsCount": 36,
       "rewards": [
         {
           "id": 19307,
@@ -1733,6 +1733,18 @@
         {
           "id": 19031,
           "name": "Frostwolf Battle Tabard",
+          "standing": "Friendly",
+          "quality": 1
+        },
+        {
+          "id": 17349,
+          "name": "Superior Healing Draught",
+          "standing": "Friendly",
+          "quality": 1
+        },
+        {
+          "id": 17352,
+          "name": "Superior Mana Draught",
           "standing": "Friendly",
           "quality": 1
         },
@@ -1799,6 +1811,18 @@
         {
           "id": 19301,
           "name": "Alterac Manna Biscuit",
+          "standing": "Honored",
+          "quality": 1
+        },
+        {
+          "id": 17348,
+          "name": "Major Healing Draught",
+          "standing": "Honored",
+          "quality": 1
+        },
+        {
+          "id": 17351,
+          "name": "Major Mana Draught",
           "standing": "Honored",
           "quality": 1
         },
@@ -2848,9 +2872,69 @@
       "side": "Neutral",
       "isNewInForever": false,
       "minLevel": 1,
-      "quartermasters": [],
-      "rewardsCount": 0,
-      "rewards": []
+      "quartermasters": [
+        {
+          "id": 265577,
+          "name": "Zippie Fizzbolt",
+          "zone": "Winterspring",
+          "x": 61.4,
+          "y": 38.7,
+          "side": "Horde",
+          "source": "forever"
+        }
+      ],
+      "rewardsCount": 8,
+      "rewards": [
+        {
+          "id": 274758,
+          "name": "Coldmetal Guard",
+          "standing": "Friendly",
+          "quality": 2
+        },
+        {
+          "id": 274756,
+          "name": "Impractical Headwarmer",
+          "standing": "Friendly",
+          "quality": 2
+        },
+        {
+          "id": 274755,
+          "name": "Steamwheedle Grips",
+          "standing": "Friendly",
+          "quality": 2
+        },
+        {
+          "id": 274757,
+          "name": "Substandard Belt Chain",
+          "standing": "Friendly",
+          "quality": 2
+        },
+        {
+          "id": 274760,
+          "name": "Everlook Delivery Bot",
+          "standing": "Honored",
+          "quality": 3
+        },
+        {
+          "id": 274759,
+          "name": "Everlook Pathcarver",
+          "standing": "Honored",
+          "quality": 3
+        },
+        {
+          "id": 274761,
+          "name": "Parachute-Priest Pager",
+          "standing": "Honored",
+          "quality": 3
+        },
+        {
+          "id": 274024,
+          "name": "Fizzbolt's Fashionable Fedora",
+          "standing": "Revered",
+          "quality": 3
+        }
+      ],
+      "stockSource": "forever"
     },
     {
       "id": 369,
@@ -3075,10 +3159,10 @@
           "id": 11536,
           "name": "Quartermaster Miranda Breechlock",
           "zone": "Eastern Plaguelands",
-          "x": 71.8,
-          "y": 50.2,
-          "side": "Neutral",
-          "source": "npc"
+          "x": 71.7,
+          "y": 50.3,
+          "side": "Horde",
+          "source": "forever"
         }
       ],
       "rewardsCount": 14,
@@ -3168,7 +3252,7 @@
           "quality": 1
         }
       ],
-      "stockSource": "npc"
+      "stockSource": "forever"
     },
     {
       "id": 2586,
@@ -3385,13 +3469,25 @@
           "name": "Mishta",
           "zone": "Silithus",
           "x": 49.9,
-          "y": 36.3,
-          "side": "Neutral",
-          "source": "classic"
+          "y": 36.5,
+          "side": "Horde",
+          "source": "forever"
         }
       ],
-      "rewardsCount": 8,
+      "rewardsCount": 14,
       "rewards": [
+        {
+          "id": 275583,
+          "name": "Pattern: Swarmtender's Gloves",
+          "standing": "Friendly",
+          "quality": 3
+        },
+        {
+          "id": 275580,
+          "name": "Pattern: Venomspew Gloves",
+          "standing": "Friendly",
+          "quality": 3
+        },
         {
           "id": 20732,
           "name": "Formula: Enchant Cloak - Greater Fire Resistance",
@@ -3409,6 +3505,30 @@
           "name": "Pattern: Sylvan Shoulders",
           "standing": "Friendly",
           "quality": 1
+        },
+        {
+          "id": 275584,
+          "name": "Pattern: Swarmtender's Cord",
+          "standing": "Honored",
+          "quality": 3
+        },
+        {
+          "id": 275585,
+          "name": "Pattern: Swarmtender's Footpads",
+          "standing": "Honored",
+          "quality": 3
+        },
+        {
+          "id": 275581,
+          "name": "Pattern: Venomspew Cord",
+          "standing": "Honored",
+          "quality": 3
+        },
+        {
+          "id": 275582,
+          "name": "Pattern: Venomspew Footpads",
+          "standing": "Honored",
+          "quality": 3
         },
         {
           "id": 20733,
@@ -3441,7 +3561,7 @@
           "quality": 1
         }
       ],
-      "stockSource": "classic"
+      "stockSource": "forever"
     },
     {
       "id": 2719,

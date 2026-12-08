@@ -151,7 +151,7 @@ window.WOW_BATTLEGROUNDS_DATA = [
     "name": "Alterac Valley",
     "uiMap": 1459,
     "kind": "Large-scale warfare & resource battle",
-    "winCondition": "Defeat enemy General (Vanndar Stormpike / Drek'Thar)",
+    "winCondition": "Defeat enemy General (Vanndar Stormpike / Drek'Thar) — Nov 25 overhaul shifts rep to Towers/Graveyards/Mines, lowers long-match bonus to 20 min, and adds a 4-stack (+15% each) objective buff on Generals & Warmasters/Marshals",
     "isNewInForever": false,
     "players": "40v40",
     "levelBrackets": "51–60",

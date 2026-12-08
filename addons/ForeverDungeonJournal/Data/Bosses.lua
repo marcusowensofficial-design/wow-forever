@@ -263,7 +263,7 @@ FDJ.BOSS_LEVELS = {
         ["Tuten'kash"] = "40",
         ["Mordresh Fire Eye"] = "39",
         ["Glutton"] = "40",
-        ["Ragglesnout"] = "37",
+        ["Ragglesnout"] = "40", -- (2.1.7, M 25 Nov 2026: his frame in the game; Wowhead Forever: 40)
         ["Plaguemaw the Rotting"] = "40",
         ["Amnennar the Coldbringer"] = "41",
     },
@@ -664,6 +664,8 @@ FDJ.STATIC_DISPLAY_IDS = {
     [264773] = 14424,   -- Bossman Toof
     [258968] = 141218,  -- Overlord Mugg
     [262716] = 17273,   -- Kroog (rare)
+    [268423] = 145448,  -- Zalfan Moonshadow (quest target, Wowhead Forever; zalfanpin)
+    [259256] = 144671,  -- Tunk (quest target; tunkpin; the look M's game gave him, 20 Nov 2026)
     -- Alcaz Prison
     [255391] = 7914,    -- Overseer Wrex
     [255997] = 4973,    -- Tidemistress Ca'zass
@@ -709,6 +711,11 @@ FDJ.STATIC_DISPLAY_IDS = {
     [250034] = 2424,
     [261974] = 143035,
     [262297] = 143122,
+    -- via DungeonJournal 2.1.7
+    [16097] = 16000,    -- Isalien (Dire Maul East, Dungeon Set 2 boss; Wowhead Forever NPC 16097)
+    [269151] = 6829,    -- Sabella No-Eyes (Blackmaw Hold rare; Wowhead Forever NPC 269151)
+    [261993] = 143129,  -- King Op (Shaper's Terrace; Wowhead Forever NPC 261993)
+    [247412] = 130499,  -- Mopes (Blackmaw Hold; Wowhead Forever NPC 247412)
 }
 
 -- 1.9.4: Primeval Elemental (The Drowned City) has no NPC ID of its own yet:

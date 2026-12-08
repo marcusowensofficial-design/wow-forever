@@ -771,10 +771,14 @@ function FP_CB.CreateGUI()
     pEnemyStyle:Colors("Kickable cast", PALETTE_ALL, "enemyCastColorKey", 5)
     pEnemyStyle:Colors("Shielded (non-interruptible) cast", PALETTE_SHIELD, "enemyShieldColorKey", 6)
     pEnemyStyle:Section("Outline & Border")
-    pEnemyStyle:Checks({ { "Show Outline Border", "enemyShowBorder" } })
+    pEnemyStyle:Checks({
+        { "Show Outline Border", "enemyShowBorder" },
+        { "Outline Non-Kickable Casts", "enemyUninterruptibleOutline", nil,
+          tip = "Draw a thin outline (default: Blood Red) around enemy cast bars when the spell cannot be kicked or interrupted, even if normal borders are off." },
+    })
     pEnemyStyle:Sliders({ { "Outline Thickness", "enemyBorderThickness", 1, 4, 1, "%s: %dpx" } })
     pEnemyStyle:Colors("Border color (kickable)", PALETTE_OUTLINE, "enemyBorderColorKey", 6)
-    pEnemyStyle:Colors("Border color (shielded)", PALETTE_SHIELD, "enemyShieldBorderColorKey", 6)
+    pEnemyStyle:Colors("Border color (non-kickable)", PALETTE_SHIELD, "enemyShieldBorderColorKey", 6)
     pEnemyStyle:Finish()
 
     ---------------------------------------------------------------------------

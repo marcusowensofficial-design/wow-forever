@@ -1132,6 +1132,9 @@ function FDJ.RefreshBossList()
             button.name:SetText(BossName(boss.name))
 
             local isRare = boss.rare == true
+            -- a boss's own label in place of "Rare" ("Paladin Mount Quest Boss",
+            -- "0.5 Quest Event"), translated by FDJ.RareLabelText (Data/QuestUpdates.lua)
+            button.rare:SetText((boss.rareLabel and FDJ.RareLabelText and FDJ.RareLabelText(boss.rareLabel)) or L("RARE"))
             button.rare:SetShown(isRare)
             button.rareBorder:SetShown(isRare)
 

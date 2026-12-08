@@ -131,7 +131,7 @@ local function Progress()
         local d = FDJ.DB and FDJ.DB[name]
         for _, q in ipairs((d and not d.previewOnly and d.quests) or {}) do
             local forFaction = q.faction == nil or q.faction == "Both" or q.faction == "Neutral" or q.faction == faction
-            local forClass = not q.classOnly or (class and tostring(q.classOnly):upper() == class)
+            local forClass = not q.classOnly or (class and FDJ.QuestClassMatches(q.classOnly, class))
             local forProfession = not q.profession or not FDJ.PlayerHasProfession or FDJ.PlayerHasProfession(q.profession)
             if q.id and forFaction and forClass and forProfession and not q.hideFromMainList and not q.repeatable and not seen[q.id] then
                 seen[q.id] = true
@@ -1326,7 +1326,7 @@ do
             for _, q in ipairs((d and not d.previewOnly and not d.questChainPage and d.quests) or {}) do
                 if type(q) == "table" and type(q.id) == "number" and not seen[q.id] then
                     local forFaction = q.faction == nil or q.faction == "Both" or q.faction == "Neutral" or q.faction == faction
-                    local forClass = not q.classOnly or (class and tostring(q.classOnly):upper() == class)
+                    local forClass = not q.classOnly or (class and FDJ.QuestClassMatches(q.classOnly, class))
                     local forProfession = not q.profession or not FDJ.PlayerHasProfession or FDJ.PlayerHasProfession(q.profession)
                     if forFaction and forClass and forProfession and not q.hideFromMainList and not q.repeatable then
                         seen[q.id] = true

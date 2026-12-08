@@ -66,7 +66,7 @@ local function AllQuestsDone(dungeon)
         local forFaction = quest.faction == nil or quest.faction == "Both"
             or quest.faction == "Neutral" or quest.faction == faction
         local forClass = not quest.classOnly or Store().showAllClassQuests
-            or (class and tostring(quest.classOnly):upper() == class)
+            or (class and FDJ.QuestClassMatches(quest.classOnly, class))
         local forProfession = not quest.profession or Store().showAllProfessionQuests
             or not FDJ.PlayerHasProfession or FDJ.PlayerHasProfession(quest.profession)
         if forFaction and forClass and forProfession and not quest.hideFromMainList and not quest.repeatable and quest.id then
