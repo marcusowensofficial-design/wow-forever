@@ -164,7 +164,7 @@
         const btn = e.target.closest('#mkt-shop-copy');
         const done = () => { btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = 'Copy'; }, 1500); };
         if (navigator.clipboard?.writeText) navigator.clipboard.writeText(box.value).then(done, () => { box.select(); });
-        else { box.select(); try { document.execCommand('copy'); done(); } catch (_) { /* user can copy manually */ } }
+        else { box.select(); try { document.execCommand('copy'); done(); } catch { /* user can copy manually */ } }
       }
     });
     root.addEventListener('change', (e) => {

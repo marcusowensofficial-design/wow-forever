@@ -255,12 +255,12 @@
     try {
       const v = JSON.parse(localStorage.getItem(key) || 'null');
       return v == null ? fallback : v;
-    } catch (_) {
+    } catch {
       return fallback;
     }
   }
   function writeJson(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* not persisted */ }
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* not persisted */ }
     window.dispatchEvent(new CustomEvent('wowf-market-change', { detail: { key } }));
   }
 

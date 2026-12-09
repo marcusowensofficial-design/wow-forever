@@ -11,10 +11,13 @@ services:
     headers:
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://wow.zamimg.com https://render.worldofwarcraft.com https://marcusowens.github.io; connect-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none';"
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://wow.zamimg.com https://render.worldofwarcraft.com https://marcusowens.github.io https://foreverdb.net; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'; object-src 'none';"
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
       - path: /*
         name: X-Frame-Options
-        value: SAMEORIGIN
+        value: DENY
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
@@ -27,3 +30,30 @@ services:
       - path: /*
         name: Cross-Origin-Opener-Policy
         value: same-origin-allow-popups
+      - path: /*
+        name: Cross-Origin-Resource-Policy
+        value: same-origin
+      - path: /
+        name: Cache-Control
+        value: no-cache, must-revalidate
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache, must-revalidate
+      - path: /js/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /css/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /images/*
+        name: Cache-Control
+        value: public, max-age=2592000
+      - path: /images/*
+        name: Cross-Origin-Resource-Policy
+        value: cross-origin
+      - path: /downloads/*
+        name: Cache-Control
+        value: public, max-age=3600
+      - path: /downloads/*
+        name: Cross-Origin-Resource-Policy
+        value: cross-origin

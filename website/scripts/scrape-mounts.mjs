@@ -12,7 +12,7 @@ if (!fs.existsSync(MOUNTS_IMG_DIR)) {
   fs.mkdirSync(MOUNTS_IMG_DIR, { recursive: true });
 }
 
-const FIRECRAWL_KEY = process.env.FIRECRAWL_API_KEY || 'fc-a65f7b3acd1e4761b08aaa4064b73052';
+const FIRECRAWL_KEY = process.env.FIRECRAWL_API_KEY || '';
 
 const EXTERNAL_DATAMINED_IMAGES = {
   // 5 Devilsaur Mounts

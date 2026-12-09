@@ -24,7 +24,7 @@ const NEW_DUNGEONS = [
   'shapers-terrace'
 ];
 
-const FIRECRAWL_KEY = process.env.FIRECRAWL_API_KEY || 'fc-a65f7b3acd1e4761b08aaa4064b73052';
+const FIRECRAWL_KEY = process.env.FIRECRAWL_API_KEY || '';
 
 async function fetchPage(url) {
   try {
@@ -40,6 +40,9 @@ async function fetchPage(url) {
     // Direct connection blocked or TLS error; fall back to Firecrawl cloud worker
   }
 
+  if (!FIRECRAWL_KEY) {
+    throw new Error(`Direct fetch failed for ${url} and FIRECRAWL_API_KEY is not set in the environment.`);
+  }
   const fcRes = await fetch('https://api.firecrawl.dev/v1/scrape', {
     method: 'POST',
     headers: {

@@ -256,6 +256,10 @@
   }
 
   window.openGearSetModal = function (setId) {
+    if (!window.WOW_GEAR_SETS && window.WOW_DATA_LOADER) {
+      window.WOW_DATA_LOADER.ensure('gearSets').then(() => window.openGearSetModal(setId)).catch(() => {});
+      return;
+    }
     const raw = window.WOW_GEAR_SETS || [];
     const s = raw.find(x => x.id === Number(setId));
     if (!s) return;

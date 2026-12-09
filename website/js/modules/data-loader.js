@@ -1,22 +1,26 @@
 /**
  * World of Warcraft: Forever - On-Demand Data Bundle Loader
- * Lazily loads heavy tab-specific data bundles (25.97 MB total) only when needed,
- * cutting initial page-load JS by ~72% while preserving deduplicated Promise semantics.
+ * Lazily loads heavy tab-specific data bundles (~29 MB total) only when needed,
+ * cutting initial page-load JS significantly while preserving deduplicated Promise semantics.
  */
 (function () {
   'use strict';
 
-  const CACHE_VERSION = '1.60.1-71309.1208a';
+  const CACHE_VERSION = '1.60.1-71309.1208c';
   // Per-file content hashes for the lazy bundles, written by scripts/stamp-data-versions.mjs.
   // A bundle is only re-downloaded when its own content changes, not on every CACHE_VERSION bump.
   // FILE_VERSIONS:BEGIN
   const FILE_VERSIONS = {
     "js/data/bis-data.js": "949bb94bf8",
+    "js/data/bis-enhancements-data.js": "613652f4d5",
     "js/data/changes-data.js": "a0abcef45f",
     "js/data/class-progression-data.js": "9060c5bfad",
+    "js/data/forever-instances-data.js": "49bfc9a573",
+    "js/data/gear-sets-data.js": "16d5937126",
     "js/data/item-database-data.js": "af0ce77ccf",
     "js/data/market-data.js": "b9136d1ff1",
-    "js/data/professions-data.js": "f5e9036afc"
+    "js/data/professions-data.js": "f5e9036afc",
+    "js/data/spec-coach-data.js": "cf4ca6769b"
   };
   // FILE_VERSIONS:END
   const inflight = new Map();
@@ -29,12 +33,20 @@
         if (window.WOW_PROGRESSION_TOOLTIP?.resetCache) window.WOW_PROGRESSION_TOOLTIP.resetCache();
       }
     },
+    bisEnhancements: {
+      check: () => !!window.WOW_BIS_ENHANCEMENTS,
+      files: ['js/data/bis-enhancements-data.js']
+    },
     progression: {
       check: () => typeof window.WOW_PROGRESSION_DATA !== 'undefined' && !!window.WOW_PROGRESSION_DATA,
       files: ['js/data/class-progression-data.js'],
       onLoaded: () => {
         if (window.WOW_PROGRESSION_TOOLTIP?.resetCache) window.WOW_PROGRESSION_TOOLTIP.resetCache();
       }
+    },
+    specCoach: {
+      check: () => !!window.WOW_SPEC_COACH_DATA,
+      files: ['js/data/spec-coach-data.js']
     },
     professions: {
       check: () => typeof window.WOW_PROFESSIONS_DATA !== 'undefined' && !!window.WOW_PROFESSIONS_DATA,
@@ -46,6 +58,14 @@
     changes: {
       check: () => typeof window.WOW_CHANGES_DATA !== 'undefined' && !!window.WOW_CHANGES_DATA,
       files: ['js/data/changes-data.js']
+    },
+    instances: {
+      check: () => !!window.WOW_FOREVER_INSTANCES_DATA,
+      files: ['js/data/forever-instances-data.js']
+    },
+    gearSets: {
+      check: () => !!window.WOW_GEAR_SETS,
+      files: ['js/data/gear-sets-data.js']
     },
     database: {
       check: () => !!window.WOW_ITEM_DATABASE && !!window.WOW_MARKET_SCAN_DATA,
@@ -90,10 +110,15 @@
 
   function ensureForTab(tabName) {
     const groups = [];
-    if (tabName === 'weapons' || tabName === 'deepdives') groups.push('progression');
+    if (tabName === 'weapons') groups.push('progression');
+    else if (tabName === 'deepdives') groups.push('progression', 'specCoach');
+    else if (tabName === 'bis') groups.push('bisEnhancements');
+    else if (tabName === 'atlas') groups.push('instances');
     else if (tabName === 'professions') groups.push('professions');
     else if (tabName === 'changes') groups.push('changes');
-    else if (tabName === 'database' || tabName === 'codex' || tabName === 'vendors') groups.push('database');
+    else if (tabName === 'database') groups.push('database', 'gearSets');
+    else if (tabName === 'codex') groups.push('database', 'instances', 'gearSets');
+    else if (tabName === 'vendors') groups.push('database');
     if (groups.length === 0) return Promise.resolve();
     return Promise.all(groups.map(ensure));
   }

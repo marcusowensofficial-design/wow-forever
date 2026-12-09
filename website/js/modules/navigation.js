@@ -235,12 +235,31 @@ function initNavigation() {
             }
           }
         });
+      } else if (targetTab === 'bis') {
+        if (window.WOW_DATA_LOADER) {
+          window.WOW_DATA_LOADER.ensureForTab('bis').then(() => {
+            if (typeof window.renderCurrentBiSView === 'function') {
+              window.renderCurrentBiSView();
+            }
+          }).catch(() => {});
+        }
+      } else if (targetTab === 'atlas') {
+        if (window.WOW_DATA_LOADER) {
+          window.WOW_DATA_LOADER.ensureForTab('atlas').then(() => {
+            if (typeof window.initAtlasDungeons === 'function') {
+              window.initAtlasDungeons();
+            }
+          }).catch(() => {});
+        }
       } else if (targetTab === 'codex') {
         if (window.WOW_DATA_LOADER) {
           window.WOW_DATA_LOADER.ensureForTab('codex').then(() => {
             const mount = document.getElementById('codex-database-mount');
             if (mount && (!mount.hasChildNodes() || mount.children.length === 0) && typeof window.renderCodexItemDatabase === 'function') {
               window.renderCodexItemDatabase();
+            }
+            if (typeof window.initCodexSets === 'function') {
+              window.initCodexSets();
             }
           }).catch(() => {});
         }

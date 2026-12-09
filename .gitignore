@@ -32,6 +32,8 @@ website/.playwright-mcp/
 !website/scratch/Coach.lua
 !website/scratch/Dungeons.lua
 !website/scratch/SearchNames.lua
+!website/scratch/forever_items_cache.json
+website/images/screenshots/
 
 # Private In-House Market Scanner Addon (Local Only)
 addons/ForeverMarket/

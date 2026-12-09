@@ -19,13 +19,13 @@
   let lastRows = new Map();
 
   function load() {
-    try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'), q: '' }; } catch (_) { return { ...DEFAULTS }; }
+    try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'), q: '' }; } catch { return { ...DEFAULTS }; }
   }
   function save() {
     try {
       const { skill, minProfit, quality, sort } = state;
       localStorage.setItem(PREFS_KEY, JSON.stringify({ skill, minProfit, quality, sort }));
-    } catch (_) { /* not persisted */ }
+    } catch { /* not persisted */ }
   }
 
   /** Every listed, disenchantable item with its expected value. Recomputed per open (cheap). */

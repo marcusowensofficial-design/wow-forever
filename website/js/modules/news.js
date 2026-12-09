@@ -317,7 +317,7 @@ window.openNewsModal = function(id) {
     const url = String(article.url || '');
     if (/^https?:\/\//.test(url)) {
       let host = url;
-      try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (e) { /* keep raw url */ }
+      try { host = new URL(url).hostname.replace(/^www\./, ''); } catch { /* keep raw url */ }
       const label = article.sourceType === 'blizzard' ? 'Read the official notes' : 'View the original source';
       modalFooter.innerHTML = `
         <span class="news-article-host">${escapeHtml(host)}</span>

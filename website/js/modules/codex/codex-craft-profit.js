@@ -25,7 +25,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
       return { ...DEFAULT_STATE, ...saved, q: '', shown: 50 };
-    } catch (_) {
+    } catch {
       return { ...DEFAULT_STATE };
     }
   }
@@ -34,7 +34,7 @@
     try {
       const { prof, skill, minProfit, minListed, sort, includeVendor } = state;
       localStorage.setItem(PREFS_KEY, JSON.stringify({ prof, skill, minProfit, minListed, sort, includeVendor }));
-    } catch (_) { /* storage blocked: prefs just won't persist */ }
+    } catch { /* storage blocked: prefs just won't persist */ }
   }
 
   function formatCopper(copper) {

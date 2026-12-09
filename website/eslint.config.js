@@ -7,7 +7,9 @@ export default [
       'node_modules/**',
       '.agents/**',
       '.playwright-mcp/**',
-      'images/**'
+      'images/**',
+      'scratch/**',
+      'js/data/**'
     ]
   },
   {

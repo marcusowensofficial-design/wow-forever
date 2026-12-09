@@ -239,19 +239,29 @@
     const modal = document.getElementById('boss-loot-modal');
     const body = document.getElementById('boss-loot-modal-content');
     if (!modal || !body) return;
-    const view = getDungeonView(dungeonId);
-    if (view) {
-      render(body, view, dungeonId);
-      // The client export only has names; fill in stats once the item database arrives.
-      if (!window.WOW_ITEM_DATABASE && window.WOW_DATA_LOADER) {
-        window.WOW_DATA_LOADER.ensure('database').then(() => {
-          const stillOpen = modal.classList.contains('is-open') && body.getAttribute('data-dungeon-id') === String(dungeonId);
-          if (stillOpen && !view.expanded) render(body, getDungeonView(dungeonId), dungeonId);
-        }).catch(() => {});
+    const renderCurrent = () => {
+      const view = getDungeonView(dungeonId);
+      if (view) {
+        render(body, view, dungeonId);
+        // The client export only has names; fill in stats once the item database arrives.
+        if (!window.WOW_ITEM_DATABASE && window.WOW_DATA_LOADER) {
+          window.WOW_DATA_LOADER.ensure('database').then(() => {
+            const stillOpen = modal.classList.contains('is-open') && body.getAttribute('data-dungeon-id') === String(dungeonId);
+            if (stillOpen && !view.expanded) render(body, getDungeonView(dungeonId), dungeonId);
+          }).catch(() => {});
+        }
+      } else if (!window.WOW_FOREVER_INSTANCES_DATA && window.WOW_DATA_LOADER) {
+        body.innerHTML = '<div style="padding: 1.5rem; text-align: center; color: #94a3b8;">⚡ Loading instance data...</div>';
+        window.WOW_DATA_LOADER.ensure('instances').then(() => {
+          if (modal.classList.contains('is-open')) renderCurrent();
+        }).catch(() => {
+          body.innerHTML = '<div style="padding: 1.5rem; text-align: center;"><h3>No data for this instance yet</h3></div>';
+        });
+      } else {
+        body.innerHTML = '<div style="padding: 1.5rem; text-align: center;"><h3>No data for this instance yet</h3></div>';
       }
-    } else {
-      body.innerHTML = '<div style="padding: 1.5rem; text-align: center;"><h3>No data for this instance yet</h3></div>';
-    }
+    };
+    renderCurrent();
     modal.removeAttribute('hidden');
     modal.classList.add('open', 'is-open');
   };
