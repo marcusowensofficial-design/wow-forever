@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-08T15:52:58.466Z",
- "sources": 1,
+ "updatedAt": "2026-12-09T01:29:57.915Z",
+ "sources": 2,
  "items": {
   "37": {
    "name": "Worn Axe",
@@ -1136,8 +1136,8 @@
   "1431": {
    "name": "Patchwork Pants",
    "quality": 0,
-   "build": "1.60.1.71139",
-   "seen": 1796142495,
+   "build": "1.60.1.71309",
+   "seen": 1796758827,
    "lines": [
     "Patchwork Pants",
     "Legs\tCloth",
@@ -1489,6 +1489,20 @@
    "lines": [
     "Darnassian Bleu",
     "Use: Restores 58 health over 18 sec.  Must remain seated while eating."
+   ]
+  },
+  "2099": {
+   "name": "Dwarven Hand Cannon",
+   "quality": 4,
+   "build": "1.60.1.71309",
+   "seen": 1796748913,
+   "lines": [
+    "Dwarven Hand Cannon",
+    "Binds when equipped",
+    "Ranged\tGun",
+    "66 - 124 Damage\tSpeed 2.90",
+    "(32.8 damage per second)",
+    "Requires Level 53"
    ]
   },
   "2130": {
@@ -4379,6 +4393,19 @@
     "Requires Level 51"
    ]
   },
+  "3951": {
+   "name": "Twill Vest",
+   "quality": 0,
+   "build": "1.60.1.71309",
+   "seen": 1796749060,
+   "lines": [
+    "Twill Vest",
+    "Chest\tCloth",
+    "66 Armor",
+    "Requires Level 52",
+    "You haven't collected this appearance"
+   ]
+  },
   "3966": {
    "name": "Thick Leather Pants",
    "quality": 0,
@@ -4480,8 +4507,8 @@
   "3994": {
    "name": "Laminated Scale Bracers",
    "quality": 0,
-   "build": "1.60.1.71139",
-   "seen": 1795992237,
+   "build": "1.60.1.71309",
+   "seen": 1796750524,
    "lines": [
     "Laminated Scale Bracers",
     "Wrist\tMail",
@@ -4996,33 +5023,33 @@
   "4541": {
    "name": "Freshly Baked Bread",
    "quality": 1,
-   "build": "1.60.1.71139",
-   "seen": 1795698730,
+   "build": "1.60.1.71309",
+   "seen": 1796753307,
    "lines": [
     "Freshly Baked Bread",
-    "Use: Restores 234 health over 21 sec.  Must remain seated while eating.",
+    "Use: Restores 294 health over 21 sec.  Must remain seated while eating.",
     "Requires Level 5"
    ]
   },
   "4542": {
    "name": "Moist Cornbread",
    "quality": 1,
-   "build": "1.60.1.71139",
-   "seen": 1795698730,
+   "build": "1.60.1.71309",
+   "seen": 1796753307,
    "lines": [
     "Moist Cornbread",
-    "Use: Restores 530 health over 24 sec.  Must remain seated while eating.",
+    "Use: Restores 664 health over 24 sec.  Must remain seated while eating.",
     "Requires Level 15"
    ]
   },
   "4544": {
    "name": "Mulgore Spice Bread",
    "quality": 1,
-   "build": "1.60.1.71139",
-   "seen": 1795698730,
+   "build": "1.60.1.71309",
+   "seen": 1796753307,
    "lines": [
     "Mulgore Spice Bread",
-    "Use: Restores 841 health over 27 sec.  Must remain seated while eating.",
+    "Use: Restores 1,054 health over 27 sec.  Must remain seated while eating.",
     "Requires Level 25"
    ]
   },
@@ -5172,11 +5199,11 @@
   "4601": {
    "name": "Soft Banana Bread",
    "quality": 1,
-   "build": "1.60.1.71139",
-   "seen": 1795698730,
+   "build": "1.60.1.71309",
+   "seen": 1796753307,
    "lines": [
     "Soft Banana Bread",
-    "Use: Restores 1,338 health over 30 sec.  Must remain seated while eating.",
+    "Use: Restores 1,673 health over 30 sec.  Must remain seated while eating.",
     "Requires Level 35"
    ]
   },
@@ -5194,11 +5221,11 @@
   "4603": {
    "name": "Raw Spotted Yellowtail",
    "quality": 1,
-   "build": "1.60.1.71139",
-   "seen": 1795990630,
+   "build": "1.60.1.71309",
+   "seen": 1796777368,
    "lines": [
     "Raw Spotted Yellowtail",
-    "Use: Restores 841 health over 27 sec.  Must remain seated while eating.",
+    "Use: Restores 1,054 health over 27 sec.  Must remain seated while eating.",
     "Requires Level 35",
     "Crafting Reagent"
    ]
@@ -5294,8 +5321,8 @@
   "4787": {
    "name": "Burning Pitch",
    "quality": 0,
-   "build": "1.60.1.71139",
-   "seen": 1795701199,
+   "build": "1.60.1.71309",
+   "seen": 1796775132,
    "lines": [
     "Burning Pitch"
    ]
@@ -6348,6 +6375,18 @@
     "Requires Tailoring (90)"
    ]
   },
+  "6289": {
+   "name": "Raw Longjaw Mud Snapper",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796777368,
+   "lines": [
+    "Raw Longjaw Mud Snapper",
+    "Use: Restores 72 health over 18 sec.  Must remain seated while eating.",
+    "Requires Level 5",
+    "Crafting Reagent"
+   ]
+  },
   "6291": {
    "name": "Raw Brilliant Smallfish",
    "quality": 1,
@@ -6384,6 +6423,43 @@
    "seen": 1796574986,
    "lines": [
     "Delicate Insect Wing"
+   ]
+  },
+  "6303": {
+   "name": "Raw Slitherskin Mackerel",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796777368,
+   "lines": [
+    "Raw Slitherskin Mackerel",
+    "Use: Restores 37 health over 15 sec.  Must remain seated while eating.",
+    "Crafting Reagent"
+   ]
+  },
+  "6308": {
+   "name": "Raw Bristle Whisker Catfish",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796777368,
+   "lines": [
+    "Raw Bristle Whisker Catfish",
+    "Use: Restores 294 health over 21 sec.  Must remain seated while eating.",
+    "Requires Level 15",
+    "Crafting Reagent"
+   ]
+  },
+  "6330": {
+   "name": "Recipe: Bristle Whisker Catfish",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796777368,
+   "lines": [
+    "Recipe: Bristle Whisker Catfish",
+    "\nBristle Whisker Catfish",
+    "Requires Level 15",
+    "Use: Teaches you how to cook Bristle Whisker Catfish.",
+    "Raw Bristle Whisker Catfish",
+    "Requires Cooking (100)"
    ]
   },
   "6339": {
@@ -6426,6 +6502,32 @@
    "lines": [
     "Firefin Snapper",
     "Crafting Reagent"
+   ]
+  },
+  "6362": {
+   "name": "Raw Rockscale Cod",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796777368,
+   "lines": [
+    "Raw Rockscale Cod",
+    "Use: Restores 664 health over 24 sec.  Must remain seated while eating.",
+    "Requires Level 25",
+    "Crafting Reagent"
+   ]
+  },
+  "6368": {
+   "name": "Recipe: Rainbow Fin Albacore",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796777368,
+   "lines": [
+    "Recipe: Rainbow Fin Albacore",
+    "\nRainbow Fin Albacore",
+    "Requires Level 5",
+    "Use: Teaches you how to cook Rainbow Fin Albacore.",
+    "Raw Rainbow Fin Albacore",
+    "Requires Cooking (50)"
    ]
   },
   "6371": {
@@ -6905,6 +7007,27 @@
     "Requires Level 58"
    ]
   },
+  "8030": {
+   "name": "Plans: Ebon Shiv",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796753323,
+   "lines": [
+    "Plans: Ebon Shiv",
+    "Binds when picked up",
+    "\nEbon Shiv",
+    "Binds when equipped",
+    "One-Hand\tDagger",
+    "36 - 67 Damage\tSpeed 1.70",
+    "(30.3 damage per second)",
+    "+9 Agility",
+    "Requires Level 46",
+    "You haven't collected this appearance",
+    "Use: Teaches you how to make an Ebon Shiv.",
+    "Mithril Bar (12), Truesilver Bar (6), Star Ruby (2), Solid Grinding Stone, Thick Leather (2)",
+    "Requires Blacksmithing (230)"
+   ]
+  },
   "8076": {
    "name": "Conjured Sweet Roll",
    "quality": 1,
@@ -7021,8 +7144,8 @@
   "8146": {
    "name": "Wicked Claw",
    "quality": 1,
-   "build": "1.60.1.71139",
-   "seen": 1795698585,
+   "build": "1.60.1.71309",
+   "seen": 1796749638,
    "lines": [
     "Wicked Claw",
     "Crafting Reagent"
@@ -7143,6 +7266,22 @@
     "Requires Level 50"
    ]
   },
+  "8282": {
+   "name": "Valorous Shield",
+   "quality": 2,
+   "build": "1.60.1.71309",
+   "seen": 1796774871,
+   "lines": [
+    "Valorous Shield",
+    "Binds when equipped",
+    "Off Hand\tShield",
+    "1,578 Armor",
+    "25 Block",
+    "+6 Strength",
+    "+9 Stamina",
+    "Requires Level 46"
+   ]
+  },
   "8284": {
    "name": "Arcane Boots",
    "quality": 2,
@@ -7204,6 +7343,21 @@
     "Requires Level 55"
    ]
   },
+  "8294": {
+   "name": "Traveler's Boots",
+   "quality": 2,
+   "build": "1.60.1.71309",
+   "seen": 1796749921,
+   "lines": [
+    "Traveler's Boots",
+    "Binds when equipped",
+    "Feet\tLeather",
+    "102 Armor",
+    "+17 Agility",
+    "+4 Spirit",
+    "Requires Level 52"
+   ]
+  },
   "8301": {
    "name": "Traveler's Spaulders",
    "quality": 2,
@@ -7222,8 +7376,8 @@
   "8306": {
    "name": "Hero's Belt",
    "quality": 2,
-   "build": "1.60.1.71139",
-   "seen": 1796252439,
+   "build": "1.60.1.71309",
+   "seen": 1796770825,
    "lines": [
     "Hero's Belt",
     "Binds when equipped",
@@ -7375,8 +7529,8 @@
   "8754": {
    "name": "Twill Cover",
    "quality": 0,
-   "build": "1.60.1.71139",
-   "seen": 1796246537,
+   "build": "1.60.1.71309",
+   "seen": 1796770156,
    "lines": [
     "Twill Cover",
     "Head\tCloth",
@@ -7501,6 +7655,18 @@
     "Deep Fried Plantains",
     "Use: Restores 2,065 health over 30 sec.  Must remain seated while eating.",
     "Requires Level 45"
+   ]
+  },
+  "8959": {
+   "name": "Raw Spinefin Halibut",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796777368,
+   "lines": [
+    "Raw Spinefin Halibut",
+    "Use: Restores 1,673 health over 30 sec.  Must remain seated while eating.",
+    "Requires Level 45",
+    "Crafting Reagent"
    ]
   },
   "9061": {
@@ -7821,6 +7987,19 @@
     "Requires Level 49"
    ]
   },
+  "10112": {
+   "name": "Wanderer's Leggings",
+   "quality": 2,
+   "build": "1.60.1.71309",
+   "seen": 1796770762,
+   "lines": [
+    "Wanderer's Leggings",
+    "Binds when equipped",
+    "Legs\tLeather",
+    "131 Armor",
+    "Requires Level 53"
+   ]
+  },
   "10118": {
    "name": "Ornate Breastplate",
    "quality": 2,
@@ -7876,8 +8055,8 @@
   "10149": {
    "name": "Mighty Gauntlets",
    "quality": 2,
-   "build": "1.60.1.71139",
-   "seen": 1796346645,
+   "build": "1.60.1.71309",
+   "seen": 1796771955,
    "lines": [
     "Mighty Gauntlets",
     "Binds when equipped",
@@ -8187,6 +8366,19 @@
     "Requires Level 52"
    ]
   },
+  "10234": {
+   "name": "Engraved Boots",
+   "quality": 2,
+   "build": "1.60.1.71309",
+   "seen": 1796749848,
+   "lines": [
+    "Engraved Boots",
+    "Binds when equipped",
+    "Feet\tMail",
+    "215 Armor",
+    "Requires Level 53"
+   ]
+  },
   "10235": {
    "name": "Engraved Helm",
    "quality": 2,
@@ -8409,11 +8601,10 @@
   "10306": {
    "name": "Scroll of Spirit IV",
    "quality": 1,
-   "build": "1.60.1.71139",
-   "seen": 1795698580,
+   "build": "1.60.1.71309",
+   "seen": 1796751434,
    "lines": [
     "Scroll of Spirit IV",
-    "Use: Increases the target's Spirit by 15 for 30 min. (1 |4Sec:Sec; Cooldown)",
     "Requires Level 45"
    ]
   },
@@ -9790,6 +9981,20 @@
     "Crafting Reagent"
    ]
   },
+  "11765": {
+   "name": "Pyremail Wristguards",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796774974,
+   "lines": [
+    "Pyremail Wristguards",
+    "Binds when picked up",
+    "Wrist\tMail",
+    "148 Armor",
+    "+10 Fire Resistance",
+    "Requires Level 52"
+   ]
+  },
   "11783": {
    "name": "Chillsteel Girdle",
    "quality": 3,
@@ -9810,8 +10015,8 @@
   "11784": {
    "name": "Arbiter's Blade",
    "quality": 3,
-   "build": "1.60.1.71091",
-   "seen": 1795574076,
+   "build": "1.60.1.71309",
+   "seen": 1796750937,
    "lines": [
     "Arbiter's Blade",
     "Binds when picked up",
@@ -10055,6 +10260,21 @@
     "Requires Level 55"
    ]
   },
+  "11935": {
+   "name": "Magmus Stone",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796775426,
+   "lines": [
+    "Magmus Stone",
+    "Binds when picked up",
+    "Held In Off-hand",
+    "+7 Stamina",
+    "+15 Fire Resistance",
+    "Equip: Increases healing done by up to 9 and damage done by up to 3 for all magical spells and effects.",
+    "Requires Level 53"
+   ]
+  },
   "11939": {
    "name": "Shiny Bracelet",
    "quality": 0,
@@ -10190,8 +10410,8 @@
   "12037": {
    "name": "Mystery Meat",
    "quality": 1,
-   "build": "1.60.1.71139",
-   "seen": 1796257892,
+   "build": "1.60.1.71309",
+   "seen": 1796773736,
    "lines": [
     "Mystery Meat",
     "Crafting Reagent"
@@ -10458,8 +10678,8 @@
   "12337": {
    "name": "Gemstone of Bloodaxe",
    "quality": 2,
-   "build": "1.60.1.71139",
-   "seen": 1796145748,
+   "build": "1.60.1.71309",
+   "seen": 1796774063,
    "lines": [
     "Gemstone of Bloodaxe",
     "Binds when picked up",
@@ -10562,6 +10782,22 @@
     "Use: At Urok's Tribute Pile, combine Omokk's Head with the Roughshod Pike."
    ]
   },
+  "12553": {
+   "name": "Swiftwalker Boots",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796775724,
+   "lines": [
+    "Swiftwalker Boots",
+    "Binds when picked up",
+    "Feet\tLeather",
+    "115 Armor",
+    "+5 Strength",
+    "+21 Agility",
+    "+8 Stamina",
+    "Requires Level 54"
+   ]
+  },
   "12562": {
    "name": "Important Blackrock Documents",
    "quality": 1,
@@ -10619,6 +10855,23 @@
     "Immature Venom Sac",
     "Duration: 60 min",
     "\"Protects the brood against Mother's Milk. Efficacy decays over time.\""
+   ]
+  },
+  "12602": {
+   "name": "Draconian Deflector",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796772523,
+   "lines": [
+    "Draconian Deflector",
+    "Binds when picked up",
+    "Off Hand\tShield",
+    "2,153 Armor",
+    "40 Block",
+    "+7 Stamina",
+    "+8 Fire Resistance",
+    "Equip: Increased Defense +10.",
+    "Requires Level 58"
    ]
   },
   "12607": {
@@ -10782,6 +11035,29 @@
     "Retrieving item information",
     "Use: Teaches you how to make Radiant Gloves.",
     "Requires Blacksmithing (260)"
+   ]
+  },
+  "12703": {
+   "name": "Pattern: Storm Gauntlets",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796753323,
+   "lines": [
+    "Pattern: Storm Gauntlets",
+    "\nStorm Gauntlets",
+    "Binds when equipped",
+    "Hands\tMail",
+    "218 Armor",
+    "+7 Stamina",
+    "Equip: Improves your chance to hit by 1.0%.",
+    "Equip: Increases damage and healing done by magical spells and effects by up to 18.",
+    "Equip: Adds 3 Lightning damage to your melee attacks.",
+    "Requires Level 54",
+    "You haven't collected this appearance",
+    "Use: Teaches you how to make Storm Gauntlets.",
+    "Rugged Leather (20), Enchanted Leather (4), Essence of Water (4), Blue Sapphire (4), Rune Thread",
+    "Requires Leatherworking (270)",
+    "Requires Elemental Leatherworking"
    ]
   },
   "12713": {
@@ -10970,6 +11246,48 @@
     "5 |4Charge:Charges;"
    ]
   },
+  "12819": {
+   "name": "Plans: Ornate Thorium Handaxe",
+   "quality": 2,
+   "build": "1.60.1.71309",
+   "seen": 1796753323,
+   "lines": [
+    "Plans: Ornate Thorium Handaxe",
+    "Binds when picked up",
+    "\nOrnate Thorium Handaxe",
+    "Binds when picked up",
+    "One-Hand\tAxe",
+    "43 - 81 Damage\tSpeed 1.90",
+    "(32.6 damage per second)",
+    "+10 Strength",
+    "Requires Level 50",
+    "You haven't collected this appearance",
+    "Use: Teaches you how to make an Ornate Thorium Handaxe.",
+    "Thorium Bar (20), Large Opal (2), Dense Grinding Stone (2), Rugged Leather (4)",
+    "Requires Blacksmithing (250)"
+   ]
+  },
+  "12823": {
+   "name": "Plans: Huge Thorium Battleaxe",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796753323,
+   "lines": [
+    "Plans: Huge Thorium Battleaxe",
+    "Binds when picked up",
+    "\nHuge Thorium Battleaxe",
+    "Binds when equipped",
+    "Two-Hand\tAxe",
+    "121 - 183 Damage\tSpeed 3.50",
+    "(43.4 damage per second)",
+    "Equip: Increased Two-Handed Axes +2.",
+    "Requires Level 51",
+    "You haven't collected this appearance",
+    "Use: Teaches you how to make a Huge Thorium Battleaxe.",
+    "Thorium Bar (40), Dense Grinding Stone (6), Rugged Leather (6)",
+    "Requires Blacksmithing (255)"
+   ]
+  },
   "12840": {
    "name": "Minion's Scourgestone",
    "quality": 1,
@@ -11130,6 +11448,22 @@
     "Requires Level 58"
    ]
   },
+  "12936": {
+   "name": "Battleborn Armbraces",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796771641,
+   "lines": [
+    "Battleborn Armbraces",
+    "Binds when picked up",
+    "Wrist\tPlate",
+    "287 Armor",
+    "+7 Spirit",
+    "Equip: Improves your chance to hit by 1.0%.",
+    "Equip: Improves your chance to get a critical strike by 1.0%.",
+    "Requires Level 58"
+   ]
+  },
   "12938": {
    "name": "Blood of Heroes",
    "quality": 1,
@@ -11159,8 +11493,8 @@
   "12953": {
    "name": "Dragoneye Coif",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1796156138,
+   "build": "1.60.1.71309",
+   "seen": 1796771646,
    "lines": [
     "Dragoneye Coif",
     "Binds when picked up",
@@ -11174,8 +11508,8 @@
   "12963": {
    "name": "Blademaster Leggings",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1796327973,
+   "build": "1.60.1.71309",
+   "seen": 1796771955,
    "lines": [
     "Blademaster Leggings",
     "Binds when picked up",
@@ -11273,15 +11607,14 @@
   "12969": {
    "name": "Seeping Willow",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1796327973,
+   "build": "1.60.1.71309",
+   "seen": 1796771955,
    "lines": [
     "Seeping Willow",
     "Binds when picked up",
     "Two-Hand\tMace",
     "155 - 233 Damage\tSpeed 3.60",
     "(53.9 damage per second)",
-    "Chance on hit: Deals 51 Nature damage every 2 sec to all enemies within an 8 yard radius of the caster for 10 sec.",
     "Requires Level 58"
    ]
   },
@@ -11395,6 +11728,22 @@
     "Requires Level 54"
    ]
   },
+  "13116": {
+   "name": "Spaulders of the Unseen",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796770822,
+   "lines": [
+    "Spaulders of the Unseen",
+    "Binds when equipped",
+    "Shoulder\tLeather",
+    "129 Armor",
+    "+22 Agility",
+    "+7 Stamina",
+    "+4 Intellect",
+    "Requires Level 56"
+   ]
+  },
   "13141": {
    "name": "Tooth of Gnarr",
    "quality": 3,
@@ -11459,6 +11808,25 @@
     "+15 Stamina",
     "Equip: Improves your chance to get a critical strike by 1.0%.",
     "Requires Level 56"
+   ]
+  },
+  "13163": {
+   "name": "Relentless Scythe",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796774063,
+   "lines": [
+    "Relentless Scythe",
+    "Binds when picked up",
+    "Two-Hand\tSword",
+    "140 - 210 Damage\tSpeed 3.30",
+    "(53.0 damage per second)",
+    "+20 Strength",
+    "+9 Agility",
+    "+11 Stamina",
+    "Equip: Increases your chance to Parry an attack by 1.0%.",
+    "Equip: Reduces chance to be Dodged or Parried by 1.0%.",
+    "Requires Level 57"
    ]
   },
   "13169": {
@@ -12278,6 +12646,21 @@
     "Requires Argent Dawn - Honored"
    ]
   },
+  "13485": {
+   "name": "Recipe: Transmute Water to Air",
+   "quality": 2,
+   "build": "1.60.1.71309",
+   "seen": 1796753323,
+   "lines": [
+    "Recipe: Transmute Water to Air",
+    "Binds when picked up",
+    "\nEssence of Air",
+    "Crafting Reagent",
+    "Use: Teaches you how to transmute Essence of Water into Essence of Air.",
+    "Essence of Water",
+    "Requires Alchemy (275)"
+   ]
+  },
   "13501": {
    "name": "Recipe: Major Mana Potion",
    "quality": 2,
@@ -12534,6 +12917,20 @@
     "+13 Frost Resistance",
     "+13 Arcane Resistance",
     "Requires Level 55"
+   ]
+  },
+  "13544": {
+   "name": "Spectral Essence",
+   "quality": 2,
+   "build": "1.60.1.71309",
+   "seen": 1796753433,
+   "lines": [
+    "Spectral Essence",
+    "Binds when picked up",
+    "Unique-Equipped",
+    "Trinket",
+    "Use: Releases the spirit from an Undead corpse within 10 yds, laying it to rest and restoring 878 to 988 Health. (5 |4Min:Min; Cooldown)",
+    "\"Allows communication with the deceased of Caer Darrow.\""
    ]
   },
   "13702": {
@@ -12815,6 +13212,23 @@
     "Requires Level 45"
    ]
   },
+  "13937": {
+   "name": "Headmaster's Charge",
+   "quality": 4,
+   "build": "1.60.1.71309",
+   "seen": 1796750867,
+   "lines": [
+    "Headmaster's Charge",
+    "Binds when picked up",
+    "Two-Hand\tStaff",
+    "100 - 151 Damage\tSpeed 2.90",
+    "(43.3 damage per second)",
+    "+30 Stamina",
+    "+20 Spirit",
+    "Equip: Increases damage and healing done by magical spells and effects by up to 90.",
+    "Requires Level 57"
+   ]
+  },
   "13938": {
    "name": "Bonecreeper Stylus",
    "quality": 3,
@@ -12925,8 +13339,8 @@
   "13955": {
    "name": "Stoneform Shoulders",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1796245786,
+   "build": "1.60.1.71309",
+   "seen": 1796749126,
    "lines": [
     "Stoneform Shoulders",
     "Binds when picked up",
@@ -12934,7 +13348,6 @@
     "478 Armor",
     "+180 Armor",
     "Equip: Increased Defense +7.",
-    "Equip: After entering combat, reduce the next instance of Physical damage taken within 20 sec by 60.",
     "Requires Level 56"
    ]
   },
@@ -12971,6 +13384,21 @@
     "Requires Level 56"
    ]
   },
+  "13960": {
+   "name": "Heart of the Fiend",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796751377,
+   "lines": [
+    "Heart of the Fiend",
+    "Binds when picked up",
+    "Neck",
+    "+10 Stamina",
+    "+10 Spirit",
+    "Equip: Increases healing done by up to 22 and damage done by up to 7 for all magical spells and effects.",
+    "Requires Level 56"
+   ]
+  },
   "13961": {
    "name": "Halycon's Muzzle",
    "quality": 3,
@@ -12989,8 +13417,8 @@
   "13967": {
    "name": "Windreaver Greaves",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1796339146,
+   "build": "1.60.1.71309",
+   "seen": 1796749126,
    "lines": [
     "Windreaver Greaves",
     "Binds when picked up",
@@ -13454,6 +13882,24 @@
     "Requires Tailoring (235)"
    ]
   },
+  "14503": {
+   "name": "Death's Clutch",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796749989,
+   "lines": [
+    "Death's Clutch",
+    "Binds when picked up",
+    "Shoulder\tLeather",
+    "131 Armor",
+    "+10 Strength",
+    "+10 Agility",
+    "+10 Stamina",
+    "+10 Intellect",
+    "Equip: Improves your chance to hit by 0.6%.",
+    "Requires Level 57"
+   ]
+  },
   "14504": {
    "name": "Pattern: Runecloth Shoulders",
    "quality": 2,
@@ -13745,6 +14191,32 @@
     "Requires Level 56"
    ]
   },
+  "14629": {
+   "name": "Necropile Cuffs",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796750575,
+   "lines": [
+    "Necropile Cuffs",
+    "Binds when picked up",
+    "Wrist\tCloth",
+    "38 Armor",
+    "+12 Stamina",
+    "+11 Intellect",
+    "+4 Spirit",
+    "Equip: Increases damage and healing done by magical spells and effects by up to 6.",
+    " ",
+    "Necropile Raiment (0/1)",
+    "  Necropile Cuffs",
+    " ",
+    "(2) Set: ",
+    "(3) Set: ",
+    "(4) Set: +5 All Resistances.",
+    "(5) Set: Increases damage and healing done by magical spells and effects by up to 23.",
+    " ",
+    "Requires Level 56"
+   ]
+  },
   "14633": {
    "name": "Necropile Mantle",
    "quality": 3,
@@ -13963,8 +14435,8 @@
   "15281": {
    "name": "Glowstar Rod",
    "quality": 2,
-   "build": "1.60.1.71091",
-   "seen": 1795651695,
+   "build": "1.60.1.71309",
+   "seen": 1796753549,
    "lines": [
     "Glowstar Rod",
     "Binds when equipped",
@@ -14359,6 +14831,22 @@
     "Requires Dragonscale Leatherworking"
    ]
   },
+  "15806": {
+   "name": "Mirah's Song",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796753286,
+   "lines": [
+    "Mirah's Song",
+    "Binds when picked up",
+    "One-Hand\tSword",
+    "50 - 94 Damage\tSpeed 1.80",
+    "(40.0 damage per second)",
+    "+9 Strength",
+    "+9 Agility",
+    "Equip: Restores 8 Health per 5 sec."
+   ]
+  },
   "15813": {
    "name": "Gold Link Belt",
    "quality": 2,
@@ -14726,6 +15214,34 @@
     "Requires Level 58"
    ]
   },
+  "16667": {
+   "name": "Coif of Elements",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796753177,
+   "lines": [
+    "Coif of Elements",
+    "Binds when picked up",
+    "Head\tMail",
+    "297 Armor",
+    "+7 Strength",
+    "+13 Stamina",
+    "+23 Intellect",
+    "+12 Spirit",
+    "Equip: Increases damage and healing done by magical spells and effects by up to 12.",
+    " ",
+    "The Elements (0/1)",
+    "  Coif of Elements",
+    " ",
+    "(2) Set: +8 All Resistances.",
+    "(3) Set: Increases damage and healing done by magical spells and effects by up to 18.",
+    "(4) Set: ",
+    "(5) Set: ",
+    "(6) Set: Restores 8 mana per 5 sec.",
+    " ",
+    "Requires Level 57"
+   ]
+  },
   "16670": {
    "name": "Boots of Elements",
    "quality": 3,
@@ -14851,6 +15367,34 @@
     "Requires Level 54"
    ]
   },
+  "16677": {
+   "name": "Beaststalker's Cap",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796750867,
+   "lines": [
+    "Beaststalker's Cap",
+    "Binds when picked up",
+    "Head\tMail",
+    "297 Armor",
+    "+20 Agility",
+    "+20 Stamina",
+    "+13 Intellect",
+    "+6 Spirit",
+    " ",
+    "Beaststalker Armor (0/2)",
+    "  Beaststalker's Boots",
+    "  Beaststalker's Cap",
+    " ",
+    "(2) Set: +8 All Resistances.",
+    "(3) Set: +30 Attack Power.",
+    "(4) Set: ",
+    "(5) Set: ",
+    "(6) Set: Restores 8 mana per 5 sec.",
+    " ",
+    "Requires Level 57"
+   ]
+  },
   "16679": {
    "name": "Beaststalker's Mantle",
    "quality": 3,
@@ -14970,8 +15514,8 @@
   "16684": {
    "name": "Magister's Gloves",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1795708187,
+   "build": "1.60.1.71309",
+   "seen": 1796750237,
    "lines": [
     "Magister's Gloves",
     "Binds when equipped",
@@ -14982,14 +15526,10 @@
     "+14 Spirit",
     "Equip: Increases damage and healing done by magical spells and effects by up to 7.",
     " ",
-    "Magister's Regalia (0/8)",
-    "  Magister's Belt",
-    "  Magister's Bindings",
+    "Magister's Regalia (0/4)",
     "  Magister's Crown",
     "  Magister's Gloves",
     "  Magister's Leggings",
-    "  Magister's Mantle",
-    "  Magister's Robes",
     "  Magister's Boots",
     " ",
     "(2) Set: +8 All Resistances.",
@@ -15531,6 +16071,33 @@
     "Requires Level 56"
    ]
   },
+  "16711": {
+   "name": "Shadowcraft Boots",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796749626,
+   "lines": [
+    "Shadowcraft Boots",
+    "Binds when picked up",
+    "Feet\tLeather",
+    "115 Armor",
+    "+21 Agility",
+    "+9 Stamina",
+    "Equip: Improves your chance to hit by 0.3%.",
+    " ",
+    "Shadowcraft Armor (0/2)",
+    "  Shadowcraft Boots",
+    "  Shadowcraft Bracers",
+    " ",
+    "(2) Set: +8 All Resistances.",
+    "(3) Set: +30 Attack Power.",
+    "(4) Set: ",
+    "(5) Set: ",
+    "(6) Set: Restores 15 health per 5 sec.",
+    " ",
+    "Requires Level 54"
+   ]
+  },
   "16713": {
    "name": "Shadowcraft Belt",
    "quality": 3,
@@ -15697,6 +16264,33 @@
     "(6) Set: Restores 8 mana per 5 sec.",
     " ",
     "Requires Level 57"
+   ]
+  },
+  "16721": {
+   "name": "Shadowcraft Tunic",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796772523,
+   "lines": [
+    "Shadowcraft Tunic",
+    "Binds when picked up",
+    "Chest\tLeather",
+    "176 Armor",
+    "+26 Agility",
+    "+13 Stamina",
+    "+12 Spirit",
+    "Equip: Improves your chance to hit by 0.8%.",
+    " ",
+    "Shadowcraft Armor (0/1)",
+    "  Shadowcraft Tunic",
+    " ",
+    "(2) Set: +8 All Resistances.",
+    "(3) Set: +30 Attack Power.",
+    "(4) Set: ",
+    "(5) Set: ",
+    "(6) Set: Restores 15 health per 5 sec.",
+    " ",
+    "Requires Level 58"
    ]
   },
   "16723": {
@@ -16219,6 +16813,16 @@
     "Ironwood Seed"
    ]
   },
+  "17056": {
+   "name": "Light Feather",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796765663,
+   "lines": [
+    "Light Feather",
+    "Crafting Reagent"
+   ]
+  },
   "17183": {
    "name": "Dented Buckler",
    "quality": 1,
@@ -16315,8 +16919,8 @@
   "17414": {
    "name": "Codex: Prayer of Fortitude II",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1796000088,
+   "build": "1.60.1.71309",
+   "seen": 1796751699,
    "lines": [
     "Codex: Prayer of Fortitude II",
     "Use: Teaches Prayer of Fortitude (Rank 2).",
@@ -16344,8 +16948,8 @@
   "18048": {
    "name": "Mastersmith's Hammer",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1796345414,
+   "build": "1.60.1.71309",
+   "seen": 1796770820,
    "lines": [
     "Mastersmith's Hammer",
     "Binds when picked up",
@@ -16361,8 +16965,8 @@
   "18104": {
    "name": "Feralsurge Girdle",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1796327651,
+   "build": "1.60.1.71309",
+   "seen": 1796771641,
    "lines": [
     "Feralsurge Girdle",
     "Binds when picked up",
@@ -16491,8 +17095,8 @@
   "18316": {
    "name": "Obsidian Bauble",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1796000859,
+   "build": "1.60.1.71309",
+   "seen": 1796750937,
    "lines": [
     "Obsidian Bauble",
     "Binds when picked up",
@@ -16738,8 +17342,8 @@
   "18681": {
    "name": "Burial Shawl",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1796350463,
+   "build": "1.60.1.71309",
+   "seen": 1796752888,
    "lines": [
     "Burial Shawl",
     "Binds when picked up",
@@ -16749,6 +17353,22 @@
     "+16 Intellect",
     "Equip: Increases damage and healing done by magical spells and effects by up to 20.",
     "Requires Level 56"
+   ]
+  },
+  "18686": {
+   "name": "Bone Golem Shoulders",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796752090,
+   "lines": [
+    "Bone Golem Shoulders",
+    "Binds when picked up",
+    "Shoulder\tMail",
+    "274 Armor",
+    "+19 Agility",
+    "+9 Stamina",
+    "+12 Intellect",
+    "Requires Level 57"
    ]
   },
   "18689": {
@@ -16903,8 +17523,8 @@
   "18727": {
    "name": "Crimson Felt Hat",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1796080310,
+   "build": "1.60.1.71309",
+   "seen": 1796772581,
    "lines": [
     "Crimson Felt Hat",
     "Binds when picked up",
@@ -17032,6 +17652,18 @@
     "+11 Spirit",
     "Equip: Increases damage and healing done by magical spells and effects by up to 12.",
     "Requires Level 56"
+   ]
+  },
+  "18779": {
+   "name": "Bottom Half of Advanced Armorsmithing: Volume I",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796770820,
+   "lines": [
+    "Bottom Half of Advanced Armorsmithing: Volume I",
+    "Unique",
+    "Use: Combines the Top and Bottom Half of Advanced Armorsmithing: Volume I.",
+    "Requires Level 50"
    ]
   },
   "18781": {
@@ -17400,6 +18032,16 @@
    "seen": 1795994103,
    "lines": [
     "Two of Warlords"
+   ]
+  },
+  "19274": {
+   "name": "Seven of Elementals",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796749186,
+   "lines": [
+    "Seven of Elementals",
+    "Use: Combine the Ace through Eight of Elementals to complete the set."
    ]
   },
   "19276": {
@@ -18223,6 +18865,18 @@
     "Requires Argent Dawn - Honored"
    ]
   },
+  "22047": {
+   "name": "Top Piece of Lord Valthalak's Amulet",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796774797,
+   "lines": [
+    "Top Piece of Lord Valthalak's Amulet",
+    "Quest Item",
+    "Unique",
+    "\"This object feels wrong to the touch, as if an evil within is trying to escape.\""
+   ]
+  },
   "22115": {
    "name": "Extra-Dimensional Ghost Revealer",
    "quality": 1,
@@ -18283,6 +18937,23 @@
     "+9 Strength",
     "+10 Agility",
     "+10 Stamina",
+    "Requires Level 55"
+   ]
+  },
+  "22207": {
+   "name": "Sash of the Grand Hunt",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796775750,
+   "lines": [
+    "Sash of the Grand Hunt",
+    "Binds when picked up",
+    "Waist\tMail",
+    "199 Armor",
+    "+15 Agility",
+    "+14 Stamina",
+    "+6 Intellect",
+    "Equip: Improves your chance to hit with ranged weapons by 1.0%.",
     "Requires Level 55"
    ]
   },
@@ -18356,11 +19027,27 @@
     "\"The title reads \"The Brode to Nowhere\"\""
    ]
   },
+  "22267": {
+   "name": "Spellweaver's Turban",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796772523,
+   "lines": [
+    "Spellweaver's Turban",
+    "Binds when picked up",
+    "Head\tCloth",
+    "73 Armor",
+    "+13 Spirit",
+    "Equip: Improves your chance to hit by 1.0%.",
+    "Equip: Increases damage and healing done by magical spells and effects by up to 33.",
+    "Requires Level 60"
+   ]
+  },
   "22268": {
    "name": "Draconic Infused Emblem",
    "quality": 3,
-   "build": "1.60.1.71139",
-   "seen": 1796158929,
+   "build": "1.60.1.71309",
+   "seen": 1796753286,
    "lines": [
     "Draconic Infused Emblem",
     "Binds when picked up",
@@ -18710,6 +19397,18 @@
     "Unique",
     "Use: Unfurl a sleeping bag. Resting inside for at least one minute will provide a bonus to experience earned, stacking up to 3 times.",
     "\"Old, but still good\""
+   ]
+  },
+  "211780": {
+   "name": "Scroll: KWYJIBO",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796758827,
+   "lines": [
+    "Scroll: KWYJIBO",
+    "Classes: Mage",
+    "Requires Comprehension (1)",
+    "\"A Mage can decipher this with their Comprehension skill.\""
    ]
   },
   "211784": {
@@ -19338,11 +20037,10 @@
   "248711": {
    "name": "Waylaid Crate: Artisan Fabrics",
    "quality": 2,
-   "build": "1.60.1.71139",
-   "seen": 1795698591,
+   "build": "1.60.1.71309",
+   "seen": 1796749696,
    "lines": [
     "Waylaid Crate: Artisan Fabrics",
-    "Use: Fill the crate with any bundle from the following list:|cnIQ1:r\n- 8 Bolt of Runeclothr\n- 2 Cured Thick Hide",
     "Requires Level 35"
    ]
   },
@@ -19734,6 +20432,27 @@
     "Use: Teaches you how to craft Charged Scorpid Vest.",
     "Rugged Leather (6), Heavy Scorpid Scale (12), Rune Thread, Elemental Air (2)",
     "Requires Leatherworking (260)"
+   ]
+  },
+  "252939": {
+   "name": "Pattern: Black Dragonscale Helm",
+   "quality": 4,
+   "build": "1.60.1.71309",
+   "seen": 1796772062,
+   "lines": [
+    "Pattern: Black Dragonscale Helm",
+    "\nBlack Dragonscale Helm",
+    "Binds when equipped",
+    "Head\tMail",
+    "319 Armor",
+    "+21 Agility",
+    "+38 Intellect",
+    "Equip: Improves your chance to get a critical strike by 1.0%.",
+    "Requires Level 56",
+    "You haven't collected this appearance",
+    "Use: Teaches you how to craft Black Dragonscale Helm.",
+    "Rugged Leather (20), Black Dragonscale (40), Enchanted Leather (12), Cured Rugged Hide (4), Pristine Scale (10), Rune Thread (2), Fel Leather (20)",
+    "Requires Leatherworking (300)"
    ]
   },
   "252940": {
@@ -20406,6 +21125,18 @@
     "\"Jingles loudly from the sound of gold and useful goods inside.\""
    ]
   },
+  "272001": {
+   "name": "Gold Ring",
+   "quality": 2,
+   "build": "1.60.1.71309",
+   "seen": 1796778832,
+   "lines": [
+    "Gold Ring",
+    "Binds when picked up",
+    "Finger",
+    "\"Oooh! Sparkly.\""
+   ]
+  },
   "272014": {
    "name": "Silver Necklace",
    "quality": 2,
@@ -20416,6 +21147,42 @@
     "Binds when picked up",
     "Neck",
     "\"Solid dwarven craftsmanship.\""
+   ]
+  },
+  "272017": {
+   "name": "Nefarion's Remit",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796772523,
+   "lines": [
+    "Nefarion's Remit",
+    "Quest Item",
+    "Unique",
+    "\"A draconic language document with Nefarion's seal\""
+   ]
+  },
+  "272018": {
+   "name": "Overseer's License",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796774063,
+   "lines": [
+    "Overseer's License",
+    "Quest Item",
+    "Unique",
+    "\"A draconic language document with General Drakkisath's seal\""
+   ]
+  },
+  "272019": {
+   "name": "Bronzebeard Wedding Contract",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796775750,
+   "lines": [
+    "Bronzebeard Wedding Contract",
+    "Quest Item",
+    "Unique",
+    "\"A detailed contract stipulating dowry and inheritance rights for the marriage of Dagran Thaurissan and Moira Bronzebeard.\""
    ]
   },
   "272026": {
@@ -21763,6 +22530,22 @@
     "Unique"
    ]
   },
+  "276073": {
+   "name": "Band of the Damned",
+   "quality": 3,
+   "build": "1.60.1.71309",
+   "seen": 1796749872,
+   "lines": [
+    "Band of the Damned",
+    "Binds when picked up",
+    "Unique-Equipped",
+    "Finger",
+    "+11 Intellect",
+    "+6 Spirit",
+    "Equip: Increases damage and healing done by magical spells and effects by up to 15.",
+    "Requires Level 56"
+   ]
+  },
   "276100": {
    "name": "Felhound Spike",
    "quality": 1,
@@ -22220,8 +23003,8 @@
   "277495": {
    "name": "Scroll of Imbue Quickening",
    "quality": 2,
-   "build": "1.60.1.71139",
-   "seen": 1795698848,
+   "build": "1.60.1.71309",
+   "seen": 1796753627,
    "lines": [
     "Scroll of Imbue Quickening",
     "Use: Imbue a staff with magic for 1 hour, giving your damaging spells a chance to increase your attack speed with Wands.",
@@ -22331,6 +23114,19 @@
    "lines": [
     "Abandoned Training Weapon",
     "Quest Item"
+   ]
+  },
+  "277661": {
+   "name": "Dull Storm Orb",
+   "quality": 1,
+   "build": "1.60.1.71309",
+   "seen": 1796765610,
+   "lines": [
+    "Dull Storm Orb",
+    "Binds when picked up",
+    "Unique",
+    "This Item Begins a Quest",
+    "Requires Level 7"
    ]
   },
   "277672": {
@@ -26840,6 +27636,133 @@
     }
    }
   },
+  "3497": {
+   "name": "Kilxx",
+   "mapId": 1413,
+   "zone": "The Barrens",
+   "x": 62.8,
+   "y": 38.2,
+   "side": "Horde",
+   "build": "1.60.1.71309",
+   "seen": 1796777390,
+   "partial": false,
+   "sells": {
+    "4603": {
+     "price": 72,
+     "stack": 1,
+     "limited": 5,
+     "cost": null,
+     "requires": [
+      "Requires Level 35"
+     ]
+    },
+    "6256": {
+     "price": 21,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "6289": {
+     "price": 18,
+     "stack": 1,
+     "limited": 5,
+     "cost": null,
+     "requires": [
+      "Requires Level 5"
+     ]
+    },
+    "6303": {
+     "price": 18,
+     "stack": 1,
+     "limited": 5,
+     "cost": null,
+     "requires": []
+    },
+    "6308": {
+     "price": 36,
+     "stack": 1,
+     "limited": 5,
+     "cost": null,
+     "requires": [
+      "Requires Level 15"
+     ]
+    },
+    "6330": {
+     "price": 1080,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 15",
+      "Requires Cooking (100)"
+     ]
+    },
+    "6362": {
+     "price": 72,
+     "stack": 1,
+     "limited": 5,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "6368": {
+     "price": 360,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 5",
+      "Requires Cooking (50)"
+     ]
+    },
+    "6529": {
+     "price": 45,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "6530": {
+     "price": 90,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Fishing (50)"
+     ]
+    },
+    "6532": {
+     "price": 225,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Fishing (100)"
+     ]
+    },
+    "8959": {
+     "price": 2880,
+     "stack": 1,
+     "limited": 5,
+     "cost": null,
+     "requires": [
+      "Requires Level 45"
+     ]
+    },
+    "273636": {
+     "price": 270,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 35",
+      "Requires Fishing (275)"
+     ]
+    }
+   }
+  },
   "3621": {
    "name": "Kurll",
    "mapId": 1447,
@@ -28190,10 +29113,10 @@
    "mapId": 1458,
    "zone": "Undercity",
    "x": 70.6,
-   "y": 30.2,
+   "y": 30.1,
    "side": "Horde",
    "build": "1.60.1.71309",
-   "seen": 1796617521,
+   "seen": 1796758387,
    "partial": false,
    "sells": {
     "2320": {
@@ -28677,11 +29600,11 @@
    "name": "Felicia Doan",
    "mapId": 1458,
    "zone": "Undercity",
-   "x": 64.4,
-   "y": 50.1,
+   "x": 64.3,
+   "y": 50.4,
    "side": "Horde",
    "build": "1.60.1.71309",
-   "seen": 1796618098,
+   "seen": 1796758602,
    "partial": false,
    "sells": {
     "2320": {
@@ -31655,6 +32578,196 @@
      "requires": [
       "Requires Level 35",
       "Requires Cooking (225)"
+     ]
+    }
+   }
+  },
+  "11278": {
+   "name": "Magnus Frostwake",
+   "mapId": 1422,
+   "zone": "Western Plaguelands",
+   "x": 68.1,
+   "y": 77.6,
+   "side": "Horde",
+   "build": "1.60.1.71309",
+   "seen": 1796753355,
+   "partial": false,
+   "sells": {
+    "8030": {
+     "price": 10000,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 46",
+      "Requires Blacksmithing (230)"
+     ]
+    },
+    "12703": {
+     "price": 40000,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 54",
+      "Requires Leatherworking (270)",
+      "Requires Elemental Leatherworking"
+     ]
+    },
+    "12819": {
+     "price": 16000,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 50",
+      "Requires Blacksmithing (250)"
+     ]
+    },
+    "12823": {
+     "price": 20000,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 51",
+      "Requires Blacksmithing (255)"
+     ]
+    },
+    "13485": {
+     "price": 15000,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Alchemy (275)"
+     ]
+    },
+    "13501": {
+     "price": 30000,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 49",
+      "Requires Alchemy (295)"
+     ]
+    }
+   }
+  },
+  "11287": {
+   "name": "Baker Masterson",
+   "mapId": 1422,
+   "zone": "Western Plaguelands",
+   "x": 69.5,
+   "y": 79.5,
+   "side": "Horde",
+   "build": "1.60.1.71309",
+   "seen": 1796753307,
+   "partial": false,
+   "sells": {
+    "159": {
+     "price": 25,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "1179": {
+     "price": 125,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 5"
+     ]
+    },
+    "1205": {
+     "price": 500,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 15"
+     ]
+    },
+    "1645": {
+     "price": 2000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 35"
+     ]
+    },
+    "1708": {
+     "price": 1000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "4540": {
+     "price": 25,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "4541": {
+     "price": 125,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 5"
+     ]
+    },
+    "4542": {
+     "price": 500,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 15"
+     ]
+    },
+    "4544": {
+     "price": 1000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "4601": {
+     "price": 2000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 35"
+     ]
+    },
+    "8766": {
+     "price": 4000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 45"
+     ]
+    },
+    "8950": {
+     "price": 4000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 45"
      ]
     }
    }
@@ -35661,10 +36774,10 @@
    "mapId": 1458,
    "zone": "Undercity",
    "x": 70.6,
-   "y": 30.2,
+   "y": 29.9,
    "side": "Horde",
    "build": "1.60.1.71309",
-   "seen": 1796617519,
+   "seen": 1796758381,
    "partial": false,
    "sells": {
     "253665": {
@@ -38907,6 +40020,204 @@
      "items": {
       "281018": 1
      }
+    },
+    "Creature-0-59754-229-3617357-9817-73A2EF404B": {
+     "encounter": null,
+     "source": "npc9817",
+     "seen": 1796770339,
+     "items": {
+      "281016": 1
+     }
+    },
+    "Creature-0-3378-229-688467-10363-49DC678777": {
+     "encounter": "General Drakkisath",
+     "source": "npc10363",
+     "seen": 1796772523,
+     "items": {
+      "10153": 1,
+      "12602": 1,
+      "16721": 1,
+      "22267": 1,
+      "272017": 1
+     }
+    },
+    "Creature-0-48742-229-9000457-9045-0FBA23A599": {
+     "encounter": null,
+     "source": "npc9045",
+     "seen": 1796770156,
+     "items": {
+      "8754": 1
+     }
+    },
+    "Creature-0-37442-229-16086232-9819-0475071374": {
+     "encounter": null,
+     "source": "npc9819",
+     "seen": 1796770941,
+     "items": {
+      "8952": 1,
+      "14047": 2
+     }
+    },
+    "Creature-0-60546-229-11829484-9692-DC13CDFF3A": {
+     "encounter": null,
+     "source": "npc9692",
+     "seen": 1796773997,
+     "items": {
+      "14047": 2
+     }
+    },
+    "Creature-0-34923-229-4929580-10372-AA526BCEDA": {
+     "encounter": null,
+     "source": "npc10372",
+     "seen": 1796771790,
+     "items": {
+      "10256": 1
+     }
+    },
+    "Creature-0-5158-229-16770875-9696-A45AD024CA": {
+     "encounter": null,
+     "source": "npc9696",
+     "seen": 1796773956,
+     "items": {
+      "12208": 1
+     }
+    },
+    "Creature-0-37030-229-12963582-9819-ED7D984EEC": {
+     "encounter": null,
+     "source": "npc9819",
+     "seen": 1796770814,
+     "items": {
+      "14047": 3
+     }
+    },
+    "Creature-0-58624-229-10194978-10339-4A59EC38B7": {
+     "encounter": null,
+     "source": "npc10339",
+     "seen": 1796771646,
+     "items": {
+      "12953": 1
+     }
+    },
+    "Creature-0-20832-229-426917-9568-106727873D": {
+     "encounter": "Overlord Wyrmthalak",
+     "source": "npc9568",
+     "seen": 1796774062,
+     "items": {
+      "10267": 1,
+      "12337": 1,
+      "13163": 1,
+      "272018": 1
+     }
+    },
+    "Creature-0-32720-229-1128411-9819-C2FA10F3CE": {
+     "encounter": null,
+     "source": "npc9819",
+     "seen": 1796770822,
+     "items": {
+      "13116": 1
+     }
+    },
+    "Creature-0-53691-229-6954262-9701-52AC64407E": {
+     "encounter": null,
+     "source": "npc9701",
+     "seen": 1796773847,
+     "items": {
+      "12037": 1,
+      "19934": 1
+     }
+    },
+    "Creature-0-53628-229-7915754-10177-8CA401E141": {
+     "encounter": null,
+     "source": "npc10177",
+     "seen": 1796773736,
+     "items": {
+      "6302": 1
+     }
+    },
+    "Creature-0-42858-229-16464597-10742-5F8DF90576": {
+     "encounter": null,
+     "source": "npc10742",
+     "seen": 1796771492,
+     "items": {
+      "14047": 3
+     }
+    },
+    "Creature-0-12803-229-9738434-10083-EA248A543B": {
+     "encounter": null,
+     "source": "npc10083",
+     "seen": 1796771020,
+     "items": {
+      "7909": 1
+     }
+    },
+    "Creature-0-34336-229-1736458-10429-5699E5411A": {
+     "encounter": "Warchief Rend Blackhand",
+     "source": "npc10429",
+     "seen": 1796771641,
+     "items": {
+      "12936": 1,
+      "18104": 1
+     }
+    },
+    "Creature-0-56702-229-15846855-10316-45E533165E": {
+     "encounter": "Pyroguard Emberseer",
+     "source": "npc10316",
+     "seen": 1796770692,
+     "items": {
+      "13816": 1
+     }
+    },
+    "Creature-0-56454-229-1343416-10899-85AF96A5C4": {
+     "encounter": null,
+     "source": "npc10899",
+     "seen": 1796770820,
+     "items": {
+      "18048": 1,
+      "18779": 1
+     }
+    },
+    "Creature-0-64761-229-2258429-9819-1433D4D6B1": {
+     "encounter": null,
+     "source": "npc9819",
+     "seen": 1796770992,
+     "items": {
+      "14047": 2
+     }
+    },
+    "Creature-0-40078-229-5914592-10430-9E2CBF21EA": {
+     "encounter": "The Beast",
+     "source": "npc10430",
+     "seen": 1796771955,
+     "items": {
+      "10149": 1,
+      "12963": 1,
+      "12969": 1
+     }
+    },
+    "Creature-0-55458-229-16539475-10318-A24F0C92E6": {
+     "encounter": null,
+     "source": "npc10318",
+     "seen": 1796772062,
+     "items": {
+      "252939": 1
+     }
+    },
+    "Creature-0-56126-229-16455828-9819-FE3BF79DAC": {
+     "encounter": null,
+     "source": "npc9819",
+     "seen": 1796770825,
+     "items": {
+      "8306": 1
+     }
+    },
+    "Creature-0-33703-229-7726901-9701-CBD15E8BF3": {
+     "encounter": null,
+     "source": "npc9701",
+     "seen": 1796773736,
+     "items": {
+      "12037": 1,
+      "19934": 1
+     }
     }
    }
   },
@@ -39437,6 +40748,161 @@
      "seen": 1796570245,
      "items": {
       "11370": 1
+     }
+    },
+    "Creature-0-37092-230-3321257-8903-1553F81D85": {
+     "encounter": null,
+     "source": "npc8903",
+     "seen": 1796775632,
+     "items": {
+      "13446": 1
+     }
+    },
+    "Creature-0-54043-230-7479948-8903-98A8A16E0B": {
+     "encounter": null,
+     "source": "npc8903",
+     "seen": 1796775445,
+     "items": {
+      "14047": 4
+     }
+    },
+    "Creature-0-34026-230-6388708-9017-104108E7AE": {
+     "encounter": "Lord Incendius",
+     "source": "npc9017",
+     "seen": 1796774973,
+     "items": {
+      "11765": 1
+     }
+    },
+    "Creature-0-16174-230-4954397-8915-F30DC5BEEF": {
+     "encounter": null,
+     "source": "npc8915",
+     "seen": 1796775516,
+     "items": {
+      "281015": 1
+     }
+    },
+    "Creature-0-3268-230-223906-9019-BCC886CEA1": {
+     "encounter": "Emperor Dagran Thaurissan",
+     "source": "npc9019",
+     "seen": 1796775750,
+     "items": {
+      "22207": 1,
+      "272019": 1
+     }
+    },
+    "Creature-0-12946-230-15226131-16059-A1777E0B29": {
+     "encounter": null,
+     "source": "npc16059",
+     "seen": 1796774797,
+     "items": {
+      "22047": 1
+     }
+    },
+    "Creature-0-37360-230-220780-8890-A4CD28749B": {
+     "encounter": null,
+     "source": "npc8890",
+     "seen": 1796774602,
+     "items": {
+      "11078": 1
+     }
+    },
+    "Creature-0-57370-230-2661039-8915-8DC3F7D833": {
+     "encounter": null,
+     "source": "npc8915",
+     "seen": 1796775629,
+     "items": {
+      "8952": 1
+     }
+    },
+    "Creature-0-26958-230-16486856-9938-2C30C78A3D": {
+     "encounter": "Magmus",
+     "source": "npc9938",
+     "seen": 1796775426,
+     "items": {
+      "11935": 1
+     }
+    },
+    "Creature-0-8714-230-3021012-8904-58E7375BF0": {
+     "encounter": null,
+     "source": "npc8904",
+     "seen": 1796775568,
+     "items": {
+      "8950": 1
+     }
+    },
+    "Creature-0-13149-230-12045304-8921-9B528EA764": {
+     "encounter": null,
+     "source": "npc8921",
+     "seen": 1796774574,
+     "items": {
+      "12208": 1
+     }
+    },
+    "Creature-0-3197-230-15158189-8891-F85ACDDD31": {
+     "encounter": null,
+     "source": "npc8891",
+     "seen": 1796774871,
+     "items": {
+      "8282": 1
+     }
+    },
+    "Creature-0-29354-230-11872027-8892-D221349596": {
+     "encounter": null,
+     "source": "npc8892",
+     "seen": 1796774903,
+     "items": {
+      "11078": 1,
+      "18945": 9
+     }
+    },
+    "Creature-0-50722-230-941444-8911-D95F42539C": {
+     "encounter": null,
+     "source": "npc8911",
+     "seen": 1796775132,
+     "items": {
+      "4787": 1
+     }
+    },
+    "Creature-0-33874-230-11842405-8911-EAFECB7B73": {
+     "encounter": null,
+     "source": "npc8911",
+     "seen": 1796775345,
+     "items": {
+      "7078": 1
+     }
+    },
+    "Creature-0-54347-230-7454123-8904-56E11361AD": {
+     "encounter": null,
+     "source": "npc8904",
+     "seen": 1796775515,
+     "items": {
+      "14047": 2
+     }
+    },
+    "Creature-0-16979-230-12916250-8903-62754562C3": {
+     "encounter": null,
+     "source": "npc8903",
+     "seen": 1796775518,
+     "items": {
+      "8753": 1,
+      "11078": 1
+     }
+    },
+    "Creature-0-34874-230-1720667-8904-AC2A0E4928": {
+     "encounter": null,
+     "source": "npc8904",
+     "seen": 1796775563,
+     "items": {
+      "18945": 10
+     }
+    },
+    "Creature-0-56892-230-3079777-8921-34CFEC6651": {
+     "encounter": null,
+     "source": "npc8921",
+     "seen": 1796774573,
+     "items": {
+      "4583": 1
      }
     }
    }
@@ -40917,6 +42383,473 @@
      "items": {
       "14047": 3,
       "20520": 1
+     }
+    },
+    "Creature-0-9251-289-732323-10678-9C86726BBF": {
+     "encounter": null,
+     "source": "npc10678",
+     "seen": 1796749527,
+     "items": {
+      "281018": 1
+     }
+    },
+    "Creature-0-53543-289-11095883-10469-BE0CBEAE4C": {
+     "encounter": null,
+     "source": "npc10469",
+     "seen": 1796750716,
+     "items": {
+      "14047": 3
+     }
+    },
+    "Creature-0-55780-289-214606-10480-588B025597": {
+     "encounter": "Lorekeeper Polkelt",
+     "source": "npc10480",
+     "seen": 1796750138,
+     "items": {
+      "6530": 1
+     }
+    },
+    "Creature-0-17035-289-3064157-10507-CF01EDE063": {
+     "encounter": "The Ravenian",
+     "source": "npc10507",
+     "seen": 1796752697,
+     "items": {
+      "6530": 1,
+      "12843": 1,
+      "20520": 1
+     }
+    },
+    "Creature-0-40992-289-10668906-11261-20742718B7": {
+     "encounter": "Doctor Theolen Krastinov",
+     "source": "npc11261",
+     "seen": 1796752586,
+     "items": {
+      "12843": 1,
+      "14629": 1
+     }
+    },
+    "Creature-0-49273-289-11730530-11622-88A4D80216": {
+     "encounter": "Rattlegore",
+     "source": "npc11622",
+     "seen": 1796752090,
+     "items": {
+      "13873": 1,
+      "18686": 1
+     }
+    },
+    "Creature-0-19653-289-4717989-10491-67C2659531": {
+     "encounter": null,
+     "source": "npc10491",
+     "seen": 1796752738,
+     "items": {
+      "12753": 1
+     }
+    },
+    "Creature-0-60237-289-8569650-10476-7DADB1A2B3": {
+     "encounter": null,
+     "source": "npc10476",
+     "seen": 1796751268,
+     "items": {
+      "13444": 1
+     }
+    },
+    "Creature-0-25852-289-6478840-10491-1E9E3ECCBA": {
+     "encounter": null,
+     "source": "npc10491",
+     "seen": 1796750467,
+     "items": {
+      "12808": 1
+     }
+    },
+    "Creature-0-14465-289-2301636-11261-D3A63E6C91": {
+     "encounter": "Doctor Theolen Krastinov",
+     "source": "npc11261",
+     "seen": 1796750237,
+     "items": {
+      "12843": 1,
+      "16684": 1
+     }
+    },
+    "Creature-0-30058-289-10038850-10504-DBDBB68E52": {
+     "encounter": "Lord Alexei Barov",
+     "source": "npc10504",
+     "seen": 1796752888,
+     "items": {
+      "12843": 1,
+      "18681": 1
+     }
+    },
+    "Creature-0-5174-289-11297071-10502-BCCED37DDF": {
+     "encounter": "Lady Illucia Barov",
+     "source": "npc10502",
+     "seen": 1796752790,
+     "items": {
+      "12843": 1,
+      "20520": 1
+     }
+    },
+    "Creature-0-18998-289-2010137-10477-B5EF9A90DA": {
+     "encounter": null,
+     "source": "npc10477",
+     "seen": 1796751726,
+     "items": {
+      "14047": 3
+     }
+    },
+    "Creature-0-6543-289-4287701-10507-C29E7C3AB2": {
+     "encounter": "The Ravenian",
+     "source": "npc10507",
+     "seen": 1796750390,
+     "items": {
+      "12843": 1,
+      "20520": 1
+     }
+    },
+    "Creature-0-20599-289-16441489-10506-322E584D3E": {
+     "encounter": "Kirtonos",
+     "source": "npc10506",
+     "seen": 1796751377,
+     "items": {
+      "12843": 1,
+      "13955": 1,
+      "13960": 1
+     }
+    },
+    "Creature-0-9533-289-12286112-1853-AA4319C965": {
+     "encounter": "Darkmaster Gandling",
+     "source": "npc1853",
+     "seen": 1796750867,
+     "items": {
+      "12843": 1,
+      "13937": 1,
+      "16677": 1
+     }
+    },
+    "Creature-0-24533-289-15402591-10504-7763CC46F6": {
+     "encounter": "Lord Alexei Barov",
+     "source": "npc10504",
+     "seen": 1796750575,
+     "items": {
+      "12843": 1,
+      "14629": 1
+     }
+    },
+    "Creature-0-1956-289-11732599-1853-C664D74854": {
+     "encounter": "Darkmaster Gandling",
+     "source": "npc1853",
+     "seen": 1796753177,
+     "items": {
+      "12843": 1,
+      "13398": 1,
+      "16667": 1
+     }
+    },
+    "Creature-0-23341-289-11362123-10498-DE411BF730": {
+     "encounter": null,
+     "source": "npc10498",
+     "seen": 1796749260,
+     "items": {
+      "14047": 2
+     }
+    },
+    "Creature-0-21338-289-13007862-10506-F71014B826": {
+     "encounter": "Kirtonos",
+     "source": "npc10506",
+     "seen": 1796749126,
+     "items": {
+      "12843": 1,
+      "13955": 1,
+      "13967": 1
+     }
+    },
+    "Creature-0-43029-289-11214224-10472-F1504C841F": {
+     "encounter": null,
+     "source": "npc10472",
+     "seen": 1796752984,
+     "items": {
+      "10306": 1,
+      "14047": 3
+     }
+    },
+    "Creature-0-12506-289-4182947-10485-D1BA04B079": {
+     "encounter": null,
+     "source": "npc10485",
+     "seen": 1796750962,
+     "items": {
+      "14047": 2
+     }
+    },
+    "Creature-0-22390-289-3825989-10469-5DEB572E46": {
+     "encounter": null,
+     "source": "npc10469",
+     "seen": 1796751661,
+     "items": {
+      "3950": 1
+     }
+    },
+    "Creature-0-16439-289-15005907-10508-520797293C": {
+     "encounter": "Ras Frostwhisperer",
+     "source": "npc10508",
+     "seen": 1796749989,
+     "items": {
+      "12843": 1,
+      "14487": 1,
+      "14503": 1
+     }
+    },
+    "Creature-0-2100-289-9305418-11582-D0B4D6D36F": {
+     "encounter": null,
+     "source": "npc11582",
+     "seen": 1796751432,
+     "items": {
+      "20520": 1
+     }
+    },
+    "Creature-0-31047-289-15479391-11598-0719C92255": {
+     "encounter": null,
+     "source": "npc11598",
+     "seen": 1796753129,
+     "items": {
+      "8766": 1,
+      "248698": 1
+     }
+    },
+    "Creature-0-42617-289-4926638-10469-D851960743": {
+     "encounter": null,
+     "source": "npc10469",
+     "seen": 1796749921,
+     "items": {
+      "8294": 1
+     }
+    },
+    "Creature-0-51879-289-7624066-10480-7D4B916CD2": {
+     "encounter": null,
+     "source": "npc10480",
+     "seen": 1796752508,
+     "items": {
+      "14047": 3
+     }
+    },
+    "Creature-0-6045-289-10639749-10471-7CAB857813": {
+     "encounter": null,
+     "source": "npc10471",
+     "seen": 1796748947,
+     "items": {
+      "14047": 4
+     }
+    },
+    "Creature-0-22347-289-14387922-10502-0B4B1460F3": {
+     "encounter": "Lady Illucia Barov",
+     "source": "npc10502",
+     "seen": 1796750465,
+     "items": {
+      "12843": 1,
+      "20520": 1,
+      "281018": 1
+     }
+    },
+    "Creature-0-53715-289-1284840-10481-2943D6D7D1": {
+     "encounter": null,
+     "source": "npc10481",
+     "seen": 1796750140,
+     "items": {
+      "6530": 1,
+      "14047": 1
+     }
+    },
+    "Creature-0-29278-289-285582-10469-D09AC9C3C1": {
+     "encounter": null,
+     "source": "npc10469",
+     "seen": 1796749389,
+     "items": {
+      "14047": 4
+     }
+    },
+    "Creature-0-46526-289-14080351-10505-B88E592D62": {
+     "encounter": "Instructor Malicia",
+     "source": "npc10505",
+     "seen": 1796750785,
+     "items": {
+      "12753": 1,
+      "12843": 1
+     }
+    },
+    "Creature-0-47327-289-13779574-10476-8417CF1B63": {
+     "encounter": null,
+     "source": "npc10476",
+     "seen": 1796751433,
+     "items": {
+      "10306": 1
+     }
+    },
+    "Creature-0-52876-289-5382349-10469-1BEAB07095": {
+     "encounter": null,
+     "source": "npc10469",
+     "seen": 1796749293,
+     "items": {
+      "14047": 3
+     }
+    },
+    "Creature-0-36349-289-13819107-11257-5A59EB6B17": {
+     "encounter": null,
+     "source": "npc11257",
+     "seen": 1796749655,
+     "items": {
+      "281016": 1
+     }
+    },
+    "Creature-0-34801-289-1703587-10481-3676714382": {
+     "encounter": "Lorekeeper Polkelt",
+     "source": "npc10481",
+     "seen": 1796752477,
+     "items": {
+      "6530": 1
+     }
+    },
+    "Creature-0-48808-289-5497565-10471-81CDF6EB6A": {
+     "encounter": null,
+     "source": "npc10471",
+     "seen": 1796751190,
+     "items": {
+      "14047": 4
+     }
+    },
+    "Creature-0-10473-289-6113549-10508-383BDCD26C": {
+     "encounter": "Ras Frostwhisperer",
+     "source": "npc10508",
+     "seen": 1796752330,
+     "items": {
+      "12843": 1,
+      "14503": 1,
+      "273125": 2
+     }
+    },
+    "Creature-0-12805-289-6687750-10489-035297155F": {
+     "encounter": null,
+     "source": "npc10489",
+     "seen": 1796749060,
+     "items": {
+      "3951": 1,
+      "14047": 2
+     }
+    },
+    "Creature-0-60916-289-7771307-10478-2DBE4DBA1C": {
+     "encounter": null,
+     "source": "npc10478",
+     "seen": 1796752640,
+     "items": {
+      "14047": 4
+     }
+    },
+    "Creature-0-48-289-5977067-11551-49AA011079": {
+     "encounter": null,
+     "source": "npc11551",
+     "seen": 1796749343,
+     "items": {
+      "4337": 1,
+      "4585": 1
+     }
+    },
+    "Creature-0-7865-289-16605450-11622-F60818701F": {
+     "encounter": "Rattlegore",
+     "source": "npc11622",
+     "seen": 1796749625,
+     "items": {
+      "16711": 1
+     }
+    },
+    "Creature-0-5927-289-15963115-10471-C68C3DA26A": {
+     "encounter": null,
+     "source": "npc10471",
+     "seen": 1796748912,
+     "items": {
+      "2099": 1
+     }
+    },
+    "Creature-0-52893-289-10913953-10432-AF42A24A45": {
+     "encounter": "Vectus",
+     "source": "npc10432",
+     "seen": 1796749872,
+     "items": {
+      "12843": 1,
+      "273130": 1,
+      "276073": 1
+     }
+    },
+    "Creature-0-55522-289-16062205-10678-F47A069D89": {
+     "encounter": null,
+     "source": "npc10678",
+     "seen": 1796749638,
+     "items": {
+      "8146": 1
+     }
+    },
+    "Creature-0-23916-289-11534624-10505-B87AA345DF": {
+     "encounter": "Instructor Malicia",
+     "source": "npc10505",
+     "seen": 1796753070,
+     "items": {
+      "12753": 1,
+      "12843": 1,
+      "14047": 4
+     }
+    },
+    "Creature-0-30730-289-16417203-10477-D96C71F63D": {
+     "encounter": null,
+     "source": "npc10477",
+     "seen": 1796749696,
+     "items": {
+      "248711": 1
+     }
+    },
+    "Creature-0-30956-289-16342439-10478-612874DFED": {
+     "encounter": null,
+     "source": "npc10478",
+     "seen": 1796750293,
+     "items": {
+      "12808": 1
+     }
+    },
+    "Creature-0-41879-289-11577312-10478-C404B56879": {
+     "encounter": null,
+     "source": "npc10478",
+     "seen": 1796750311,
+     "items": {
+      "14047": 4
+     }
+    },
+    "Creature-0-31051-289-7648326-10487-9E64FB4CFB": {
+     "encounter": null,
+     "source": "npc10487",
+     "seen": 1796751595,
+     "items": {
+      "13817": 1
+     }
+    },
+    "Creature-0-55068-289-14111074-10486-39695B160E": {
+     "encounter": null,
+     "source": "npc10486",
+     "seen": 1796750524,
+     "items": {
+      "3994": 1,
+      "14047": 2
+     }
+    },
+    "Creature-0-455-289-5241123-10433-CB7AC64430": {
+     "encounter": "Marduk Blackpool",
+     "source": "npc10433",
+     "seen": 1796749848,
+     "items": {
+      "10234": 1,
+      "14047": 3
+     }
+    },
+    "Creature-0-50446-289-2693264-10472-A7E69EF3A9": {
+     "encounter": null,
+     "source": "npc10472",
+     "seen": 1796750808,
+     "items": {
+      "8950": 1
      }
     }
    }

@@ -198,6 +198,44 @@ const WOW_FOREVER_DATA = {
   ],
   "newsFeed": [
     {
+      "id": "news-101",
+      "title": "WoW: Forever Hotfixes — December 8, 2026: Craftsman's Writ & Waylaid Crate Overhaul, Pet Tuning, +25%/+50% Healing & Absorb Pass, Touch of the Grave & Darkmoon Decks Dec 9",
+      "source": "Blizzard Official Hotfixes & Blue Post",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 8, 2026",
+      "tag": "Official Hotfix",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+      "summary": "Massive Craftsman's Writ & Waylaid Supplies overhaul (one-time writs with 175/225/300 rep, two new 3,000/4,000 rep quests), Hunter/Warlock pet stamina & damage fixes, +25%/+50% stamina-pass buffs to Healthstones, Lesser Arcanum of Constitution, consumables & absorbs, Undead Touch of the Grave rebalanced, plus Kaivax confirms Darkmoon Decks activate Dec 9 (~1:00 PM PST).",
+      "content": `Hotfixes deployed December 8, 2026:
+
+• **Professions — Craftsman's Writs & Waylaid Supplies Overhaul:**
+  - **One-Time Writs:** *Craftsman's Writs* are now **one-time completion quests** (were daily), drop slightly more frequently relative to *Waylaid Crates*, and mark their turn-in destination on your map even before you have the requested item.
+  - **Reputation & Gold Buffed:**
+    - *Journeyman* writs now grant **175 rep** (was 75) and up to **1g** (was 50s).
+    - *Expert* writs now grant **225 rep** (was 125) and up to **2g 50s** (was 1g); now require **level 20**.
+    - *Artisan* writs now grant **300 rep** (was 200) and up to **6g** (was 2g); now require **level 35**.
+  - **Two New One-Time Quests** from *Dokimi* (Alliance) and *Marcy Baker* (Horde):
+    - **"You're Hired!"** (requires *"Shipping Label"*): turn in 3 additional stocked *Waylaid Crates* for **3,000 rep**, **25 Merchant's Favor**, and a *Sealed Journeyman Writ*.
+    - **"Special Deliveries"** (requires *"You're Hired!"*): fulfill 3 *Craftsman's Writs* (retroactive for writs completed after this hotfix) for **4,000 rep**, **30 Merchant's Favor**, and your choice of a *Sealed Journeyman, Expert, or Artisan Writ*.
+  - Fixed a bug where stocking *Wool*, *Silk*, *Mageweave*, *Runecloth*, or *Golden Power Cores* yielded a lower-tier crate than intended; crafting costs of many reputation recipes have been significantly reduced.
+  - **Recipe Restores:** *Schematic: Gyrofreeze Ice Reflector* is again sold by *Xizzer Fizzbolt* (Engineering); *Pattern: Stormshroud Pants* is again sold by *Leonard Porter* and *Werg Thickblade* (Leatherworking); *Mooncloth Boots* is now properly learned from *"Sacred Cloth"* (re-learnable from *Meilosh* at 240+ Tailoring).
+• **Classes:**
+  - **Hunter & Warlock Pets (Stamina Pass):** All Pet Base Health **+25%**, Pet Health Scaling **+25%**, Pet auto-attack damage **-20%** (fixes an unintended damage increase), and *Mend Pet* / *Health Funnel* healing **+25%**.
+  - **Hunter:** Pets now gain hit chance from the Hunter's **Ranged Hit Chance** (fixing over-scaling); restored *Summon Hawk* damage after it was previously reduced by too much.
+  - **Paladin & Warlock:** Characters missing *Apprentice Riding* after completing their level 40 class mount quests will automatically receive it when mounting their class mount.
+• **Items & Spells:**
+  - **Stamina-Pass Scaling (+50% / +25%):** *Lesser Arcanum of Constitution* Health increased by **+50%** (100 HP → **150 HP**; tooltip updates later). Healing/absorbs increased by **+25%** on all ranks of *Healthstone*, *Whipper Root Tuber*, *Enriched* & *Alterac Manna Biscuit*, *Night Dragon's Breath*, *Tea with Sugar* (HP only), *Razorlash Root* (HP only), *Tessa's Tonic* (HP only), *Restoring Balm*, *Crystal Restore*, *Ankh of Life*, *Minor/Major Recombobulator*, *Orb of Noh'Orahil* / *Dar'Orahil*, *Arena Grand Master*, *Mark of the Red Flight*, all *Talisman of Arathor* / *Defiler's Talisman* ranks, *Gnomish Harm Prevention Belt*, *Blazing Emblem*, and *Jang'thraze the Protector*.
+  - **Proc & Enchant Fixes:** *Iceblade Hacker*, *Warblade of Caer Darrow*, *Dreadfrost Saber*, and *Defias Enforcer's Garb* no longer proc off non-damaging attacks or double-proc on *Execute*. The *Revelation* enchant is no longer consumed by the initial cast of *Holy Shock* / *Light's Vigil*, allowing both to critically strike properly.
+• **Races (Undead):**
+  - *Touch of the Grave* now deals **4% of the Undead's maximum health** as damage (was 5%) and heals for **25% more** (keeping damage flat while scaling healing to the new Stamina formula).
+• **Quests:**
+  - The *Document Box* from *"More Valuable Than Gold"* now **Binds on Pickup**.
+  - *Danitha Morr* more reliably replaces misplaced *Symbols of Life* during *"A Lesson in Divinity"*; *Moonsilver Blade* (*"Old Fire-Eye"*) can no longer be vendored (replacements sold by *Ott* in Tarren Mill).
+• **Blue Post — Darkmoon Decks Activation (Kaivax, Dec 8):**
+  - Community Manager Kaivax confirmed that **Darkmoon Decks** are scheduled to become active and usable on **December 9, ~2 hours before Tier 1 raids open (~1:00 PM PST)**.`
+    },
+    {
       "id": "news-100",
       "title": "WoW: Forever Hotfixes — December 7, 2026: Class Tuning Confirmed Live, Dire Maul Tribute BoP Lock, Demon/Beast Slaying RAP Fix & Onyxia Retuning",
       "source": "Blizzard Official Hotfixes & ForeverChanges.pro",

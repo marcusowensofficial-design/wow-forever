@@ -1,6 +1,6 @@
 /**
  * Hand-written text for the topic guides. build.mjs passes in the item, price and link helpers.
- * Facts checked November 24, 2026. Write in our own words; label anything that is not confirmed.
+ * Facts checked December 8, 2026. Write in our own words; label anything that is not confirmed.
  */
 const ICON = (n) => `https://render.worldofwarcraft.com/us/icons/56/${n}.jpg`;
 
@@ -186,7 +186,6 @@ Then go back to Mordent.
 /* ------------------------------------------------------------------ Secret toys */
 function secretToys({ item, guide, money, price, realm, scanDate, CHECKED }) {
   const ins = price(279450);
-  const box = price(274041);
   const content = `### Overview: Two Secret Toys
 
 | Toy | What It Does | Where | Effort |
@@ -209,7 +208,7 @@ Looking for the torch? ${guide('guide-dawn-waker-secret', 'The Dawn Waker guide'
   - **Horde:** Rix Xizzix, near the Booty Bay Auction House.
 - **Step 4:** State Secrets rewards one ${item(279450)}. You need **six**. They can be traded, so get five from other players and combine them.
 
-📦 **Cost check** (14-day medians, ${realm}, scanned ${scanDate}): an insignia goes for ${money(ins)}${ins ? `, so the five you need are about **${money(ins * 5)}**` : ''}. Document Boxes go for ${money(box)} against a 25g vendor price. If you only want gold, compare selling your box with selling the insignia.
+📦 **Cost check** (14-day medians, ${realm}, scanned ${scanDate}): an insignia goes for ${money(ins)}${ins ? `, so the five you need are about **${money(ins * 5)}**` : ''}. As of the **December 8, 2026 hotfix**, the Document Box from *More Valuable Than Gold* is **Bind on Pickup** (cannot be auctioned) — either turn it in for State Secrets or vendor it for 25g.
 
 💡 Going with friends? A full chain gives one insignia per character, so six characters can pool theirs instead of buying.
 
@@ -242,7 +241,11 @@ The sign offers phrases such as "Good Camping", "Unsafe area", "Secret nearby" a
 
 /* ------------------------------------------------------------------ Craftsman's Writs */
 function craftsmansWrits({ item, guide, money, price, cheapest, writs, cell, realm, scanDate, CHECKED }) {
-  const TIERS = { Journeyman: { rep: 75, coin: '5s to 19s' }, Expert: { rep: 125, coin: 'about 36s' }, Artisan: { rep: 200, coin: 'about 74s' } };
+  const TIERS = {
+    Journeyman: { rep: 175, coin: 'up to 1g', lvl: 'Any' },
+    Expert: { rep: 225, coin: 'up to 2g 50s', lvl: '20' },
+    Artisan: { rep: 300, coin: 'up to 6g', lvl: '35' }
+  };
   const rows = writs.map(w => {
     const writ = price(w.id);
     const c = cheapest(w.product);
@@ -252,10 +255,14 @@ function craftsmansWrits({ item, guide, money, price, cheapest, writs, cell, rea
   const turnIn = (w) => [w.npc, w.zone].filter(Boolean).join(', ') || 'Not known yet';
   const best = rows.filter(r => r.per100 != null && r.zone).sort((a, b) => a.per100 - b.per100).slice(0, 15);
   const o = ['### Overview: What a Writ Is', '',
-    'A **Craftsman\'s Writ** is a tradable drop that starts a daily quest: hand in a crafted item to a set NPC for reputation with the **Azeroth Commerce Authority** (Alliance) or **Durotar Supply & Logistics** (Horde) and a Coin Pouch. Writs match the level of the zone you are in, also drop in dungeons, and you don\'t need the profession yourself.', '',
-    '| Tier | Reputation | Coin Pouch |', '|---|---|---|',
-    ...Object.entries(TIERS).map(([t, v]) => `| **${t}** | ${v.rep} | ${v.coin} |`), '',
-    '💡 The pouch never pays for the trip. Run writs for reputation, or **sell the writ** if you don\'t need it.', '',
+    'A **Craftsman\'s Writ** is a tradable drop that starts a **one-time quest** (changed from daily on December 8, 2026): hand in a crafted item to a set NPC for reputation with the **Azeroth Commerce Authority** (Alliance) or **Durotar Supply & Logistics** (Horde) and gold. Writs match the level of the zone you are in, also drop in dungeons, mark their turn-in destination on your map even before you hold the item, and do not require you to have the profession yourself.', '',
+    '| Tier | Min Level | Reputation | Gold Reward |', '|---|---|---|---|',
+    ...Object.entries(TIERS).map(([t, v]) => `| **${t}** | ${v.lvl} | ${v.rep} | ${v.coin} |`), '',
+    '### Bonus One-Time Quests (December 8, 2026)', '',
+    'Speak with **Dokimi** (Alliance) or **Marcy Baker** (Horde) for two high-value one-time reputation quests:', '',
+    '- **You\'re Hired!** *(requires "Shipping Label")*: Turn in **3 additional stocked Waylaid Crates** → **3,000 reputation**, **25 Merchant\'s Favor**, and a *Sealed Journeyman Writ*.',
+    '- **Special Deliveries** *(requires "You\'re Hired!")*: Fulfill **3 Craftsman\'s Writs** (retroactive for writs completed after the Dec 8 hotfix) → **4,000 reputation**, **30 Merchant\'s Favor**, and your choice of a *Sealed Journeyman, Expert, or Artisan Writ*.', '',
+    '💡 Because each individual writ is now **one-time per character** with much larger rep and gold payouts, run cheap unique writs for your first 3+ completions (and **Special Deliveries**), and sell duplicates you have already completed.', '',
     `See ${guide('guide-supply-crates-rep', 'supply crates and reputation math')} for what the reputation buys.`, '',
     '---', '', '### Cheapest Reputation Right Now', '',
     `The 15 cheapest writs with a known turn-in, as writ price plus one crafted item. Prices are 14-day medians from one scan (${realm}, ${scanDate}).`, '',
@@ -309,7 +316,7 @@ function riding({ item, quest: q, guide, CHECKED }) {
     '| **Apprentice Riding** | 40 | +60% | 100g | 20g, **first one free** |', '| **Journeyman Riding** | 60 | +100% | 1,000g | 200g, **first one free** |', '',
     '- **Save 10%:** be **Honored** with your race\'s faction before you train. That is 10g at 40 and **100g at 60**.',
     '- **Don\'t buy your first mount.** After each skill, your race\'s vendor gives you one for free.',
-    '- **Paladins and Warlocks** get a mount and the matching riding skill from class quests at 40 and 60.',
+    '- **Paladins and Warlocks** get a mount and the matching riding skill from class quests at 40 and 60. *(Dec 8 hotfix: if your character finished the level 40 mount questline without receiving Apprentice Riding, attempting to mount your class mount now automatically grants it.)*',
     '- **Another race\'s mount** needs Exalted with that race plus 100g for its riding style.',
     '- Learned mounts are in Account Collections (Shift+P).', '',
     `💡 Saving for 60? See the ${guide('guide-gold-making-60', 'gold guide')} and the ${guide('guide-level-60-checklist', 'level 60 checklist')}. All mounts are listed in the Codex.`, '', '---', ''];

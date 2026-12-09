@@ -10,6 +10,7 @@
   if (typeof window === 'undefined') return;
   const DATES = {
     '2026-12-08': [
+      'guide-craftsmans-writs',
       'guide-level-60-checklist',
       'guide-onyxia-attunement',
       'guide-onyxia-encounter',
@@ -20,7 +21,6 @@
       'guide-alcaz-prison',
       'guide-bags-storage',
       'guide-blackmaw-hold',
-      'guide-craftsmans-writs',
       'guide-dawn-waker-secret',
       'guide-kroldok-stronghold',
       'guide-riding-first-mount',

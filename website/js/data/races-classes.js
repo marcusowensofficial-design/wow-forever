@@ -469,7 +469,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
       {
         "name": "Touch of the Grave",
         "type": "Passive",
-        "effect": "Your spells and attacks have a chance (30% for casters, 20% for Paladins, Rogues, and Warriors) to drain Health from the target, up to 5% of your maximum Health. 15 sec internal cooldown."
+        "effect": "Your spells and attacks have a chance (30% for casters, 20% for Paladins, Rogues, and Warriors) to drain Health from the target, dealing up to 4% of your maximum Health in Shadow damage and healing you for 25% more (5% max Health equivalent). 15 sec internal cooldown."
       }
     ]
   },

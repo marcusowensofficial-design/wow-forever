@@ -30,7 +30,7 @@
     "id": 11642,
     "type": "Item / Kit",
     "name": "Lesser Arcanum of Constitution",
-    "stats": "HP +100",
+    "stats": "HP +150",
     "source": "where it comes from isn't known yet",
     "tag": "f"
   },
@@ -1715,7 +1715,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -1747,7 +1747,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -3610,7 +3610,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -3635,7 +3635,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -4536,7 +4536,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -4568,7 +4568,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -6494,7 +6494,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -6510,7 +6510,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -7506,7 +7506,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -7538,7 +7538,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -8458,7 +8458,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -8490,7 +8490,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -9417,7 +9417,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -9449,7 +9449,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -10413,7 +10413,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -10445,7 +10445,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -12438,7 +12438,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -12470,7 +12470,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -13632,7 +13632,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -13664,7 +13664,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -14591,7 +14591,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -14616,7 +14616,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -15557,7 +15557,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -15589,7 +15589,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -16532,7 +16532,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -16548,7 +16548,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -18831,7 +18831,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -18847,7 +18847,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -20021,7 +20021,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -20053,7 +20053,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -22228,7 +22228,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -22260,7 +22260,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -23189,7 +23189,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -23221,7 +23221,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -24162,7 +24162,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -24194,7 +24194,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -25149,7 +25149,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -25181,7 +25181,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {
@@ -26138,7 +26138,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           }
         ],
@@ -26154,7 +26154,7 @@
             "key": "i11642",
             "minLevel": 45,
             "name": "Lesser Arcanum of Constitution",
-            "stats": "HP +100",
+            "stats": "HP +150",
             "source": "where it comes from isn't known yet"
           },
           {

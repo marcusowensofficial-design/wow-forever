@@ -17,7 +17,7 @@ import { makeGuides } from './curated.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = path.join(ROOT, 'js', 'data', 'topic-guides-data.js');
 const LUA = path.join(ROOT, '..', 'addons', 'ForeverDungeonJournal', 'Data', 'Dungeons.lua');
-const CHECKED = 'November 24, 2026';
+const CHECKED = 'December 8, 2026';
 
 const ctx = { window: {} };
 vm.createContext(ctx);
