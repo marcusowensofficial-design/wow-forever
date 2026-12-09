@@ -7951,8 +7951,8 @@ input:checked + .toggle-slider:before {
 /* Featured Guide Widget */
 .hub-featured-guide {
   position: relative;
-  background: radial-gradient(circle at 75% 50%, rgba(56, 189, 248, 0.15) 0%, rgba(12, 17, 28, 0.95) 70%),
-              url('../images/branding/hub/hub-featured-skyborne.jpg') right center / contain no-repeat;
+  background: linear-gradient(90deg, rgba(10, 15, 26, 0.9) 0%, rgba(10, 15, 26, 0.42) 44%, rgba(10, 15, 26, 0.06) 78%),
+              url('../images/branding/hub/hub-featured-skyborne.jpg') right center / cover no-repeat;
   border-color: rgba(56, 189, 248, 0.4);
 }
 
