@@ -157,9 +157,9 @@ local entrances = {
         markerType = "dungeon",
     },
     ["Scarlet Monastery: Graveyard"] = {
-        mapID = 1420, x = 0.826, y = 0.338,
-        label = "Scarlet Monastery Entrance",
-        detail = "Inside the Scarlet Monastery courtyard; the Graveyard is the portal on the right",
+        mapID = 1420, x = 0.8480, y = 0.3037,
+        label = "Scarlet Monastery Graveyard",
+        detail = "Inside the Scarlet Monastery courtyard; the Graveyard is the portal on the left",
         markerType = "dungeon",
     },
     ["Hall of Thanes"] = {
@@ -221,5 +221,24 @@ local entrances = {
 for dungeonName, entrance in pairs(entrances) do
     if DB[dungeonName] then
         DB[dungeonName].entrance = entrance
+    end
+end
+
+do
+    local function Apply()
+        local ok, faction = pcall(UnitFactionGroup, "player")
+        if not ok or (faction ~= "Alliance" and faction ~= "Horde") then return end
+        for _, entrance in pairs(entrances) do
+            if entrance.detailHorde then
+                entrance.detailAlliance = entrance.detailAlliance or entrance.detail
+                entrance.detail = faction == "Horde" and entrance.detailHorde or entrance.detailAlliance
+            end
+        end
+    end
+    Apply()
+    if type(CreateFrame) == "function" then
+        local f = CreateFrame("Frame")
+        f:RegisterEvent("PLAYER_LOGIN")
+        f:SetScript("OnEvent", Apply)
     end
 end

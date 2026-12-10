@@ -2,7 +2,7 @@
 ## Title: |cffffcc00Dungeon|r |cffffffffJournal|r
 ## Notes: Boss, loot and quest journal for WoW Classic dungeons.
 ## Author: Marcus
-## Version: 1.8.3
+## Version: 1.9.0
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
 ## AddonCompartmentFunc: ForeverDungeonJournal_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: ForeverDungeonJournal_OnAddonCompartmentEnter
@@ -35,6 +35,7 @@ Localization\Content_zhCN.lua
 Localization\Content_zhTW.lua
 Localization\Content_NewDungeons.lua
 Data\Dungeons.lua
+Data\Raids.lua
 Data\SharedLoot.lua
 Data\ItemReqLevels.lua
 Data\DropRates.lua
@@ -50,6 +51,7 @@ Data\QuestShareability.lua
 Data\QuestUpdates.lua
 Data\QuestLocations.lua
 Data\DungeonPreparation.lua
+Data\UndermineReals.lua
 UI\ThemeData.lua
 UI\ItemComparisonData.lua
 Systems\MapMarkers.lua
@@ -84,9 +86,11 @@ UI\Minimap.lua
 UI\Portraits.lua
 UI\Tooltips.lua
 UI\DungeonMapsTab.lua
+Systems\MapPath.lua
 UI\SearchWishlist.lua
 UI\LootExplorerLocale.lua
 UI\LootExplorer.lua
+UI\UndermineReals.lua
 UI\HomeTab.lua
 UI\BossTab.lua
 UI\QuestsTab.lua

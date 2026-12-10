@@ -60,6 +60,12 @@ FDJ.BAKED_PORTRAITS = {
     -- Tunk and Zalfan Moonshadow (Krol'dok quest mobs), Isalien (Dire Maul
     -- East), Sabella No-Eyes and Mopes (Blackmaw Hold), King Op (Shaper's Terrace).
     [144671]=2, [145448]=2, [16000]=2, [6829]=2, [130499]=2, [143129]=2,
+    -- via DungeonJournal 3.0.5 (Stratholme craft bosses, Gordok Brute, Pix Xizzix,
+    -- and Raid bosses for Barrow Deeps, Hyjal Summit, Onyxia's Lair; both sizes):
+    [10637]=2, [775]=2, [121329]=2, [12473]=2, [8570]=2,
+    [136071]=2, [137771]=2, [136165]=2, [140306]=2, [140148]=2, [138177]=2, [136184]=2,
+    [136065]=2, [138023]=2, [136167]=2, [137726]=2, [139553]=2, [141938]=2,
+    [145087]=2, [144154]=2, [147133]=2, [144670]=2, [142070]=2, [105317]=2, [142071]=2,
 }
 local BAKED = FDJ.BAKED_PORTRAITS
 

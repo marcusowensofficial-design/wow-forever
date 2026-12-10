@@ -203,8 +203,9 @@ function FDJ.CreateGlobalSearchUI(frame)
         local query = SearchText(queryText):gsub("^%s+", ""):gsub("%s+$", "")
         local results = {}
 
+        local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or (FDJ.ORDER or {})
         if query == "" then
-            for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+            for _, dungeonName in ipairs(allInstances) do
                 local dungeon = FDJ.DB and FDJ.DB[dungeonName]
                 if dungeon and not SearchSkipsDungeon(dungeonName) then
                     results[#results + 1] = {
@@ -221,7 +222,7 @@ function FDJ.CreateGlobalSearchUI(frame)
             return results
         end
 
-        for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+        for _, dungeonName in ipairs(allInstances) do
             local dungeon = FDJ.DB and FDJ.DB[dungeonName]
             if dungeon and not SearchSkipsDungeon(dungeonName) then
                 local localizedDungeon = DungeonName(dungeonName)

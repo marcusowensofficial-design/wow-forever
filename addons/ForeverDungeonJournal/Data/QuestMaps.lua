@@ -276,6 +276,10 @@ FDJ.QUEST_START_MAPS = {
     [92751] = { mapID = 1453, x = 0.803, y = 0.701, label = "Jasper Fel — Stormwind", targetName = "Jasper Fel", detail = "Jasper Fel: SI:7, Old Town, Stormwind" },
     [92752] = { mapID = 1453, x = 0.619, y = 0.306, label = "Sprite Jumpsprocket — Stormwind", targetName = "Sprite Jumpsprocket", detail = "Sprite Jumpsprocket: Dwarven District, Stormwind" },
     [96776] = { mapID = 1412, x = 0.338, y = 0.237, label = "Olana Brighthoof - Skywatcher Plateau, Mulgore", targetName = "Olana Brighthoof", detail = "Olana Brighthoof: Camp Gev'rek, Skywatcher Plateau, Mulgore (33.8, 23.7)" },
+
+    -- via DungeonJournal 3.0.5
+    [5505] = { mapID = 1422, x = 0.426, y = 0.838, label = "Alchemist Arbington — Western Plaguelands", targetName = "Alchemist Arbington" },
+    [5511] = { mapID = 1420, x = 0.832, y = 0.692, label = "Apothecary Dithers — Tirisfal Glades", targetName = "Apothecary Dithers" },
 }
 
 -- BEGIN turninspots

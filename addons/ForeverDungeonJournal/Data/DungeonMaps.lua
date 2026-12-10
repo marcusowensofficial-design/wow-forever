@@ -120,152 +120,179 @@ FDJ.DUNGEON_MAPS = {
     },
     -- Blackmaw Hold: Santiago Reyes' Forever dungeon maps, via DungeonJournal 2.0.12. No boss pins yet.
     ["Blackmaw Hold"] = {
-        -- bmhlevels (2.1.7, M 26 Nov 2026, five marked maps: "We should add a
-        -- level 3, which is the same as my last screenshot, because we
-        -- actually reappear from that cave at the top ... the level is on the
-        -- green dot"): out of the Festering Grotto the way goes back up into
-        -- Blackmaw Grove, out of the cave by the grotto's name; Level 3 is the
-        -- Grove's map again, and the depths below it are Levels 4 to 7.
         floors = {
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldGroveMap",          texBottom = 683 / 1024, label = "Blackmaw Grove" },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldFesteringGrottoMap", texBottom = 683 / 1024, label = "Festering Grotto" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldGroveMap",          texBottom = 683 / 1024, label = "Blackmaw Grove" }, -- (bmhlevels: back out of the grotto)
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldGroveMap",          texBottom = 683 / 1024, label = "Blackmaw Grove" },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldFallenGroveMap",    texBottom = 683 / 1024, label = "Depths of the Fallen Grove" },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldEldersMap",         texBottom = 683 / 1024, label = "Depths of the Elders" },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldBurrowMap",         texBottom = 683 / 1024, label = "Depths of the Burrow" },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldForbiddenMagicMap", texBottom = 683 / 1024, label = "Depths of Forbidden Magic" },
         },
-        -- Entrance swirl visible west of Blackmaw Grove on the original map.
-        entrance = { floor = 1, x = 0.183, y = 0.740, angle = 90 },
-        -- bmhpins (2.1.7, M 26 Nov 2026, his Level 1 map marked with four
-        -- dots: "The green is Impaan. The red dot is Moontouched. The yellow
-        -- dot is going to be Bonesnout. The purple dot is where you put the
-        -- ladder to level 2"), and the levels below the same night.
+
+        entrance = { floor = 1, x = 0.18393, y = 0.74077, angle = 90 },
         transitions = {
-            { floor = 1, to = 2, x = 0.710, y = 0.328 }, -- (his purple dot)
-            { floor = 2, to = 3, x = 0.578, y = 0.791 }, -- (bmhpins2: his yellow dot, the south end of the grotto)
-            { floor = 3, to = 4, x = 0.787, y = 0.512 }, -- (bmhlevels: his green dot, the bear's head in Bonesnout's Thicket)
-            { floor = 4, to = 5, x = 0.313, y = 0.298 }, -- (bmhpins3: his orange dot, the north-west end of the path)
-            { floor = 5, to = 6, x = 0.654, y = 0.675 }, -- (bmhpins4: his red dot, the end of the south-east tunnel)
-            { floor = 6, to = 7, x = 0.651, y = 0.329 }, -- (bmhpins5: his yellow dot, past the Behemoth's den)
+            { floor = 1, to = 2, x = 0.71074, y = 0.32827 },
+            { floor = 1, to = 4, x = 0.777935, y = 0.532236 },
+            { floor = 2, to = 3, x = 0.57896, y = 0.79182 },
+            { floor = 3, to = 4, x = 0.78726, y = 0.51294 },
+            { floor = 4, to = 5, x = 0.31349, y = 0.29876 },
+            { floor = 5, to = 6, x = 0.65479, y = 0.67531 },
+            { floor = 6, to = 7, x = 0.65174, y = 0.32966 },
         },
-        -- bmharrive (2.1.7, M 26 Nov 2026, his orange arrows on each level: "use
-        -- the same style arrows that we're using in UBRS ... to tell the player
-        -- which side, where they're spawning when they enter a level ... I give
-        -- you the right direction as well with my drawing"): where a level is
-        -- entered, pointing the way he drew (angle: 0 = right, 90 = up).
         links = {
-            { floor = 2, x = 0.791, y = 0.614, angle = 107 }, -- out of the rocks at the grotto's east end, north
-            { floor = 3, x = 0.493, y = 0.335, angle = 207 }, -- out of the cave by the grotto's name, south-west
-            { floor = 4, x = 0.320, y = 0.906, angle = 85 },  -- out of the rocks at the bottom, north
-            { floor = 5, x = 0.849, y = 0.301, angle = 127 }, -- the north-east end of the tunnel, into it
-            { floor = 6, x = 0.363, y = 0.765, angle = 357 }, -- the west end of the tunnel, east
+            { floor = 2, x = 0.79182, y = 0.61407, angle = 107 },
+            { floor = 3, x = 0.49312, y = 0.33504, angle = 207 },
+            { floor = 4, x = 0.32071, y = 0.90628, angle = 85 },
+            { floor = 5, x = 0.84951, y = 0.30171, angle = 127 },
+            { floor = 6, x = 0.36349, y = 0.76518, angle = 357 },
         },
         bosses = {
-            { name = "Impaan the Imprisoner",  floor = 1, x = 0.424, y = 0.700 }, -- (his green dot)
-            { name = "Moontouched Wanderer",   floor = 1, x = 0.589, y = 0.842 }, -- (his red dot)
-            { name = "Bonesnout the Unbroken", floor = 1, x = 0.711, y = 0.773 }, -- (his yellow dot)
-            -- bmhpins2 (same night, his Level 2 map: "purple dot is gonna be
-            -- withermaw. yellow dot is ladder to lv 3")
-            { name = "Withermaw",              floor = 2, x = 0.715, y = 0.269 }, -- (his purple dot, the grotto's north-east room)
-            -- bmhpins3 (same night, the Fallen Grove: "the black dot is the
-            -- unbound spirit. And the orange dot is going to be level 4")
-            { name = "Unbound Spirit",         floor = 4, x = 0.585, y = 0.350 }, -- (his black dot, by the great tree)
-            -- bmhpins4 (same night, the Depths of the Elders: "the yellow dot
-            -- is going to be Elder Shaman ... the red dot is going to be to level 5")
-            { name = "Elder Shaman Bloodmane", floor = 5, x = 0.447, y = 0.363 }, -- (his yellow dot, the green-lit chamber)
-            -- bmhpins5 (same night, the Depths of the Burrow: "the red dot is
-            -- black behemoth, and the yellow dot is to level 6. green dot is
-            -- totem of ursoc quest piece": the totem in Data/QuestMaps.lua)
-            { name = "Blackmaw Behemoth",      floor = 6, x = 0.558, y = 0.347 }, -- (his red dot, the den in the north)
-            -- bmhpins6 (same night, the Depths of Forbidden Magic: "the red
-            -- dot is the final boss Varrox")
-            { name = "Varrox Bleakhoof",       floor = 7, x = 0.638, y = 0.586 }, -- (his red dot, the purple-lit floor by the great tree)
+            { name = "Impaan the Imprisoner",  floor = 1, x = 0.424176, y = 0.700679 },
+            { name = "Moontouched Wanderer",   floor = 1, x = 0.743205, y = 0.906292 },
+            { name = "Bonesnout the Unbroken", floor = 1, x = 0.711854, y = 0.773841 },
+            { name = "Withermaw",              floor = 2, x = 0.715173, y = 0.269456 },
+            { name = "Tunnelweb Matriarch",    floor = 2, x = 0.661791, y = 0.262891 },
+            { name = "Unbound Spirit",         floor = 4, x = 0.585684, y = 0.350858 },
+            { name = "Elder Shaman Bloodmane", floor = 5, x = 0.447802, y = 0.363167 },
+            { name = "Blackmaw Behemoth",      floor = 6, x = 0.558661, y = 0.347525 },
+            { name = "Gortek the Apprentice",  floor = 6, x = 0.545349, y = 0.547442 },
+            { name = "Varrox Bleakhoof",       floor = 7, x = 0.638101, y = 0.586847 },
         },
     },
     -- Upper Blackrock Spire: map and pins via DungeonJournal 2.0.11.
-    ["Upper Blackrock Spire"] = {
-        -- ubrsmap (2.0.11, M 18 Nov 2026: "can we add this map without all the
-        -- helper text but just with the right boss pins"): the Blackrock Spire
-        -- parchment M sent, a guide's copy with its labels, arrows and route
-        -- lines painted out (the halls' own names kept). Laid out as M asked:
-        -- on the left the Hall of Binding and the Rookery above Dragonspire
-        -- Hall (with the entrance); on the right the main spire (Hall of
-        -- Blackhand to Spire Throne). Pins where that guide had them; Gyth
-        -- just above Rend in the stadium, where Rend rides him in.
-        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\UpperBlackrockSpireMap", texBottom = 683 / 1024 } },
-        entrance = { floor = 1, x = 0.186, y = 0.855, angle = 0 }, -- the swirl at the foot of Dragonspire Hall
+    -- via DungeonJournal 3.0.5 (6-floor clean maps + boss pins)
+    ["Lower Blackrock Spire"] = {
+        floors = {
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire1", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire2", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire3", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire4", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire5", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire6", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+        },
         bosses = {
-            { name = "Pyroguard Emberseer",     x = 0.131, y = 0.289 },
-            { name = "Solakar Flamewreath",     x = 0.226, y = 0.416 },
-            { name = "Jed Runewatcher",         x = 0.479, y = 0.438 },
-            { name = "Goraluk Anvilcrack",      x = 0.430, y = 0.438 },
-            { name = "Gyth",                    x = 0.615, y = 0.394 },
-            { name = "Warchief Rend Blackhand", x = 0.615, y = 0.433 },
-            { name = "The Beast",               x = 0.794, y = 0.506 },
-            { name = "Lord Valthalak",          x = 0.807, y = 0.564 },
-            { name = "General Drakkisath",      x = 0.459, y = 0.730 },
+            { name = "Spirestone Butcher",       floor = 2, x = 0.499317, y = 0.582381 },
+            { name = "Spirestone Battle Lord",   floor = 2, x = 0.356029, y = 0.576434 },
+            { name = "Spirestone Lord Magus",    floor = 2, x = 0.378363, y = 0.632344 },
+            { name = "Highlord Omokk",           floor = 2, x = 0.386629, y = 0.590617 },
+            { name = "Shadow Hunter Vosh'gajin", floor = 3, x = 0.553575, y = 0.692944 },
+            { name = "War Master Voone",         floor = 4, x = 0.524849, y = 0.545465 },
+            { name = "Mor Grayhoof",             floor = 4, x = 0.525029, y = 0.600488 },
+            { name = "Mother Smolderweb",        floor = 3, x = 0.621093, y = 0.741758 },
+            { name = "Crystal Fang",             floor = 3, x = 0.665202, y = 0.712429 },
+            { name = "Urok Doomhowl",            floor = 1, x = 0.454946, y = 0.557899 },
+            { name = "Bannok Grimaxe",           floor = 3, x = 0.525357, y = 0.752035 },
+            { name = "Burning Felguard",         floor = 1, x = 0.520053, y = 0.345374 },
+            { name = "Quartermaster Zigris",     floor = 5, x = 0.539988, y = 0.844724 },
+            { name = "Halycon",                  floor = 5, x = 0.379805, y = 0.840669 },
+            { name = "Gizrul the Slavener",      floor = 5, x = 0.395112, y = 0.793057 },
+            { name = "Ghok Bashguud",            floor = 6, x = 0.358221, y = 0.600039 },
+            { name = "Overlord Wyrmthalak",      floor = 6, x = 0.575115, y = 0.600776 },
+        },
+    },
+    ["Upper Blackrock Spire"] = {
+        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\UpperBlackrockSpireMap", texBottom = 683 / 1024,
+            watermark = { x = 0.532076, y = 0.273166, size = 0.027, alpha = 0.14 } } },
+        entrance = { floor = 1, x = 0.18657, y = 0.85541, angle = 0 },
+        links = {
+            { x = 0.10496, y = 0.60575, to = 2, angle = 90 },
+            { x = 0.12589, y = 0.16042, to = 1, angle = 0 },
+            { x = 0.12802, y = 0.50657, to = 4, angle = 270, color = { 0.30, 0.60, 1.00 } },
+            { x = 0.34531, y = 0.58506, to = 3, angle = 45, color = { 0.30, 0.60, 1.00 } },
+        },
+        bosses = {
+            { name = "Pyroguard Emberseer",     x = 0.131193, y = 0.289621 },
+            { name = "Solakar Flamewreath",     x = 0.226704, y = 0.416644 },
+            { name = "Jed Runewatcher",         x = 0.479862, y = 0.438287 },
+            { name = "Goraluk Anvilcrack",      x = 0.430861, y = 0.438426 },
+            { name = "Gyth",                    x = 0.615955, y = 0.394491 },
+            { name = "Warchief Rend Blackhand", x = 0.615629, y = 0.433996 },
+            { name = "The Beast",               x = 0.794356, y = 0.506141 },
+            { name = "Lord Valthalak",          x = 0.765196, y = 0.661514 },
+            { name = "General Drakkisath",      x = 0.459642, y = 0.730397 },
         },
     },
     -- Boss positions: falling/Ekiroth's numbered map on Discord (12 Nov 2026), via DungeonJournal 2.0.4.
     ["Krol'dok Stronghold"] = {
         floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\KroldokMap", texBottom = 683 / 1024 } },
-        entrance = { floor = 1, x = 0.205, y = 0.807, angle = 180 }, -- the swirl where the trail comes in (south-west)
+        entrance = { floor = 1, x = 0.20523, y = 0.80755, angle = 180 },
+        transitions = {
+            { floor = 1, x = 0.567199, y = 0.349007, note = true, icon = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapGate", bossSize = 0.5, tipKey = "MAP_GATE", tipLineKey = "MAP_GATE_KROLDOK_KEY" },
+        },
         bosses = {
-            { name = "Slavecrusher Grox",          floor = 1, x = 0.331, y = 0.703 },
-            { name = "Twilight Commander Zarmok",  floor = 1, x = 0.392, y = 0.734 },
-            { name = "War Handler Ashka",          floor = 1, x = 0.621, y = 0.527 },
-            -- nargurkmove (2.1.1, M 20 Nov 2026, his marked map: "move
-            -- Nargorg to the green dot"): was 0.411, 0.579
-            { name = "Nar'gurk",                   floor = 1, x = 0.381, y = 0.526 },
-            { name = "Bossman Toof",               floor = 1, x = 0.617, y = 0.432 },
-            { name = "Overlord Mugg",              floor = 1, x = 0.688, y = 0.242 },
-            -- tunkpin (2.1.1, M 20 Nov 2026: "we should add Tunk on the map as
-            -- a quest mob, like we do for the mob in excavation site ... it's
-            -- here on the orange box"): Tunk (NPC 259256, AllTheThings), the
-            -- ogre blacksmith whose Krol'dok Moulding starts Key Ingredients'
-            -- chain, at his forge east of War Handler Ashka (where M marked
-            -- him; "a small blacksmithing area" after the third boss,
-            -- Mobalytics / Icy Veins). One pin for both factions' quests.
-            { name = "Tunk",                       floor = 1, x = 0.691, y = 0.493, npcID = 259256, quest = { 94981, 94974 } },
-            -- zalfanpin (2.1.1, M 20 Nov 2026 in the stronghold: "I found a
-            -- new quest mob Zalfan Moonshadow ... put him on the orange dot"):
-            -- Vengeance of the Highborne's target (NPC 268423, Wowhead
-            -- Forever), up the ramp toward Nar'gurk ("turn right when going up
-            -- the ramp to Nar'gurk, he paths", its comment).
-            { name = "Zalfan Moonshadow",          floor = 1, x = 0.430, y = 0.495, npcID = 268423, quest = 96771 },
+            { name = "Slavecrusher Grox",          floor = 1, x = 0.259661, y = 0.769127 },
+            { name = "Twilight Commander Zarmok",  floor = 1, x = 0.410507, y = 0.729288 },
+            { name = "War Handler Ashka",          floor = 1, x = 0.621641, y = 0.527399 },
+            { name = "Nar'gurk",                   floor = 1, x = 0.375316, y = 0.571385 },
+            { name = "Bossman Toof",               floor = 1, x = 0.617241, y = 0.432417 },
+            { name = "Overlord Mugg",              floor = 1, x = 0.684507, y = 0.204428 },
+            { name = "Kroog",                      floor = 1, x = 0.506858, y = 0.386765 },
+            { name = "Tunk",                       floor = 1, x = 0.691474, y = 0.493122, npcID = 259256, quest = { 94981, 94974 } },
+            { name = "Zalfan Moonshadow",          floor = 1, x = 0.430974, y = 0.495575, npcID = 268423, quest = 96771 },
         },
     },
     ["Alcaz Prison"] = {
-        -- Level 1: Main Unit (the entrance); Level 2: Maximum Security Unit.
+
         floors = {
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\AlcazPrisonMap", texBottom = 683 / 1024 },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\AlcazPrisonMap2", texBottom = 683 / 1024 },
         },
-        entrance = { floor = 1, x = 0.353, y = 0.160, angle = 180 }, -- the swirl at the top of the stairs (label on the left, clear of "Main Unit")
-        bosses = {},
-    },
-    ["Scholomance"] = {
-        entrance = { floor = 1, x = 0.390, y = 0.652, angle = 0 },
-        floors = {
-            { uiMapID = 306, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD1_" },
-            { uiMapID = 307, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD2_" },
-            { uiMapID = 308, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD3_" },
-            { uiMapID = 309, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD4_" },
+        entrance = { floor = 1, x = 0.35308, y = 0.16042, angle = 180, labelPos = "top" },
+        transitions = {
+            { floor = 1, to = 2, x = 0.33057, y = 0.55257, tipKey = "MAP_WREX_KEYRING" },
         },
         bosses = {
-            { name = "Kirtonos the Herald",      floor = 2, x = 0.495, y = 0.043 },
-            { name = "Marduk Blackpool",         floor = 2, x = 0.444, y = 0.639 },
-            { name = "Vectus",                   floor = 2, x = 0.482, y = 0.662 },
-            { name = "Rattlegore",               floor = 3, x = 0.313, y = 0.646 },
-            { name = "Instructor Malicia",       floor = 3, x = 0.721, y = 0.706 },
-            { name = "Doctor Theolen Krastinov", floor = 3, x = 0.889, y = 0.462 },
-            { name = "Lorekeeper Polkelt",       floor = 3, x = 0.720, y = 0.225 },
-            { name = "Ras Frostwhisper",         floor = 4, x = 0.406, y = 0.884 },
-            { name = "The Ravenian",             floor = 4, x = 0.675, y = 0.521 },
-            { name = "Lord Alexei Barov",        floor = 4, x = 0.844, y = 0.308 },
-            { name = "Lady Illucia Barov",       floor = 4, x = 0.670, y = 0.061 },
-            { name = "Darkmaster Gandling",      floor = 4, x = 0.682, y = 0.302 },
+            { name = "Overseer Wrex",          floor = 1, x = 0.642512, y = 0.338681 },
+            { name = "The Questioner",         floor = 1, x = 0.247116, y = 0.173262 },
+            { name = "Tidemistress Ca'zass",   floor = 1, x = 0.355774, y = 0.714957 },
+            { name = "Katerina the Cleaner",   floor = 2, x = 0.390484, y = 0.715281 },
+            { name = "Blazeroar",              floor = 2, x = 0.661941, y = 0.714139 },
+        },
+    },
+    ["Scholomance"] = {
+        entrance = { floor = 1, x = 0.39091, y = 0.65205, angle = 0 },
+        transitions = {
+            { floor = 2, to = 3, x = 0.283422, y = 0.327688, tipKey = "MAP_JANDICE" },
+            { floor = 2, to = 4, x = 0.399074, y = 0.881267, tipKey = "MAP_RAS_FROSTWHISPER" },
+        },
+        floors = {
+            { uiMapID = 306, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD1_" },
+            { uiMapID = 307, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD2_",
+                grafts = { { floor = 3, scale = 0.85, from = { 0.6494, 0.4724 }, to = { 0.6467, 0.5399 }, crops = {
+                    { 0.6494, 0.3597, 0.7949, 0.5772 }, { 0.7921, 0.3722, 0.9740, 0.5437 },
+                    { 0.8424, 0.5521, 0.9292, 0.6023 }, { 0.6858, 0.5688, 0.7697, 0.8448 },
+                    { 0.6634, 0.0920, 0.7781, 0.3680 }, { 0.7473, 0.0711, 0.8061, 0.1171 } } },
+                    { floor = 3, scale = 0.85, from = { 0.6270, 0.6859 }, to = { 0.7552, 0.7160 }, crops = {
+                    { 0.6270, 0.6859, 0.6774, 0.7403 } } },
+                    { floor = 2, scale = 1, from = { 0.6352, 0.5198 }, to = { 0.6415, 0.5198 }, crops = {
+                    { 0.6352, 0.5198, 0.6407, 0.5599 } } } },
+                watermark = { x = 0.603724, y = 0.433243, size = 0.027, alpha = 0.14 } },
+            { uiMapID = 308, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD3_",
+                grafts = { { floor = 2, scale = 1, from = { 0.645, 0.06 }, to = { 0.645, 0.06 }, crops = {
+                    { 0.645, 0.06, 0.995, 0.44 }, { 0.662, 0.44, 0.995, 0.85 } } },
+                    { floor = 3, scale = 1, from = { 0.423, 0.358 }, to = { 0.553, 0.318 }, crops = {
+                    { 0.423, 0.358, 0.515, 0.418 } } },
+                    { floor = 3, scale = 1, from = { 0.42, 0.458 }, to = { 0.575, 0.378 }, crops = {
+                    { 0.42, 0.458, 0.49, 0.52 }, { 0.42, 0.52, 0.507, 0.748 } } },
+                    { floor = 3, scale = 1, from = { 0.582, 0.683 }, to = { 0.622, 0.683 }, crops = {
+                    { 0.582, 0.683, 0.622, 0.742 } } } } },
+            { uiMapID = 309, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD4_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Scholomance4_s1", x0 = 0.6493, y0 = 0.1155, x1 = 0.6932, y1 = 0.1933 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Scholomance4_s2", x0 = 0.7681, y0 = 0.2604, x1 = 0.8121, y1 = 0.3382 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Scholomance4_s3", x0 = 0.6505, y0 = 0.4453, x1 = 0.6944, y1 = 0.5231 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Scholomance4_s4", x0 = 0.3807, y0 = 0.7715, x1 = 0.4246, y1 = 0.8494 } } },
+        },
+        bosses = {
+            { name = "Kirtonos the Herald",      floor = 2, x = 0.495287, y = 0.043744 },
+            { name = "Marduk Blackpool",         floor = 2, x = 0.444101, y = 0.639847 },
+            { name = "Vectus",                   floor = 2, x = 0.482528, y = 0.662531 },
+            { name = "Jandice Barov",            floor = 3, x = 0.543035, y = 0.146426 },
+            { name = "Rattlegore",               floor = 3, x = 0.313388, y = 0.646471 },
+            { name = "Instructor Malicia",       floor = 2, x = 0.707922, y = 0.739276 },
+            { name = "Doctor Theolen Krastinov", floor = 2, x = 0.851299, y = 0.531931 },
+            { name = "Lorekeeper Polkelt",       floor = 2, x = 0.706996, y = 0.330375 },
+            { name = "Ras Frostwhisper",         floor = 4, x = 0.406937, y = 0.884401 },
+            { name = "The Ravenian",             floor = 4, x = 0.675541, y = 0.521205 },
+            { name = "Lord Alexei Barov",        floor = 4, x = 0.844816, y = 0.308943 },
+            { name = "Lady Illucia Barov",       floor = 4, x = 0.670937, y = 0.061587 },
+            { name = "Darkmaster Gandling",      floor = 4, x = 0.682908, y = 0.302712 },
         },
     },
     ["Shaper's Terrace"] = {
@@ -292,32 +319,29 @@ FDJ.DUNGEON_MAPS = {
     },
 
     ["Gnomeregan"] = {
-        -- Cataclysm-era client art; its skulls are patched out and our own
-        -- portraits mark the Classic/Forever boss rooms instead.
         floors = {
-            { uiMapID = 226, tiles = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan1_s1", x0 = 0.7595, y0 = 0.6452, x1 = 0.7934, y1 = 0.6961 } } },
+            { uiMapID = 226, tiles = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan1_s1", x0 = 0.7595, y0 = 0.6452, x1 = 0.7934, y1 = 0.6961 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan1_s2", x0 = 0.3333, y0 = 0.5838, x1 = 0.3863, y1 = 0.6872 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan1_s3", x0 = 0.3932, y0 = 0.7035, x1 = 0.4482, y1 = 0.7680 } } },
             { uiMapID = 227, tiles = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan2_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan2_s1", x0 = 0.7435, y0 = 0.4431, x1 = 0.7774, y1 = 0.4940 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan2_s2", x0 = 0.2275, y0 = 0.6587, x1 = 0.2615, y1 = 0.7096 } } },
             { uiMapID = 228, tiles = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan3_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan3_s1", x0 = 0.4172, y0 = 0.8578, x1 = 0.4511, y1 = 0.9087 } } },
             { uiMapID = 229, tiles = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan4_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan4_s1", x0 = 0.2984, y0 = 0.2740, x1 = 0.3323, y1 = 0.3249 } } },
         },
-        entrance = { floor = 1, x = 0.642, y = 0.278, angle = 0 },
-        -- Ladders: where each level continues (shared rooms between maps).
+        entrance = { floor = 1, x = 0.64254, y = 0.27836, angle = 0 },
+
         transitions = {
-            { floor = 1, to = 2, x = 0.545, y = 0.409, labelKey = "MAP_JUMP_LEVEL" }, -- Hall of Gears: jump down
-            { floor = 1, to = 2, x = 0.487, y = 0.877 }, -- The Dormitory
-            { floor = 2, to = 3, x = 0.435, y = 0.813 }, -- end of the corridor below the Launch Bay
-            { floor = 3, to = 4, x = 0.370, y = 0.720 }, -- Engineering Labs
-            { floor = 4, to = 3, x = 0.440, y = 0.726 }, -- corridor bend between Tinkers' Court and the Engineering Labs
-        },
-        turnins = {
-            { npc = "The Sparklematic 5200", floor = 3, x = 0.441, y = 0.472 },
+            { floor = 1, to = 2, x = 0.54559, y = 0.40973, labelKey = "MAP_JUMP_LEVEL" },
+            { floor = 1, to = 2, x = 0.48742, y = 0.87788 },
+            { floor = 1, to = 2, x = 0.437684, y = 0.752272 },
+            { floor = 2, to = 3, x = 0.433767, y = 0.847876 },
+            { floor = 3, to = 4, x = 0.492923, y = 0.707544, tipKey = "MAP_ELEVATOR_LEVEL" },
+            { floor = 3, to = 4, x = 0.224495, y = 0.521042 },
+            { floor = 4, to = 3, x = 0.722166, y = 0.763714, tipKey = "MAP_ELEVATOR_LEVEL" },
         },
         bosses = {
-            { name = "Grubbis",               floor = 1, x = 0.776, y = 0.671 },
-            { name = "Viscous Fallout",       floor = 2, x = 0.760, y = 0.469 },
-            { name = "Electrocutioner 6000",  floor = 2, x = 0.245, y = 0.684 },
-            { name = "Crowd Pummeler 9-60",   floor = 3, x = 0.434, y = 0.883 },
-            { name = "Mekgineer Thermaplugg", floor = 4, x = 0.315, y = 0.299 },
+            { name = "Grubbis",               floor = 1, x = 0.776448, y = 0.671127 },
+            { name = "Viscous Fallout",       floor = 2, x = 0.760165, y = 0.469604 },
+            { name = "Electrocutioner 6000",  floor = 2, x = 0.245374, y = 0.684458 },
+            { name = "Crowd Pummeler 9-60",   floor = 3, x = 0.434635, y = 0.883718 },
+            { name = "Mekgineer Thermaplugg", floor = 4, x = 0.315125, y = 0.299351 },
         },
     },
     ["Razorfen Kraul"] = {
@@ -395,42 +419,41 @@ FDJ.DUNGEON_MAPS = {
     ["Blackrock Depths"] = {
         floors = {
             { uiMapID = 242, tiles = "Interface\\WorldMap\\BlackrockDepths\\BlackrockDepths1_" },
-            { uiMapID = 243, tiles = "Interface\\WorldMap\\BlackrockDepths\\BlackrockDepths2_" },
+            { uiMapID = 243, tiles = "Interface\\WorldMap\\BlackrockDepths\\BlackrockDepths2_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackrockDepths2_s1", x0 = 0.3483, y0 = 0.6213, x1 = 0.3822, y1 = 0.6751 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackrockDepths2_s2", x0 = 0.4770, y0 = 0.6033, x1 = 0.5160, y1 = 0.6677 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackrockDepths2_s3", x0 = 0.7834, y0 = 0.0883, x1 = 0.8194, y1 = 0.1467 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackrockDepths2_s4", x0 = 0.8952, y0 = 0.0883, x1 = 0.9311, y1 = 0.1482 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackrockDepths2_s5", x0 = 0.5749, y0 = 0.6228, x1 = 0.6118, y1 = 0.6856 } } },
         },
-        entrance = { floor = 1, x = 0.329, y = 0.794, angle = 180 }, -- the swirl in the Dark Iron Highway (arrow turned: DungeonJournal 2.1.7)
-        turnins = {
-            { npc = "Princess Moira Bronzebeard", floor = 2, x = 0.920, y = 0.110 },
-            { npc = "Commander Gor'shak", floor = 1, x = 0.400, y = 0.530 },
-            { npc = "Private Rocknot", floor = 2, x = 0.490, y = 0.675 },
-            { npc = "Gloom'rel", floor = 2, x = 0.538, y = 0.247 },
-            { npc = "Mistress Nagmara", floor = 2, x = 0.490, y = 0.675 },
-        },
+        entrance = { floor = 1, x = 0.32966, y = 0.79421, angle = 180 },
+        spreadPins = true,
         bosses = {
-            { name = "High Interrogator Gerstahn", floor = 1, x = 0.474, y = 0.922 },
-            { name = "Lord Roccor",                floor = 1, x = 0.556, y = 0.670 },
-            { name = "Houndmaster Grebmar",        floor = 1, x = 0.535, y = 0.573 },
-            { name = "Bael'Gar",                   floor = 1, x = 0.251, y = 0.534 },
-            { name = "Lord Incendius",             floor = 1, x = 0.564, y = 0.311 },
-            { name = "Fineous Darkvire",           floor = 1, x = 0.635, y = 0.211 },
-            { name = "Gorosh the Dervish",         floor = 2, x = 0.530, y = 0.868 },
-            { name = "Grizzle",                    floor = 2, x = 0.547, y = 0.883 },
-            { name = "Eviscerator",                floor = 2, x = 0.547, y = 0.913 },
-            { name = "Ok'thor the Breaker",        floor = 2, x = 0.530, y = 0.928 },
-            { name = "Anub'shiah",                 floor = 2, x = 0.513, y = 0.913 },
-            { name = "Hedrum the Creeper",         floor = 2, x = 0.513, y = 0.883 },
-            { name = "Pyromancer Loregrain",       floor = 2, x = 0.549, y = 0.948 },
-            { name = "Warder Stilgiss",            floor = 2, x = 0.602, y = 0.659 },
-            { name = "General Angerforge",         floor = 2, x = 0.363, y = 0.823 },
-            { name = "Golem Lord Argelmach",       floor = 2, x = 0.364, y = 0.651 },
-            { name = "Hurley Blackbreath",         floor = 2, x = 0.505, y = 0.704 },
-            { name = "Plugger Spazzring",          floor = 2, x = 0.477, y = 0.657 },
-            { name = "Phalanx",                    floor = 2, x = 0.458, y = 0.564 },
-            { name = "Ambassador Flamelash",       floor = 2, x = 0.538, y = 0.485 },
-            { name = "The Seven",                  floor = 2, x = 0.538, y = 0.247 },
-            { name = "Magmus",                     floor = 2, x = 0.796, y = 0.118 },
-            -- side by side on the throne (DungeonJournal 2.1.7)
-            { name = "Princess Moira Bronzebeard", floor = 2, x = 0.948, y = 0.118 },
-            { name = "Emperor Dagran Thaurissan",  floor = 2, x = 0.880, y = 0.118 },
+            { name = "High Interrogator Gerstahn", floor = 1, x = 0.474489, y = 0.922211 },
+            { name = "Lord Roccor",                floor = 1, x = 0.556679, y = 0.670103 },
+            { name = "Houndmaster Grebmar",        floor = 1, x = 0.535839, y = 0.573298 },
+            { name = "Bael'Gar",                   floor = 1, x = 0.251195, y = 0.534686 },
+            { name = "Lord Incendius",             floor = 1, x = 0.564628, y = 0.311503 },
+            { name = "Fineous Darkvire",           floor = 1, x = 0.635228, y = 0.211189 },
+            { name = "Gorosh the Dervish",         floor = 1, x = 0.517563, y = 0.620609, group = "ring" },
+            { name = "Grizzle",                    floor = 1, x = 0.534702, y = 0.634904, group = "ring" },
+            { name = "Eviscerator",                floor = 1, x = 0.534686, y = 0.665378, group = "ring" },
+            { name = "Ok'thor the Breaker",        floor = 1, x = 0.517889, y = 0.680074, group = "ring" },
+            { name = "Anub'shiah",                 floor = 1, x = 0.501122, y = 0.665202, group = "ring" },
+            { name = "Hedrum the Creeper",         floor = 1, x = 0.500754, y = 0.635544, group = "ring" },
+            { name = "Pyromancer Loregrain",       floor = 2, x = 0.549868, y = 0.948451 },
+            { name = "Warder Stilgiss",            floor = 2, x = 0.602454, y = 0.659797 },
+            { name = "Lord Incendius",             floor = 2, x = 0.564061, y = 0.602133 },
+            { name = "Fineous Darkvire",           floor = 2, x = 0.613217, y = 0.514293 },
+            { name = "General Angerforge",         floor = 2, x = 0.363401, y = 0.823973 },
+            { name = "Golem Lord Argelmach",       floor = 2, x = 0.364932, y = 0.651735 },
+            { name = "Hurley Blackbreath",         floor = 2, x = 0.470067, y = 0.596843 },
+            { name = "Ribbly Screwspigot",         floor = 2, x = 0.483411, y = 0.587388 },
+            { name = "Plugger Spazzring",          floor = 2, x = 0.500171, y = 0.611161 },
+            { name = "Phalanx",                    floor = 2, x = 0.522278, y = 0.629437 },
+            { name = "Ambassador Flamelash",       floor = 2, x = 0.538144, y = 0.485894 },
+            { name = "The Seven",                  floor = 2, x = 0.538551, y = 0.247795 },
+            { name = "Magmus",                     floor = 2, x = 0.796865, y = 0.118374 },
+            { name = "Princess Moira Bronzebeard", floor = 2, x = 0.948608, y = 0.118561 },
+            { name = "Emperor Dagran Thaurissan",  floor = 2, x = 0.898672, y = 0.118561 },
+        },
+        groups = {
+            ring = { floor = 1, x = 0.514667, y = 0.638466, nameKey = "MAP_RING_OF_LAW" },
         },
     },
     ["Uldaman"] = {
@@ -519,25 +542,24 @@ FDJ.DUNGEON_MAPS = {
         },
     },
     ["The Deadmines"] = {
-        -- Green "go to next level" arrows: where each level continues.
         transitions = {
-            { floor = 1, to = 2, x = 0.615, y = 0.610 },
+            { floor = 1, to = 2, x = 0.651423, y = 0.686215 },
         },
         floors = {
-            { uiMapID = 291, tiles = "Interface\\WorldMap\\TheDeadmines\\TheDeadmines1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_s1", x0 = 0.3313, y0 = 0.5898, x1 = 0.3653, y1 = 0.6407 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_s2", x0 = 0.4721, y0 = 0.8413, x1 = 0.5060, y1 = 0.8922 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_1", x0 = 0.3194, y0 = 0.0150, x1 = 0.6996, y1 = 0.1347 } } },
-            { uiMapID = 292, tiles = "Interface\\WorldMap\\TheDeadmines\\TheDeadmines2_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s1", x0 = 0.1088, y0 = 0.7365, x1 = 0.1427, y1 = 0.7874 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s2", x0 = 0.5908, y0 = 0.3428, x1 = 0.6248, y1 = 0.3937 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s3", x0 = 0.5650, y0 = 0.4160, x1 = 0.6110, y1 = 0.4840, alpha = 1.0 } } },
+            { uiMapID = 291, tiles = "Interface\\WorldMap\\TheDeadmines\\TheDeadmines1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_s1", x0 = 0.3313, y0 = 0.5898, x1 = 0.3653, y1 = 0.6407 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_s2", x0 = 0.4671, y0 = 0.8323, x1 = 0.5230, y1 = 0.8982 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_1", x0 = 0.3194, y0 = 0.0150, x1 = 0.6996, y1 = 0.1347 } } },
+            { uiMapID = 292, tiles = "Interface\\WorldMap\\TheDeadmines\\TheDeadmines2_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s1", x0 = 0.1088, y0 = 0.7365, x1 = 0.1427, y1 = 0.7874 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s2", x0 = 0.5908, y0 = 0.3428, x1 = 0.6248, y1 = 0.3937 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s3", x0 = 0.5650, y0 = 0.4160, x1 = 0.6168, y1 = 0.4840, alpha = 1.0 } } },
         },
-        entrance = { floor = 1, x = 0.295, y = 0.135, angle = -15 },
+        entrance = { floor = 1, x = 0.29555, y = 0.13524, angle = -15 },
         bosses = {
-            { name = "Rhahk'Zor",         floor = 1, x = 0.365, y = 0.610 },
-            { name = "Miner Johnson",     floor = 1, x = 0.535, y = 0.520 },
-            { name = "Sneed's Shredder",  floor = 1, x = 0.475, y = 0.865 },
-            { name = "Sneed",             floor = 1, x = 0.535, y = 0.865 },
-            { name = "Gilnid",            floor = 2, x = 0.122, y = 0.755 },
-            { name = "Mr. Smite",         floor = 2, x = 0.515, y = 0.170 },
-            { name = "Captain Greenskin", floor = 2, x = 0.575, y = 0.350 },
-            { name = "Edwin VanCleef",    floor = 2, x = 0.605, y = 0.452 },
-            { name = "Cookie",            floor = 2, x = 0.665, y = 0.430 },
+            { name = "Rhahk'Zor",         floor = 1, x = 0.365989, y = 0.610182 },
+            { name = "Miner Johnson",     floor = 1, x = 0.523742, y = 0.502311 },
+            { name = "Sneed's Shredder",  floor = 1, x = 0.475559, y = 0.865646 },
+            { name = "Sneed",             floor = 1, x = 0.535716, y = 0.865869 },
+            { name = "Gilnid",            floor = 2, x = 0.122334, y = 0.755835 },
+            { name = "Mr. Smite",         floor = 2, x = 0.515981, y = 0.170755 },
+            { name = "Captain Greenskin", floor = 2, x = 0.575205, y = 0.350486 },
+            { name = "Edwin VanCleef",    floor = 2, x = 0.605984, y = 0.452755 },
+            { name = "Cookie",            floor = 2, x = 0.665792, y = 0.430508 },
         },
     },
     ["Wailing Caverns"] = {
@@ -570,64 +592,35 @@ FDJ.DUNGEON_MAPS = {
         },
     },
     ["Shadowfang Keep"] = {
-        -- Four levels are shown: The Courtyard, The Wall Walk, the tower's round room (sfktower) and Arugal's Chamber
-        -- (map tiles 1, 7, 6). The Dining Hall page was removed at the author's request.
-        -- Ladder positions are approximate.
-        -- sfkfresh (2.1.7, M 25 Nov 2026, his marked Level 1: "where the skull
-        -- is a bit faded ... put the Commander Springvale there", the ladder
-        -- "on the red dot", the Fel Steed "a little bit more in the middle to
-        -- the green dot", and the faded patch gone: "this is the map you can
-        -- use and replace all the pins in the right position"): Level 1 is
-        -- his fresh copy of the map (Media\Maps\ShadowfangKeep1Fresh, 1002x668
-        -- in a 1024x1024 texture; the printed skulls under Springvale and
-        -- Rethilgore, no parchment patches), the ladder on the curved stair
-        -- right of the green room.
-        -- sfktower (2.1.7, M 26 Nov 2026, the map of the round room he sent,
-        -- dungeon-313: "We want to use this map as level 3 ... the current
-        -- level 3 is going to be level 4 ... Fenrus the Devourer and the Void
-        -- Walker. On the skull and right next to the skull ... the ladder on
-        -- the green dot to level 4"): Level 3 is that map
-        -- (Media\Maps\ShadowfangKeep313Fresh), Arugal's Chamber Level 4.
         transitions = {
-            { floor = 1, to = 2, x = 0.358, y = 0.675, dir = "up" }, -- the curved stair right of the green room, up to the wall walk
-            { floor = 2, to = 3, x = 0.430, y = 0.357, dir = "up" }, -- (sfkladder2, M 26 Nov 2026: "very far away from the where it is now ... put it on the green dot": the foot of the stairs in the north-west building; was 51.5, 91.5)
-            { floor = 3, to = 4, x = 0.432, y = 0.744, dir = "up" }, -- (sfktower: his green dot, where the inner ring meets the stair)
+            { floor = 1, to = 2, x = 0.35823, y = 0.67531, dir = "up" },
+            { floor = 2, to = 3, x = 0.43029, y = 0.35718, dir = "up" },
+            { floor = 3, to = 4, x = 0.43259, y = 0.74484, dir = "up" },
         },
         floors = {
             { uiMapID = 310, tiles = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep1_",
-                texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\ShadowfangKeep1Fresh", texRight = 1002 / 1024, texBottom = 668 / 1024 }, -- (sfkfresh)
-            { uiMapID = 316, tiles = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep7_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\ShadowfangKeep7_s1", x0 = 0.5659, y0 = 0.8024, x1 = 0.5998, y1 = 0.8533 } } },
-            { uiMapID = 313, texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\ShadowfangKeep313Fresh", texRight = 1002 / 1024, texBottom = 668 / 1024 }, -- (sfktower)
-            -- sfkclean (2.1.7, M 26 Nov 2026 on Level 4: "I don't like that the
-            -- skull is faded on this page ... paint over it the same terrain
-            -- that's around it so it's completely concealed"): the journal's
-            -- own copy of this map with the two printed skulls painted over
-            -- with the floor around them (Media\\Maps\\ShadowfangKeep6Fresh),
-            -- in place of the game's tiles and the two parchment patches.
+                texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\ShadowfangKeep1Fresh", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { uiMapID = 316, tiles = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep7_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\ShadowfangKeep7_s1", x0 = 0.5539, y0 = 0.7859, x1 = 0.6228, y1 = 0.8937 } } },
+            { uiMapID = 313, texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\ShadowfangKeep313Fresh", texRight = 1002 / 1024, texBottom = 668 / 1024 },
             { uiMapID = 315, tiles = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep6_",
                 texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\ShadowfangKeep6Fresh", texRight = 1002 / 1024, texBottom = 668 / 1024 },
         },
-        entrance = { floor = 1, x = 0.705, y = 0.605, angle = 0 },
-        -- Deathstalkers in Shadowfang is handed in to Deathstalker Vincent,
-        -- lying just inside the courtyard, right of the steps up from
-        -- Rethilgore's jail (straight ahead of the entrance, past the gate).
+        entrance = { floor = 1, x = 0.70596, y = 0.60575, angle = 0 },
         turnins = {
-            { npc = "Deathstalker Vincent", floor = 1, x = 0.558, y = 0.622 },
+            { npc = "Deathstalker Vincent", floor = 1, x = 0.55837, y = 0.62228 },
         },
-        -- Pins on a printed map marker sit exactly on it; the rest follow the
-        -- boss positions published for the Forever client.
         bosses = {
-            { name = "Rethilgore",                 floor = 1, x = 0.670, y = 0.715 },
-            { name = "Fel Steed / Shadow Charger", floor = 1, x = 0.322, y = 0.595 }, -- (sfkfresh: his green dot)
-            { name = "Commander Springvale",       floor = 1, x = 0.279, y = 0.600 }, -- (sfkfresh: on the printed skull)
-            { name = "Razorclaw the Butcher",      floor = 1, x = 0.327, y = 0.447 },
-            { name = "Baron Silverlaine",          floor = 1, x = 0.162, y = 0.807 },
-            { name = "Deathsworn Captain",         floor = 2, x = 0.630, y = 0.525 },
-            { name = "Odo the Blindwatcher",       floor = 2, x = 0.583, y = 0.828 },
-            { name = "Fenrus the Devourer",        floor = 3, x = 0.543, y = 0.538 }, -- (sfktower: on the printed skull)
-            { name = "Arugal's Voidwalker",        floor = 3, x = 0.593, y = 0.538 }, -- (sfktower: right next to it)
-            { name = "Wolf Master Nandos",         floor = 4, x = 0.590, y = 0.533 },
-            { name = "Archmage Arugal",            floor = 4, x = 0.625, y = 0.191 }, -- (sfkclean: his green dot, the room's top corner)
+            { name = "Rethilgore",                 floor = 1, x = 0.670258, y = 0.715498 },
+            { name = "Fel Steed / Shadow Charger", floor = 1, x = 0.322328, y = 0.595242 },
+            { name = "Commander Springvale",       floor = 1, x = 0.279853, y = 0.600776 },
+            { name = "Razorclaw the Butcher",      floor = 1, x = 0.327571, y = 0.447566 },
+            { name = "Baron Silverlaine",          floor = 1, x = 0.162205, y = 0.807306 },
+            { name = "Deathsworn Captain",         floor = 2, x = 0.630524, y = 0.525129 },
+            { name = "Odo the Blindwatcher",       floor = 2, x = 0.583902, y = 0.828232 },
+            { name = "Fenrus the Devourer",        floor = 3, x = 0.543309, y = 0.538213 },
+            { name = "Arugal's Voidwalker",        floor = 3, x = 0.593391, y = 0.538662 },
+            { name = "Wolf Master Nandos",         floor = 4, x = 0.590617, y = 0.533316 },
+            { name = "Archmage Arugal",            floor = 4, x = 0.625313, y = 0.191509 },
         },
     },
     ["The Stockade"] = {
@@ -680,19 +673,16 @@ FDJ.DUNGEON_MAPS = {
     -- from Wowhead's map data and the Classic spawn database, converted with
     -- the client's own UiMapAssignment regions).
     ["Dire Maul: North"] = {
-        entrance = { floor = 1, x = 0.717, y = 0.924, angle = 0 },
-        turnins = {
-            { npc = "Knot Thimblejack", floor = 1, x = 0.260, y = 0.530 },
-        },
-        floors = { { uiMapID = 235, tiles = "Interface\\WorldMap\\DireMaul\\DireMaul1_" } }, -- Gordok Commons
+        entrance = { floor = 1, x = 0.71762, y = 0.92426, angle = 0 },
+        floors = { { uiMapID = 235, tiles = "Interface\\WorldMap\\DireMaul\\DireMaul1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\DireMaul1_s1", x0 = 0.5968, y0 = 0.6586, x1 = 0.6208, y1 = 0.7066 } } } },
         bosses = {
-            { name = "Guard Mol'dar",          x = 0.695, y = 0.760 },
-            { name = "Stomper Kreeg",          x = 0.612, y = 0.692 },
-            { name = "Guard Fengus",           x = 0.494, y = 0.780 },
-            { name = "Guard Slip'kik",         x = 0.266, y = 0.571 },
-            { name = "Captain Kromcrush",      x = 0.318, y = 0.506 },
-            { name = "Cho'Rush the Observer",  x = 0.300, y = 0.290 },
-            { name = "King Gordok",            x = 0.319, y = 0.229 },
+            { name = "Guard Mol'dar",          x = 0.695216, y = 0.760259 },
+            { name = "Stomper Kreeg",          x = 0.622367, y = 0.647825 },
+            { name = "Guard Fengus",           x = 0.494844, y = 0.780676 },
+            { name = "Guard Slip'kik",         x = 0.266592, y = 0.571574 },
+            { name = "Captain Kromcrush",      x = 0.318265, y = 0.506319 },
+            { name = "Cho'Rush the Observer",  x = 0.300704, y = 0.290674 },
+            { name = "King Gordok",            x = 0.319706, y = 0.229685 },
         },
     },
     ["Dire Maul: West"] = {
@@ -715,76 +705,72 @@ FDJ.DUNGEON_MAPS = {
         },
     },
     ["Dire Maul: East"] = {
-        entrance = { floor = 1, x = 0.281, y = 0.554, angle = 180 },
+        entrance = { floor = 1, x = 0.06941, y = 0.39323, angle = 0 },
         floors = {
-            { uiMapID = 240, tiles = "Interface\\WorldMap\\DireMaul\\DireMaul6_" }, -- The Shrine of Eldretharr
-            { uiMapID = 239, tiles = "Interface\\WorldMap\\DireMaul\\DireMaul5_" }, -- Warpwood Quarter
+            { uiMapID = 239, tiles = "Interface\\WorldMap\\DireMaul\\DireMaul5_" },
+            { uiMapID = 240, tiles = "Interface\\WorldMap\\DireMaul\\DireMaul6_" },
         },
         bosses = {
-            { name = "Lethtendris",           floor = 2, x = 0.438, y = 0.481 },
-            { name = "Zevrim Thornhoof",      floor = 1, x = 0.575, y = 0.743 },
-            { name = "Hydrospawn",            floor = 1, x = 0.536, y = 0.715 },
-            { name = "Alzzin the Wildshaper", floor = 1, x = 0.566, y = 0.288 },
+            { name = "Pusillin",              floor = 1, x = 0.761415, y = 0.445408 },
+            { name = "Lethtendris",           floor = 1, x = 0.438635, y = 0.481692 },
+            { name = "Zevrim Thornhoof",      floor = 2, x = 0.575703, y = 0.743943 },
+            { name = "Hydrospawn",            floor = 2, x = 0.536453, y = 0.715281 },
+            { name = "Alzzin the Wildshaper", floor = 2, x = 0.566153, y = 0.288821 },
         },
     },
     ["Maraudon"] = {
-        -- Two entrances (both on level 1), labelled by their portal colour.
-        entrance = { floor = 1, x = 0.618, y = 0.281, angle = 0 },
+
+        entrance = { floor = 1, x = 0.61888, y = 0.28106, angle = 0 },
         entrances = {
-            { floor = 1, x = 0.618, y = 0.281, angle = 0, labelKey = "MAP_ENTRANCE_ORANGE", color = { 1.00, 0.55, 0.10 } },
-            { floor = 1, x = 0.764, y = 0.659, angle = 0, labelKey = "MAP_ENTRANCE_PURPLE", color = { 0.78, 0.45, 1.00 } },
-        },
-        floors = {
-            { uiMapID = 280, tiles = "Interface\\WorldMap\\Maraudon\\Maraudon1_" },
-            { uiMapID = 281, tiles = "Interface\\WorldMap\\Maraudon\\Maraudon2_" },
+            { floor = 1, x = 0.61888, y = 0.28106, angle = 0, labelKey = "MAP_ENTRANCE_ORANGE", color = { 1.00, 0.55, 0.10 } },
+            { floor = 1, x = 0.76438, y = 0.65947, angle = 0, labelKey = "MAP_ENTRANCE_PURPLE", color = { 0.78, 0.45, 1.00 } },
         },
         turnins = {
-            { npc = "Celebras the Redeemed", floor = 2, x = 0.260, y = 0.165 },
+            { npc = "Celebras the Redeemed", floor = 2, x = 0.24595, y = 0.14321 },
+        },
+        floors = {
+            { uiMapID = 280, tiles = "Interface\\WorldMap\\Maraudon\\Maraudon1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Maraudon1_s1", x0 = 0.4740, y0 = 0.4565, x1 = 0.5460, y1 = 0.6093 } } },
+            { uiMapID = 281, tiles = "Interface\\WorldMap\\Maraudon\\Maraudon2_" },
         },
         bosses = {
-            { name = "Noxxion",               floor = 1, x = 0.362, y = 0.098 },
-            { name = "Razorlash",             floor = 1, x = 0.166, y = 0.344 },
-            { name = "Lord Vyletongue",       floor = 1, x = 0.378, y = 0.704 },
-            { name = "Meshlok the Harvester", floor = 1, x = 0.246, y = 0.874 },
-            { name = "Celebras the Cursed",   floor = 2, x = 0.245, y = 0.143 },
-            { name = "Landslide",             floor = 2, x = 0.408, y = 0.487 },
-            { name = "Tinkerer Gizlock",      floor = 2, x = 0.484, y = 0.686 },
-            { name = "Rotgrip",               floor = 2, x = 0.413, y = 0.817 },
-            { name = "Princess Theradras",    floor = 2, x = 0.258, y = 0.788 },
+            { name = "Noxxion",               floor = 1, x = 0.362527, y = 0.098353 },
+            { name = "Razorlash",             floor = 1, x = 0.166149, y = 0.344534 },
+            { name = "Lord Vyletongue",       floor = 1, x = 0.378711, y = 0.704661 },
+            { name = "Meshlok the Harvester", floor = 1, x = 0.246699, y = 0.874436 },
+            { name = "Celebras the Cursed",   floor = 2, x = 0.245905, y = 0.143276 },
+            { name = "Landslide",             floor = 2, x = 0.408574, y = 0.487338 },
+            { name = "Tinkerer Gizlock",      floor = 2, x = 0.484591, y = 0.686332 },
+            { name = "Rotgrip",               floor = 2, x = 0.413631, y = 0.817353 },
+            { name = "Princess Theradras",    floor = 2, x = 0.258893, y = 0.788317 },
         },
     },
     ["Stratholme: Living"] = {
-        entrance = { floor = 1, x = 0.675, y = 0.877, angle = 0 },
-        turnins = {
-            { npc = "Aurius", floor = 1, x = 0.678, y = 0.729 },
-        },
-        floors = { { uiMapID = 317, tiles = "Interface\\WorldMap\\Stratholme\\Stratholme1_" } },
+        entrance = { floor = 1, x = 0.67531, y = 0.87788, angle = 0 },
+        floors = { { uiMapID = 317, tiles = "Interface\\WorldMap\\Stratholme\\Stratholme1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Stratholme1_s1", x0 = 0.2664, y0 = 0.3832, x1 = 0.3154, y1 = 0.4506 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Stratholme1_s2", x0 = 0.2425, y0 = 0.7260, x1 = 0.2895, y1 = 0.7980 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Stratholme1_s3", x0 = 0.4740, y0 = 0.1467, x1 = 0.5170, y1 = 0.2186 } } } },
         bosses = {
-            { name = "Skul",                   x = 0.574, y = 0.652 },
-            { name = "Hearthsinger Forresten", x = 0.605, y = 0.327 },
-            { name = "The Unforgiven",         x = 0.734, y = 0.204 },
-            { name = "Timmy the Cruel",        x = 0.495, y = 0.180 },
-            { name = "Postmaster Malown",      x = 0.558, y = 0.684 },
-            { name = "Cannon Master Willey",   x = 0.042, y = 0.510 },
-            { name = "Archivist Galford",      x = 0.272, y = 0.750 },
-            { name = "Balnazzar",              x = 0.204, y = 0.818 },
+            { name = "Skul",                   x = 0.574555, y = 0.652491 },
+            { name = "Hearthsinger Forresten", x = 0.605811, y = 0.327688 },
+            { name = "The Unforgiven",         x = 0.734656, y = 0.204513 },
+            { name = "Timmy the Cruel",        x = 0.386629, y = 0.359388 },
+            { name = "Ezra Grimm",             x = 0.558155, y = 0.684252 },
+            { name = "Malor the Zealous",      x = 0.297561, y = 0.408768 },
+            { name = "Crimson Hammersmith",    x = 0.127027, y = 0.483411 },
+            { name = "Cannon Master Willey",   x = 0.042712, y = 0.510561 },
+            { name = "Archivist Galford",      x = 0.272982, y = 0.750129 },
+            { name = "Balnazzar",              x = 0.204262, y = 0.818903 },
         },
     },
     ["Stratholme: Undead"] = {
-        entrance = { floor = 1, x = 0.658, y = 0.902, angle = 0 },
-        turnins = {
-            { npc = "Menethil's Gift", floor = 1, x = 0.414, y = 0.258 },
-            { npc = "Aurius", floor = 1, x = 0.678, y = 0.729 },
-        },
+        entrance = { floor = 1, x = 0.65857, y = 0.90255, angle = 0 },
         floors = { { uiMapID = 318, tiles = "Interface\\WorldMap\\Stratholme\\Stratholme2_" } },
         bosses = {
-            { name = "Magistrate Barthilas", x = 0.566, y = 0.161 },
-            { name = "Stonespine",           x = 0.649, y = 0.489 },
-            { name = "Nerub'enkan",          x = 0.572, y = 0.461 },
-            { name = "Baroness Anastari",    x = 0.745, y = 0.469 },
-            { name = "Maleki the Pallid",    x = 0.674, y = 0.227 },
-            { name = "Ramstein the Gorger",  x = 0.456, y = 0.198 },
-            { name = "Baron Rivendare",      x = 0.372, y = 0.199 },
+            { name = "Magistrate Barthilas", x = 0.566364, y = 0.161533 },
+            { name = "Stonespine",           x = 0.649789, y = 0.489622 },
+            { name = "Nerub'enkan",          x = 0.572763, y = 0.461689 },
+            { name = "Baroness Anastari",    x = 0.745571, y = 0.469158 },
+            { name = "Maleki the Pallid",    x = 0.674264, y = 0.227796 },
+            { name = "Ramstein the Gorger",  x = 0.456102, y = 0.198334 },
+            { name = "Baron Rivendare",      x = 0.372307, y = 0.199161 },
         },
     },
     ["Sunken Temple"] = {

@@ -119,6 +119,12 @@ FDJ.BOSS_LEVELS = {
         ["Chief Ukorz Sandscalp"] = "48",
     },
     ["Sunken Temple"] = {
+        ["Gasher"] = "51",
+        ["Loro"] = "51",
+        ["Zolo"] = "51",
+        ["Hukku"] = "52",
+        ["Mijan"] = "52",
+        ["Zul'Lor"] = "52",
         ["Dreamscythe"] = "53",
         ["Weaver"] = "51",
         ["Morphaz"] = "52",
@@ -135,6 +141,8 @@ FDJ.BOSS_LEVELS = {
         ["Kirtonos the Herald"] = "60",
         ["Jandice Barov"] = "61",
         ["Rattlegore"] = "61",
+        ["Death Knight Darkreaver"] = "62",
+        ["Kormok"] = "60",
         ["Marduk Blackpool"] = "58",
         ["Vectus"] = "60",
         ["Ras Frostwhisper"] = "62",
@@ -189,6 +197,8 @@ FDJ.BOSS_LEVELS = {
         ["Timmy the Cruel"] = "58",
         ["Malor the Zealous"] = "60",
         ["Postmaster Malown"] = "60",
+        ["Ezra Grimm"] = "61",
+        ["Crimson Hammersmith"] = "60",
         ["Cannon Master Willey"] = "60",
         ["Archivist Galford"] = "60",
         ["Balnazzar"] = "62",
@@ -198,6 +208,7 @@ FDJ.BOSS_LEVELS = {
         ["Magistrate Barthilas"] = "58",
         ["Nerub'enkan"] = "60",
         ["Baroness Anastari"] = "59",
+        ["Black Guard Swordsmith"] = "61-62",
         ["Maleki the Pallid"] = "61",
         ["Ramstein the Gorger"] = "61",
         ["Baron Rivendare"] = "62",
@@ -716,6 +727,30 @@ FDJ.STATIC_DISPLAY_IDS = {
     [269151] = 6829,    -- Sabella No-Eyes (Blackmaw Hold rare; Wowhead Forever NPC 269151)
     [261993] = 143129,  -- King Op (Shaper's Terrace; Wowhead Forever NPC 261993)
     [247412] = 130499,  -- Mopes (Blackmaw Hold; Wowhead Forever NPC 247412)
+    -- via DungeonJournal 3.0.5 (Stratholme craft bosses + Raids: Onyxia, Hyjal Summit, Barrow Deeps)
+    [11120] = 10637,    -- Crimson Hammersmith
+    [11121] = 775,      -- Black Guard Swordsmith
+    [10184] = 8570,     -- Onyxia
+    [249790] = 136071,  -- Bandalar
+    [250081] = 136165,  -- Old Gloomlurker
+    [250070] = 140148,  -- Elder Minderel
+    [250077] = 136184,  -- The Wild King
+    [253861] = 138023,  -- Ancient of Decay
+    [256409] = 139553,  -- Sylvestris Dusksong
+    [250076] = 137771,  -- Gharalis the Abyssal
+    [257638] = 140306,  -- Anara Chillwind
+    [250075] = 138177,  -- Tracker Stillwind
+    [249787] = 136065,  -- Nythus the Dreambound
+    [250074] = 136167,  -- Kathris the Haunted
+    [250078] = 137726,  -- Council of Thorns
+    [272679] = 147133,  -- Chillhowl
+    [278397] = 142071,  -- Khalith the Dreadspinner
+    [259867] = 141938,  -- Amethrax
+    [259902] = 144154,  -- Ravus and Darlissa
+    [259904] = 145087,  -- Elder Tangleclaw
+    [259905] = 105317,  -- Well of Sorrow
+    [259907] = 144670,  -- Del'lynar Songwood
+    [259911] = 142070,  -- Sonya Darkhallow
 }
 
 -- 1.9.4: Primeval Elemental (The Drowned City) has no NPC ID of its own yet:
@@ -869,4 +904,6 @@ FDJ.TRASH_MOB_DISPLAY_IDS = {
     ["Highland Lurker"] = 545,
     ["Highland Snapper"] = 7114,
     ["Marsh Skulker"] = 807,
+    -- via DungeonJournal 3.0.5
+    ["Gordok Brute"] = 12473,
 }

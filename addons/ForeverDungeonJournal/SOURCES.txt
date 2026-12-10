@@ -628,3 +628,47 @@ Zul'Farrak pin spreading (this journal draws neither), Gill's walk path, 9 PvP
 vendor portraits, his Agamaggan's "tent nearest the last boss" note (he dropped
 it too). Route-only fields inside the blocks that were taken stay unused.
 Not verified in game yet.
+
+
+2026-12-10 Merge from DungeonJournal 3.0.5 (the original author's version)
+===========================================================================
+Selective merge of upstream DungeonJournal 3.0.5 changes since our 2.1.7
+merge, preserving all ForeverDungeonJournal custom recipes, tactics, drop
+rates, required levels, and Retail-style UI aesthetic:
+- New Bosses & Portraits: Crimson Hammersmith (Stratholme: Living, NPC 11120),
+  Black Guard Swordsmith (Stratholme: Undead, NPC 11121), individual Sunken
+  Temple troll levels, Scholomance boss levels (Death Knight Darkreaver,
+  Kormok), and 25 new baked portraits (64px and 128px) registered in
+  Data/Bosses.lua and Systems/BakedPortraits.lua.
+- New Dungeon Loot & Sets: ~28 new dungeon drops (Cookie's Cat Carrier
+  (Siamese), Scarlet Trainee Manual: Surgical Tourniquet, Sul'thraze the Lasher
+  combine metadata on Antu'sul & Chief Ukorz Sandscalp, Shaper's Terrace trash
+  drops, Dire Maul North Plans: Martyr's Legplates, Crimson Hammersmith & Black
+  Guard Swordsmith loot, Fineous Darkvire's Master Builder's Shirt, Warder
+  Stilgiss/Verek's Verek's Loyal Wraps, Argelmach's Golem Heart, Linken's Boots
+  of Iron shared across Drowned City bosses), plus FDJ.ITEM_SETS.
+- Quests, Chains, Maps & Locales: The Key to Scholomance (5505/5511), A Wee Bit
+  O' Necromancy (84330), Ever After (82062, BRD), 28 new QuestUpdates.lua fix
+  blocks, 20 QuestChains.lua entries, 16 QuestShareability.lua entries,
+  Scarlet Monastery Graveyard entrance coordinates + faction-aware entrance
+  details, and 23 new Localization/Content_NewDungeons.lua translation blocks.
+- Dungeon Maps & Walkthrough Paths: Lower Blackrock Spire 6-floor clean maps
+  (LowerBlackrockSpire1-6.blp) with 17 boss pins, updated BlackrockDepths2.blp,
+  ShadowfangKeep7.blp, UpperBlackrockSpireMap.tga, 16 new + 5 updated
+  MapPatches, updated boss/transition pins across 14 dungeons (keeping our
+  Blizzard-tile Sunken Temple map and POIs), and static animated walkthrough
+  overlays via Systems/MapPath.lua (Wailing Caverns, Blackrock Depths).
+- Retail-Style Raids Section (Data/Raids.lua + UI/HomeTab.lua + UI/MainFrame.lua
+  + UI/ThemeData.lua + UI/LootExplorer.lua + UI/SearchWishlist.lua): Barrow
+  Deeps (10), Hyjal Summit (20), and Onyxia's Lair (40) with full boss rosters,
+  80+ epic drops (with faction-resolved Head of Onyxia), trash drops, raid card
+  art, custom raid themes, entrance pins, and The Gods of the Summit quest.
+- Tarnished Undermine Reals (Data/UndermineReals.lua + UI/UndermineReals.lua):
+  vendor reward browser for Pix Xizzix (Booty Bay map/waypoint), class filter,
+  Damaged Undermine Supply Crate drop-rate preview popover, wishlist/comparison
+  tooltips, and secret-safe daily Real lockout badges on endgame dungeon cards.
+Not taken: Systems/DungeonPosition.lua (intentionally excluded because it
+circumvents Blizzard's instance-coordinate restriction by cycling
+C_SuperTrack.SetSuperTrackedMapPin across outdoor taxi nodes), breadcrumb UI,
+DarkMode, BossJump, RunLog, PvP, TierSets, GamePad, HomeEdit, CharacterExport.
+Not yet verified in game.

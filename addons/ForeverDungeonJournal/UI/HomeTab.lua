@@ -169,6 +169,18 @@ function FDJ.MakeHomeDungeonCard(parent, dungeonName)
         if parentCard and parentCard.SetBackdropBorderColor then
             parentCard:SetBackdropBorderColor(1.00, 0.86, 0.35, 1)
         end
+        if self.isRaidBadge then
+            GameTooltip:SetOwner(self, "ANCHOR_TOP")
+            local activeName = parentCard and parentCard.dungeonName or ""
+            GameTooltip:SetText(DungeonName(activeName), 1.0, 0.82, 0.25)
+            local dungeon = FDJ.DB and FDJ.DB[activeName]
+            if dungeon and dungeon.raidSize then
+                GameTooltip:AddLine(string.format(L("RAID_SIZE") or "%d-Player Raid", dungeon.raidSize), 0.9, 0.9, 0.9)
+            end
+            GameTooltip:AddLine(L("CLICK_DUNGEON"), 0.8, 0.8, 0.8)
+            GameTooltip:Show()
+            return
+        end
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         local curFaction = self.activeFaction or FDJ.selectedQuestFaction or "Alliance"
         local otherFaction = (curFaction == "Horde") and "Alliance" or "Horde"
@@ -192,6 +204,13 @@ function FDJ.MakeHomeDungeonCard(parent, dungeonName)
     questBadge:SetScript("OnClick", function(self)
         if FDJ.homeEditMode then return end
         if FDJ.PlayJournalOptionSound then FDJ.PlayJournalOptionSound() end
+        if self.isRaidBadge then
+            local parentCard = self:GetParent()
+            if parentCard and parentCard.dungeonName and FDJ.SelectDungeon then
+                FDJ.SelectDungeon(parentCard.dungeonName)
+            end
+            return
+        end
         local curFaction = self.activeFaction or FDJ.selectedQuestFaction or "Alliance"
         local otherFaction = (curFaction == "Horde") and "Alliance" or "Horde"
         if FDJ.SetQuestFaction then
@@ -295,13 +314,22 @@ function FDJ.RefreshHomeDungeonCards()
     if not ForeverDungeonJournalDB then ForeverDungeonJournalDB = {} end
     ForeverDungeonJournalDB.hiddenDungeons = ForeverDungeonJournalDB.hiddenDungeons or {}
 
+    local isRaidsView = (FDJ.homeCategory == "raids")
     local shownDungeons = {}
-    for _, dungeonName in ipairs(FDJ.ORDER or {}) do
-        local userHidden = ForeverDungeonJournalDB.hiddenDungeons[dungeonName] == true
-        local autoHidden = FDJ.IsDungeonAutoHidden and FDJ.IsDungeonAutoHidden(dungeonName)
-        local filterHidden = FDJ.HomeFilterHides and FDJ.HomeFilterHides(dungeonName)
-        if not filterHidden and (FDJ.homeEditMode or (not userHidden and not autoHidden)) then
-            shownDungeons[#shownDungeons + 1] = dungeonName
+    if isRaidsView then
+        for _, raidName in ipairs(FDJ.RAID_ORDER or {}) do
+            if FDJ.DB and FDJ.DB[raidName] then
+                shownDungeons[#shownDungeons + 1] = raidName
+            end
+        end
+    else
+        for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+            local userHidden = ForeverDungeonJournalDB.hiddenDungeons[dungeonName] == true
+            local autoHidden = FDJ.IsDungeonAutoHidden and FDJ.IsDungeonAutoHidden(dungeonName)
+            local filterHidden = FDJ.HomeFilterHides and FDJ.HomeFilterHides(dungeonName)
+            if not filterHidden and (FDJ.homeEditMode or (not userHidden and not autoHidden)) then
+                shownDungeons[#shownDungeons + 1] = dungeonName
+            end
         end
     end
 
@@ -346,34 +374,53 @@ function FDJ.RefreshHomeDungeonCards()
         card:SetPoint("TOPLEFT", frame.homeCardsContent, "TOPLEFT", col * (cardWidth + gap), -row * rowStep)
 
         card.title:SetText(DungeonName(dungeonName))
-        card.meta:SetText(FDJ.HomeLevelText(dungeon and dungeon.level))
+        if dungeon and dungeon.raidPage then
+            local sizeText = dungeon.raidSize and string.format(L("RAID_SIZE") or "%d-Player Raid", dungeon.raidSize) or "Raid"
+            card.meta:SetText(sizeText .. ((dungeon.location and dungeon.location ~= "") and ("  •  " .. dungeon.location) or ""))
+            local bossCount = 0
+            for _, b in ipairs(dungeon.bosses or {}) do
+                if not b.trash and not b.recipeTab then bossCount = bossCount + 1 end
+            end
+            card.counts:SetText(
+                "|TInterface\\AddOns\\ForeverDungeonJournal\\Media\\RaidSkullIcon:16:16:0:0|t "
+                .. string.format(L("RAID_BOSSES_COUNT") or "%d Bosses", bossCount)
+            )
+            if card.questBadge then
+                card.questBadge.isRaidBadge = true
+                local textWidth = card.counts:GetStringWidth() or 70
+                card.questBadge:SetWidth(math.max(82, textWidth + 10))
+            end
+        else
+            card.meta:SetText(FDJ.HomeLevelText(dungeon and dungeon.level))
 
-        local factionQuestCount = 0
-        if dungeon and dungeon.quests then
-            for _, quest in ipairs(dungeon.quests) do
-                local matches = true
-                if FDJ.QuestMatchesFaction then
-                    matches = FDJ.QuestMatchesFaction(quest, activeFaction)
-                elseif quest.faction and quest.faction ~= "Both" and quest.faction ~= "Neutral" then
-                    matches = (quest.faction == activeFaction)
-                end
-                if matches and not quest.hideFromMainList then
-                    factionQuestCount = factionQuestCount + 1
+            local factionQuestCount = 0
+            if dungeon and dungeon.quests then
+                for _, quest in ipairs(dungeon.quests) do
+                    local matches = true
+                    if FDJ.QuestMatchesFaction then
+                        matches = FDJ.QuestMatchesFaction(quest, activeFaction)
+                    elseif quest.faction and quest.faction ~= "Both" and quest.faction ~= "Neutral" then
+                        matches = (quest.faction == activeFaction)
+                    end
+                    if matches and not quest.hideFromMainList then
+                        factionQuestCount = factionQuestCount + 1
+                    end
                 end
             end
-        end
 
-        local factionIcon = activeFaction == "Horde" and FDJ.HORDE_ICON or FDJ.ALLIANCE_ICON
-        card.counts:SetText(
-            "|T" .. factionIcon .. ":22:22:0:0|t "
-            .. tostring(factionQuestCount)
-            .. " " .. (factionQuestCount == 1 and L("QUEST") or L("QUESTS_LOWER"))
-        )
-        if card.questBadge then
-            card.questBadge.questCount = factionQuestCount
-            card.questBadge.activeFaction = activeFaction
-            local textWidth = card.counts:GetStringWidth() or 70
-            card.questBadge:SetWidth(math.max(76, textWidth + 10))
+            local factionIcon = activeFaction == "Horde" and FDJ.HORDE_ICON or FDJ.ALLIANCE_ICON
+            card.counts:SetText(
+                "|T" .. factionIcon .. ":22:22:0:0|t "
+                .. tostring(factionQuestCount)
+                .. " " .. (factionQuestCount == 1 and L("QUEST") or L("QUESTS_LOWER"))
+            )
+            if card.questBadge then
+                card.questBadge.isRaidBadge = false
+                card.questBadge.questCount = factionQuestCount
+                card.questBadge.activeFaction = activeFaction
+                local textWidth = card.counts:GetStringWidth() or 70
+                card.questBadge:SetWidth(math.max(76, textWidth + 10))
+            end
         end
 
         local art = FDJ.DUNGEON_HOME_ART and FDJ.DUNGEON_HOME_ART[dungeonName]
@@ -397,6 +444,7 @@ function FDJ.RefreshHomeDungeonCards()
 
         if FDJ.ApplyHomeBottomBand then pcall(FDJ.ApplyHomeBottomBand, card, dungeonName) end
         if FDJ.ApplyRPGCard then pcall(FDJ.ApplyRPGCard, card, dungeonName) end
+        if FDJ.ApplyRealCardBadge then pcall(FDJ.ApplyRealCardBadge, card, dungeonName) end
 
         local isHidden = (ForeverDungeonJournalDB.hiddenDungeons[dungeonName] == true)
             or (FDJ.IsDungeonAutoHidden and FDJ.IsDungeonAutoHidden(dungeonName))

@@ -68,6 +68,7 @@ local SOURCE_OPTIONS = {
     { id = "TRASH", label = "Trash Drops", buttonLabel = "Trash Drops" },
     { id = "SHARED", label = "Shared Loot", buttonLabel = "Shared Loot" },
     { id = "QUEST", label = "Quest Rewards", buttonLabel = "Quest Rewards" },
+    { id = "REALS", label = "Undermine Reals", buttonLabel = "Undermine Reals" },
 }
 
 local function GetSlotOptionsForCategory(cat)
@@ -589,7 +590,8 @@ local function BuildMasterLootExplorerCache()
 
     if not FDJ.DB or not FDJ.ORDER then return list end
 
-    for _, dungeonName in ipairs(FDJ.ORDER) do
+    local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or FDJ.ORDER
+    for _, dungeonName in ipairs(allInstances) do
         local dung = FDJ.DB[dungeonName]
         if dung then
             local dCount = 0
@@ -617,6 +619,9 @@ local function BuildMasterLootExplorerCache()
                 if not fastReq and itemID <= 0 and type(rawItem.tip) == "table" and FDJ.GetItemStatsSummary then
                     local _, tipReq = FDJ.GetItemStatsSummary(0, nil, rawItem.tip)
                     fastReq = tipReq
+                end
+                if not fastReq and dung and dung.raidPage then
+                    fastReq = 60
                 end
 
                 local entry = {
@@ -752,6 +757,52 @@ local function BuildMasterLootExplorerCache()
         end
     end
 
+    -- Index Tarnished Undermine Real vendor rewards (Pix Xizzix — Booty Bay)
+    if type(FDJ.UNDERMINE_REAL_REWARDS) == "table" and #FDJ.UNDERMINE_REAL_REWARDS > 0 then
+        local realsKey = "Tarnished Undermine Real"
+        local realsLower = string.lower(realsKey)
+        local rCount = 0
+        for _, rw in ipairs(FDJ.UNDERMINE_REAL_REWARDS) do
+            local itemID = tonumber(rw[1])
+            local cost = tonumber(rw[2]) or 0
+            local itemName = rw[3] or ("Item #" .. tostring(itemID))
+            local allowedClasses = type(rw[4]) == "table" and rw[4] or nil
+            local rawSlot = rw[5] or ""
+            local rawQual = rw[6] or (rw.isCrate and 2 or 3)
+            if itemID and itemID > 0 then
+                local resolvedSlot, resolvedQual = ResolveItemSlotAndQuality(itemID, rawSlot, rawQual)
+                local fastReq = FDJ.GetItemReqLevelFast(itemID, rw.isCrate and 0 or 60)
+                local bossLabel = "Pix Xizzix (" .. tostring(cost) .. " Reals)"
+                local entry = {
+                    itemID = itemID,
+                    uniqueKey = itemID,
+                    name = itemName,
+                    nameLower = string.lower(tostring(itemName)),
+                    rawSlotInit = rawSlot,
+                    rawQualInit = rawQual,
+                    slot = resolvedSlot,
+                    sLower = string.lower(tostring(resolvedSlot or "")),
+                    quality = resolvedQual,
+                    reqLevel = fastReq,
+                    dungeon = realsKey,
+                    dungLower = realsLower,
+                    boss = bossLabel,
+                    bossLower = string.lower(bossLabel),
+                    isRealVendor = true,
+                    realCost = cost,
+                    allowedClasses = allowedClasses,
+                    originalIndex = #list + 1,
+                }
+                ClassifyEntrySlot(entry)
+                list[#list + 1] = entry
+                if not byItemID[itemID] then byItemID[itemID] = {} end
+                table.insert(byItemID[itemID], entry)
+                rCount = rCount + 1
+            end
+        end
+        dungeonCounts[realsKey] = rCount
+    end
+
     masterLootList = list
     masterLootByItemID = byItemID
     masterDungeonCounts = dungeonCounts
@@ -812,6 +863,9 @@ local function SortLootResults(results, sortMode)
 end
 
 local function EntryUsableByClass(entry, token)
+    if type(entry.allowedClasses) == "table" then
+        return entry.allowedClasses[token] == true
+    end
     if entry.classOKSlot ~= entry.slot or not entry.classOK then
         entry.classOK = {}
         entry.classOKSlot = entry.slot
@@ -834,8 +888,9 @@ local function EntryMatchesSource(entry, sourceFilter)
     if sourceFilter == "TRASH" then return entry.isTrashLoot == true end
     if sourceFilter == "SHARED" then return entry.isSharedLoot == true end
     if sourceFilter == "QUEST" then return entry.isQuestReward == true end
+    if sourceFilter == "REALS" then return entry.isRealVendor == true end
     if sourceFilter == "BOSS" then
-        return not (entry.isTrashLoot or entry.isSharedLoot or entry.isQuestReward)
+        return not (entry.isTrashLoot or entry.isSharedLoot or entry.isQuestReward or entry.isRealVendor)
     end
     return true
 end
@@ -1134,11 +1189,13 @@ local function GetDungeonFilterOptions()
             buttonLabel = dName,
         }
     end
-    for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+    local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or (FDJ.ORDER or {})
+    for _, dungeonName in ipairs(allInstances) do
         local dung = FDJ.DB and FDJ.DB[dungeonName]
         if dung then
             local dName = (FDJ.LocalizeDungeonName and FDJ.LocalizeDungeonName(dungeonName)) or dungeonName
-            local lvl = dung.level and (" |cffb8a888(" .. tostring(dung.level) .. ")|r") or ""
+            local lvl = dung.raidPage and (" |cffffb040(" .. tostring(dung.raidSize or 40) .. "m Raid)|r")
+                or (dung.level and (" |cffb8a888(" .. tostring(dung.level) .. ")|r") or "")
             local tag = ""
             if dung.previewOnly then
                 tag = " |cff888888(Coming Soon)|r"
@@ -1151,6 +1208,13 @@ local function GetDungeonFilterOptions()
                 buttonLabel = dName,
             }
         end
+    end
+    if type(FDJ.UNDERMINE_REAL_REWARDS) == "table" and #FDJ.UNDERMINE_REAL_REWARDS > 0 then
+        opts[#opts + 1] = {
+            id = "Tarnished Undermine Real",
+            label = "Tarnished Undermine Real |cffffd200(Vendor)|r",
+            buttonLabel = "Undermine Reals",
+        }
     end
     return opts
 end
@@ -2420,6 +2484,12 @@ local function GetOrCreateLootExplorerRow(frame, i)
 
         CloseAllDropdownMenus()
         if frame.homeLootExplorerPanel then frame.homeLootExplorerPanel:Hide() end
+        if self.itemData.isRealVendor then
+            if FDJ.ShowHomePage then FDJ.ShowHomePage() end
+            if FDJ.RefreshUndermineRealsPanel then FDJ.RefreshUndermineRealsPanel() end
+            if frame.homeRealsPanel then frame.homeRealsPanel:Show() end
+            return
+        end
         if self.itemData.isQuestReward then
             if FDJ.SelectDungeon then FDJ.SelectDungeon(self.itemData.dungeon) end
             if FDJ.SetMode then FDJ.SetMode("quests") end
@@ -2516,7 +2586,10 @@ function FDJ.UpdateLootExplorerVisibleRows(scrollOffset)
             if slotText == "" and equipLoc and equipLoc ~= "" then
                 slotText = EQUIP_LOC_CANONICAL[equipLoc] or _G[equipLoc] or equipLoc
             end
-            if it.isQuestReward then
+            if it.isRealVendor then
+                local realTag = "|cffffd200" .. tostring(it.realCost or 0) .. " Reals|r"
+                slotText = slotText ~= "" and (slotText .. "  •  " .. realTag) or realTag
+            elseif it.isQuestReward then
                 slotText = slotText ~= "" and (slotText .. "  •  |cffffd200Quest|r") or "|cffffd200Quest Reward|r"
             elseif it.isTrashLoot then
                 local dropRate = hasPositiveID and FDJ.GetItemDropRate and FDJ.GetItemDropRate(it.itemID)
@@ -2557,7 +2630,10 @@ function FDJ.UpdateLootExplorerVisibleRows(scrollOffset)
             row.dungeon:SetText(dungDisplay)
             row.dungeon:SetTextColor(1.00, 0.82, 0.25)
             row.boss:SetText(it.boss or "")
-            if it.isQuestReward then
+            if it.isRealVendor then
+                local realTag = "|cffffd200" .. tostring(it.realCost or 0) .. " Reals|r"
+                slotText = slotText ~= "" and (slotText .. "  •  " .. realTag) or realTag
+            elseif it.isQuestReward then
                 row.boss:SetTextColor(1.00, 0.82, 0.35)
             else
                 row.boss:SetTextColor(0.70, 0.65, 0.55)

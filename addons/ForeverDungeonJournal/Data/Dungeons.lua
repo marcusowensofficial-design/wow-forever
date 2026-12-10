@@ -845,7 +845,7 @@ DB["The Deadmines"] = {
         }, {
             name = "Cookie",
             aliases = {"Cookie"},
-            loot = {{5198, "Cookie's Stirring Rod", "Ranged, Wand", 3}, {5197, "Cookie's Tenderizer", "One-Hand, Mace", 3}, {273298, "Lookie's Spyglass", "Trinket", 3}, {251360, "Plans: Veteran's Gloves", "Recipe, Blacksmithing", 3}, {252778, "Pattern: Trapper's Leather Gloves", "Recipe, Leatherworking", 3}, {252779, "Pattern: Defender's Leather Gloves", "Recipe, Leatherworking", 3}, {253910, "Pattern: Filigreed Pearly Gown", "Recipe, Tailoring", 3}, {253912, "Pattern: Filigreed Shining Gown", "Recipe, Tailoring", 3}, {273102, "Blueprint: Cookie's Feast", "Blueprint", 2}},
+            loot = {{5198, "Cookie's Stirring Rod", "Ranged, Wand", 3}, {5197, "Cookie's Tenderizer", "One-Hand, Mace", 3}, {273298, "Lookie's Spyglass", "Trinket", 3}, {251360, "Plans: Veteran's Gloves", "Recipe, Blacksmithing", 3}, {252778, "Pattern: Trapper's Leather Gloves", "Recipe, Leatherworking", 3}, {252779, "Pattern: Defender's Leather Gloves", "Recipe, Leatherworking", 3}, {253910, "Pattern: Filigreed Pearly Gown", "Recipe, Tailoring", 3}, {253912, "Pattern: Filigreed Shining Gown", "Recipe, Tailoring", 3}, {273102, "Blueprint: Cookie's Feast", "Blueprint", 2}, {8490, "Cat Carrier (Siamese)", "Pet", 1}},
             npcID = 645,
         }, {
             -- Only dungeon-specific non-boss drops belong here. Do not add
@@ -3832,6 +3832,7 @@ FDJ.DB["Scarlet Monastery: Armory"] = {
             name = "Trash Drops",
             trash = true,
             loot = {
+                {255730, "Manual: Surgical Tourniquet", "Recipe, First Aid", 2, "Scarlet Trainee"},
                 {10329, "Scarlet Belt", "Waist, Mail", 3, "Scarlet Defender / Scarlet Myrmidon"},
                 {10332, "Scarlet Boots", "Feet, Mail", 3, "Scarlet Monastery trash (Chain of the Scarlet Crusade)"},
                 {5819, "Sunblaze Coif", "Head, Mail", 3, "Scarlet Monastery trash (very rare)"},
@@ -5127,7 +5128,8 @@ FDJ.DB["Zul'Farrak"] = {
                 {9640, "Vice Grips", "Hands, Plate", 3},
                 {9639, "The Hand of Antu'sul", "Main Hand, Mace", 3},
                 {9641, "Lifeblood Amulet", "Neck", 3},
-                {9379, "Sang'thraze the Deflector", "One-Hand, Sword", 3},
+                {9379, "Sang'thraze the Deflector", "One-Hand, Sword", 3,
+                    makes = { 9372, "Sul'thraze the Lasher", "Two-Hand, Sword", 4, from = { { 11086, "Jang'thraze the Protector", "Chief Ukorz Sandscalp" }, { 9379, "Sang'thraze the Deflector", "Antu'sul" } } }},
                 -- via DungeonJournal 2.0.12: recorded on Wowhead Forever / Icy Veins Forever.
                 {9484, "Spellshock Leggings", "Legs, Cloth", 3, dropNote = "EXTREMELY_RARE_DROP"},
                 {251407, "Plans: Justicar's Gloves", "Recipe, Blacksmithing", 3},
@@ -5398,7 +5400,8 @@ FDJ.DB["Zul'Farrak"] = {
                 {9477, "The Chief's Enforcer", "Two-Hand, Staff", 3},
                 {9478, "Ripsaw", "Main Hand, Axe", 3},
                 {9479, "Embrace of the Lycan", "Head, Leather", 3},
-                {11086, "Jang'thraze the Protector", "Main Hand, Sword", 3},
+                {11086, "Jang'thraze the Protector", "Main Hand, Sword", 3,
+                    makes = { 9372, "Sul'thraze the Lasher", "Two-Hand, Sword", 4, from = { { 11086, "Jang'thraze the Protector", "Chief Ukorz Sandscalp" }, { 9379, "Sang'thraze the Deflector", "Antu'sul" } } }},
                 -- via DungeonJournal 2.0.12: recorded on Wowhead Forever / Icy Veins Forever.
                 {254100, "Pattern: Fiery Gloves", "Recipe, Tailoring", 3},
                 {254096, "Pattern: Gilded Gloves", "Recipe, Tailoring", 3},
@@ -7076,6 +7079,14 @@ FDJ.DB["Shaper's Terrace"] = {
                 -- stpattern (2.0.13, M 19 Nov 2026): Wowhead Forever item=252938,
                 -- epic, "Dropped by" Azurepetal Trapper and Emerald Flayer (elites).
                 {252938, "Pattern: Blue Dragonscale Helm", "Recipe, Leatherworking", 4, "Azurepetal Trapper / Emerald Flayer"},
+                -- via DungeonJournal 3.0.5
+                {287038, "Naturopathy Footpads", "Feet, Cloth", 3},
+                {287039, "Tattered Explorer's Cuffs", "Wrist, Leather", 3},
+                {287040, "Dinosaur Hide Belt", "Waist, Leather", 3},
+                {287041, "Time-Forgotten Bindings", "Wrist, Mail", 3},
+                {287042, "Pauldrons of the Stone Guardian", "Shoulder, Plate", 3},
+                {287043, "Predaceous Band", "Finger", 3},
+                {287046, "Pylon Poker", "Two-Hand, Staff", 3},
             },
         },
     },
@@ -7637,9 +7648,43 @@ FDJ.DB["Scholomance"] = {
     fullItemsTBD = true,
     level = "58-60",
     location = "Western Plaguelands",
-    description = "The Barov family crypt on Caer Darrow, turned into the Cult of the Damned's school of necromancy. Darkmaster Gandling rules the halls; the Skeleton Key from the Barov quests opens the doors.",
+    description = "The Barov family crypt on Caer Darrow, turned into the Cult of the Damned's school of necromancy. Darkmaster Gandling rules the halls; the Skeleton Key from The Key to Scholomance quest chain opens the doors.",
     icon = "Interface\\Icons\\INV_Misc_Bone_HumanSkull_01",
     quests = {
+    {
+        objective = "Speak with Alchemist Arbington at Chillwind Camp, Western Plaguelands, to receive the completed Skeleton Key.",
+        rewardSummary = "Stormwind +200",
+        id = 5505,
+        name = "The Key to Scholomance",
+        faction = "Alliance",
+        routeNoRun = true,
+        routeGate = true,
+        pickup = "Alchemist Arbington, Chillwind Camp, Western Plaguelands",
+        level = 60,
+        requires = 55,
+        rewardItems = {{13704, "Skeleton Key", 1}},
+        warning = "The Key is not a requirement to enter, just to open the door. Most of the time it will be open and you can even die nearby and res through.",
+        note = "The Skeleton Key opens the Scholomance gate.",
+        turnin = "Alchemist Arbington, Chillwind Camp, Western Plaguelands",
+        liveXPFallback = 9950,
+    },
+    {
+        objective = "Speak with Apothecary Dithers at the Bulwark, Western Plaguelands, to receive the completed Skeleton Key.",
+        rewardSummary = "Undercity +200",
+        id = 5511,
+        name = "The Key to Scholomance",
+        faction = "Horde",
+        routeNoRun = true,
+        routeGate = true,
+        pickup = "Apothecary Dithers, The Bulwark, Tirisfal Glades",
+        level = 60,
+        requires = 55,
+        rewardItems = {{13704, "Skeleton Key", 1}},
+        warning = "The Key is not a requirement to enter, just to open the door. Most of the time it will be open and you can even die nearby and res through.",
+        note = "The Skeleton Key opens the Scholomance gate.",
+        turnin = "Apothecary Dithers, The Bulwark, Tirisfal Glades",
+        liveXPFallback = 9950,
+    },
     {
         objective = "Return to the Scholomance with the Blood of Innocents. Find the porch and place the Blood of Innocents in the brazier. Kirtonos will come to feast upon your soul. Fight valiantly, do not give an inch! Destroy Kirtonos and return to Eva Sarkhoff.",
         rewardSummary = "",
@@ -9576,6 +9621,14 @@ FDJ.DB["Dire Maul: North"] = {
                 {18516, "Pattern: Swift Flight Bracers", "Recipe, Leatherworking", 3},
             },
         },
+        {
+            name = "Trash Drops",
+            trash = true,
+            listHidden = true,
+            loot = {
+                {251452, "Plans: Martyr's Legplates", "Recipe, Blacksmithing", 4, "Gordok Brute"},
+            },
+        },
     },
 }
 
@@ -9826,6 +9879,20 @@ FDJ.DB["Stratholme: Living"] = {
                 {13172, "Grimm's Premium Tobacco", "Quest Item", 1}, -- 12/34, The Great Fras Siabi
                 {273129, "Essence of Anarchy", "Reagent", 2}, -- 32/34, for the Anarchist's Workbench
                 {273117, "Blueprint: Anarchist's Workbench", "Blueprint", 2}, -- 2/34
+            },
+        },
+        {
+            name = "Crimson Hammersmith",
+            npcID = 11120,
+            aliases = {"Crimson Hammersmith"},
+            optional = true,
+            description = "Summoned by touching the Blacksmithing Plans on the floor behind the barricade to the right at the foot of the stairs down to Cannon Master Willey.",
+            loot = {
+                {276403, "Scarlet Bonebreaker", "Two-Hand, Mace", 3},
+                {276404, "Masterwork Crimson Hammer", "Main Hand, Mace", 3},
+                {276419, "Lightcrest Hammer", "One-Hand, Mace", 3},
+                {18781, "Bottom Half of Advanced Armorsmithing: Volume II", "Quest Item", 3},
+                {13351, "Crimson Hammersmith's Apron", "Quest Item", 1},
             },
         },
         {
@@ -10080,6 +10147,24 @@ FDJ.DB["Stratholme: Undead"] = {
         turnin = "Menethil's Gift, Stratholme",
         liveXPFallback = 6600,
     },
+    {
+        classOnly = "PALADIN",
+        objective = "Obtain a Necrotic Runestone from Maleki the Pallid in Stratholme, then find the Rotting Dwarf Corpse near the Undercroft in southwestern Eastern Plaguelands.",
+        rewardSummary = "",
+        id = 84330,
+        name = "A Wee Bit O' Necromancy",
+        faction = "Both",
+        pickup = "Orthas, Eastern Plaguelands",
+        level = 59,
+        requires = 55,
+        requiredItems = {{227690, "Necrotic Runestone", 1, "Dropped by Maleki the Pallid, Stratholme"}},
+        rewardHeader = "Leads to the following item",
+        rewardItems = {{227935, "Hammer of the Fallen Thane", 3}},
+        note = "Leads to the follow-up: Send Me On Me Way, then A Thane's Gratitude.",
+        turnin = "Rotting Dwarf Corpse, near the Undercroft, Eastern Plaguelands",
+        turninMap = { mapID = 1423, x = 0.230, y = 0.735, label = "Rotting Dwarf Corpse — near the Undercroft, Eastern Plaguelands", targetName = "Rotting Dwarf Corpse" },
+        liveXPFallback = 16900,
+    },
     },
     bosses = {
         {
@@ -10131,6 +10216,20 @@ FDJ.DB["Stratholme: Undead"] = {
                 {13538, "Windshrieker Pauldrons", "Shoulder, Mail", 3},
                 {13539, "Banshee's Touch", "Hands, Plate", 3},
                 {273124, "Blueprint: Loom", "Blueprint", 2},
+            },
+        },
+        {
+            name = "Black Guard Swordsmith",
+            npcID = 11121,
+            aliases = {"Black Guard Swordsmith"},
+            optional = true,
+            description = "Summoned by touching the Blacksmithing Plans on the ground to the right of the stairs up to Baroness Anastari's ziggurat.",
+            loot = {
+                {276434, "Black Guard Skullcap", "Head, Mail", 3},
+                {276456, "Plague Defiled Buckler", "Off Hand, Shield", 3},
+                {276455, "Swordsmith Mitts", "Hands, Leather", 3},
+                {18783, "Bottom Half of Advanced Armorsmithing: Volume III", "Quest Item", 3},
+                {13350, "Insignia of the Black Guard", "Quest Item", 1},
             },
         },
         {
@@ -10822,20 +10921,23 @@ FDJ.DB["Blackrock Depths"] = {
                 {11842, "Lead Surveyor's Mantle", "Shoulder, Mail", 3},
                 {11839, "Chief Architect's Monocle", "Head, Cloth", 3},
                 {22223, "Foreman's Head Protector", "Head, Plate", 3},
+                {11840, "Master Builder's Shirt", "Shirt", 1},
             },
         },
         {
             name = "Warder Stilgiss",
             npcID = 9041,
             aliases = {"Warder Stilgiss"},
+            partnerName = "Verek",
             description = "In the vault with his pet Verek, after the six Dark Keepers.",
             loot = {
                 {11782, "Boreal Mantle", "Shoulder, Cloth", 3},
                 {11783, "Chillsteel Girdle", "Waist, Mail", 3},
                 {11784, "Arbiter's Blade", "Main Hand, Sword", 3},
                 {22241, "Dark Warder's Pauldrons", "Shoulder, Leather", 3},
-                {11755, "Verek's Collar", "Neck", 3},
-                {22242, "Verek's Leash", "Waist, Mail", 3},
+                {11755, "Verek's Collar", "Neck", 3, sourceTip = "Verek"},
+                {22242, "Verek's Leash", "Waist, Mail", 3, sourceTip = "Verek"},
+                {276884, "Verek's Loyal Wraps", "Wrist, Cloth", 3, sourceTip = "Verek"},
             },
         },
         {
@@ -10903,6 +11005,7 @@ FDJ.DB["Blackrock Depths"] = {
                 {11819, "Second Wind", "Trinket", 3},
                 -- via DungeonJournal 2.0.12: recorded on Wowhead Forever / Icy Veins Forever.
                 {273113, "Blueprint: Master Forge", "Blueprint", 2},
+                {273127, "Golem Heart", "Crafting Reagent", 2},
             },
         },
         {
@@ -11997,5 +12100,34 @@ FDJ.ORDER = {
     "Stratholme: Undead",
     "Scholomance",
     "Shaper's Terrace",
+}
+
+FDJ.ITEM_SETS = {
+    { id = 189, name = "Battlegear of Valor", 16731, 16733, 16730, 16735, 16737, 16736, 16732, 16734 },
+    { id = 186, name = "Beaststalker Armor", 16677, 16679, 16674, 16681, 16676, 16680, 16678, 16675 },
+    { id = 123, name = "Bloodmail Regalia", 14611, 14615, 14614, 14612, 14616 },
+    { id = 121, name = "Cadaverous Garb", 14637, 14640, 14636, 14638, 14641 },
+    { id = 163, name = "Chain of the Scarlet Crusade", 10328, 10333, 10331, 10329, 10330, 10332 },
+    { id = 41, name = "Dal'Rend's Arms", 12940, 12939 },
+    { id = 124, name = "Deathbone Guardian", 14624, 14622, 14620, 14623, 14621 },
+    { id = 2136, name = "Defias Enforcer's Garb", 287019, 276741, 287020, 276746, 287021 },
+    { id = 161, name = "Defias Leather", 10399, 10401, 10403, 10400, 10402 },
+    { id = 183, name = "Dreadmist Raiment", 16698, 16701, 16700, 16703, 16705, 16702, 16699, 16704 },
+    { id = 162, name = "Embrace of the Viper", 6473, 10413, 10412, 10410, 10411 },
+    { id = 520, name = "Ironweave Battlesuit", 22302, 22305, 22301, 22313, 22304, 22306, 22303, 22311 },
+    { id = 2135, name = "Krol'dok Battlegear", 275006, 287014, 275005, 287012, 287013 },
+    { id = 188, name = "Lightforge Armor", 16727, 16729, 16726, 16722, 16724, 16723, 16728, 16725 },
+    { id = 181, name = "Magister's Regalia", 16686, 16689, 16688, 16683, 16684, 16685, 16687, 16682 },
+    { id = 122, name = "Necropile Raiment", 14633, 14626, 14629, 14632, 14631 },
+    { id = 2131, name = "Partners in Crime", 284715, 284716 },
+    { id = 2133, name = "Rotmender's Raiment", 286978, 286979, 286980, 271207, 271214 },
+    { id = 184, name = "Shadowcraft Armor", 16707, 16708, 16721, 16710, 16712, 16713, 16709, 16711 },
+    { id = 65, name = "Spider's Kiss", 13183, 13218 },
+    { id = 187, name = "The Elements", 16667, 16669, 16666, 16671, 16672, 16673, 16668, 16670 },
+    { id = 1, name = "The Gladiator", 11729, 277117, 11726, 11730, 11728, 11731 },
+    { id = 81, name = "The Postmaster", 13388, 13389, 13391, 13390, 13392 },
+    { id = 182, name = "Vestments of the Devout", 16693, 16695, 16690, 16697, 16692, 16696, 16694, 16691 },
+    { id = 2134, name = "Violet Sorcerer's Vestments", 273051, 273044, 286989, 286988, 286987 },
+    { id = 185, name = "Wildheart Raiment", 16720, 16718, 16706, 16714, 16717, 16716, 16719, 16715 },
 }
 

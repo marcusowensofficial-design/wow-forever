@@ -590,7 +590,11 @@ ApplyLocalization = function()
     if frame.dungeonRouteButton then frame.dungeonRouteButton:SetText(L("ROUTE")) end
     if frame.routeBackButton then frame.routeBackButton:SetText(L("BACK_TO_DUNGEON")) end
     if frame.routeMapButton then frame.routeMapButton:SetText(L("SHOW_ON_MAP")) end
-    if frame.homeTitle then frame.homeTitle:SetText(L("BROWSE_DUNGEONS")) end
+    if frame.homeTitle then
+        frame.homeTitle:SetText((FDJ.homeCategory == "raids") and (L("BROWSE_RAIDS") or "Browse Raids") or L("BROWSE_DUNGEONS"))
+    end
+    if frame.homeDungeonsTabText then frame.homeDungeonsTabText:SetText(L("DUNGEONS") or "Dungeons") end
+    if frame.homeRaidsTabText then frame.homeRaidsTabText:SetText(L("RAIDS") or "Raids") end
     if frame.homeSubtitle then frame.homeSubtitle:SetText(L("HOME_SUBTITLE")) end
     if frame.hideDungeonsButton and frame.hideDungeonsButtonText then
         local label = FDJ.homeEditMode and L("DONE") or L("HIDE_DUNGEONS")
@@ -664,6 +668,7 @@ ShowDungeonPage = function()
     if not frame then return end
     if frame.homeWishlistPanel then frame.homeWishlistPanel:Hide() end
     if frame.homeLootExplorerPanel then frame.homeLootExplorerPanel:Hide() end
+    if frame.homeRealsPanel then frame.homeRealsPanel:Hide() end
     if frame.lootFilterResults then frame.lootFilterResults:Hide() end
     if frame.lootFilterWindow then frame.lootFilterWindow:Hide() end
     if frame.bugReportWindow then frame.bugReportWindow:Hide() end
@@ -680,6 +685,7 @@ ShowHomePage = function()
     if frame.contentPanel then frame.contentPanel:Hide() end
     if frame.homeWishlistPanel then frame.homeWishlistPanel:Hide() end
     if frame.homeLootExplorerPanel then frame.homeLootExplorerPanel:Hide() end
+    if frame.homeRealsPanel then frame.homeRealsPanel:Hide() end
     if frame.lootFilterResults then frame.lootFilterResults:Hide() end
     if frame.lootFilterWindow then frame.lootFilterWindow:Hide() end
     if frame.bugReportWindow then frame.bugReportWindow:Hide() end
@@ -692,6 +698,8 @@ ShowHomePage = function()
         ForeverDungeonJournalDB.questFaction = selectedQuestFaction
     end
     if FDJ.UpdateHomeWishlistButton then FDJ.UpdateHomeWishlistButton() end
+    if FDJ.UpdateHomeRealsButton then pcall(FDJ.UpdateHomeRealsButton) end
+    if FDJ.UpdateHomeCategoryTabs then pcall(FDJ.UpdateHomeCategoryTabs) end
     if UpdateHomeFactionButtons then UpdateHomeFactionButtons() end
     if FDJ.RefreshHomeDungeonCards then FDJ.RefreshHomeDungeonCards() end
 end
@@ -1175,6 +1183,7 @@ local function CreateMainFrame()
             frame.homeWishlistPanel:Hide()
         else
             if frame.homeLootExplorerPanel then frame.homeLootExplorerPanel:Hide() end
+            if frame.homeRealsPanel then frame.homeRealsPanel:Hide() end
             if FDJ.RefreshWishlistPanel then FDJ.RefreshWishlistPanel() end
             if frame.homeWishlistPanel then frame.homeWishlistPanel:Show() end
         end
@@ -1211,6 +1220,7 @@ local function CreateMainFrame()
             frame.homeLootExplorerPanel:Hide()
         else
             if frame.homeWishlistPanel then frame.homeWishlistPanel:Hide() end
+            if frame.homeRealsPanel then frame.homeRealsPanel:Hide() end
             if FDJ.RefreshLootExplorerPanel then FDJ.RefreshLootExplorerPanel() end
             if frame.homeLootExplorerPanel then frame.homeLootExplorerPanel:Show() end
         end
@@ -1504,6 +1514,7 @@ local function CreateMainFrame()
             frame.homeLootExplorerPanel:Hide()
         else
             if frame.homeWishlistPanel then frame.homeWishlistPanel:Hide() end
+            if frame.homeRealsPanel then frame.homeRealsPanel:Hide() end
             if FDJ.RefreshLootExplorerPanel then FDJ.RefreshLootExplorerPanel() end
             if frame.homeLootExplorerPanel then frame.homeLootExplorerPanel:Show() end
         end
@@ -1534,6 +1545,7 @@ local function CreateMainFrame()
             frame.homeWishlistPanel:Hide()
         else
             if frame.homeLootExplorerPanel then frame.homeLootExplorerPanel:Hide() end
+            if frame.homeRealsPanel then frame.homeRealsPanel:Hide() end
             if FDJ.RefreshWishlistPanel then FDJ.RefreshWishlistPanel() end
             if frame.homeWishlistPanel then frame.homeWishlistPanel:Show() end
         end
@@ -1548,8 +1560,93 @@ local function CreateMainFrame()
     end)
     homeWishlistButton:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
+    -- Retail-style Home Category Switcher (Dungeons | Raids) on row 2 right
+    FDJ.homeCategory = FDJ.homeCategory or "dungeons"
+
+    local function MakeHomeCategoryTab(labelText, iconPath, catKey)
+        local btn = CreateFrame("Button", nil, home, "BackdropTemplate")
+        btn:SetSize(88, 24)
+        FDJ.SetBackdrop(btn, "Interface\\Buttons\\WHITE8X8", "Interface\\Tooltips\\UI-Tooltip-Border", 10, 3)
+        btn:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+        local txt = btn:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        txt:SetPoint("CENTER", 0, 0)
+        btn.text = txt
+        btn.catKey = catKey
+        btn.iconPath = iconPath
+        btn:SetScript("OnClick", function()
+            FDJ.PlayJournalOptionSound()
+            if FDJ.SetHomeCategory then FDJ.SetHomeCategory(catKey) end
+        end)
+        return btn, txt
+    end
+
+    local homeRaidsTab, homeRaidsTabText = MakeHomeCategoryTab(L("RAIDS") or "Raids", "Interface\\AddOns\\ForeverDungeonJournal\\Media\\RaidSkullIcon", "raids")
+    frame.homeRaidsTab = homeRaidsTab
+    frame.homeRaidsTabText = homeRaidsTabText
+    homeRaidsTab:SetSize(84, 24)
+    homeRaidsTab:SetPoint("TOPRIGHT", home, "TOPRIGHT", -16, -43)
+
+    local homeDungeonsTab, homeDungeonsTabText = MakeHomeCategoryTab(L("DUNGEONS") or "Dungeons", "Interface\\Icons\\INV_Misc_Book_09", "dungeons")
+    frame.homeDungeonsTab = homeDungeonsTab
+    frame.homeDungeonsTabText = homeDungeonsTabText
+    homeDungeonsTab:SetSize(96, 24)
+    homeDungeonsTab:SetPoint("RIGHT", homeRaidsTab, "LEFT", -6, 0)
+
+    function FDJ.UpdateHomeCategoryTabs()
+        local isRaids = (FDJ.homeCategory == "raids")
+        local function StyleCat(btn, txt, active, label, iconPath)
+            if not btn or not txt then return end
+            txt:SetText("|T" .. iconPath .. ":13:13:0:0|t " .. label)
+            if active then
+                btn:SetBackdropColor(0.32, 0.20, 0.08, 0.98)
+                btn:SetBackdropBorderColor(1.00, 0.82, 0.25, 1)
+                txt:SetTextColor(1.00, 0.90, 0.36)
+            else
+                btn:SetBackdropColor(0.10, 0.085, 0.065, 0.92)
+                btn:SetBackdropBorderColor(0.42, 0.34, 0.22, 0.9)
+                txt:SetTextColor(0.75, 0.70, 0.62)
+            end
+        end
+        StyleCat(frame.homeDungeonsTab, frame.homeDungeonsTabText, not isRaids, L("DUNGEONS") or "Dungeons", "Interface\\Icons\\INV_Misc_Book_09")
+        StyleCat(frame.homeRaidsTab, frame.homeRaidsTabText, isRaids, L("RAIDS") or "Raids", "Interface\\AddOns\\ForeverDungeonJournal\\Media\\RaidSkullIcon")
+        if frame.homeTitle then
+            frame.homeTitle:SetText(isRaids and (L("BROWSE_RAIDS") or "Browse Raids") or L("BROWSE_DUNGEONS"))
+        end
+        if frame.hideDungeonsButton then
+            frame.hideDungeonsButton:SetShown(not isRaids)
+        end
+        if frame.homeAllianceButton then frame.homeAllianceButton:SetShown(not isRaids) end
+        if frame.homeHordeButton then frame.homeHordeButton:SetShown(not isRaids) end
+        if frame.homeSubtitle then
+            frame.homeSubtitle:ClearAllPoints()
+            if isRaids then
+                frame.homeSubtitle:SetPoint("TOPLEFT", frame.homeTitle, "BOTTOMLEFT", 0, -10)
+                frame.homeSubtitle:SetText("Select a raid to inspect encounters and epic loot.")
+            else
+                frame.homeSubtitle:SetPoint("LEFT", frame.homeHordeButton, "RIGHT", 10, 0)
+                frame.homeSubtitle:SetText(L("HOME_SUBTITLE"))
+            end
+        end
+    end
+
+    function FDJ.SetHomeCategory(cat)
+        cat = (cat == "raids") and "raids" or "dungeons"
+        FDJ.homeCategory = cat
+        if cat == "raids" and FDJ.homeEditMode then
+            FDJ.homeEditMode = false
+        end
+        if frame.homeRealsPanel then frame.homeRealsPanel:Hide() end
+        if frame.homeWishlistPanel then frame.homeWishlistPanel:Hide() end
+        if frame.homeLootExplorerPanel then frame.homeLootExplorerPanel:Hide() end
+        if FDJ.UpdateHomeCategoryTabs then FDJ.UpdateHomeCategoryTabs() end
+        if FDJ.RefreshHomeDungeonCards then FDJ.RefreshHomeDungeonCards() end
+    end
+
+    FDJ.UpdateHomeCategoryTabs()
+
     if FDJ.CreateWishlistUI then FDJ.CreateWishlistUI(frame, home) end
     if FDJ.CreateLootExplorerUI then FDJ.CreateLootExplorerUI(frame, home) end
+    if FDJ.CreateUndermineRealsUI then FDJ.CreateUndermineRealsUI(frame, home, homeDungeonsTab) end
     if FDJ.CreateLootFilterButton then
         FDJ.CreateLootFilterButton(frame, home, homeWishlistButton)
     end

@@ -419,4 +419,22 @@ FDJ.QUEST_SHAREABILITY_AUDIT = {
     [2933] = false,  -- Venom Bottles
     [2934] = true,   -- Undamaged Venom Sac
     [2935] = true,   -- Consult Master Gadrin
+
+    -- via DungeonJournal 3.0.5
+    [5505] = true,
+    [5511] = true,
+    [5092] = true,
+    [5096] = false,
+    [5097] = false,
+    [5098] = false,
+    [5533] = true,
+    [838] = true,
+    [5537] = true,
+    [964] = true,
+    [5538] = false,
+    [5514] = false,
+    [5801] = false,
+    [5802] = false,
+    [5803] = true,
+    [5804] = true,
 }

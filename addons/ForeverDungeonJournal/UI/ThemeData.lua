@@ -280,10 +280,58 @@ for name, file in pairs({ ["Uldaman"] = "UldamanHome", ["Zul'Farrak"] = "ZulFarr
     ["Stratholme: Living"] = "StratholmeHome", ["Stratholme: Undead"] = "StratholmeUndeadHome",
     -- WoW Forever dungeons announced but not out yet ("Coming Soon" cards).
     ["The Drowned City"] = "DrownedCityHome", ["Krol'dok Stronghold"] = "KroldokHome", ["Alcaz Prison"] = "AlcazPrisonHome",
-    ["Blackmaw Hold"] = "BlackmawHoldHome", ["Shaper's Terrace"] = "ShapersTerraceHome" }) do
+    ["Blackmaw Hold"] = "BlackmawHoldHome", ["Shaper's Terrace"] = "ShapersTerraceHome",
+    -- WoW Forever Raids (synced from DungeonJournal 3.0.5)
+    ["Barrow Deeps"] = "BarrowDeepsHome", ["Hyjal Summit"] = "HyjalSummitHome", ["Onyxia's Lair"] = "OnyxiasLairHome" }) do
     FDJ.DUNGEON_HOME_ART[name] = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\" .. file
     FDJ.DUNGEON_HOME_TEXCOORD[name] = { 0, 1, 0.06, 0.94 }
 end
+
+-- Raid page color themes
+FDJ.THEMES["Barrow Deeps"] = {
+    frame       = {0.016, 0.024, 0.028, 0.99},
+    content     = {0.09,  0.15,  0.17,  0.90},
+    border      = {0.26,  0.54,  0.52,  1},
+    header      = {0.10,  0.17,  0.19,  0.94},
+    left        = {0.07,  0.12,  0.14,  0.94},
+    right       = {0.08,  0.13,  0.15,  0.94},
+    row         = {0.055, 0.095, 0.11,  0.92},
+    rowSelected = {0.14,  0.28,  0.28,  0.95},
+    lootRow     = {0.07,  0.115, 0.13,  0.94},
+    title       = {0.64,  0.96,  0.88},
+    text        = {0.86,  0.94,  0.92},
+    muted       = {0.60,  0.76,  0.74},
+}
+
+FDJ.THEMES["Hyjal Summit"] = {
+    frame       = {0.018, 0.026, 0.022, 0.99},
+    content     = {0.10,  0.18,  0.13,  0.90},
+    border      = {0.34,  0.62,  0.42,  1},
+    header      = {0.11,  0.20,  0.14,  0.94},
+    left        = {0.08,  0.14,  0.10,  0.94},
+    right       = {0.09,  0.15,  0.11,  0.94},
+    row         = {0.065, 0.11,  0.08,  0.92},
+    rowSelected = {0.16,  0.31,  0.20,  0.95},
+    lootRow     = {0.08,  0.13,  0.095, 0.94},
+    title       = {0.78,  0.96,  0.66},
+    text        = {0.88,  0.94,  0.84},
+    muted       = {0.64,  0.78,  0.62},
+}
+
+FDJ.THEMES["Onyxia's Lair"] = {
+    frame       = {0.032, 0.016, 0.014, 0.99},
+    content     = {0.22,  0.10,  0.07,  0.90},
+    border      = {0.66,  0.34,  0.16,  1},
+    header      = {0.24,  0.10,  0.065, 0.94},
+    left        = {0.16,  0.07,  0.05,  0.94},
+    right       = {0.18,  0.08,  0.055, 0.94},
+    row         = {0.13,  0.055, 0.04,  0.92},
+    rowSelected = {0.38,  0.14,  0.07,  0.95},
+    lootRow     = {0.15,  0.065, 0.045, 0.94},
+    title       = {1.00,  0.76,  0.28},
+    text        = {0.95,  0.84,  0.72},
+    muted       = {0.80,  0.64,  0.54},
+}
 
 -- Cards whose art ends in a dark strip get a coloured band over the bottom
 -- edge, tinted to match the art: { r, g, b, height }.

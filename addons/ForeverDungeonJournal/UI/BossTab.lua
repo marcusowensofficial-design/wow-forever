@@ -1393,6 +1393,13 @@ function FDJ.RefreshLoot()
         if showTrashSource then
             slotText = trashSource
         end
+        if type(item.sourceTip) == "string" and item.sourceTip ~= "" then
+            slotText = slotText ~= "" and (slotText .. "  •  " .. item.sourceTip) or item.sourceTip
+        end
+        if type(item.makes) == "table" and type(item.makes[2]) == "string" then
+            local makesStr = "|cffa335ee-> " .. item.makes[2] .. "|r"
+            slotText = slotText ~= "" and (slotText .. "  •  " .. makesStr) or makesStr
+        end
         if dropRate then
             slotText = slotText ~= "" and (slotText .. "  •  |cffffd200" .. dropRate .. "|r") or ("|cffffd200" .. dropRate .. "|r")
         end
