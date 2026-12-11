@@ -9,13 +9,15 @@
   'use strict';
   if (typeof window === 'undefined') return;
   const DATES = {
-    '2026-12-08': [
-      'guide-craftsmans-writs',
+    '2026-12-11': [
       'guide-level-60-checklist',
       'guide-onyxia-attunement',
       'guide-onyxia-encounter',
       'guide-tier1-barrow-deeps-hyjal-prep',
       'guide-tier1-raid-consumables'
+    ],
+    '2026-12-08': [
+      'guide-craftsmans-writs'
     ],
     '2026-11-24': [
       'guide-alcaz-prison',

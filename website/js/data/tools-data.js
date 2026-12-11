@@ -2740,7 +2740,7 @@ Because WoW Forever utilizes unified regional megarealms (Americas, Europe, Kore
 
 1. **Update Your Battle.net Game Client:**
    - Launch Battle.net Desktop App. Under the Game Version dropdown, select **World of Warcraft: Forever**.
-   - Verify that your client displays version **1.60.1.71309** or higher. Run a scan & repair to ensure texture files are cached.
+   - Verify that your client displays version **1.60.1.71346** or higher. Run a scan & repair to ensure texture files are cached.
 2. **Choose Your Realm Ruleset:**
    - WoW Forever operates on unified regional megarealms with seamless dynamic layering:
      - **Megarealm - PvP:** Open-world PvP enabled across all contested zones (Hillsbrad, Ashenvale, Stranglethorn).

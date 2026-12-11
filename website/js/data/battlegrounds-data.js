@@ -126,7 +126,7 @@ window.WOW_BATTLEGROUNDS_DATA = [
     "name": "Warsong Gulch",
     "uiMap": 1460,
     "kind": "Capture the flag",
-    "winCondition": "Capture the enemy flag 3 times",
+    "winCondition": "Capture the enemy flag 3 times (Dec 10 hotfix: flag capture honor increased to 180, up from 80)",
     "isNewInForever": false,
     "players": "10v10",
     "levelBrackets": "10–19, 20–29, 30–39, 40–49, 50–59, 60",

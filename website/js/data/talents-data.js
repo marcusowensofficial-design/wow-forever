@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Interactive Talent Tree Calculator Dataset
- * Talent text verified against live client build 1.60.1.71309 and official hotfixes through December 7, 2026.
+ * Talent text verified against live client build 1.60.1.71346 and official hotfixes through December 11, 2026.
  */
 
 if (typeof window !== 'undefined') {

@@ -25,10 +25,10 @@
     category: 'Dungeons & Raids',
     source: 'Blizzard raid overview · Wowhead Forever quest data · community attunement guides',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_jewelry_talisman_11.jpg',
-    summary: 'Every step of the Drakefire Amulet chain for both factions. Every raider needs the amulet in their bags to enter Onyxia\'s Lair when it opens on December 9, so start now.',
+    summary: 'Every step of the Drakefire Amulet chain for both factions. Every raider needs the amulet in their bags to enter Onyxia\'s Lair (live since December 9).',
     content: `### Overview: Why Start Now
 
-**Onyxia's Lair** (40-player, Dustwallow Marsh) opens on **December 9, 2026 at 3:00 PM PST** with the other Tier 1 raids. Blizzard requires **each member of the raid to carry the Drakefire Amulet** to enter. It only has to be in your bags, not equipped. The chain sends you through Blackrock Depths and Blackrock Spire several times, so most players need a week or two of runs.
+**Onyxia's Lair** (40-player, Dustwallow Marsh) is **live now** (opened **December 9, 2026**) alongside Barrow Deeps and Hyjal Summit. Blizzard requires **each member of the raid to carry the Drakefire Amulet** to enter. It only has to be in your bags, not equipped. The chain sends you through Blackrock Depths and Blackrock Spire several times, so start it as soon as you hit 55–60.
 
 | Parameter | Drakefire Amulet Attunement |
 |---|---|
@@ -115,14 +115,14 @@ Each skull drops for everyone on the quest, so one group can finish all four tog
   const CHECKLIST = {
     id: 'guide-level-60-checklist',
     pinned: 2, pinLabel: 'Raid Prep', raid: true,
-    title: 'Level 60 Checklist: What to Do Before Tier 1 Raids Open (December 9)',
+    title: 'Level 60 Checklist: Tier 1 Raids Progression (Barrow Deeps, Hyjal & Onyxia)',
     category: 'Dungeons & Raids',
     source: 'Blizzard hotfix notes · this site\'s data · community level 60 guides',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/achievement_level_60.jpg',
-    summary: 'Just hit 60? The priority order for the weeks before raids: Onyxia attunement, riding, pre-raid gear, fire resistance, reputations, Legacy points and gold.',
+    summary: 'Just hit 60? The priority order for Tier 1 raiding: Onyxia attunement, riding, pre-raid gear, fire resistance, reputations, Legacy points and gold.',
     content: `### Overview: The Order That Matters
 
-Barrow Deeps (10-player), Hyjal Summit (20-player) and Onyxia's Lair (40-player) all open on **December 9, 2026 at 3:00 PM PST** and reset weekly. Barrow Deeps and Hyjal Summit only need level 60. Onyxia needs an attunement, so it comes first.
+Barrow Deeps (10-player), Hyjal Summit (20-player) and Onyxia's Lair (40-player) are **live now** (opened **December 9, 2026**) and reset weekly. Barrow Deeps and Hyjal Summit only need level 60. Onyxia needs an attunement, so it comes first.
 
 | Priority | Task | Why now |
 |---|---|---|
@@ -167,7 +167,8 @@ Every trainer, the Honored discount and the free first mount: ${g('guide-riding-
 ### 4. Fire Resistance & Consumables
 
 - **Fire resistance:** Blizzard advises building it before Onyxia but has not given a target. The Drakefire Amulet adds +15. Crafted fire resistance gear and the cloak enchant are the easiest additions.
-- **World buffs:** they still work in the open world but have **no effect inside raids**. Since Dec 3, Dire Maul Tribute buffs also clear on death, and since Dec 7, BoP encounter rewards (including the Tribute chest) require being present for the boss kill. Spend that time on flasks, elixirs and food instead, and bring spares for wipes.
+- **World buffs:** they still work in the open world and dungeons (since **Dec 9**, *Warchief's Blessing*, *Might of Stormwind*, and *Rallying Cry of the Dragonslayer* apply across **all six capital cities**, while *Warchief's Blessing* and *Might of Stormwind* no longer apply in starter zones), but they have **no effect inside raids**. Since Dec 3, Dire Maul Tribute buffs also clear on death, and since Dec 7, BoP encounter rewards (including the Tribute chest) require being present for the boss kill. Spend your raid prep on flasks, elixirs and food instead, and bring spares for wipes.
+- **Darkmoon Faire Decks (Dec 9):** Darkmoon Faire Decks are now **operational** — turn in completed decks for raid trinkets.
 - **Health & consumables (Dec 1 hotfix):** Stamina above 20 now grants **15 health per point** (was 10), raising typical level 60 health pools by ~35%, and healing potions, bandages, food, and drinks restore **+25%** more.
 - **Camp buffs:** player campfires still matter. The Permanence and Gourmand Legacy perks make party and food buffs last longer (see ${g('guide-camping-master', 'Camping')}).
 
@@ -207,7 +208,7 @@ See the ${g('guide-legacy-talents', 'Legacy System guide')} for the perk trees.
 ### 8. PvP at 60 (Optional)
 
 - **Alterac Valley** (40v40) is open to levels 51–60. Since the Nov 17 hotfix, its quests are level 58.
-- **Darkspear Islands** (15v15) and Warsong Gulch also have a level 60 bracket.
+- **Darkspear Islands** (15v15) and **Warsong Gulch** (flag capture honor buffed from 80 → **180** on Dec 10) also have a level 60 bracket.
 - Honor buys a blue PvP set, which makes a solid pre-raid backup (${g('guide-pvp-ranks', 'PvP Honor Ranks guide')}).
 
 ---
@@ -232,21 +233,21 @@ See the ${g('guide-legacy-talents', 'Legacy System guide')} for the perk trees.
 | ✅ **Confirmed** | Published by Blizzard or verified in game |
 | 📋 **Game data** | Found in the game files (Legacy achievements, Wowhead Forever), not yet seen in the raid |
 | 📜 **Classic baseline** | How it worked in Classic; Forever may have changed it |
-| ❓ **Unknown** | Not published yet. We update these after December 9 |`;
+| ❓ **Unknown** | Not confirmed in game yet. Updated as live raid data lands |`;
 
   const HYJAL_RAIDS = {
     id: 'guide-tier1-barrow-deeps-hyjal-prep',
     pinned: 3, pinLabel: 'Raid Prep', raid: true,
-    title: 'Barrow Deeps & Hyjal Summit: Boss Rosters and Raid Prep (December 9)',
+    title: 'Barrow Deeps & Hyjal Summit: Boss Rosters, Dec 10 Tuning & Raid Prep',
     category: 'Dungeons & Raids',
-    source: 'Blizzard raid overview · Legacy achievement data · Wowhead Forever item data (checked Nov 23, 2026)',
+    source: 'Blizzard raid overview & Dec 10 hotfixes · ForeverDungeonJournal · Wowhead Forever item data (checked Dec 11, 2026)',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_misc_herb_heartblossom.jpg',
-    summary: 'Everything we can confirm before the two new Mount Hyjal raids open: sizes, entrances, boss names from the game files, the Hyjal-only flasks with recipes and live prices, and a prep checklist. Mechanics and loot are added after launch.',
-    content: `### Overview: What We Know and What We Don't
+    summary: 'Confirmed sizes, entrances, live boss rosters (including Chillhowl), the sweeping Dec 10 raid tuning nerfs (-25% melee across both raids), Hyjal-only flasks with live prices, and a prep checklist.',
+    content: `### Overview: Live Tier 1 Raids & Dec 10 Tuning
 
-The two brand-new Tier 1 raids, **The Barrow Deeps** (10-player) and **Hyjal Summit** (20-player), open on **December 9, 2026 at 3:00 PM PST** alongside ${g('guide-onyxia-encounter', 'Onyxia\'s Lair')}. Neither is a Classic raid, so there is no old guide to copy. Blizzard has not published boss abilities or loot tables.
+The two brand-new Tier 1 raids, **The Barrow Deeps** (10-player) and **Hyjal Summit** (20-player), are **live now** (opened **December 9, 2026**) alongside ${g('guide-onyxia-encounter', 'Onyxia\'s Lair')}. On **December 10, 2026**, Blizzard deployed a major tuning pass across both raids — reducing **all enemies' melee damage by 25%** and cutting health and ability damage across early bosses and trash so dungeon-geared groups can make steady first-week progress.
 
-This guide only states what can be checked today, and labels everything:
+This guide labels every fact by verification status:
 
 ${LEGEND}
 
@@ -255,11 +256,11 @@ ${LEGEND}
 | **Size** | ✅ 10-player | ✅ 20-player |
 | **Bosses** | ✅ 8 | ✅ 13 |
 | **Where** | ✅ Mount Hyjal. Entrances also in Winterspring and Blackmaw Hold | ✅ Mount Hyjal, beside Nordrassil |
-| **Attunement** | ✅ None announced | ✅ None announced |
+| **Attunement** | ✅ None required | ✅ None required |
 | **Lockout** | ✅ Weekly | ✅ Weekly |
-| **Layout** | ✅ Several paths with different themes | ✅ An ancient guardian first, then routes above and below ground |
+| **Layout** | ✅ Several paths with different themes | ✅ Bandalar first, then routes above and below ground |
 | **World buffs** | ✅ No effect inside raids | ✅ No effect inside raids |
-| **Mechanics & loot** | ❓ | ❓ |
+| **Dec 10 hotfix** | ✅ -25% all enemy melee damage + 5 boss & trash nerfs | ✅ -25% all enemy melee damage + 8 boss & Snow Giant nerfs |
 
 🗺️ Getting there and the zone quests: ${g('guide-zone-mount-hyjal', 'Mount Hyjal zone guide')}. The road in has elite level 57–58 mobs, so travel in a group.
 
@@ -267,40 +268,40 @@ ${LEGEND}
 
 ### The Barrow Deeps: Boss Roster (8)
 
-📋 These names come from the **Conqueror of the Deeps** Legacy challenge in the game files. The kill order is ❓: Blizzard says the raid has several paths.
+✅ Verified in game and against Blizzard's **December 10 hotfix** notes. All enemy melee damage was reduced by **25%**, alongside trash nerfs to *Deepfrost Webspinner* (-12% Poison Spray), *Deepfrost Matriarch* (slower Poison Charge ticks), *Deepscar Wendigo* (-10% Frost Breath), *Deepscar Brute* (-30% War Stomp/Execute, -40% Cleave chaining to 3 targets down from 5), and *Deepscar Hunter* (-10% Rend Flesh).
 
-| # | Encounter | Notes |
+| # | Encounter | Confirmed Dec 10 Tuning & Notes |
 |---|---|---|
-| 1 | **Deepscar Matriarch** | ❓ |
-| 2 | **Khalith the Dreadspinner** | ❓ |
-| 3 | **Amethrax** | ❓ |
-| 4 | **Ravus and Darlissa** | Two names: likely a two-boss fight ❓ |
-| 5 | **Elder Tangleclaw** | ❓ |
-| 6 | **Well of Sorrow** | Not a creature name: possibly an event encounter ❓ |
-| 7 | **Del'lynar Songwood** | ❓ |
-| 8 | **Sonya Darkhallow** | ❓ |
+| 1 | **Chillhowl** | ✅ Health -20%, *Blizzard* -10%, fixed *Stalagmite Upheaval* double-hitting on a single cast |
+| 2 | **Khalith the Dreadspinner** | ✅ *Khalith* & *Broodweaver Arrax* health -10%; *Ruinous Blight* initial hit -10% (DoT unchanged) |
+| 3 | **Amethrax** | ✅ *Geode Pulse* damage -10% |
+| 4 | **Ravus and Darlissa** | Two-boss encounter |
+| 5 | **Elder Tangleclaw** | ✅ Boss, *Crushing Waters*, and all 4 totems (Earth, Fire, Wind, Water) health -20% |
+| 6 | **Well of Sorrow** | ✅ Boss & *Corrupted Tears* health -20%; *Power Overwhelming* -20% per stack |
+| 7 | **Del'lynar Songwood** | Confirmed live encounter |
+| 8 | **Sonya Darkhallow** | Confirmed live encounter |
 
 ---
 
 ### Hyjal Summit: Boss Roster (13)
 
-📋 These names come from the **Conqueror of the Wilds** Legacy challenge. Blizzard says the first boss is an ancient guardian and the raid then splits into routes above and below ground. The order beyond that is ❓.
+✅ Verified in game and against Blizzard's **December 10 hotfix** notes. All enemy melee damage was reduced by **25%**, and *Snow Giants* had *Frostbolt Volley* capped at 10 targets (was 15, +20% damage, less frequent) and *Frost Nova* damage cut by **50%**.
 
-| # | Encounter | Notes |
+| # | Encounter | Confirmed Dec 10 Tuning & Notes |
 |---|---|---|
-| 1 | **Bandalar** | ❓ |
-| 2 | **Ancient of Decay** | ❓ |
-| 3 | **Time-Lost Battalion** | Not a single name: likely a group or wave fight ❓ |
-| 4 | **Sylvestris Dusksong** | ❓ |
-| 5 | **Old Gloomlurker** | ❓ |
-| 6 | **Gharalis the Abyssal** | ❓ |
-| 7 | **Kathris the Haunted** | ❓ |
-| 8 | **Anara Chillwind** | ❓ |
-| 9 | **Elder Minderel** | ❓ |
-| 10 | **Tracker Stillwind** | ❓ |
-| 11 | **Council of Thorns** | "Council" suggests a multi-boss fight ❓ |
-| 12 | **Nythus the Dreambound** | ❓ |
-| 13 | **The Wild King** | ❓ |
+| 1 | **Bandalar** | ✅ Boss & Treants health -20%; *Thorns* aura damage -15% |
+| 2 | **Ancient of Decay** | ✅ Health -20%; *Mycosis* damage -20% |
+| 3 | **Time-Lost Battalion** | ✅ *Chaotic Attack* & *Phasic Rend* damage -10% |
+| 4 | **Sylvestris Dusksong** | Confirmed live encounter |
+| 5 | **Old Gloomlurker** | ✅ *Mist-Forgotten Horrors* health -25%; *Gruesome Wail* damage -10% |
+| 6 | **Gharalis the Abyssal** | ✅ *Boiling Scream* initial damage -10%, periodic damage -20% |
+| 7 | **Kathris the Haunted** | Confirmed live encounter |
+| 8 | **Anara Chillwind** | ✅ Health -20%, *Lunar Cascade* -20%, *Singularity* DoT -20%; *Starfall* +0.5s delay, new impact visual, locks target on cast finish |
+| 9 | **Elder Minderel** | ✅ *Elder Minderel* & *Ala'ro* health -10%; *Moonfire* direct & DoT damage -10% |
+| 10 | **Tracker Stillwind** | Confirmed live encounter |
+| 11 | **Council of Thorns** | Multi-boss council encounter |
+| 12 | **Nythus the Dreambound** | Confirmed live encounter |
+| 13 | **The Wild King** | ✅ *Dreamfall* damage -10%; fixed bug blocking *Dreamfall* / *Convoke the Spirits* casts |
 
 ---
 
@@ -348,12 +349,12 @@ After the raids open on December 9, this guide will be updated in this order:
     category: 'Dungeons & Raids',
     source: 'Classic encounter mechanics · Blizzard raid overview · this site\'s item data',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/achievement_boss_onyxia.jpg',
-    summary: 'How the Onyxia fight worked in Classic, phase by phase, so your 40 players arrive on December 9 knowing their jobs. Clearly labelled: Forever may have retuned parts of it.',
+    summary: 'How the Onyxia fight works phase by phase for your 40-player raid (live since December 9), including the Dec 7 retuning and Dec 10 12-minute Enrage timer update.',
     content: `### Overview: Read This First
 
-**Onyxia's Lair** (40-player, Dustwallow Marsh) is the one Tier 1 raid with a Classic history. Every raider needs the **Drakefire Amulet** (${g('guide-onyxia-attunement', 'attunement guide')}).
+**Onyxia's Lair** (40-player, Dustwallow Marsh) is **live now** (opened December 9) and is the one Tier 1 raid with a Classic history. Every raider needs the **Drakefire Amulet** (${g('guide-onyxia-attunement', 'attunement guide')}).
 
-⚠️ **Classic baseline + Dec 7 retuning:** Blizzard has not published full encounter notes for Forever's version, so the phase outline below is 📜 how Onyxia worked in Classic. However, **December 7 game data** shows Onyxia was **retuned for level 60** with updated base values on *Flame Breath*, *Wing Buffet*, *Fireball*, *Lava Eruption*, and *Deep Breath*, plus a **new 10-minute Enrage timer** (+500 base Physical damage, +50% attack speed). We will update full numbers after December 9.
+⚠️ **Classic baseline + Dec 7–10 retuning:** The phase outline below is 📜 how Onyxia worked in Classic. In Forever, **December 7 game data** retuned Onyxia for level 60 with updated base values on *Flame Breath*, *Wing Buffet*, *Fireball*, *Lava Eruption*, and *Deep Breath*, and a **December 10 hotfix** extended her new **Enrage timer to 12 minutes** (up from 10 minutes; +500 base Physical damage, +50% attack speed).
 
 ${LEGEND}
 
@@ -363,7 +364,7 @@ ${LEGEND}
 | **Entry** | ✅ Drakefire Amulet in your bags |
 | **Lockout** | ✅ Weekly |
 | **World buffs** | ✅ No effect inside raids |
-| **Enrage timer** | 📋 New 10-minute enrage (+50% attack speed, +500 base Physical damage, Dec 7 data) |
+| **Enrage timer** | 📋 12-minute enrage (extended from 10 min on Dec 10; +50% attack speed, +500 base Physical damage) |
 | **Fire resistance target** | ❓ Blizzard advises building some, with no number given |
 | **Loot** | ❓ Not published for Forever |
 | **Legacy challenge** | 📋 Conqueror of the Lair |
@@ -427,18 +428,18 @@ ${LEGEND}
   const CONSUMABLES = {
     id: 'guide-tier1-raid-consumables',
     pinned: 4, pinLabel: 'Raid Prep', raid: true,
-    title: 'Tier 1 Raid Consumables by Role: What to Bring on December 9 (New Forever Items Included)',
+    title: 'Tier 1 Raid Consumables by Role: What to Bring (New Forever Items Included)',
     category: 'Dungeons & Raids',
-    source: 'Wowhead Forever item tooltips (checked Nov 23, 2026) · this site\'s AH scans · community raid-prep lists',
+    source: 'Wowhead Forever item tooltips · Blizzard hotfixes (checked Dec 11, 2026) · this site\'s AH scans',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_potion_97.jpg',
     summary: 'The flasks, elixirs, food, potions and class items each role should bring to Onyxia, Hyjal Summit and the Barrow Deeps, plus engineering explosives and the many consumables that are new in Forever. Every item shows today\'s AH price.',
-    content: `### Overview: Save Them for December 9
+    content: `### Overview: Raid Night Consumables
 
 World buffs do nothing inside Forever raids, so consumables are the main way to boost your raid performance. Forever added a set of **new consumables** (marked 🆕) that most players haven't heard of yet. Many of them replace or beat the Classic options.
 
-- **Don't drink them early.** Buy or craft now while prices are low, then save them for raid night.
+- **Plan per boss:** bring extra pots, food, and protection potions for progression wipes.
 - **Prices:** each item shows its live AH price from this site's latest scan.
-- **Stats** were checked against Forever's live client tooltips and hotfixes through **December 8, 2026** (including the Dec 1 **+25%** healing potion, bandage, food, and drink buff).
+- **Stats** were checked against Forever's live client tooltips (Build **1.60.1.71346**) and hotfixes through **December 11, 2026** (including the Dec 1 **+25%** healing potion, bandage, food, and drink buff and the Dec 8 **+25%** Healthstone / Whipper Root / Night Dragon's Breath / absorb buff).
 
 | Tier | What to bring |
 |---|---|
@@ -600,7 +601,7 @@ These are Classic rules. We'll confirm them in Forever raids after launch.
 | **World buffs** | ✅ No effect inside Forever raids, including Dire Maul tributes and Darkmoon Faire |
 | **Juju & Blasted Lands buffs** | ❓ Juju Power, R.O.I.D.S. and similar items aren't in Forever's crafting data yet. Unknown whether they exist |
 
-📦 Sources: item effects come from live Forever tooltips and Blizzard hotfixes through December 8, 2026. Prices come from this site's latest AH scan. The role picks follow community raid-prep lists, and we checked every item against game data.`
+📦 Sources: item effects come from live Forever tooltips (Build 1.60.1.71346) and Blizzard hotfixes through December 11, 2026. Prices come from this site's latest AH scan. The role picks follow community raid-prep lists, and we checked every item against game data.`
   };
 
   const GUIDES = [ONYXIA, CHECKLIST, HYJAL_RAIDS, ONYXIA_FIGHT, CONSUMABLES];

@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Core Dataset
- * Up-to-date as of December 8, 2026 (Live build 1.60.1.71309)
+ * Up-to-date as of December 11, 2026 (Live build 1.60.1.71346)
  * Includes beta schedule, countdowns, news, zones, dungeons, camping, stats, and milestones.
  */
 
@@ -15,14 +15,14 @@ const WOW_FOREVER_DATA = {
     "betaTotalWeeks": 5,
     "launchDate": "November 4, 2026",
     "raidsDate": "December 9, 2026",
-    "currentBetaPhase": "WoW Forever Live Worldwide (Level 60 Progression Active • Tier 1 Raids Unlock Dec 9 at 3:00 PM PST)",
-    "clientBuild": "1.60.1.71309",
+    "currentBetaPhase": "WoW Forever Live Worldwide (Level 60 • Tier 1 Raids Live: Barrow Deeps, Hyjal Summit & Onyxia's Lair)",
+    "clientBuild": "1.60.1.71346",
     "engineInfo": "Custom Ray-Traced Engine (Post-Warcraft III: Reforged Continuity)",
     "maxLevel": 60,
     "currentBetaCap": 60,
     "preloadSize": "~50 GB (Battle.net)",
     "legacyPointsAtLaunch": 16,
-    "lastUpdated": "December 8, 2026"
+    "lastUpdated": "December 11, 2026"
   },
   "betaSchedule": {
     "totalDays": 37,
@@ -197,6 +197,114 @@ const WOW_FOREVER_DATA = {
     }
   ],
   "newsFeed": [
+    {
+      "id": "news-104",
+      "title": "WoW: Forever Hotfixes — December 10, 2026 (Posted Dec 11): Sweeping Barrow Deeps & Hyjal Summit Nerfs (-25% Melee), Hunter Trap Fixes & Warsong Gulch Flag Honor 80 → 180",
+      "source": "Blizzard Official Hotfixes & Blue Post",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 10, 2026",
+      "tag": "Official Hotfix",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+      "summary": "Posted Dec 11 by Kaivax: All Barrow Deeps and Hyjal Summit enemy melee damage reduced by 25% plus targeted nerfs across 13 early raid bosses and trash, Hunter Explosive/Frost Trap stacking and Entrapment fixes, Warsong Gulch flag capture honor more than doubled (80 → 180), Draconic Infused Emblem made Unique-Equipped, and BRS/Ruins of Lordaeron/Searing Gorge fixes.",
+      "content": `Hotfixes deployed December 10, 2026 (posted December 11 by Kaivax):
+
+• **Classes — Hunter:**
+  - Fixed an issue where *Explosive Trap* was not hitting consistently on targets.
+  - Fixed an issue where *Explosive Trap* could not be present on targets from multiple Hunters at the same time.
+  - Fixed an issue where *Explosive Trap* was not activating *Entrapment*.
+  - Fixed an issue where *Frost Trap* could not be present on targets from multiple Hunters at the same time.
+• **Dungeons & Raids — Tuning Pass:**
+  - *Developer Note:* Blizzard adjusted early Tier 1 raid damage, health pools, and healing requirements so endgame dungeon groups (UBRS, Stratholme, Scholomance, Shaper's Terrace) can make steady first-night progress in Barrow Deeps and Hyjal Summit.
+  - **Barrow Deeps (10-Player):**
+    - All enemies' melee damage reduced by **25%**.
+    - Trash nerfs: *Deepfrost Webspinner* (*Poison Spray* -12%), *Deepfrost Matriarch* (*Poison Charge* DoT ticks less frequently), *Deepscar Wendigo* (*Frost Breath* -10%), *Deepscar Brute* (*War Stomp* -30%, *Cleave* -40% & chains to 3 targets down from 5, *Execute* -30%), *Deepscar Hunter* (*Rend Flesh* -10%).
+    - **Chillhowl:** Health -20%, *Blizzard* damage -10%, and fixed *Stalagmite Upheaval* hitting a player twice from a single cast.
+    - **Khalith the Dreadspinner:** *Broodweaver Arrax* & *Khalith* health -10%; *Ruinous Blight* initial hit -10% (DoT unchanged).
+    - **Amethrax:** *Geode Pulse* damage -10%.
+    - **Elder Tangleclaw:** Boss, *Crushing Waters*, and all four totems (Earth, Fire, Wind, Water) health -20%.
+    - **Well of Sorrow:** Boss & *Corrupted Tears* health -20%; *Power Overwhelming* damage -20% per stack.
+  - **Hyjal Summit (20-Player):**
+    - All enemies' melee damage reduced by **25%**.
+    - *Snow Giant:* *Frostbolt Volley* hits 10 targets (was 15), deals +20% damage, and casts less frequently; *Frost Nova* damage -50%.
+    - **Bandalar:** Boss & Treants health -20%; *Thorns* aura damage -15%.
+    - **Time-Lost Battalion:** *Chaotic Attack* & *Phasic Rend* damage -10%.
+    - **Old Gloomlurker:** *Mist-Forgotten Horrors* health -25%; *Gruesome Wail* damage -10%.
+    - **Elder Minderel:** *Ala'ro* & *Elder Minderel* health -10%; *Moonfire* direct & periodic damage -10%.
+    - **Ancient of Decay:** Health -20%; *Mycosis* damage -20%.
+    - **Gharalis:** *Boiling Scream* initial damage -10% and periodic damage -20%.
+    - **Anara Chillwind:** Health -20%, *Lunar Cascade* -20%, *Singularity* periodic damage -20%; *Starfall* impact time +0.5s with a new ground impact visual and locks target location on cast completion.
+    - **The Wild King:** *Dreamfall* damage -10%; fixed an issue preventing *Dreamfall* or *Convoke the Spirits* casts.
+  - **Blackrock Spire:** *Rend Blackhand*, *Pyroguard Emberseer*, and *Lord Valthalak* are now classified as **Elite**; *Chromatic Elite Guards* now respawn with *General Drakkisath*.
+  - **Ruins of Lordaeron:** *Ghoul Plague* effect reduced.
+• **PvP — Warsong Gulch:**
+  - Honor gained from capturing the flag increased to **180** (was **80**).
+• **Items & Spells:**
+  - *Draconic Infused Emblem* is now properly **Unique-Equipped**.
+• **Enemies & Quests:**
+  - *Felblood Scar:* *Ashen Acolyte* no longer endlessly casts *Shadow Bolt* from max range and uses additional combat spells.
+  - *Riverglades:* *Murloc Tideskimmer*'s *Drink Healing Potion* heals for less and now has a **1.5-second cast time**.
+  - *Searing Gorge:* *"Suntara Stones"* and the *Singed Letter* now abandon/delete cleanly together, and the *Singed Letter* near Dorius is lootable without re-escorting him if you have already done so.`
+    },
+    {
+      "id": "news-103",
+      "title": "Unannounced Game-Data Hotfixes — December 10, 2026: 11 Tier 1 Sets Gain Second 4-Piece Bonus (+24 AP / +14 SP), Onyxia Enrage 10 → 12 Min & Pet Auto-Attack Penalty Eased",
+      "source": "Live Realm Hotfix Diff (ForeverChanges.pro)",
+      "sourceType": "datamining",
+      "author": "ForeverChanges.pro",
+      "date": "December 10, 2026",
+      "tag": "Game Data",
+      "url": "https://foreverchanges.pro/patch-notes",
+      "summary": "Live realm hotfixes (captured Dec 10, 00:53 UTC) not listed in Blizzard's notes: Onyxia's enrage timer extended to 12 minutes (was 10), 11 DPS Tier 1 sets gain a second 4-piece bonus (+24 AP or +14 Spell Power), Hunter/Warlock pet auto-attack nerf softened from -20% to -17%, Wildstalker's Spaulders reworked (+1% crit), plus 108 Tier 1 piece stats populated.",
+      "content": `Unannounced live-realm hotfixes detected in game data on December 10, 2026 (00:53 UTC):
+
+• **Raids — Onyxia's Lair:**
+  - **Onyxia's enrage timer** extended to **12 minutes** (was 10 minutes in the Dec 7 retuning).
+• **Tier 1 Raid Sets — Second 4-Piece Bonus Added (11 DPS Sets):**
+  - **+24 Attack Power** added as a second **(4) Set** bonus on: *Wildstalker Armor* (Hunter), *Battlegear of Glory* (Warrior), *Justice Battlegear* (Paladin), *Grimstitch Armor* (Rogue), *Grovekeeper Ferocity* (Feral Druid), and *The Spiritcaller's Rage* (Enhancement Shaman).
+  - **Up to +14 Spell Damage & Healing** added as a second **(4) Set** bonus on: *Demonheart Raiment* (Warlock), *Grovekeeper Eclipse* (Balance Druid), *The Spiritcaller's Storm* (Elemental Shaman), *Manaflare Regalia* (Mage), and *Raiments of Conviction* (Shadow Priest).
+  - **Wildstalker's Spaulders (Hunter T1):** Reworked to **+22 Agility** (was 17), **+10 Stamina** (was 17), **+6 Intellect** (was 11), **0 Spirit** (was 9), and a new **+1.0% Critical Strike** equip effect.
+  - Full item stats for **108 additional Tier 1 armor pieces** are now live in game data across all 9 classes.
+• **Classes — Hunter & Warlock Pets:**
+  - Pet auto-attack damage reduction eased to **-17%** (was -20% since the December 8 stamina pass).
+• **Classic Raid Sets Updated for Forever:**
+  - *Spirit of Eskhandar:* Forever set bonuses live in data — **(2)** +30 Attack Power vs Humanoids, **(3)** +1% Crit (doubled at night), **(4)** procs on **any melee hit** (not only crits).
+  - *Scale of the Gods:* Paired with the new trinket *Bark of the Scale* with a second **(2) Set** bonus granting up to **+53 spell damage against Dragonkin**.`
+    },
+    {
+      "id": "news-102",
+      "title": "Tier 1 Raids Live & Hotfixes — December 9, 2026 (Build 1.60.1.71346): World Buffs in All 6 Capitals, Darkmoon Decks Operational, Deflection +5 Fix & Shadow Priest T1 5pc Rework",
+      "source": "Blizzard Official Hotfixes & Build 1.60.1.71346",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 9, 2026",
+      "tag": "Official Hotfix",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+      "summary": "Barrow Deeps (10m), Hyjal Summit (20m), and Onyxia's Lair (40m) opened globally at 3:00 PM PST alongside Client Build 1.60.1.71346. World buffs now hit all 6 capital cities (removed from starter zones), Darkmoon Decks are live, Lesser Deflection & Necklace Deflection grant +5 Defense, Stratholme triggers fixed, and Shadow Priest/Hunter/Balance T1 5pc bonuses updated.",
+      "content": `Tier 1 Raids launched December 9, 2026 at 3:00 PM PST alongside Build **1.60.1.71346** and official hotfixes:
+
+• **Tier 1 Raids Now Open:**
+  - **The Barrow Deeps** (10-player, 8 bosses), **Hyjal Summit** (20-player, 13 bosses), and **Onyxia's Lair** (40-player, Drakefire Amulet required) are live worldwide with weekly lockouts and no World Buffs inside raids.
+• **World Buffs & Items:**
+  - *Warchief's Blessing*, *Might of Stormwind*, and *Rallying Cry of the Dragonslayer* now affect players in **all six capital cities** (Orgrimmar, Undercity, Thunder Bluff, Stormwind, Ironforge, and Darnassus).
+  - *Warchief's Blessing* and *Might of Stormwind* **no longer apply** outdoors in low-level leveling zones (Durotar, The Barrens, Elwynn Forest, Westfall, and Redridge Mountains).
+  - **Darkmoon Faire Decks** are now operational.
+• **Dungeons — Stratholme:**
+  - *Premium Grimm Tobacco* now consistently spawns *Ezra Grimm*.
+  - *Grand Crusader Dathrohan* now always transforms when his health reaches **40%**.
+• **Professions — Enchanting:**
+  - *Enchant Bracer - Lesser Deflection* and *Enchant Necklace - Deflection* now properly grant their stated **+5 Defense** (previously bugged at +2).
+• **Quests:**
+  - *"The Man in the Iron Chains"* can now be turned in to *Mason Connery* at the entrance to **Alcaz Prison** after freeing him near the final boss.
+  - **Paladins** who missed or lost *"The Bloody Missive"* after *"Elrick, Paladin of the Silver Hand"* can now repurchase it from *Bartender Lillian* at the Theramore Inn.
+  - **Searing Gorge:** Significantly reduced loot eligibility wait for the *Twilight Artifact* (*"Release Them"*) and adjusted *Magregan Deepshadow*'s respawn (*"Amulet of Secrets"*).
+  - *"Wet Job":* Improved *Carved Figurine* interaction for gamepad users.
+• **Client Build 1.60.1.71346 & Unannounced Tier 1 5-Piece Changes:**
+  - Client build **1.60.1.71346** bakes the December 4–8 server hotfixes (class tuning, Mend Pet, Health Funnel, Healthstones) directly into local client tooltips.
+  - **Raiments of Conviction (Shadow Priest T1):** 5-piece bonus changed to reduce **Shadow Word: Death cooldown by 3 sec** (was Devouring Plague cooldown by 60 sec).
+  - **Wildstalker Armor (Hunter T1):** 5-piece bonus now reduces the cooldown of *Aimed Shot*, *Multi-Shot*, and **Strider Kick** by 1 sec.
+  - **Grovekeeper Eclipse (Balance Druid T1):** 5-piece bonus now increases *Insect Swarm* duration by **4 sec** (was 3 sec).`
+    },
     {
       "id": "news-101",
       "title": "WoW: Forever Hotfixes — December 8, 2026: Craftsman's Writ & Waylaid Crate Overhaul, Pet Tuning, +25%/+50% Healing & Absorb Pass, Touch of the Grave & Darkmoon Decks Dec 9",
@@ -3781,15 +3889,15 @@ Several of these were walked back in the October 26 racial pass.`,
     },
     {
       "id": "raid-01",
-      "name": "Barrow Deeps (Launch Raid)",
+      "name": "Barrow Deeps (Tier 1 Raid)",
       "type": "10-Player Raid",
       "levelRange": "Level 60 (Tier 1)",
       "zone": "Mount Hyjal (also entered from Winterspring & Blackmaw Hold)",
-      "status": "Unlocks Dec 9, 2026",
-      "playableNow": false,
-      "description": "The former prison of Illidan Stormrage, with 8 bosses across multiple paths and themes. Blizzard confirms entrances in Mount Hyjal, Winterspring and Blackmaw Hold and a weekly lockout. Encounter names come from the Legacy achievement data; Blizzard has not published an official boss or loot list yet.",
+      "status": "LIVE NOW (Opened Dec 9, 2026)",
+      "playableNow": true,
+      "description": "The former prison of Illidan Stormrage, with 8 bosses across multiple paths and themes. Opened Dec 9 with entrances in Mount Hyjal, Winterspring, and Blackmaw Hold and a weekly lockout. Dec 10 hotfixes reduced all enemy melee damage by 25% and tuned Chillhowl, Khalith, Amethrax, Elder Tangleclaw, Well of Sorrow, and trash.",
       "bosses": [
-        "Deepscar Matriarch",
+        "Chillhowl",
         "Khalith the Dreadspinner",
         "Amethrax",
         "Ravus and Darlissa",
@@ -3802,13 +3910,13 @@ Several of these were walked back in the October 26 racial pass.`,
     },
     {
       "id": "raid-02",
-      "name": "Hyjal Summit (Launch Raid)",
+      "name": "Hyjal Summit (Tier 1 Raid)",
       "type": "20-Player Raid",
       "levelRange": "Level 60 (Tier 1)",
       "zone": "Mount Hyjal",
-      "status": "Unlocks Dec 9, 2026",
-      "playableNow": false,
-      "description": "The summit of Mount Hyjal beside the World Tree Nordrassil, with 13 bosses. The first is an ancient guardian, then the raid branches into routes above and below ground. Weekly lockout. Encounter names come from the Legacy achievement data; Blizzard has not published an official boss or loot list yet.",
+      "status": "LIVE NOW (Opened Dec 9, 2026)",
+      "playableNow": true,
+      "description": "The summit of Mount Hyjal beside the World Tree Nordrassil, with 13 bosses across upper and lower paths after the opening guardian Bandalar. Opened Dec 9 with a weekly lockout. Dec 10 hotfixes reduced all enemy melee damage by 25% and tuned Bandalar, Time-Lost Battalion, Old Gloomlurker, Elder Minderel, Ancient of Decay, Gharalis, Anara Chillwind, and The Wild King.",
       "bosses": [
         "Bandalar",
         "Ancient of Decay",
@@ -3832,9 +3940,9 @@ Several of these were walked back in the October 26 racial pass.`,
       "type": "40-Player Raid",
       "levelRange": "Level 60 (Tier 1)",
       "zone": "Dustwallow Marsh",
-      "status": "Unlocks Dec 9, 2026",
-      "playableNow": false,
-      "description": "Onyxia's three-phase fire encounter, so stack fire resistance beforehand. Every raid member must carry the Drakefire Amulet (it does not need to be equipped). The attunement chain is nearly the same as Classic: Alliance via Marshal Maxwell and Highlord Bolvar, Horde via Thrall and Rexxar, both ending with General Drakkisath in Upper Blackrock Spire. Weekly lockout. Blizzard has not published loot.",
+      "status": "LIVE NOW (Opened Dec 9, 2026)",
+      "playableNow": true,
+      "description": "Onyxia's three-phase fire encounter (retuned for Level 60 with a 12-minute Enrage timer as of Dec 10, up from 10 min). Every raid member must carry the Drakefire Amulet (it does not need to be equipped). Weekly lockout; world buffs are disabled inside.",
       "bosses": [
         "Onyxia"
       ],

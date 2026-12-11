@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Complete Armor & Gear Sets Dataset (228 Sets)
- * Enriched with live ForeverDB itemsets.json set bonuses & Classic Era diffs (Build 1.60.1.71037, GPL-3.0)
+ * Enriched with live ForeverDB itemsets.json set bonuses & Classic Era diffs (Build 1.60.1.71346 + Dec 10 hotfixes, GPL-3.0)
  */
 window.WOW_GEAR_SETS = [
   {
@@ -18569,6 +18569,11 @@ window.WOW_GEAR_SETS = [
         "text": "Increases damage done by your spells and effects by up to 21 when fighting Elementals."
       },
       {
+        "pieces": 4,
+        "spellId": 0,
+        "text": "Increases damage and healing done by magical spells and effects by up to 14."
+      },
+      {
         "pieces": 5,
         "spellId": 1301488,
         "text": "Reduces the cooldown of your Arcane Power ability by 60 sec, causes your Combustion spell to last until you have dealt 4 critical strikes, and increases your chance to trigger Fingers of Frost by 5%."
@@ -18662,6 +18667,11 @@ window.WOW_GEAR_SETS = [
         "pieces": 4,
         "spellId": 1301088,
         "text": "+36 Attack Power against Humanoids."
+      },
+      {
+        "pieces": 4,
+        "spellId": 0,
+        "text": "+24 Attack Power."
       },
       {
         "pieces": 5,
@@ -18759,6 +18769,11 @@ window.WOW_GEAR_SETS = [
         "text": "Increases damage done by your spells and effects by up to 21 when fighting Demons."
       },
       {
+        "pieces": 4,
+        "spellId": 0,
+        "text": "Increases damage and healing done by magical spells and effects by up to 14."
+      },
+      {
         "pieces": 5,
         "spellId": 1301715,
         "text": "Your Life Tap generates 20% more Mana at no additional Health cost."
@@ -18854,9 +18869,14 @@ window.WOW_GEAR_SETS = [
         "text": "+36 Attack Power against Beasts."
       },
       {
+        "pieces": 4,
+        "spellId": 0,
+        "text": "+24 Attack Power."
+      },
+      {
         "pieces": 5,
         "spellId": 1301252,
-        "text": "Reduces the cooldown of your Aimed Shot and Multi-Shot abilities by 1 sec."
+        "text": "Reduces the cooldown of your Aimed Shot, Multi-Shot, and Strider Kick abilities by 1 sec."
       }
     ],
     "changedVsEra": false
@@ -18947,6 +18967,11 @@ window.WOW_GEAR_SETS = [
         "pieces": 4,
         "spellId": 1301095,
         "text": "+36 Attack Power against Humanoids."
+      },
+      {
+        "pieces": 4,
+        "spellId": 0,
+        "text": "+24 Attack Power."
       },
       {
         "pieces": 5,
@@ -19234,9 +19259,14 @@ window.WOW_GEAR_SETS = [
         "text": "Increases damage done by your spells and effects by up to 21 when fighting Undead."
       },
       {
+        "pieces": 4,
+        "spellId": 0,
+        "text": "Increases damage and healing done by magical spells and effects by up to 14."
+      },
+      {
         "pieces": 5,
         "spellId": 1301706,
-        "text": "Reduces the cooldown of your Devouring Plague spell by 60 sec."
+        "text": "Reduces the cooldown of your Shadow Word: Death spell by 3 sec."
       }
     ],
     "changedVsEra": false
@@ -19327,6 +19357,11 @@ window.WOW_GEAR_SETS = [
         "pieces": 4,
         "spellId": 1301084,
         "text": "+36 Attack Power against Undead."
+      },
+      {
+        "pieces": 4,
+        "spellId": 0,
+        "text": "+24 Attack Power."
       },
       {
         "pieces": 5,
@@ -19709,6 +19744,11 @@ window.WOW_GEAR_SETS = [
         "text": "+36 Attack Power against Elementals."
       },
       {
+        "pieces": 4,
+        "spellId": 0,
+        "text": "+24 Attack Power."
+      },
+      {
         "pieces": 5,
         "spellId": 1301709,
         "text": "Reduces the cooldown of your Stormstrike ability by 0.5 sec."
@@ -19802,6 +19842,11 @@ window.WOW_GEAR_SETS = [
         "pieces": 4,
         "spellId": 1301092,
         "text": "Increases damage done by your spells and effects by up to 21 when fighting Elementals."
+      },
+      {
+        "pieces": 4,
+        "spellId": 0,
+        "text": "Increases damage and healing done by magical spells and effects by up to 14."
       },
       {
         "pieces": 5,
@@ -20089,9 +20134,14 @@ window.WOW_GEAR_SETS = [
         "text": "Increases damage done by your spells and effects by up to 21 when fighting Demons."
       },
       {
+        "pieces": 4,
+        "spellId": 0,
+        "text": "Increases damage and healing done by magical spells and effects by up to 14."
+      },
+      {
         "pieces": 5,
         "spellId": 1301242,
-        "text": "Increases the duration of your Insect Swarm spell by 3 sec."
+        "text": "Increases the duration of your Insect Swarm spell by 4 sec."
       }
     ],
     "changedVsEra": false
@@ -20182,6 +20232,11 @@ window.WOW_GEAR_SETS = [
         "pieces": 4,
         "spellId": 1301075,
         "text": "+36 Attack Power against Demons."
+      },
+      {
+        "pieces": 4,
+        "spellId": 0,
+        "text": "+24 Attack Power."
       },
       {
         "pieces": 5,
