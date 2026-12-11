@@ -404,6 +404,90 @@
           }
         ]
       }
+    ],
+    dpsMacroGroups: [
+      {
+        boss: 'Khalith & Arrax — Slow & Dispel Utility',
+        icon: '🕷️',
+        theme: 'venom',
+        macros: [
+          {
+            id: 'dps-macro-khalith-focus-slow',
+            label: 'Focus Slow (Keep Tunneling Arrax)',
+            note: 'Target Khalith pre-pull and type /focus. Swap Hamstring for Frostbolt(Rank 1), Concussive Shot, or Frost Shock.',
+            code: '#showtooltip Hamstring\n/cast [@focus,harm,nodead][] Hamstring'
+          },
+          {
+            id: 'dps-macro-khalith-snap-slow',
+            label: 'No-Focus Target-Snap Slow (Snaps Back to Arrax)',
+            note: 'Switches to Khalith, applies slow, and instantly returns to your previous target.',
+            code: '#showtooltip Hamstring\n/targetexact Khalith the Dreadspinner\n/cast Hamstring\n/targetlasttarget'
+          },
+          {
+            id: 'dps-macro-hybrid-dispel',
+            label: 'Hybrid DPS Mouseover Poison Dispel (Ruinous Blight)',
+            note: 'Hover any raid frame to cleanse without untargeting the boss. Swap Cleanse for Abolish Poison or Cure Poison.',
+            code: '#showtooltip Cleanse\n/cast [@mouseover,help,nodead][@player] Cleanse'
+          }
+        ]
+      },
+      {
+        boss: 'Priority Swaps — Tangleclaw, Tears & Multi-DoT',
+        icon: '🌩️',
+        theme: 'nature',
+        macros: [
+          {
+            id: 'dps-macro-mouseover-nuke',
+            label: 'Mouseover Single-Target / Multi-DoT',
+            note: 'Hover any totem, Crushing Waters bubble, Corrupted Tear, or 2nd spider nameplate; falls back to current target. Swap Shadow Bolt for any ST spell or DoT.',
+            code: '#showtooltip\n/cast [@mouseover,harm,nodead][] Shadow Bolt'
+          },
+          {
+            id: 'dps-macro-pet-swap',
+            label: 'Hunter & Warlock Pet Instant Swap',
+            note: 'Sends your pet onto your mouseover (totem, bubble, cocoon, or Tear), or your current target.',
+            code: '/petattack [@mouseover,harm,nodead][]'
+          },
+          {
+            id: 'dps-macro-tangleclaw-prio',
+            label: 'Elder Tangleclaw Priority Targeter (Test Once on Pull)',
+            note: 'Highest priority sits at the bottom. If Blizzard flags boss totems as non-/target-able on your pull, use the Mouseover macro above instead.',
+            code: '/cleartarget [dead][noexists]\n/targetexact Earth Totem\n/targetexact Water Totem\n/targetexact Wind Totem\n/targetexact Fire Totem\n/targetexact Crushing Waters\n/startattack'
+          }
+        ]
+      },
+      {
+        boss: 'Melee & Burst Windows — All 5 Bosses',
+        icon: '⚔️',
+        theme: 'abyss',
+        macros: [
+          {
+            id: 'dps-macro-melee-startattack',
+            label: 'Melee Zero-Downtime Auto-Attack Builder',
+            note: 'Forces instant white swings when swapping onto totems, cocoons, or Tears while low on Rage/Energy. Swap Sinister Strike for your main builder (skip on stealth openers/CC).',
+            code: '#showtooltip Sinister Strike\n/startattack\n/cast Sinister Strike'
+          },
+          {
+            id: 'dps-macro-burst-sync',
+            label: 'Burst Burn Sync (Well of Sorrow & Tangleclaw 30%)',
+            note: 'Fires both trinket slots (13 & 14) plus off-GCD racials/CDs together. Swap Blood Fury / Death Wish for your class off-GCD CDs.',
+            code: '#showtooltip\n/use 13\n/use 14\n/cast Blood Fury\n/cast Death Wish'
+          }
+        ]
+      },
+      {
+        boss: 'Survival & Panic Escapes',
+        icon: '🛡️',
+        theme: 'frost',
+        macros: [
+          {
+            id: 'dps-macro-stopcast-panic',
+            label: 'Instant Cancel-Cast Panic Heal / Escape',
+            note: 'Cancels active casts immediately for Furious Smash or Merciless Flood. Mages can make a /stopcasting + /cast Blink or Ice Block version.',
+            code: '#showtooltip Major Healing Potion\n/stopcasting\n/use Healthstone\n/use Major Healing Potion'
+          }
+        ]
+      }
     ]
   };
 
@@ -424,7 +508,9 @@
     '### Locked Inner Sanctum: Vord\'anaar Prison',
     'Bosses 6-8 (Del\'lynar Songwood, Ravus and Darlissa, Sonya Darkhallow) are sealed behind the Brooch of the Wardens + Honored with The Watchers (combine 5 Corrupted Shards into Corrupted Gemstone, farm Unsullied Owl Statuettes for rep, buy Intricate Filigree from Nelanna Keeneye + 2 Arcanite Bars + 1 Greater Eternal Essence).',
     '### Raid Leader Callout Macros',
-    'Copy-and-paste /rw Raid Warning pre-pull briefings and live mid-fight callout macros for Chillhowl, Khalith & Broodweaver Arrax, Amethrax, Elder Tangleclaw, and Well of Sorrow.'
+    'Copy-and-paste /rw Raid Warning pre-pull briefings and live mid-fight callout macros for Chillhowl, Khalith & Broodweaver Arrax, Amethrax, Elder Tangleclaw, and Well of Sorrow.',
+    '### DPS Utility & Target-Swap Macros',
+    'In-game working WoW Forever DPS macros: Khalith @focus and /targetexact slows, @mouseover single-target swaps for Elder Tangleclaw totems and Corrupted Tears, hybrid mouseover poison dispels, melee /startattack, trinket + CD burst sync, pet swap, and /stopcasting panic heal.'
   ].join('\n\n');
 
   const GUIDE_ENTRY = {

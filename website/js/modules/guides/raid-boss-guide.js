@@ -207,24 +207,24 @@
     `;
   }
 
-  function renderMacrosFoldout(macroGroups, isPage) {
+  function renderMacrosFoldout(config, isPage) {
+    const macroGroups = config?.groups;
     if (!Array.isArray(macroGroups) || !macroGroups.length) return '';
     const idPrefix = isPage ? 'page' : 'modal';
-    const secId = isPage ? ' id="sec-raid-leader-callout-macros"' : '';
+    const headingId = isPage ? config.pageHeadingId : config.modalHeadingId;
     const totalMacros = macroGroups.reduce((sum, g) => sum + (g.macros?.length || 0), 0);
+    const foldoutCls = config.variant ? `raid-macros-foldout ${config.variant}` : 'raid-macros-foldout';
 
     return `
-      <section class="raid-macros-section" aria-labelledby="${isPage ? 'sec-raid-leader-callout-macros' : 'modal-raid-leader-macros-heading'}">
-        <h3 class="guide-sec-title raid-macros-heading"${secId || ' id="modal-raid-leader-macros-heading"'}>📣 Raid Leader Callout Macros</h3>
-        <details class="raid-macros-foldout">
+      <section class="raid-macros-section" aria-labelledby="${escapeHtml(headingId)}">
+        <h3 class="guide-sec-title raid-macros-heading" id="${escapeHtml(headingId)}">${config.heading}</h3>
+        <details class="${foldoutCls}">
           <summary class="raid-macros-summary">
-            <span class="raid-macros-summary-title">Open Raid Leader /rw Callout Macros (${totalMacros} Ready-to-Paste Macros)</span>
-            <span class="raid-macros-summary-hint">Click to expand · All &le;255 chars</span>
+            <span class="raid-macros-summary-title">${escapeHtml(config.summaryTitle(totalMacros))}</span>
+            <span class="raid-macros-summary-hint">${escapeHtml(config.summaryHint)}</span>
           </summary>
           <div class="raid-macros-panel">
-            <p class="raid-macros-intro">
-              Paste directly into your in-game <code>/macro</code> window. Every macro is verified under WoW&rsquo;s 255-character limit and broadcasts cleanly in <strong>Raid Warning (<code>/rw</code>)</strong>.
-            </p>
+            <p class="raid-macros-intro">${config.introHtml}</p>
             <div class="raid-macros-groups">
               ${macroGroups.map(group => `
                 <div class="raid-macro-group theme-${escapeHtml(group.theme)}">
@@ -235,6 +235,9 @@
                   <div class="raid-macro-items">
                     ${(group.macros || []).map(m => {
                       const codeId = `${idPrefix}-${m.id}`;
+                      const noteHtml = m.note
+                        ? `<div class="raid-macro-item-note">${formatRichText(m.note)}</div>`
+                        : '';
                       return `
                         <div class="raid-macro-item">
                           <div class="raid-macro-item-bar">
@@ -248,6 +251,7 @@
                               <span class="raid-copy-tip" role="status"></span>
                             </span>
                           </div>
+                          ${noteHtml}
                           <pre class="raid-macro-pre"><code id="${escapeHtml(codeId)}">${escapeHtml(m.code)}</code></pre>
                         </div>
                       `;
@@ -350,7 +354,26 @@
           </ol>
         </section>
 
-        ${renderMacrosFoldout(data.macroGroups, isPage)}
+        ${renderMacrosFoldout({
+          groups: data.macroGroups,
+          pageHeadingId: 'sec-raid-leader-callout-macros',
+          modalHeadingId: 'modal-raid-leader-macros-heading',
+          heading: '📣 Raid Leader Callout Macros',
+          summaryTitle: (n) => `Open Raid Leader /rw Callout Macros (${n} Ready-to-Paste Macros)`,
+          summaryHint: 'Click to expand · All ≤255 chars',
+          introHtml: 'Paste directly into your in-game <code>/macro</code> window. Every macro is verified under WoW&rsquo;s 255-character limit and broadcasts cleanly in <strong>Raid Warning (<code>/rw</code>)</strong>.'
+        }, isPage)}
+
+        ${renderMacrosFoldout({
+          groups: data.dpsMacroGroups,
+          variant: 'is-dps',
+          pageHeadingId: 'sec-dps-utility-target-swap-macros',
+          modalHeadingId: 'modal-dps-utility-macros-heading',
+          heading: '⚔️ DPS Utility & Target-Swap Macros',
+          summaryTitle: (n) => `Open DPS Utility & Boss-Swap Macros (${n} In-Game Macros)`,
+          summaryHint: 'Click to expand · 12.0 Engine Verified',
+          introHtml: 'Works natively on WoW Forever&rsquo;s 12.0 engine (<code>@mouseover</code>, <code>@focus</code>, <code>/targetexact</code>, <code>/startattack</code>, <code>/stopcasting</code>). <strong>Client tip:</strong> avoid <code>[mod:shift]</code> unless you disable <em>Options &rarr; Combat &rarr; Focus Cast Key (None)</em>.'
+        }, isPage)}
       </div>
     `;
   }

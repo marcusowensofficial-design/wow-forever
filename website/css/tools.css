@@ -10167,3 +10167,27 @@ dialog.talent-user-builds-dialog::backdrop {
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+.raid-macros-foldout.is-dps {
+  border-color: rgba(56, 189, 248, 0.38);
+}
+
+.raid-macros-foldout.is-dps > .raid-macros-summary {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.72));
+  color: #38bdf8;
+}
+
+.raid-macros-foldout.is-dps > .raid-macros-summary:hover {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(30, 41, 59, 0.85));
+}
+
+.raid-macros-foldout.is-dps .raid-macros-summary-title {
+  color: #bae6fd;
+}
+
+.raid-macro-item-note {
+  padding: 0.4rem 0.7rem 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #94a3b8;
+}
