@@ -10,6 +10,7 @@
   if (typeof window === 'undefined') return;
   const DATES = {
     '2026-12-11': [
+      'guide-barrow-deeps-boss-guide',
       'guide-level-60-checklist',
       'guide-onyxia-attunement',
       'guide-onyxia-encounter',

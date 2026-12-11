@@ -1459,7 +1459,7 @@ check('Guides dataset syntax, category mapping, and sub-tab filtering integrity'
 check('New dungeon and topic guides: ids, item links, guide links and secret chains', () => {
   // Load the guide data files in the order index.html does.
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const wanted = /^(tools-data|dungeons-data|dungeon-guides-classic-data|endgame-guides-data|class-guides-60-data|zone-gold-guides-data|forever-dungeon-guides-data|topic-guides-data|special-quests-data|special-quests-extra-data|guide-dates-data)\.js$/;
+  const wanted = /^(tools-data|dungeons-data|dungeon-guides-classic-data|barrow-deeps-guide-data|endgame-guides-data|class-guides-60-data|zone-gold-guides-data|forever-dungeon-guides-data|topic-guides-data|special-quests-data|special-quests-extra-data|guide-dates-data)\.js$/;
   const files = [...html.matchAll(/<script[^>]+src="js\/data\/([^"?]+)/g)].map(m => m[1]).filter(f => wanted.test(f));
   const ctx = { window: {}, console };
   ctx.globalThis = ctx;

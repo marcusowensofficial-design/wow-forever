@@ -73,6 +73,7 @@ function getFilteredGuides() {
     return Number.isFinite(g.pinned) ? g.pinned : g.archived ? 2e9 : 1e9;
   };
   const byDate = (a, b) => (allowedCategories ? added(b).localeCompare(added(a)) : 0);
+  const byPin = (a, b) => (Number.isFinite(a.pinned) ? a.pinned : 1e9) - (Number.isFinite(b.pinned) ? b.pinned : 1e9);
   return guides.filter(g => {
     // 1. Category filter
     if (allowedCategories && !allowedCategories.includes(g.category)) {
@@ -109,7 +110,7 @@ function getFilteredGuides() {
     }
 
     return true;
-  }).sort((a, b) => rank(a) - rank(b) || byDate(a, b));
+  }).sort((a, b) => rank(a) - rank(b) || byDate(a, b) || byPin(a, b));
 }
 
 function renderDungeonSubfilters() {
@@ -228,7 +229,9 @@ function renderMasterDetailReader(mountElem, filteredGuides) {
     return;
   }
 
-  const formattedContent = formatGuideMarkdown(currentGuide.content, true);
+  const formattedContent = (currentGuide.structuredRaidKey && typeof window.renderStructuredRaidGuide === 'function')
+    ? window.renderStructuredRaidGuide(currentGuide, true)
+    : formatGuideMarkdown(currentGuide.content, true);
   const headings = extractGuideHeadings(currentGuide.content);
   const classSlug = getClassSlugFromGuide(currentGuide.id);
 
@@ -968,7 +971,9 @@ window.openGuideModal = function(targetGuideId) {
   const currentGuide = guides.find(g => g.id === currentGuideId) || guides[0];
   if (!currentGuide) return;
 
-  const formattedContent = formatGuideMarkdown(currentGuide.content, false);
+  const formattedContent = (currentGuide.structuredRaidKey && typeof window.renderStructuredRaidGuide === 'function')
+    ? window.renderStructuredRaidGuide(currentGuide, false)
+    : formatGuideMarkdown(currentGuide.content, false);
 
   bodyElem.innerHTML = `
     <div class="guide-modal-header" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
