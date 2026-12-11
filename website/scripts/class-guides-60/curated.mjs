@@ -18,7 +18,12 @@ export const CLASSES = {
       '**Thunder Clap** slows enemy attack speed, which matters against hard-hitting bosses.',
       '**Shield Wall**, **Last Stand** and **Challenging Shout** are the emergency tools that save wipes.'
     ],
-    onyxia: 'Fury and Arms warriors are rage-starved without incoming damage; save Bloodrage and Berserker Rage for the pull. Tanks should stack fire resistance for the breath phases.'
+    onyxia: 'Fury and Arms warriors are rage-starved without incoming damage; save Bloodrage and Berserker Rage for the pull. Tanks should stack fire resistance for the breath phases.',
+    tier1Update: [
+      '**Tier 1 Sets (Harbinger Token — Loren Ravenlock):** *Battlegear of Glory* (Arms/Fury, gained **second 4pc bonus +24 AP** on Dec 10) and *Battleplate of Glory* (Protection). Always keep **Lionheart Helm** as your 1 flex off-piece slot for 5/6 DPS Tier 1.',
+      '**Dec 7–10 Raid Meta:** Tank survival buffs and Barrow Deeps / Hyjal Summit -25% melee damage nerf (Dec 10) let Prot Warriors gear more threat/hit; Onyxia enrage extended to 12 minutes.',
+      '**Chase Raid Drops & Decks:** *Vis\'kag the Bloodletter* / *Deathbringer* / *Onyxia Tooth Pendant* (Onyxia), *Wyr\'raendor* & *Bulwark of Lost Seasons* (Ancient of Decay), *Warden\'s Signet of Ferocity* (Watchers Exalted), and **Darkmoon Card: Maelstrom / Heroism** (live Dec 9).'
+    ]
   },
   paladin: {
     title: 'Paladin Level 60 Guide: Holy, Protection & Retribution Raid Prep',
@@ -30,7 +35,12 @@ export const CLASSES = {
       '**Cleanse** removes poison, disease and magic debuffs.',
       'Paladins are available to both factions in Forever (Undead Paladins on Horde), so every raid can bring them.'
     ],
-    onyxia: 'Put a paladin with **Fire Resistance Aura** in each melee group for the breath phases.'
+    onyxia: 'Put a paladin with **Fire Resistance Aura** in each melee group for the breath phases.',
+    tier1Update: [
+      '**Tier 1 Sets (Sentinel Token — Loren Ravenlock):** *Justice Armor* (Holy), *Justice Battleplate* (Protection), and *Justice Battlegear* (Retribution — gained **second 4pc bonus +24 AP** on Dec 10; keep **Lionheart Helm** as your 1 flex off-piece).',
+      '**Dec 4–10 Tuning:** Major Dec 7 buffs to **Holy & Protection Paladins** (plus Dec 3 Retribution *Eye for an Eye* / *Sanctified Judgements* fixes) and Dec 8 **Undead Touch of the Grave** rebalance for Horde Paladins.',
+      '**Chase Raid Drops & Decks:** *Matron\'s Call* (Onyxia), *Hexcalibur* (Well of Sorrow), *Libram of the Wild Sky* (Sylvestris Dusksong), *Bulwark of Lost Seasons* (Ancient of Decay), and **Darkmoon Card: Blue Dragon** (Holy) / **Maelstrom** (Ret).'
+    ]
   },
   hunter: {
     title: 'Hunter Level 60 Guide: Beast Mastery, Marksmanship & Survival Raid Prep',
@@ -42,7 +52,12 @@ export const CLASSES = {
       '**Aspect of the Pack/Wild** and **Feign Death** help with movement and threat resets.',
       'Keep your pet fed and happy, and turn off Growl in raids so it never pulls threat from the tank.'
     ],
-    onyxia: 'Ranged damage is safe during the air phase. Keep pets away from the breath and the whelp spawns.'
+    onyxia: 'Ranged damage is safe during the air phase. Keep pets away from the breath and the whelp spawns.',
+    tier1Update: [
+      '**Dec 4–10 Tuning (Important!):** Broad PvE/PvP burst rebalance — *Strider Kick* shares CD with *Aimed Shot* / *Multi-Shot*, *Arcane Shot* -30%, *Hunter\'s Mark* & *Trueshot Aura* 90 RAP, *Lone Wolf* 15%, *Volley* 30s CD, *Summon Hawk* -25%, and pet auto-attack penalty eased from -20% to **-17%** (Dec 10). Explosive/Frost Trap stacking fixed Dec 10; *Potion of Beast Slaying* Ranged AP fixed Dec 7.',
+      '**Tier 1 Set (Warden Token — Loren Ravenlock):** *Wildstalker Armor* (5pc updated Dec 9; gained **second 4pc bonus +24 AP** & *Wildstalker\'s Spaulders* +1% Crit on Dec 10).',
+      '**Chase Raid Drops:** *Featherstorm Longbow* (Sylvestris Dusksong), *Crystalstring Hornbow* (Chillhowl), *Dreampiercer* (Bandalar), *Tome of Tranquilizing Shot* (Tracker Stillwind), and *Warden\'s Signet of Ferocity* (Watchers Exalted).'
+    ]
   },
   rogue: {
     title: 'Rogue Level 60 Guide: Assassination, Combat & Subtlety Raid Prep',
@@ -54,7 +69,12 @@ export const CLASSES = {
       '**Evasion**, **Vanish** and **Feint** keep you alive and off the threat table.',
       'Forever changes: Mutilate no longer needs daggers, and poisons scale with attack power and critical strike (see the Class Deep Dive).'
     ],
-    onyxia: 'Stand behind Onyxia on the ground phases and save Vanish for threat spikes after the landing.'
+    onyxia: 'Stand behind Onyxia on the ground phases and save Vanish for threat spikes after the landing.',
+    tier1Update: [
+      '**Dec 4–10 Tuning:** Major Dec 7 **Rogue DPS buffs** plus Dec 3 *Relentless Strikes* and *Preparation + Shank* fixes make Combat & Assassination top-tier melee performers in Barrow Deeps and Hyjal Summit.',
+      '**Tier 1 Set (Sentinel Token — Loren Ravenlock):** *Grimstitch Armor* gained a **second 4pc bonus (+24 AP)** on Dec 10. Run 5/6 pieces with Shoulder as your flex off-piece.',
+      '**Chase Raid Drops & Decks:** *Vis\'kag the Bloodletter* & *Deceit* (Onyxia), *Rumination* (Time-Lost Battalion), *Dragonslayer\'s Javelin* (Onyxia), *Warden\'s Signet of Ferocity* (Watchers Exalted), and **Darkmoon Card: Maelstrom** (live Dec 9).'
+    ]
   },
   priest: {
     title: 'Priest Level 60 Guide: Discipline, Holy & Shadow Raid Prep',
@@ -66,7 +86,12 @@ export const CLASSES = {
       '**Shadow Weaving** (Shadow) raises the shadow damage your raid\'s warlocks and priests deal.',
       'Since the Nov 16 hotfix, **Vampiric Embrace** heals your party for 10% of your Shadow damage (and you for 20%).'
     ],
-    onyxia: 'Onyxia\'s fear is the biggest danger for tanks: keep anti-fear tools ready and assign tank healers in advance.'
+    onyxia: 'Onyxia\'s fear is the biggest danger for tanks: keep anti-fear tools ready and assign tank healers in advance.',
+    tier1Update: [
+      '**Dec 4–10 Tuning:** Huge Dec 7 **Shadow Priest buffs** and a **Dec 9 rework to Shadow Priest Tier 1 5-piece** (*Raiments of Conviction*), plus a **second 4pc bonus (+14 Spell Power)** on Dec 10!',
+      '**Tier 1 Sets (Sentinel Token — Loren Ravenlock):** *Vestments of Conviction* (Holy/Disc) and *Raiments of Conviction* (Shadow).',
+      '**Healer Legendary Chase:** Priests can wield [**Taldramir, the Whispering Wood**](#guides/guide-taldramir-legendary) (Stage 1 drops from *Nythus the Dreambound* in Hyjal Summit; +176 Healing + 720-heal Wisp proc). Pair with **Darkmoon Card: Blue Dragon** (live Dec 9).'
+    ]
   },
   shaman: {
     title: 'Shaman Level 60 Guide: Elemental, Enhancement & Restoration Raid Prep',
@@ -78,7 +103,12 @@ export const CLASSES = {
       '**Purge** removes enemy magic buffs.',
       'Shamans are available to both factions in Forever (Dwarf Shamans on Alliance), and the class brings Bloodlust.'
     ],
-    onyxia: 'Drop **Fire Resistance Totem** and **Tremor Totem** for melee and tank groups during the ground phases.'
+    onyxia: 'Drop **Fire Resistance Totem** and **Tremor Totem** for melee and tank groups during the ground phases.',
+    tier1Update: [
+      '**Dec 4–10 Tuning:** Major Dec 7 buffs to **Elemental & Enhancement Shaman** put both DPS specs firmly in raid contention alongside Restoration.',
+      '**Tier 1 Sets (Harbinger Token — Loren Ravenlock):** *The Spiritcaller* (Resto), *The Spiritcaller\'s Rage* (Enhancement — **2× 4pc +24 AP** Dec 10), and *The Spiritcaller\'s Storm* (Elemental — **2× 4pc +14 SP** Dec 10).',
+      '**Legendary & Relics:** Restoration Shamans are eligible for [**Taldramir, the Whispering Wood**](#guides/guide-taldramir-legendary) (Hyjal Summit). Chase *Totem of Elders* (Elder Tangleclaw) and *Totem of The Undergrove* (Gharalis the Abyssal).'
+    ]
   },
   mage: {
     title: 'Mage Level 60 Guide: Arcane, Fire & Frost Raid Prep',
@@ -90,7 +120,12 @@ export const CLASSES = {
       '**Counterspell** and **Polymorph** control dangerous adds.',
       'Forever adds weapon-imbue scrolls and other new mage tools (see the Class Deep Dive).'
     ],
-    onyxia: 'Watch your threat when Onyxia lands again, and save Ice Block for a Deep Breath you cannot dodge.'
+    onyxia: 'Watch your threat when Onyxia lands again, and save Ice Block for a Deep Breath you cannot dodge.',
+    tier1Update: [
+      '**Tier 1 Set (Warden Token — Loren Ravenlock):** *Manaflare Regalia* gained a **second 4pc bonus (+14 Spell Power)** on Dec 10, while 5pc cuts *Arcane Power* CD by 60s, extends *Combustion* to 4 crits, and adds +5% *Fingers of Frost* proc chance.',
+      '**Chase Raid Drops & Decks:** *Key to the Kingdom* & *Sapphiron Drape* (Onyxia), *Prism of Duality* & *Wand of Pale Light* (Anara Chillwind), *The Hanging Thread* (Khalith), *Warden\'s Signet of Brilliance* (Watchers Exalted), and **Darkmoon Card: Blue Dragon** for Arcane mana sustain.',
+      '**Guardians of Hyjal Tip:** Hit Revered for **Rousing Seed Pod** (`item=274379`) to equip 2 Artisan\'s Tier crafted items simultaneously.'
+    ]
   },
   warlock: {
     title: 'Warlock Level 60 Guide: Affliction, Demonology & Destruction Raid Prep',
@@ -102,7 +137,12 @@ export const CLASSES = {
       '**Banish** and **Fear** control demon and humanoid adds.',
       'Since the Nov 20 hotfix, **Intensity** also protects Incinerate casts from pushback.'
     ],
-    onyxia: 'Soulstone a healer before the pull, and keep Healthstones handy for the breath phases.'
+    onyxia: 'Soulstone a healer before the pull, and keep Healthstones handy for the breath phases.',
+    tier1Update: [
+      '**Dec 8–10 Tuning:** **Healthstones received a +25% buff** on Dec 8, *Demonic Aegis* fixed Dec 3, and pet auto-attack nerf softened from -20% to **-17%** on Dec 10.',
+      '**Tier 1 Set (Harbinger Token — Loren Ravenlock):** *Demonheart Raiment* gained a **second 4pc bonus (+14 Spell Power)** on Dec 10; run 5/6 pieces with Feet or Chest as your flex off-piece.',
+      '**Chase Raid Drops:** *Soulrip Staff* (Kathris), *Gallowsbough* & *The Hanging Thread* (Khalith), *Key to the Kingdom* (Onyxia), *Prism of Duality* (Anara Chillwind), and *Warden\'s Signet of Brilliance* (Watchers Exalted).'
+    ]
   },
   druid: {
     title: 'Druid Level 60 Guide: Balance, Feral (Cat & Bear) & Restoration Raid Prep',
@@ -114,6 +154,11 @@ export const CLASSES = {
       '**Remove Curse** and **Abolish Poison** clear debuffs.',
       'Feral druids can tank or deal damage with one set of talents, and Bear tanking scales with defense in Forever.'
     ],
-    onyxia: 'Save **Rebirth** for a tank or main healer, and Innervate your healers during the long air phase.'
+    onyxia: 'Save **Rebirth** for a tank or main healer, and Innervate your healers during the long air phase.',
+    tier1Update: [
+      '**Dec 4–10 Tuning:** **Bear Druid tank survival buffed** Dec 7 (alongside -25% Barrow Deeps/Hyjal enemy melee damage Dec 10). Note: *Plated Armorfish* (+150 armor) no longer multiplies in Bear/Dire Bear Form since Dec 1.',
+      '**Tier 1 Sets (Warden Token — Loren Ravenlock):** Four dedicated sets — *Grovekeeper Raiment* (Resto), *Grovekeeper Rage* (Bear), *Grovekeeper Eclipse* (Balance — 5pc updated Dec 9 + **2× 4pc +14 SP** Dec 10), and *Grovekeeper Ferocity* (Cat — **2× 4pc +24 AP** Dec 10).',
+      '**Legendary & Chase Drops:** Resto Druids can forge [**Taldramir, the Whispering Wood**](#guides/guide-taldramir-legendary) (Hyjal Summit). Feral & Balance chase *Sorlandris, Branch of a Thousand Shapes* (The Wild King) and *Ring of Feral Hunger* (Barrow Deeps trash).'
+    ]
   }
 };

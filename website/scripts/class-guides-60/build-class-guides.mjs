@@ -18,7 +18,7 @@ import { CLASSES } from './curated.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = path.join(ROOT, 'js', 'data', 'class-guides-60-data.js');
-const BUILD_DATE = 'November 22, 2026';
+const BUILD_DATE = 'December 11, 2026';
 
 // Some deep-dive files use the bare global WOW_FOREVER_DATA (as in the browser, where window is the global).
 const FOREVER = {};
@@ -149,6 +149,12 @@ function buildClassGuide(classId) {
   meta.utility.forEach(u => out.push(`- ${u}`));
   out.push('', `🎯 **Onyxia tip:** ${meta.onyxia} Every raider needs the Drakefire Amulet: [Onyxia Attunement guide](#guides/guide-onyxia-attunement).`, '');
 
+  if (Array.isArray(meta.tier1Update) && meta.tier1Update.length) {
+    out.push('---', '', '### 🔥 Tier 1 Raid Meta & Build 1.60.1.71346 Tuning (Dec 4–10, 2026)', '');
+    meta.tier1Update.forEach(line => out.push(`- ${line}`));
+    out.push('', `🗺️ Explore all boss drops & Tier 1 token redemptions in the [Tier 1 Raid Hub](#codex/raids) and compare 5/6 loadouts in the [Tier 1 Raid BiS Planner](#bis/${classId}/${bisSpecs[0]?.id || 'arms'}/t1).`, '');
+  }
+
   for (const coach of coachSpecs) {
     const specId = coach.spec.slice(classId.length + 1);
     const t = talents.find(x => x.specId === specId);
@@ -165,8 +171,9 @@ function buildClassGuide(classId) {
   out.push('---', '', '### More for Your Class', '');
   out.push(`- [Class Deep Dives](#deepdives): every Forever change to the ${cls.name}, talent by talent.`);
   out.push(`- [${cls.name} leveling guide (level 30)](#guides/${meta.level30}): leveling tips and early builds.`);
-  out.push(`- [Level 60 Checklist](#guides/guide-level-60-checklist): what to do before raids open on December 9.`);
-  out.push('', `📦 Data: talent builds collected ${W.WOW_TALENT_BUILDS_60.meta.collectedAt} (Wowhead, ForeverDB, WoW Forever Talents); rotation priorities and simulator from ForeverDB (build ${coachSpecs[0].build}, updated ${coachSpecs[0].updated}); BiS lists updated ${BIS_META.lastUpdated}. Compiled ${BUILD_DATE}.`);
+  out.push(`- [Level 60 Checklist](#guides/guide-level-60-checklist): Tier 1 raid progression priorities (Barrow Deeps, Hyjal Summit & Onyxia).`);
+  out.push(`- [Tier 1 Raid Hub & Loot Matrix](#codex/raids): all 22 live raid bosses, token drops, and 18 Tier 1 sets.`);
+  out.push('', `📦 Data: talent builds (${W.WOW_TALENT_BUILDS_60.meta.collectedAt}, legal 51-pt builds); rotation priorities & simulator (ForeverDB baseline); BiS & Tier 1 tuning synced to Live Build 1.60.1.71346 (${BIS_META.lastUpdated}). Compiled ${BUILD_DATE}.`);
 
   const specNames = coachSpecs.map(c => c.specName);
   return {

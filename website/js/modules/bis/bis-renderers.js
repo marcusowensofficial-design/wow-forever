@@ -90,7 +90,7 @@
 
   function renderAvailPill(item) {
     if (!item || !item.avail) return '';
-    if (item.avail === 'raid') return '<span class="bis-avail-pill raid" title="Comes from a Forever raid. Raids open December 9, 2026.">👑 Raid · Dec 9</span>';
+    if (item.avail === 'raid') return '<span class="bis-avail-pill raid" title="Live Tier 1 Raid drop (Barrow Deeps 10m, Hyjal Summit 20m, or Onyxia\'s Lair 40m).">👑 Tier 1 Raid</span>';
     if (item.avail === 'unavailable') return '<span class="bis-avail-pill unavailable" title="Only drops in a Classic raid that is not in WoW Forever. Pick the next best item for this slot.">⛔ Not in Forever yet</span>';
     return '';
   }
@@ -101,7 +101,7 @@
     const link = spec.sourceUrl ? `<a href="${escapeHtml(spec.sourceUrl)}" target="_blank" rel="noopener">${provider}'s ${escapeHtml(spec.name)} ${escapeHtml(cls.name)} page</a>` : provider;
     const copy = {
       pending: ['⏳ List not published yet', `There's no level 60 list for ${escapeHtml(spec.name)} ${escapeHtml(cls.name)} yet. ${link} will be updated once max-level gear is finalized.`],
-      partial: ['🧩 Partial list', `${link} currently lists only Phase 1 raid tier pieces (raids open December 9).`],
+      partial: ['🧩 Partial list', `${link} currently lists only Phase 1 raid tier pieces.`],
       placeholder: ['⚠️ Mostly gear that isn\'t in Forever', `${link} currently fills most slots with Classic raid loot not available in Forever.`],
     }[spec.status] || ['', ''];
     return `
@@ -127,11 +127,11 @@
           <h4><span>📊</span> What's in this list</h4>
         </div>
         <div class="bis-avail-summary">
-          <div><span class="bis-avail-num">${count('available') + count('unknown')}</span><span>Can be earned now</span></div>
-          <div><span class="bis-avail-num raid">${count('raid')}</span><span>Raid · Dec 9</span></div>
-          <div><span class="bis-avail-num unavailable">${count('unavailable')}</span><span>Not in Forever yet</span></div>
+          <div><span class="bis-avail-num">${count('available') + count('unknown')}</span><span>Pre-Raid / Rep</span></div>
+          <div><span class="bis-avail-num raid">${count('raid')}</span><span>Tier 1 Raid (Live)</span></div>
+          <div><span class="bis-avail-num unavailable">${count('unavailable')}</span><span>Not in Forever</span></div>
         </div>
-        <p class="bis-stat-disclaimer">Pre-raid level 60 list verified for build 1.60.1.71037. Tier 1 raids open December 9, 2026.</p>
+        <p class="bis-stat-disclaimer">${spec.tier === 't1' ? `Tier 1 Raid target list (${escapeHtml(spec.tier1SetName || '5/6 T1')} + live boss drops). Verified for Build 1.60.1.71346.` : 'Level 60 pre-raid list verified for Build 1.60.1.71346. Tier 1 raids are live now.'}</p>
       </div>
 
       <div class="bis-talents-card">
@@ -162,8 +162,8 @@
           Drop sources are verified against ForeverDungeonJournal loot tables, ForeverDB, and Wowhead item pages.
         </p>
         <div class="bis-tip-item">
-          <span>📅</span>
-          <div><strong>Raids open December 9:</strong> Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40). Expect these lists to change once raid loot is known.</div>
+          <span>🔥</span>
+          <div><strong>Tier 1 Raids Live Now:</strong> Barrow Deeps (10m), Hyjal Summit (20m) and Onyxia's Lair (40m) opened December 9. Toggle <em>Tier 1 Raid (60)</em> above for 5/6 Tier 1 sets, Watchers Exalted signets, and boss drops.</div>
         </div>
       </div>
     `;

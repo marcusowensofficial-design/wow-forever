@@ -6,13 +6,14 @@
 (function () {
   'use strict';
 
-  const CACHE_VERSION = '1.60.1-71346.1211a';
+  const CACHE_VERSION = '1.60.1-71346.1211b';
   // Per-file content hashes for the lazy bundles, written by scripts/stamp-data-versions.mjs.
   // A bundle is only re-downloaded when its own content changes, not on every CACHE_VERSION bump.
   // FILE_VERSIONS:BEGIN
   const FILE_VERSIONS = {
     "js/data/bis-data.js": "949bb94bf8",
     "js/data/bis-enhancements-data.js": "613652f4d5",
+    "js/data/bis-t1-data.js": "580c684713",
     "js/data/changes-data.js": "a0abcef45f",
     "js/data/class-progression-data.js": "9060c5bfad",
     "js/data/forever-instances-data.js": "49bfc9a573",
@@ -20,7 +21,9 @@
     "js/data/item-database-data.js": "af0ce77ccf",
     "js/data/market-data.js": "b9136d1ff1",
     "js/data/professions-data.js": "f5e9036afc",
-    "js/data/spec-coach-data.js": "cf4ca6769b"
+    "js/data/spec-coach-data.js": "cf4ca6769b",
+    "js/data/tier1-raids-data.js": "79258a4405",
+    "js/data/undermine-reals-data.js": "f1c5b16903"
   };
   // FILE_VERSIONS:END
   const inflight = new Map();
@@ -32,6 +35,18 @@
       onLoaded: () => {
         if (window.WOW_PROGRESSION_TOOLTIP?.resetCache) window.WOW_PROGRESSION_TOOLTIP.resetCache();
       }
+    },
+    bisT1: {
+      check: () => !!window.WOW_BIS_DATA_T1,
+      files: ['js/data/bis-t1-data.js']
+    },
+    tier1Raids: {
+      check: () => !!window.WOW_TIER1_RAIDS_DATA,
+      files: ['js/data/tier1-raids-data.js']
+    },
+    undermineReals: {
+      check: () => !!window.WOW_UNDERMINE_REALS_DATA,
+      files: ['js/data/undermine-reals-data.js']
     },
     bisEnhancements: {
       check: () => !!window.WOW_BIS_ENHANCEMENTS,
@@ -112,12 +127,12 @@
     const groups = [];
     if (tabName === 'weapons') groups.push('progression');
     else if (tabName === 'deepdives') groups.push('progression', 'specCoach');
-    else if (tabName === 'bis') groups.push('bisEnhancements');
+    else if (tabName === 'bis') groups.push('bisEnhancements', 'bisT1', 'market');
     else if (tabName === 'atlas') groups.push('instances');
     else if (tabName === 'professions') groups.push('professions');
     else if (tabName === 'changes') groups.push('changes');
     else if (tabName === 'database') groups.push('database', 'gearSets');
-    else if (tabName === 'codex') groups.push('database', 'instances', 'gearSets');
+    else if (tabName === 'codex') groups.push('database', 'instances', 'gearSets', 'tier1Raids', 'undermineReals');
     else if (tabName === 'vendors') groups.push('database');
     if (groups.length === 0) return Promise.resolve();
     return Promise.all(groups.map(ensure));

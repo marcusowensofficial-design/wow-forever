@@ -60,7 +60,52 @@ function buildSearchIndex() {
     });
   }
 
-  // 4. Tools & Calculators
+  // 4. Tier 1 Raid & Endgame Tools (placed ahead of per-spec BiS rows so broad queries like "Tier 1" surface hubs first)
+  searchIndex.push({
+    title: 'Tier 1 Raids Hub, Boss Loot & Token Matrix',
+    category: 'Tier 1 Raids',
+    icon: '🔥',
+    desc: 'Barrow Deeps (10m), Hyjal Summit (20m), and Onyxia\'s Lair (40m): all 22 bosses, 225 drops, Harbinger/Sentinel/Warden tokens, and Loren Ravenlock redemption.',
+    tab: 'codex',
+    targetId: 'codex-raids'
+  });
+
+  searchIndex.push({
+    title: 'Tier 1 Set Bonuses & 4pc/5pc Breakpoint Explorer',
+    category: 'Tier 1 Raids',
+    icon: '🛡️',
+    desc: 'Compare all 18 Forever Tier 1 class sets (Dec 10 double 4-piece bonuses) and recommended 5-of-6 flex off-piece slots.',
+    tab: 'codex',
+    targetId: 'codex-raids'
+  });
+
+  searchIndex.push({
+    title: 'Tarnished Undermine Real Vendor & Supply Crate EV',
+    category: 'Endgame Gear & Economy',
+    icon: '🪙',
+    desc: 'Pix Xizzix Booty Bay rewards (36 class-filtered items), live AH Damaged Undermine Supply Crate EV calculator, and 12 daily eligible dungeons.',
+    tab: 'codex',
+    targetId: 'codex-reals'
+  });
+
+  searchIndex.push({
+    title: 'Tier 1 Raid Comp & Buff/Debuff Synergy Planner',
+    category: 'Interactive Tool',
+    icon: '⚔️',
+    desc: 'Build 10m Barrow Deeps, 20m Hyjal Summit, and 40m Onyxia rosters with no-world-buff raid buff, debuff, and dispel coverage checks.',
+    tab: 'tracker',
+    targetId: 'raid-comp-planner-mount'
+  });
+
+  searchIndex.push({
+    title: 'Raid Night Consumable AH Shopping Cart',
+    category: 'Interactive Tool',
+    icon: '🛒',
+    desc: 'Live AH gold totals for Casual, Serious, and Max Parse raid nights (Hyjal/Barrow Deeps vs Onyxia) with cheapest-equivalent swaps.',
+    tab: 'bis',
+    targetId: 'tab-bis'
+  });
+
   searchIndex.push({
     title: 'WoW Forever Tier List Maker',
     category: 'Interactive Tool',
@@ -80,9 +125,9 @@ function buildSearchIndex() {
         clsData.specs.forEach(s => {
           searchIndex.push({
             title: `${c.name}: ${s.name} BiS List`,
-            category: isLvl60 ? 'Level 60 Pre-Raid BiS' : 'Midway BiS Gear',
+            category: isLvl60 ? 'Tier 1 & Level 60 BiS' : 'Midway BiS Gear',
             icon: '🛡️',
-            desc: `${isLvl60 ? 'Level 60 Pre-Raid BiS gear' : 'Midway Level 30 progression BiS gear'} • ${s.role}`,
+            desc: `${isLvl60 ? 'Tier 1 Raid & Level 60 Pre-Raid BiS gear + AH consumables cart' : 'Midway Level 30 progression BiS gear'} • ${s.role}`,
             tab: 'bis',
             targetId: 'tab-bis',
             bisClass: c.id,

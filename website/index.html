@@ -114,7 +114,7 @@
           </button>
           <div class="blizzard-dropdown-menu">
             <button type="button" class="blizzard-dropdown-link" data-target-tab="bis">
-              <span class="blizzard-dropdown-icon">🛡️</span> Level 60 Pre-Raid BiS Planner
+              <span class="blizzard-dropdown-icon">🛡️</span> Tier 1 Raid &amp; Pre-Raid BiS Planner
             </button>
             <button type="button" class="blizzard-dropdown-link" data-target-tab="tierlist">
               <span class="blizzard-dropdown-icon">🏆</span> Class Tier List Maker
@@ -301,7 +301,7 @@
               <span class="nav-tile-label">Classic+<br>Guides</span>
             </button>
 
-            <button type="button" class="nav-tab-btn" data-tab="bis" title="Level 60 Pre-Raid BiS Gear Planner (plus the Level 30 leveling lists)">
+            <button type="button" class="nav-tab-btn" data-tab="bis" title="Tier 1 Raid &amp; Level 60 Pre-Raid BiS Gear Planner (plus Level 30)">
               <span class="nav-tile-icon">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="url(#icon-frost-glow)" stroke="#7dd3fc"/>
@@ -309,7 +309,7 @@
                   <path d="M12 7l3 3-3 3-3-3z" fill="#fef08a"/>
                 </svg>
               </span>
-              <span class="nav-tile-label">Pre-Raid BiS<br>(Level 60)</span>
+              <span class="nav-tile-label">BiS Planner<br>(T1 &amp; 60)</span>
             </button>
 
             <button type="button" class="nav-tab-btn" data-tab="talents" title="Interactive Talent Tree Calculator">
@@ -1197,7 +1197,9 @@
         <button class="codex-nav-btn active" data-codex="skyborne">🦅 The Skyborne Race</button>
         <button class="codex-nav-btn" data-codex="combos">⚔️ New Class Combinations</button>
         <button class="codex-nav-btn" data-codex="matrix">📊 Race & Class Planner</button>
-        <button class="codex-nav-btn" data-codex="dungeons">🏰 9 Dungeons & 3 Raids</button>
+        <button class="codex-nav-btn" data-codex="raids">🔥 Tier 1 Raids &amp; Loot (22 Bosses)</button>
+        <button class="codex-nav-btn" data-codex="reals">🪙 Undermine Reals (36 Rewards)</button>
+        <button class="codex-nav-btn" data-codex="dungeons">🏰 9 Dungeons &amp; 3 Raids</button>
         <button class="codex-nav-btn" data-codex="curve">🗺️ Full 1–60 Dungeon Route</button>
         <button class="codex-nav-btn" data-codex="zones">🌄 New & Renewed Zones</button>
         <button class="codex-nav-btn" data-codex="mounts">🐎 Collections (255)</button>
@@ -1702,6 +1704,16 @@
       <!-- Panel 17: Class Mechanics (Mage Scrolls & Rogue Poisons) -->
       <div id="codex-mechanics" class="codex-panel">
         <div id="codex-mechanics-container"></div>
+      </div>
+
+      <!-- Panel 18: Tier 1 Raids Hub, Boss Loot Matrix & Set Breakpoints -->
+      <div id="codex-raids" class="codex-panel">
+        <div id="codex-raids-mount"></div>
+      </div>
+
+      <!-- Panel 19: Tarnished Undermine Real & Badge Hub -->
+      <div id="codex-reals" class="codex-panel">
+        <div id="codex-reals-mount"></div>
       </div>
 
     </section>
@@ -3851,6 +3863,9 @@
         </div>
       </div>
 
+      <!-- Tier 1 Raid Comp & No-World-Buff Synergy Planner -->
+      <div id="raid-comp-planner-mount"></div>
+
     </section>
 
     <!-- TAB: LAUNCH MILESTONES & CHARACTER -->
@@ -4326,7 +4341,7 @@
   <!-- Scripts -->
   <!-- 0. Shared Utilities & On-Demand Data Loader -->
   <script defer src="js/utils.js?v=1.60.1-71037.1122f"></script>
-  <script defer src="js/modules/data-loader.js?v=1.60.1-71346.1211a"></script>
+  <script defer src="js/modules/data-loader.js?v=1.60.1-71346.1211b"></script>
 
   <!-- 1. Data Layer (Heavy tab-specific bundles bis-data, bis-enhancements-data, class-progression-data, professions-data, changes-data, item-database-data, market-data, gear-sets-data, forever-instances-data, spec-coach-data lazy-load via data-loader.js) -->
   <script defer src="js/data/core-data.js?v=1.60.1-71346.1211a"></script>
@@ -4339,19 +4354,19 @@
   <script defer src="js/data/special-quests-data.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/data/special-quests-extra-data.js?v=1.60.1-71037.1124a"></script>
   <script defer src="js/data/forever-quests-data.js?v=1.60.1-71037.1122f"></script>
-  <script defer src="js/data/battlegrounds-data.js?v=1.60.1-71346.1211a"></script>
+  <script defer src="js/data/battlegrounds-data.js?v=1.60.1-71346.1211b"></script>
   <script defer src="js/data/events-data.js?v=1.60.1-71309.1208a"></script>
-  <script defer src="js/data/reputation-data.js?v=1.60.1-71309.1208a"></script>
+  <script defer src="js/data/reputation-data.js?v=1.60.1-71346.1211b"></script>
   <script defer src="js/data/camping-matrix-data.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/data/dungeons-data.js?v=1.60.1-71037.1124e"></script>
   <script defer src="js/data/dungeon-loot-tooltips.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/data/dungeon-guides-classic-data.js?v=1.60.1-71037.1124a"></script>
-  <script defer src="js/data/endgame-guides-data.js?v=1.60.1-71346.1211a"></script>
-  <script defer src="js/data/class-guides-60-data.js?v=1.60.1-71309.1207a"></script>
+  <script defer src="js/data/endgame-guides-data.js?v=1.60.1-71346.1211b"></script>
+  <script defer src="js/data/class-guides-60-data.js?v=1.60.1-71346.1211b"></script>
   <script defer src="js/data/zone-gold-guides-data.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/data/forever-dungeon-guides-data.js?v=1.60.1-71037.1124a"></script>
   <script defer src="js/data/topic-guides-data.js?v=1.60.1-71309.1208b"></script>
-  <script defer src="js/data/guide-dates-data.js?v=1.60.1-71346.1211a"></script>
+  <script defer src="js/data/guide-dates-data.js?v=1.60.1-71346.1211b"></script>
   <script defer src="js/data/consumables-data.js?v=1.60.1-71309.1208a"></script>
   <script defer src="js/data/atlas-data.js?v=1.60.1-71037.1124e"></script>
   <script defer src="js/data/professions-reference-data.js?v=1.60.1-71037.1122f"></script>
@@ -4361,7 +4376,7 @@
   <script defer src="js/data/talents-data.js?v=1.60.1-71346.1211a"></script>
   <script defer src="js/data/talent-builds-60-data.js?v=1.60.1-71309.1207a"></script>
   <script defer src="js/data/talent-user-builds-data.js?v=1.60.1-71037.1122f"></script>
-  <script defer src="js/data/bis-60-data.js?v=1.60.1-71037.1122f"></script>
+  <script defer src="js/data/bis-60-data.js?v=1.60.1-71346.1211b"></script>
   <script defer src="js/data/deepdives/hunter.js?v=1.60.1-71309.1207a"></script>
   <script defer src="js/data/deepdives/shaman.js?v=1.60.1-71309.1207a"></script>
   <script defer src="js/data/deepdives/mage.js?v=1.60.1-71037.1122f"></script>
@@ -4396,7 +4411,9 @@
   <script defer src="js/modules/codex/codex-reputation.js?v=1.60.1-71037.1123c"></script>
   <script defer src="js/modules/codex/codex-library-books.js?v=1.60.1-71037.1124e"></script>
   <script defer src="js/modules/codex/codex-class-mechanics.js?v=1.60.1-71037.1122f"></script>
-  <script defer src="js/modules/codex.js?v=1.60.1-71037.1124e"></script>
+  <script defer src="js/modules/codex/codex-raids.js?v=1.60.1-71346.1211b"></script>
+  <script defer src="js/modules/codex/codex-reals.js?v=1.60.1-71346.1211b"></script>
+  <script defer src="js/modules/codex.js?v=1.60.1-71346.1211b"></script>
   <script defer src="js/modules/legacy.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/modules/camping.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/modules/professions/professions-core.js?v=1.60.1-71037.1122f"></script>
@@ -4431,20 +4448,22 @@
   <script defer src="js/modules/vendors.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/modules/bis/bis-modal.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/modules/bis/bis-enhancements.js?v=1.60.1-71037.1122f"></script>
-  <script defer src="js/modules/bis/bis-renderers.js?v=1.60.1-71037.1122f"></script>
-  <script defer src="js/modules/bis.js?v=1.60.1-71037.1122f"></script>
+  <script defer src="js/modules/bis/bis-renderers.js?v=1.60.1-71346.1211b"></script>
+  <script defer src="js/modules/bis/bis-consumables-cart.js?v=1.60.1-71346.1211b"></script>
+  <script defer src="js/modules/bis.js?v=1.60.1-71346.1211b"></script>
   <script defer src="js/modules/hiddenitems.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/modules/guides/special-quests.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/modules/guides.js?v=1.60.1-71037.1124b"></script>
   <script defer src="js/modules/atlas-dungeons.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/modules/atlas-travel.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/modules/atlas.js?v=1.60.1-71037.1124e"></script>
-  <script defer src="js/modules/search.js?v=1.60.1-71037.1124e"></script>
+  <script defer src="js/modules/search.js?v=1.60.1-71346.1211b"></script>
   <script defer src="js/modules/addons.js?v=1.60.1-71309.1208a"></script>
 
   <!-- 3. Core App Orchestrator & Tracker -->
   <script defer src="js/app.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/tracker.js?v=1.60.1-71037.1122f"></script>
+  <script defer src="js/modules/raid-comp.js?v=1.60.1-71346.1211b"></script>
 
 
 </body>

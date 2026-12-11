@@ -22,7 +22,7 @@
 const BIS_LEVEL_KEY = 'wow_forever_bis_level';
 
 let currentBiSState = {
-  level: "60", // '60' = level 60 pre-raid lists (js/data/bis-60-data.js) | '30' = level 30 leveling lists
+  level: "60", // 't1' = Tier 1 Raid BiS (js/data/bis-t1-data.js) | '60' = level 60 pre-raid (js/data/bis-60-data.js) | '30' = level 30 leveling
   classId: "warrior",
   specId: "arms",
   faction: "alliance", // 'alliance' | 'horde'
@@ -33,26 +33,40 @@ let currentBiSState = {
 // bis-modal.js reads the shared state and dataset through these globals.
 window.currentBiSState = currentBiSState;
 
+function isTier1() {
+  return currentBiSState.level === 't1' && !!window.WOW_BIS_DATA_T1;
+}
 function isLevel60() {
-  return currentBiSState.level !== '30' && !!window.WOW_BIS_DATA_60;
+  return currentBiSState.level !== '30' && (isTier1() || !!window.WOW_BIS_DATA_60);
 }
 function activeBisData() {
+  if (currentBiSState.level === 't1' && window.WOW_BIS_DATA_T1) return window.WOW_BIS_DATA_T1;
   return isLevel60() ? window.WOW_BIS_DATA_60 : window.WOW_BIS_DATA;
 }
 function activeBisMeta() {
+  if (currentBiSState.level === 't1' && window.WOW_BIS_METADATA_T1) return window.WOW_BIS_METADATA_T1;
   return isLevel60() ? window.WOW_BIS_METADATA_60 : window.WOW_BIS_METADATA;
 }
 window.activeBisData = activeBisData;
 window.activeBisMeta = activeBisMeta;
 window.isBisLevel60 = isLevel60;
+window.isBisTier1 = isTier1;
 
 function bisHash(classId, specId) {
+  if (currentBiSState.level === 't1') return `#bis/${classId}/${specId}/t1`;
   return `#bis/${classId}/${specId}${isLevel60() ? '' : '/30'}`;
 }
 
 function setBiSLevel(level) {
-  currentBiSState.level = level === '30' ? '30' : '60';
+  currentBiSState.level = level === '30' ? '30' : (level === 't1' ? 't1' : '60');
   try { localStorage.setItem(BIS_LEVEL_KEY, currentBiSState.level); } catch { /* storage unavailable */ }
+  if (currentBiSState.level === 't1' && !window.WOW_BIS_DATA_T1 && window.WOW_DATA_LOADER) {
+    window.WOW_DATA_LOADER.ensure('bisT1').then(() => {
+      setBiSLevel('t1');
+      renderBiSApp();
+    }).catch(() => {});
+    return;
+  }
   if (currentBiSState.level === '30' && !window.WOW_BIS_DATA && window.WOW_DATA_LOADER) {
     window.WOW_DATA_LOADER.ensure('bis30').then(() => {
       if (typeof WOW_BIS_DATA !== 'undefined' && !window.WOW_BIS_DATA) window.WOW_BIS_DATA = WOW_BIS_DATA;
@@ -75,8 +89,8 @@ function setBiSLevel(level) {
 function getSourceChips() {
   if (isLevel60()) {
     return [
-      ['all', 'All Sources'], ['dungeon', '⚔️ Dungeons'], ['quest', '📜 Quests'], ['craft', '🔨 Crafting'],
-      ['vendor', '🪙 Vendors & Rep'], ['pvp', '🏅 PvP Rank'], ['world', '🌍 World'], ['raid', '👑 Raid / Not Yet'],
+      ['all', 'All Sources'], ['raid', '👑 Tier 1 Raid'], ['dungeon', '⚔️ Dungeons'], ['quest', '📜 Quests'], ['craft', '🔨 Crafting'],
+      ['vendor', '🪙 Vendors & Rep'], ['pvp', '🏅 PvP Rank'], ['world', '🌍 World'],
     ];
   }
   return [
@@ -85,10 +99,10 @@ function getSourceChips() {
   ];
 }
 
-// Small badge for level 60 items that cannot be obtained yet.
+// Small badge for level 60 raid / unavailable items.
 function renderAvailPill(item) {
   if (!item || !item.avail) return '';
-  if (item.avail === 'raid') return '<span class="bis-avail-pill raid" title="Comes from a Forever raid. Raids open December 9, 2026.">👑 Raid · Dec 9</span>';
+  if (item.avail === 'raid') return '<span class="bis-avail-pill raid" title="Live Tier 1 Raid drop (Barrow Deeps 10m, Hyjal Summit 20m, or Onyxia\'s Lair 40m).">👑 Tier 1 Raid</span>';
   if (item.avail === 'unavailable') return '<span class="bis-avail-pill unavailable" title="Only drops in a Classic raid that is not in WoW Forever. Pick the next best item for this slot.">⛔ Not in Forever yet</span>';
   return '';
 }
@@ -105,7 +119,8 @@ function initBiSLists() {
     currentBiSState.customEquipped = {};
   }
   try {
-    if (localStorage.getItem(BIS_LEVEL_KEY) === '30') setBiSLevel('30');
+    const savedLvl = localStorage.getItem(BIS_LEVEL_KEY);
+    if (savedLvl === '30' || savedLvl === 't1') setBiSLevel(savedLvl);
   } catch { /* storage unavailable */ }
 
   // Listen to hash changes if user navigated to #bis or #bis/class/spec
@@ -123,10 +138,10 @@ function handleBiSHashRouting() {
   if (!hash.startsWith("#bis")) return;
 
   const parts = hash.split("/");
-  // #bis/<class>/<spec> = level 60, #bis/<class>/<spec>/30 = level 30 leveling list
+  // #bis/<class>/<spec>/t1 = Tier 1 Raid BiS, #bis/<class>/<spec> = level 60 pre-raid, #bis/<class>/<spec>/30 = level 30
   if (parts[1] && ((window.WOW_BIS_DATA_60 || {})[parts[1]] || (window.WOW_BIS_DATA || {})[parts[1]])) {
-    const wanted = parts[3] === '30' ? '30' : '60';
-    if (wanted !== (isLevel60() ? '60' : '30')) setBiSLevel(wanted);
+    const wanted = parts[3] === '30' ? '30' : (parts[3] === 't1' ? 't1' : '60');
+    if (wanted !== currentBiSState.level) setBiSLevel(wanted);
   }
   const curData = activeBisData();
   if (parts[1] && curData && curData[parts[1]]) {
@@ -159,21 +174,23 @@ function renderBiSApp() {
     currentBiSState.specId = currentSpec.id;
   }
   const lvl60 = isLevel60();
+  const t1Mode = isTier1();
   const meta = activeBisMeta() || {};
-  const levelLabel = lvl60 ? 'Level 60' : 'Level 30';
+  const levelLabel = t1Mode ? 'Tier 1 Raid (60)' : (lvl60 ? 'Level 60' : 'Level 30');
 
   container.innerHTML = `
     <!-- Top Metadata Banner -->
     <div class="bis-meta-banner">
       <div class="bis-meta-left">
-        <span class="bis-badge-beta">${lvl60 ? '👑 LEVEL 60 PRE-RAID BiS' : '⚡ LEVEL 30 LEVELING BiS'}</span>
+        <span class="bis-badge-beta">${t1Mode ? '🔥 TIER 1 RAID BiS (LIVE)' : (lvl60 ? '👑 LEVEL 60 PRE-RAID BiS' : '⚡ LEVEL 30 LEVELING BiS')}</span>
         <span class="bis-badge-build">Build ${escapeHtml(meta.version)}</span>
         <span class="bis-meta-updated">Updated: ${escapeHtml(meta.lastUpdated)}</span>
       </div>
       <div class="bis-meta-right">
-        <div class="bis-level-toggle" role="group" aria-label="Select list level">
-          <button type="button" class="bis-level-btn ${lvl60 ? 'active' : ''}" data-level="60" aria-pressed="${lvl60}">Level 60 Pre-Raid</button>
-          <button type="button" class="bis-level-btn ${lvl60 ? '' : 'active'}" data-level="30" aria-pressed="${!lvl60}">Level 30 Leveling</button>
+        <div class="bis-level-toggle" role="group" aria-label="Select list tier">
+          <button type="button" class="bis-level-btn ${t1Mode ? 'active' : ''}" data-level="t1" aria-pressed="${t1Mode}">🔥 Tier 1 Raid (60)</button>
+          <button type="button" class="bis-level-btn ${lvl60 && !t1Mode ? 'active' : ''}" data-level="60" aria-pressed="${lvl60 && !t1Mode}">Level 60 Pre-Raid</button>
+          <button type="button" class="bis-level-btn ${!lvl60 ? 'active' : ''}" data-level="30" aria-pressed="${!lvl60}">Level 30</button>
         </div>
         <!-- Faction Toggle -->
         <div class="bis-faction-toggle" role="group" aria-label="Select Faction">
@@ -188,11 +205,13 @@ function renderBiSApp() {
     </div>
 
     <!-- List Context Callout -->
-    <div class="bis-leveling-callout" style="background: rgba(14, 116, 144, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 6px; padding: 0.6rem 1rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+    <div class="bis-leveling-callout" style="background: ${t1Mode ? 'rgba(245, 158, 11, 0.14)' : 'rgba(14, 116, 144, 0.15)'}; border: 1px solid ${t1Mode ? 'rgba(245, 158, 11, 0.35)' : 'rgba(56, 189, 248, 0.3)'}; border-radius: 6px; padding: 0.6rem 1rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
       <div style="font-size: 0.86rem; color: #cbd5e1;">
-        ${lvl60
-          ? `<strong style="color: #38bdf8;">👑 Level 60 pre-raid gear:</strong> one list per spec, following Wowhead's Forever gear planners. Raids open <strong>December 9</strong>. Items marked <em>Raid · Dec 9</em> or <em>Not in Forever yet</em> can't be earned today, so fill those slots from the dungeon, crafted and PvP options.`
-          : `<strong style="color: #38bdf8;">⚡ Level 30 leveling gear:</strong> the beta-era list for characters around level 25–30 (Excavation Site, City of Dalaran, Razorfen Kraul, Gnomeregan). Switch to <em>Level 60 Pre-Raid</em> for max-level gear.`}
+        ${t1Mode
+          ? `<strong style="color: #fbbf24;">🔥 Tier 1 Raid BiS &amp; Upgrade Targets (Live Build 1.60.1.71346):</strong> Combines your spec's <strong>5-of-6 Tier 1 Class Set</strong> (with Dec 10 double-4pc bonuses), <strong>Barrow Deeps (10m)</strong>, <strong>Hyjal Summit (20m)</strong>, <strong>Onyxia's Lair (40m)</strong>, <strong>The Watchers Exalted Signets</strong>, and <strong>Darkmoon Decks</strong> (live Dec 9). Pre-raid pieces remain ranked right below as Rank 2 fallbacks.`
+          : (lvl60
+            ? `<strong style="color: #38bdf8;">👑 Level 60 Pre-Raid BiS (Tier 1 Raids Live Now):</strong> Verified pre-raid gear for stepping into <strong>Barrow Deeps (10m)</strong>, <strong>Hyjal Summit (20m)</strong>, and <strong>Onyxia's Lair (40m)</strong>. Switch to <em>🔥 Tier 1 Raid (60)</em> above to view live raid upgrade targets and 5/6 Tier 1 set loadouts.`
+            : `<strong style="color: #38bdf8;">⚡ Level 30 leveling gear:</strong> the beta-era list for characters around level 25–30 (Excavation Site, City of Dalaran, Razorfen Kraul, Gnomeregan). Switch to <em>Level 60 Pre-Raid</em> or <em>Tier 1 Raid</em> for max-level gear.`)}
       </div>
     </div>
 
@@ -271,7 +290,7 @@ function renderBiSApp() {
             <h3 class="bis-panel-title">
               <span style="color: ${currentClass.color};">${currentClass.name}</span>: ${currentSpec.name} Best in Slot
             </h3>
-            <p class="bis-panel-subtitle">${lvl60 ? 'Level 60 pre-raid gear' : 'Level 30 leveling milestone gear'} • Weapon Preference: ${currentSpec.weaponType || 'Standard'}</p>
+            <p class="bis-panel-subtitle">${t1Mode ? 'Tier 1 Raid BiS & Upgrade Targets' : (lvl60 ? 'Level 60 pre-raid gear' : 'Level 30 leveling milestone gear')} • Weapon Preference: ${currentSpec.weaponType || 'Standard'}</p>
           </div>
           <span class="bis-slot-count">${(currentSpec.slots && currentSpec.slots.length) || 0} Slots Ranked</span>
         </div>
@@ -368,7 +387,7 @@ function renderBiSApp() {
           </p>
           <div class="bis-tip-item">
             <span>🛡️</span>
-            <div><strong>Live Build 1.60.1.71037:</strong> Full ranked listings with all drop sources and crafting recipes extracted directly.</div>
+            <div><strong>Live Build 1.60.1.71346:</strong> Full ranked listings with all drop sources and crafting recipes extracted directly.</div>
           </div>
         </div>
         `}
@@ -415,10 +434,18 @@ function renderBiSApp() {
         </div>
       </div>
     </div>
+
+    <!-- Interactive Raid Night Consumable AH Shopping Cart -->
+    ${lvl60 ? '<div id="bis-consumables-cart-mount" style="margin-top: 1.25rem;"></div>' : ''}
   `;
 
   // Attach event handlers
   bindBiSEvents();
+
+  // Render live AH Raid Night Consumables Shopping Cart for Level 60 / Tier 1 specs
+  if (lvl60 && window.renderBiSConsumablesCart) {
+    window.renderBiSConsumablesCart(currentClass, currentSpec);
+  }
 
   // Apply active search/source filters
   applyActiveGearFilters();

@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Battlegrounds & Tactical Objectives
- * Datamined from WoW Forever Client (Build 1.60.1.70707)
+ * Datamined from WoW Forever Client (Build 1.60.1.71346 · Dec 11, 2026)
  * Ingested from ForeverDB open data under GPL-3.0 attribution
  */
 window.WOW_BATTLEGROUNDS_DATA = [

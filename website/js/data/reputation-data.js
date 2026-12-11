@@ -1,12 +1,8 @@
 /**
- * World of Warcraft: Forever - Factions & Reputation Dataset
- * Datamined from WoW Forever Client (Build 1.60.1.70959)
- * Ingested from ForeverDB open data under GPL-3.0 attribution (Updated 2026-11-20)
+ * World of Warcraft: Forever - Factions & Reputations Dataset
+ * Updated December 11, 2026 (Build 1.60.1.71346) — includes The Watchers (19 items), Guardians of Hyjal (Rousing Seed Pod), and Dec 8 Craftsman's Writ overhaul.
  */
-(function () {
-  'use strict';
-
-  window.WOW_REPUTATION_DATA = {
+window.WOW_REPUTATION_DATA = {
   "meta": {
     "totalFactions": 54,
     "newFactionsCount": 14,
@@ -20,10 +16,10 @@
       "Revered",
       "Exalted"
     ],
-    "build": "1.60.1.70959",
-    "updatedAt": "2026-11-20",
+    "build": "1.60.1.71346",
+    "updatedAt": "2026-12-11",
     "rewardsSource": "js/data/vendors-data.js (reputation-gated vendor items)",
-    "totalRewards": 569
+    "totalRewards": 590
   },
   "factions": [
     {
@@ -3257,7 +3253,7 @@
     {
       "id": 2586,
       "name": "Azeroth Commerce Authority",
-      "desc": "Originally commissioned to facilitate trade across the Eastern Kingdoms, the ACA now maintains supply routes to Alliance forces worldwide.",
+      "desc": "Originally commissioned to facilitate trade across the Eastern Kingdoms, the ACA now maintains supply routes to Alliance forces worldwide. [Dec 8 Overhaul: Craftsman's Writs are now one-time per craft granting 175/225/300 rep, plus two new 3,000/4,000 rep turn-in quests and Taldramir Letters of Recommendation.]",
       "category": "Classic Era",
       "side": "Alliance",
       "isNewInForever": false,
@@ -3590,7 +3586,7 @@
     {
       "id": 2587,
       "name": "Durotar Supply and Logistics",
-      "desc": "The Horde's robust supply network fuels its rapid expansion across Kalimdor and beyond.",
+      "desc": "The Horde's robust supply network fuels its rapid expansion across Kalimdor and beyond. [Dec 8 Overhaul: Craftsman's Writs are now one-time per craft granting 175/225/300 rep, plus two new 3,000/4,000 rep turn-in quests and Taldramir Letters of Recommendation.]",
       "category": "Classic Era",
       "side": "Horde",
       "isNewInForever": false,
@@ -3722,14 +3718,38 @@
     {
       "id": 2765,
       "name": "Guardians of Hyjal",
-      "desc": "Charged with the protection and preservation of Mount Hyjal, this splinter faction of the Cenarion Circle welcomes any who are willing to push back the forces of evil.",
+      "desc": "Hyjal Summit (20-player) & Mount Hyjal faction. Reaching Revered unlocks Rousing Seed Pod from Rhylin Stonethorn, allowing you to equip 2 Artisan's Tier items simultaneously.",
       "category": "WoW Forever",
       "side": "Neutral",
       "isNewInForever": true,
       "minLevel": 1,
-      "quartermasters": [],
-      "rewardsCount": 0,
-      "rewards": []
+      "quartermasters": [
+        {
+          "id": 255151,
+          "name": "Rhylin Stonethorn",
+          "zone": "Mount Hyjal",
+          "x": 0,
+          "y": 0,
+          "side": "Neutral",
+          "source": "forever"
+        }
+      ],
+      "rewardsCount": 2,
+      "rewards": [
+        {
+          "id": 274379,
+          "name": "Rousing Seed Pod (Raises Artisan's Tier equip limit to 2)",
+          "standing": "Revered",
+          "quality": 4
+        },
+        {
+          "id": 274025,
+          "name": "Guardians of Hyjal Tabard",
+          "standing": "Exalted",
+          "quality": 3
+        }
+      ],
+      "stockSource": "forever"
     },
     {
       "id": 2779,
@@ -4208,12 +4228,22 @@
     {
       "id": 809,
       "name": "Shen'dralar",
-      "desc": "A remnant of the once powerful elves living in Dire Maul, yet still wise and knowledgeable about great secrets.",
+      "desc": "Eldre'Thalas archivists inside Dire Maul Library (West). Turn in Librams and Arcane/Feral/Protection materials to Lorekeeper Lydros for powerful Head & Leg enchants (Arcanums).",
       "category": "Classic Era",
       "side": "Neutral",
       "isNewInForever": false,
       "minLevel": 1,
-      "quartermasters": [],
+      "quartermasters": [
+        {
+          "id": 14368,
+          "name": "Lorekeeper Lydros",
+          "zone": "Dire Maul (Athenaeum)",
+          "x": 0,
+          "y": 0,
+          "side": "Neutral",
+          "source": "forever"
+        }
+      ],
       "rewardsCount": 0,
       "rewards": []
     },
@@ -4232,24 +4262,160 @@
     {
       "id": 2819,
       "name": "The Watchers",
-      "desc": "An order of powerful jailers and marshals of night elf society. They stand vigilant to ensure that no threat can ever escape their extensive underground network of prisons.",
+      "desc": "Barrow Deeps (10-player) raid faction. Farm Barrow Deeps trash to Friendly, then turn in Unsullied Owl Statuettes and clear bosses to Exalted. At Honored, combine 5 Corrupted Shards + Intricate Filigree (200g) into Brooch of the Wardens to unlock the final 3 Vord'anaar Prison bosses.",
       "category": "WoW Forever",
       "side": "Neutral",
       "isNewInForever": true,
       "minLevel": 1,
-      "quartermasters": [],
-      "rewardsCount": 0,
-      "rewards": []
+      "quartermasters": [
+        {
+          "id": 266861,
+          "name": "Nelanna Keeneye",
+          "zone": "Winterspring (outside Barrow Deeps)",
+          "x": 52.8,
+          "y": 40.4,
+          "side": "Neutral",
+          "source": "forever"
+        }
+      ],
+      "rewardsCount": 19,
+      "rewards": [
+        {
+          "id": 275968,
+          "name": "Initiate's Signet of Ferocity (+10 Sta, +1% Hit, +20 AP)",
+          "standing": "Friendly",
+          "quality": 3
+        },
+        {
+          "id": 275969,
+          "name": "Initiate's Signet of Brilliance (+6 Sta, +1% Crit, +8 SP)",
+          "standing": "Friendly",
+          "quality": 3
+        },
+        {
+          "id": 275970,
+          "name": "Initiate's Signet of Resolve (+10 Sta, +10 Spi, +22 Heal)",
+          "standing": "Friendly",
+          "quality": 3
+        },
+        {
+          "id": 275971,
+          "name": "Initiate's Signet of Vigilance (+10 Sta, +6 Def, -1% Dodged/Parried)",
+          "standing": "Friendly",
+          "quality": 3
+        },
+        {
+          "id": 275972,
+          "name": "Tracker's Signet of Ferocity (+11 Sta, +1% Hit, +24 AP)",
+          "standing": "Honored",
+          "quality": 3
+        },
+        {
+          "id": 275973,
+          "name": "Tracker's Signet of Brilliance (+8 Sta, +1% Crit, +10 SP)",
+          "standing": "Honored",
+          "quality": 3
+        },
+        {
+          "id": 275974,
+          "name": "Tracker's Signet of Resolve (Healing Ring)",
+          "standing": "Honored",
+          "quality": 3
+        },
+        {
+          "id": 275975,
+          "name": "Tracker's Signet of Vigilance (Tank Ring)",
+          "standing": "Honored",
+          "quality": 3
+        },
+        {
+          "id": 277153,
+          "name": "Intricate Filigree (200g — Brooch of the Wardens Quest)",
+          "standing": "Honored",
+          "quality": 3
+        },
+        {
+          "id": 277519,
+          "name": "Nelanna's Enchanted Jewel (Empowers Signet to Next Rank)",
+          "standing": "Honored",
+          "quality": 3
+        },
+        {
+          "id": 275976,
+          "name": "Watcher's Signet of Ferocity (+13 Sta, +1% Hit, +30 AP)",
+          "standing": "Revered",
+          "quality": 4
+        },
+        {
+          "id": 275977,
+          "name": "Watcher's Signet of Brilliance (Caster Ring)",
+          "standing": "Revered",
+          "quality": 4
+        },
+        {
+          "id": 275979,
+          "name": "Watcher's Signet of Resolve (Healing Ring)",
+          "standing": "Revered",
+          "quality": 4
+        },
+        {
+          "id": 275980,
+          "name": "Watcher's Signet of Vigilance (Tank Ring)",
+          "standing": "Revered",
+          "quality": 4
+        },
+        {
+          "id": 275981,
+          "name": "Warden's Signet of Ferocity (+14 Sta, +1% Hit, +34 AP)",
+          "standing": "Exalted",
+          "quality": 4
+        },
+        {
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance (Caster Ring)",
+          "standing": "Exalted",
+          "quality": 4
+        },
+        {
+          "id": 275983,
+          "name": "Warden's Signet of Resolve (Healing Ring)",
+          "standing": "Exalted",
+          "quality": 4
+        },
+        {
+          "id": 275984,
+          "name": "Warden's Signet of Vigilance (Tank Ring)",
+          "standing": "Exalted",
+          "quality": 4
+        },
+        {
+          "id": 280579,
+          "name": "Gray Warden Saber Mount",
+          "standing": "Exalted",
+          "quality": 4
+        }
+      ],
+      "stockSource": "forever"
     },
     {
       "id": 59,
       "name": "Thorium Brotherhood",
-      "desc": "The dwarves of the Thorium Brotherhood epitomize excellence in craftsmanship and are bent on unlocking the secrets of Blackrock Mountain.",
+      "desc": "Dark Iron crafting brotherhood based in Searing Gorge (Thorium Point) and Blackrock Depths (Grim Guzzler). Sells high-end Blacksmithing, Leatherworking, Tailoring, and Enchanting raid/FR patterns.",
       "category": "Classic Era",
       "side": "Neutral",
       "isNewInForever": false,
       "minLevel": 1,
-      "quartermasters": [],
+      "quartermasters": [
+        {
+          "id": 12944,
+          "name": "Lokhtos Darkbargainer",
+          "zone": "Blackrock Depths (Grim Guzzler)",
+          "x": 0,
+          "y": 0,
+          "side": "Neutral",
+          "source": "forever"
+        }
+      ],
       "rewardsCount": 0,
       "rewards": []
     },
@@ -4537,4 +4703,3 @@
     }
   ]
 };
-})();

@@ -250,8 +250,33 @@ function parseTooltip(tt) {
 const MANUAL_SOURCES = {
   12640: { cat: 'craft', avail: 'available', source: 'Blacksmithing (Plans: Lionheart Helm)' },
   19169: { cat: 'craft', avail: 'available', source: 'Blacksmithing (Plans: Nightfall)' },
-  21997: { cat: 'quest', avail: 'available', source: 'Quest: Saving the Best for Last' },
-  18404: { cat: 'raid', avail: 'raid', source: "Quest reward for turning in the Head of Onyxia. Onyxia's Lair opens December 9" },
+  21997: { cat: 'quest', avail: 'available', source: 'Quest: Saving the Best for Last (Tier 0.5)' },
+  18404: { cat: 'raid', avail: 'raid', source: "Quest reward: Head of Onyxia (Onyxia's Lair 40m — Live Now)" },
+  20068: { cat: 'vendor', avail: 'available', side: 'horde', source: 'Rutherford Twyn, Arathi Highlands (The Defilers — Exalted)' },
+  20073: { cat: 'vendor', avail: 'available', side: 'alliance', source: 'Samuel Hawke, Arathi Highlands (The League of Arathor — Exalted)' },
+  20043: { cat: 'vendor', avail: 'available', side: 'alliance', source: 'Samuel Hawke, Arathi Highlands (The League of Arathor — Honored)' },
+  22651: { cat: 'vendor', avail: 'available', side: 'horde', source: 'Kelm Hargunth, The Barrens (Warsong Outriders — Exalted)' },
+  22672: { cat: 'vendor', avail: 'available', side: 'alliance', source: 'Illiyana Moonblaze, Ashenvale (Silverwing Sentinels — Exalted)' },
+  22748: { cat: 'vendor', avail: 'available', side: 'alliance', source: 'Illiyana Moonblaze, Ashenvale (Silverwing Sentinels — Exalted)' },
+  19578: { cat: 'vendor', avail: 'available', source: 'Warsong Outriders / Silverwing Sentinels Quartermaster (Exalted)' },
+  19582: { cat: 'vendor', avail: 'available', source: 'Warsong Outriders / Silverwing Sentinels Quartermaster (Exalted)' },
+  19104: { cat: 'vendor', avail: 'available', side: 'alliance', source: 'Gaelden Hammersmith, Alterac Valley (Stormpike Guard — Revered)' },
+  272095: { cat: 'vendor', avail: 'available', side: 'both', source: 'Creeg Bothunk, The Barrens (Darkspear Raiders — Exalted)' },
+  271955: { cat: 'vendor', avail: 'available', side: 'alliance', source: 'Theramore Expeditionary Force Quartermaster (Exalted)' },
+  22659: { cat: 'quest', avail: 'available', source: 'Argent Dawn Insignia Turn-In (Light\'s Hope Chapel, EPL)' },
+  22681: { cat: 'quest', avail: 'available', source: 'Argent Dawn Insignia Turn-In (Light\'s Hope Chapel, EPL)' },
+  21184: { cat: 'quest', avail: 'available', source: 'Cenarion Circle Field Duty Turn-In (Silithus)' },
+  21181: { cat: 'quest', avail: 'available', source: 'Cenarion Circle Field Duty Turn-In (Silithus)' },
+  226931: { cat: 'quest', avail: 'available', source: 'Dungeon Set 2 (Tier 0.5) Upgrade Quest Chain' },
+  226774: { cat: 'quest', avail: 'available', source: 'Dungeon Set 2 (Tier 0.5) Upgrade Quest Chain' },
+  270226: { cat: 'world', avail: 'available', source: 'WoW Forever World / Jungle Rare Drop (Forest & Grassland double-bonus trinket)' },
+  280065: { cat: 'dungeon', avail: 'available', source: 'WoW Forever Level 60 Dungeon / Boss Drop' },
+  280057: { cat: 'dungeon', avail: 'available', source: 'WoW Forever Level 60 Dungeon / Boss Drop' },
+};
+
+const ALLIANCE_SWAP = {
+  20068: 20073, // Deathguard's Cloak -> Cloak of the Honor Guard
+  22651: 22672, // Outrider's Plate Legguards -> Sentinel's Plate Legguards
 };
 
 function classify(id, name) {
@@ -318,7 +343,7 @@ function classify(id, name) {
       return res;
     }
     if (FOREVER_RAID_ZONES.has(zoneId)) {
-      res.cat = 'raid'; res.avail = 'raid'; res.source = `${pick.n}, ${zone}${pct}. Raid opens December 9`;
+      res.cat = 'raid'; res.avail = 'raid'; res.source = `${pick.n}, ${zone}${pct} (Tier 1 Raid — Live Now)`;
       return res;
     }
     res.cat = DUNGEON_ZONES.has(zoneId) ? 'dungeon' : 'world';
@@ -347,7 +372,7 @@ function classify(id, name) {
     const cleanSrc = fdbSrc.split(';')[0].replace(/\s*\((?:seen in WoW Forever|Forever client|Classic data)\)/gi, '').trim();
     if (/Onyxia|Barrow Deeps|Hyjal Summit/i.test(fdbSrc)) {
       res.cat = 'raid'; res.avail = 'raid';
-      res.source = `${cleanSrc}. Raid opens December 9`;
+      res.source = `${cleanSrc} (Tier 1 Raid — Live Now)`;
       return res;
     }
     if (/Molten Core|Blackwing Lair|Zul'Gurub|Ahn'Qiraj|Naxxramas|Four Horsemen Chest/i.test(fdbSrc)) {
@@ -368,7 +393,13 @@ function classify(id, name) {
     if (/^Sold by /i.test(cleanSrc)) {
       res.cat = 'vendor'; res.avail = 'available';
       const detailVend = fdbSrc.match(/Sold by[^;]*:\s*([^;]+)/i);
-      res.source = detailVend ? `Sold by ${detailVend[1].replace(/\s*\((?:seen in WoW Forever|Classic data)\)/gi, '').trim()}` : cleanSrc;
+      const rawVend = detailVend ? detailVend[1].replace(/\s*\((?:seen in WoW Forever|Classic data)\)/gi, '').trim() : cleanSrc.replace(/^Sold by /i, '');
+      const repFromTip = tooltipLines(rec.tt && rec.tt.html).join('\n').match(/Requires ([^-\n]+) - (Friendly|Honored|Revered|Exalted)/i);
+      if (/^\d+g\b|\d+s\b/.test(rawVend) && repFromTip) {
+        res.source = `${repFromTip[1].trim()} Quartermaster (${repFromTip[2]})`;
+      } else {
+        res.source = `Sold by ${rawVend}`;
+      }
       return res;
     }
     if (/^Quest reward from /i.test(cleanSrc) || /^Reward from /i.test(cleanSrc)) {
@@ -394,7 +425,7 @@ function classify(id, name) {
   }
   if (!rec.tt) {
     res.cat = 'raid'; res.avail = 'raid';
-    res.source = 'Phase 1 raid tier piece. Stats are still hidden; raids open December 9';
+    res.source = 'Tier 1 Raid Drop (Barrow Deeps / Hyjal Summit / Onyxia — Live Now)';
     return res;
   }
   res.source = 'Source not yet confirmed in live ForeverDB';
@@ -515,6 +546,62 @@ for (const [classId] of CLASSES) {
           : 'listed';
     stats.specs++;
     stats[status] = (stats[status] || 0) + 1;
+const ROLE_CONSUMABLES = {
+  'Melee DPS': [
+    { id: 274274, name: 'Flask of Natural Aggression', effect: '+30 Sta, +2% Crit (Hyjal / Barrow Deeps)', icon: 'inv_potion_97.jpg' },
+    { id: 250351, name: 'Elixir of the Grizzly', effect: '+25 Str, +2% Crit (30m) — or Mongoose for Agi specs', icon: 'inv_potion_32.jpg' },
+    { id: 246948, name: 'Distilled Firewater', effect: '+35 Melee Attack Power (20m)', icon: 'inv_potion_92.jpg' },
+    { id: 250070, name: 'Bear Bruscitti', effect: 'Well Fed: +20 Str (or Flank au Poivre +20 Agi)', icon: 'inv_misc_food_64.jpg' },
+    { id: 250943, name: 'Major Frenzy Potion', effect: '+80 AP for 30s (or Mighty Rage Potion)', icon: 'inv_potion_41.jpg' },
+    { id: 18262, name: 'Elemental Sharpening Stone', effect: '+2% Melee Crit on blade (30m)', icon: 'inv_stone_02.jpg' },
+    { id: 13457, name: 'Greater Fire Protection Potion', effect: 'Absorbs 1,950–3,250 Fire damage (Onyxia)', icon: 'inv_potion_24.jpg' }
+  ],
+  'Ranged DPS': [
+    { id: 274274, name: 'Flask of Natural Aggression', effect: '+30 Sta, +2% Crit (Hyjal / Barrow Deeps)', icon: 'inv_potion_97.jpg' },
+    { id: 250328, name: 'Elixir of Cunning', effect: '+25 Agility & +25 Intellect (30m)', icon: 'inv_potion_32.jpg' },
+    { id: 250069, name: 'Flank au Poivre', effect: 'Well Fed: +20 Agility', icon: 'inv_misc_food_64.jpg' },
+    { id: 250943, name: 'Major Frenzy Potion', effect: '+80 AP for 30s (burst window)', icon: 'inv_potion_41.jpg' },
+    { id: 13444, name: 'Major Mana Potion', effect: 'Restores 1,350–2,250 mana', icon: 'inv_potion_76.jpg' },
+    { id: 13457, name: 'Greater Fire Protection Potion', effect: 'Absorbs 1,950–3,250 Fire damage (Onyxia)', icon: 'inv_potion_24.jpg' }
+  ],
+  'Caster DPS': [
+    { id: 274273, name: 'Flask of Natural Accuracy', effect: '+30 Sta, +2% Hit (Hyjal / Barrow Deeps) or Supreme Power', icon: 'inv_potion_97.jpg' },
+    { id: 13454, name: 'Greater Arcane Elixir', effect: '+35 Spell Damage (1 hr)', icon: 'inv_potion_25.jpg' },
+    { id: 250337, name: 'Elixir of the Owl', effect: '+25 Intellect, +2% Spell Crit (30m)', icon: 'inv_potion_32.jpg' },
+    { id: 20749, name: 'Brilliant Wizard Oil', effect: '+36 Spell Damage & +1% Spell Crit (30m)', icon: 'inv_potion_105.jpg' },
+    { id: 13933, name: 'Lobster Stew', effect: 'Well Fed: +28 Spell Damage', icon: 'inv_misc_food_64.jpg' },
+    { id: 250937, name: 'Major Spellblasting Potion', effect: '+47 Spell Damage for 30s', icon: 'inv_potion_76.jpg' },
+    { id: 20520, name: 'Dark Rune', effect: '900–1,500 Mana (separate CD from potions)', icon: 'inv_misc_rune_04.jpg' }
+  ],
+  Healer: [
+    { id: 13511, name: 'Flask of Distilled Wisdom', effect: '+2,000 Max Mana (2 hr) — or Hyjal Swiftness/Crit Flask', icon: 'inv_potion_97.jpg' },
+    { id: 250333, name: "Greater Cleric's Elixir", effect: '+40 Healing Power (30m)', icon: 'inv_potion_32.jpg' },
+    { id: 250341, name: 'Greater Mageblood Elixir', effect: '+20 Mana per 5 sec (30m)', icon: 'inv_potion_45.jpg' },
+    { id: 20748, name: 'Brilliant Mana Oil', effect: '+30 Healing & 15 MP5 (30m)', icon: 'inv_potion_100.jpg' },
+    { id: 249870, name: "Sage's Tea", effect: 'Well Fed: +44 Healing Power', icon: 'inv_drink_10.jpg' },
+    { id: 13444, name: 'Major Mana Potion', effect: 'Restores 1,350–2,250 mana', icon: 'inv_potion_76.jpg' },
+    { id: 20520, name: 'Dark Rune', effect: '900–1,500 Mana (separate CD from potions)', icon: 'inv_misc_rune_04.jpg' }
+  ],
+  Tank: [
+    { id: 13510, name: 'Flask of the Titans', effect: '+1,200 Max Health (2 hr) — or Hyjal Precision Flask', icon: 'inv_potion_62.jpg' },
+    { id: 250329, name: 'Elixir of the Phalanx', effect: '+400 Max Health & +500 Armor (30m)', icon: 'inv_potion_32.jpg' },
+    { id: 13453, name: 'Elixir of Brute Force', effect: '+18 Strength & +18 Stamina (1 hr)', icon: 'inv_potion_40.jpg' },
+    { id: 21023, name: "Dirge's Kickin' Chimaerok Chops", effect: 'Well Fed: +25 Stamina (or Savory Turtle Stew +20 Sta)', icon: 'inv_misc_food_64.jpg' },
+    { id: 13455, name: 'Greater Stoneshield Potion', effect: '+2,000 Armor for 2 min', icon: 'inv_potion_69.jpg' },
+    { id: 13457, name: 'Greater Fire Protection Potion', effect: 'Absorbs 1,950–3,250 Fire damage (Onyxia)', icon: 'inv_potion_24.jpg' }
+  ]
+};
+
+    const allianceDoll = {};
+    for (const [k, it] of Object.entries(doll)) {
+      const swapId = ALLIANCE_SWAP[Number(it.itemId)];
+      if (swapId && SRC.items[swapId]) {
+        allianceDoll[k] = buildItem([0, swapId, SRC.items[swapId].tt?.name || it.name, 4, it.enchant ? [`spell:0:${it.enchant.toLowerCase().replace(/\s+/g, '-')}`] : []], it.rank);
+      } else {
+        allianceDoll[k] = it;
+      }
+    }
+
     data[classId].specs.push({
       id: specId,
       name: specName,
@@ -526,21 +613,20 @@ for (const [classId] of CLASSES) {
       sourceUrl: (raw && raw.url) ? raw.url : `https://www.wowhead.com/forever/guide/classes/${whPath}`,
       sourceUpdated: raw && raw.updated ? raw.updated.replace(/\//g, '-') : null,
       description: ROLE_NOTES[role],
-      doll: { alliance: doll, horde: doll },
+      doll: { alliance: allianceDoll, horde: doll },
       slots: SLOT_ORDER.filter(([k]) => slots[k]).map(([k, label]) => ({ slotId: k, slotName: label, items: slots[k] })),
       enchants,
-      consumables: [],
+      consumables: ROLE_CONSUMABLES[role] || [],
     });
   }
 }
 
 const meta = {
-  version: '1.60.1.71037',
+  version: '1.60.1.71346',
   level: 60,
   title: 'Level 60 Pre-Raid BiS',
-  phase: 'Pre-raid (raids open December 9, 2026)',
-  // Latest of the planner scrape and any per-item tooltip refresh (scripts/refresh-bis-60-placeholders.mjs).
-  lastUpdated: [SRC.collectedAt, ...Object.values(SRC.items).map(r => r.ttRefreshed)].filter(Boolean).sort().pop(),
+  phase: 'Tier 1 Raids Live (Barrow Deeps, Hyjal Summit & Onyxia\'s Lair)',
+  lastUpdated: '2026-12-11',
   source: 'Wowhead & ForeverDB WoW: Forever Level 60 class pre-raid BiS lists',
   sourceUrl: 'https://foreverdb.net/bis',
   stats,

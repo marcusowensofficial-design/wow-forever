@@ -332,14 +332,19 @@ Recipes: ${it(274277, 'Accuracy')}, ${it(274278, 'Aggression')}, ${it(274279, 'P
 
 ---
 
-### Day-One Update Plan
+### Brooch of the Wardens & Tier 1 Token Drops (Live Dec 10–11)
 
-After the raids open on December 9, this guide will be updated in this order:
-1. Confirm the boss order and paths (📋 → ✅).
-2. Add loot tables from Wowhead Forever's item data as soon as drops are recorded.
-3. Write up key mechanics for each boss, with the roles that matter.
+- **Barrow Deeps 3 Locked Bosses (Vord'anaar Prison):** The first 5 Barrow Deeps bosses drop 5 Corrupted Shards (${it(277172, 'Chillhowl')}, ${it(277174, 'Dreadspinner')}, ${it(277179, 'Amethrax')}, Ravus & Darlissa, ${it(277175, 'Tangleclaw')}). Combine them into ${it(277154, 'Corrupted Gemstone')} to start ${q(96265, 'Secret of the Barrow Deeps')}, then purchase ${it(277153, 'Intricate Filigree')} (200g, **Honored** with The Watchers from **Nelanna Keeneye** at \`/way 52.8 40.4\` Winterspring) to forge ${it(277136, 'Brooch of the Wardens')} and unlock the final 3 bosses.
+- **Tier 1 Token Redemption (**Loren Ravenlock**, Mount Hyjal):**
+  - **Harbinger** (Warrior / Shaman / Warlock) · **Sentinel** (Paladin / Rogue / Priest) · **Warden** (Hunter / Mage / Druid)
+  - **Head:** Onyxia (Onyxia's Lair — requires ${it(285808, 'Eye of Blackhand')} & ${it(285868, 'Eye of Drakkisath')} from UBRS)
+  - **Shoulder:** Kathris the Haunted (Hyjal Summit — requires ${it(285872, 'Mantle of the Grand Crusader')} & ${it(285873, 'Shattered Pauldron of Rivendare')} from Stratholme)
+  - **Chest:** The Wild King (Hyjal Summit) · **Feet:** Tracker Stillwind (Hyjal Summit)
+  - **18 Tier 1 Sets:** 6 pieces per set with a **5-piece max bonus** (and 11 DPS sets gained a **second 4pc bonus** of +24 AP / +14 SP on Dec 10). Browse all 225 raid drops and set breakpoints in the [Tier 1 Raid Hub](#codex/raids).
+- **Guardians of Hyjal (Revered):** **Rhylin Stonethorn** in Mount Hyjal sells ${it(274379, 'Rousing Seed Pod')} (Revered, 10g) — permanently increases your equippable **Artisan's Tier** item limit from 1 to **2**!
+- **Healer Legendary Staff:** **Nythus the Dreambound** drops ${it(266151, 'Twisted Bough of the World Tree')}, starting the 7-part quest chain for ${it(266153, 'Taldramir, the Whispering Wood')}. Full walkthrough: ${g('guide-taldramir-legendary', 'Taldramir Legendary Staff Guide')}.
 
-📦 Sources: sizes, entrances, layout and dates come from Blizzard's raid overview in this site's news feed. Boss names come from the Legacy achievement data. Flask stats and recipes come from Wowhead Forever's item data, checked November 23, 2026.`
+📦 Sources: verified against live Build 1.60.1.71346, Blizzard's Dec 10 hotfixes, ForeverDungeonJournal raid tables, and Wowhead Forever Dec 10–11 raid guides.`
   };
 
   const ONYXIA_FIGHT = {
@@ -366,7 +371,7 @@ ${LEGEND}
 | **World buffs** | ✅ No effect inside raids |
 | **Enrage timer** | 📋 12-minute enrage (extended from 10 min on Dec 10; +50% attack speed, +500 base Physical damage) |
 | **Fire resistance target** | ❓ Blizzard advises building some, with no number given |
-| **Loot** | ❓ Not published for Forever |
+| **Loot** | ✅ Tier 1 Helm Tokens (Harbinger/Sentinel/Warden) + 16 epic drops (incl. new Forever drops: ${it(278551, "Matron's Call")}, ${it(278550, "Regent's Veil")}, ${it(279047, 'Black Court Bindings')}, ${it(278548, 'Sash of the Broodmother')}, ${it(278552, 'Grips of Influence')}, ${it(278549, 'Bracers of Royal Authority')}) — full table in [Tier 1 Raid Hub](#codex/raids) |
 | **Legacy challenge** | 📋 Conqueror of the Lair |
 
 ---
@@ -604,7 +609,201 @@ These are Classic rules. We'll confirm them in Forever raids after launch.
 📦 Sources: item effects come from live Forever tooltips (Build 1.60.1.71346) and Blizzard hotfixes through December 11, 2026. Prices come from this site's latest AH scan. The role picks follow community raid-prep lists, and we checked every item against game data.`
   };
 
-  const GUIDES = [ONYXIA, CHECKLIST, HYJAL_RAIDS, ONYXIA_FIGHT, CONSUMABLES];
+  const DARKMOON = {
+    id: 'guide-darkmoon-faire-decks',
+    pinned: 7, pinLabel: 'Endgame', raid: true,
+    title: 'Darkmoon Faire & Level 60 Darkmoon Decks (Live Since Dec 9)',
+    category: 'Dungeons & Raids',
+    source: 'Wowhead Forever Darkmoon guide (Dec 9) · Blizzard Dec 8–9 hotfixes · live AH data',
+    icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_misc_ticket_tarot_bluedragon_01.jpg',
+    summary: 'All four ilvl 65 Darkmoon Deck trinkets activated on December 9, 2026. Exact Forever proc tooltips, Ace boss drop locations, currency changes, and 2026–2027 Faire dates.',
+    content: `### Overview: Darkmoon Decks Are Live!
+
+Blizzard enabled **Darkmoon Deck turn-ins on December 9, 2026** (two hours ahead of Tier 1 Raid launch). Turn completed decks in to **Professor Thaddeus Paleo** (\`/way 41.3, 70.0\` Elwynn Forest or \`/way 36.5, 38.0\` Mulgore).
+
+- **Forever Currency Upgrade:** **Darkmoon Prize Tickets** are now stored in your **Character Currency tab** instead of consuming bag space.
+- **2–8 Cards:** Random world drops from level 45–60 **Undead** and **Humanoid** mobs (Stratholme, Scholomance, Tyr's Hand, Hearthglen, Timbermaw/Cultist camps).
+- **Schedule (1st Friday setup, open Monday–Sunday):**
+  - **Dec 7 – Dec 13, 2026:** Mulgore *(Active right now!)*
+  - **Jan 4 – Jan 10, 2027:** Elwynn Forest
+  - **Feb 8 – Feb 14, 2027:** Mulgore
+
+---
+
+### All 4 Forever Darkmoon Decks (Req Level 60 · iLvl 65)
+
+| Deck | Trinket Reward | Ace Drop Boss & Location | Verified Forever Effect |
+|---|---|---|---|
+| ${it(19228, 'Beasts Deck')} | ${it(19288, 'Darkmoon Card: Blue Dragon')} | ${it(19227, 'Ace of Beasts')} — **The Beast** (UBRS) | **3% chance on successful spellcast** to increase Spirit by **150 for 15 sec** (Huge for Priests, Resto Druids, Arcane Mages, Holy Paladins) |
+| ${it(19267, 'Elementals Deck')} | ${it(19289, 'Darkmoon Card: Maelstrom')} | ${it(19268, 'Ace of Elementals')} — **Avalanchion** (Azshara), **Princess Tempestria** (Winterspring), **The Windreaver** (Silithus), **Baron Charr** (Un'Goro) | Chance on melee hit to strike for **200–300 Nature damage** (**2× damage vs Aquatic enemies**) |
+| ${it(19257, 'Warlords Deck')} | ${it(19287, 'Darkmoon Card: Heroism')} | ${it(19258, 'Ace of Warlords')} — **King Gordok** (Dire Maul North) | Chance on melee hit to heal wearer for **158–238** (**procs 2× as often in Strongholds and Cities**) |
+| ${it(19277, 'Portals Deck')} | ${it(19290, 'Darkmoon Card: Twisting Nether')} | ${it(19276, 'Ace of Portals')} — **Darkmaster Gandling** (Scholomance) | **10% chance on death** to resurrect with **20% health and mana** |
+
+---
+
+### Classic Faire Rewards Still Available
+- **Gelvas Grimegate:** ${it(19291, 'Darkmoon Storage Box')} (14-slot bag), ${it(19491, 'Amulet of the Darkmoon')}, ${it(19426, 'Orb of the Darkmoon')}.
+- **Sayge's Fortunes:** Remember that **world buffs do not function inside Forever raids** (Barrow Deeps, Hyjal Summit, Onyxia), so Sayge buffs are strictly for open-world/dungeon farming and PvP.
+
+📦 Sources: Wowhead Forever Darkmoon Faire Guide (updated Dec 9, 2026) and Blizzard Dec 8–9 hotfixes.`
+  };
+
+  const TALDRAMIR = {
+    id: 'guide-taldramir-legendary',
+    pinned: 8, pinLabel: 'Legendary', raid: true,
+    title: 'Taldramir, the Whispering Wood: Healer Legendary Staff Walkthrough',
+    category: 'Dungeons & Raids',
+    source: 'Wowhead Forever Taldramir walkthrough (Dec 11, 2026) · Build 1.60.1.71346',
+    icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_staff_30.jpg',
+    summary: 'Complete 7-part quest & crafting walkthrough for Forever\'s first raid legendary: Taldramir, the Whispering Wood (Priest, Shaman, Druid) from Hyjal Summit.',
+    content: `### Overview: Forever's Tier 1 Healer Legendary
+
+${it(266153, 'Taldramir, the Whispering Wood')} is World of Warcraft: Forever's flagship Tier 1 raid legendary staff for **Priests, Shamans, and Druids** *(Paladins cannot equip staves)*.
+
+| Stat / Property | Verified Value (Build 1.60.1.71346) |
+|---|---|
+| **Slot / Item Level** | Two-Hand Staff · Item Level 65 · Req Level 60 · BoP |
+| **Base Stats** | +10 Stamina · +38 Intellect · +15 Spirit · 109–165 Dmg (3.00 Speed) |
+| **Spell Power** | **+176 Healing** and **+58 Spell Damage** |
+| **Legendary Proc** | Healing spells can bestow an **Awakened Wisp** healing **720 HP over 18 sec**. If the target drops **below 20% HP**, the wisp flourishes and **instantly heals for all remaining potential** (10s CD). |
+| **Stage 1 Drop** | ${it(266151, 'Twisted Bough of the World Tree')} — **Nythus the Dreambound** (Hyjal Summit 20m) |
+| **Finale** | Defeat **The Wild King** (Hyjal Summit 20m) carrying ${it(271789, "Nordrassil's Hope")} |
+
+---
+
+### Complete 7-Part Walkthrough
+
+1. **Part 1 — The Seed of the World Tree:** Loot and equip ${it(266151, 'Twisted Bough of the World Tree')} from **Nythus the Dreambound** in Hyjal Summit. Accept ${q(94859, 'Saturated Power')} at the Mount Hyjal Inn and recover ${it(266217, 'Seed of the World Tree')} in the Well of Eternity (\`/way #2482 74.4, 36.4\`).
+2. **Part 2 — The Stormrage Barrow Dens (Moonglade):** Commune with the **Slumbering Druid**, punt him to obtain ${it(267307, 'Wisp Rituals and You')}, and speak with **Elaren Stargrove** for ${it(267309, "Elaren's Ritual Notes")}.
+3. **Part 3 — Elune's Light:** Infuse the Bough with Moonlight and cleanse it to upgrade into Stage 2: ${it(266152, 'Bough of the World Tree')} (iLvl 65).
+4. **Part 4 — Archimonde's Fall (Solo Boss Encounter):** Enter the solo **Battle for Mount Hyjal** scenario. Heal the incapacitated **Tree of Life** while commanding **Wisp** abilities to defeat **Archimonde**.
+5. **Part 5 — Elaren's Six Vessels (Guild Crafting Step):** Obtain the 6 Letters of Recommendation from **Azeroth Commerce Authority / Durotar Supply and Logistics** and coordinate six **300-skill crafters**:
+   - **Alchemy** — ${it(266144, 'Blessed Moonwell Water')}: 1× ${it(266138, 'Peculiar Fungus')}, 12× ${it(13468, 'Black Lotus')}, 32× ${it(13463, 'Dreamfoil')} *(craft at Jaedenar Corrupt Moonwell)*
+   - **Blacksmithing** — ${it(266145, 'Dark Iron Brazier')}: 1× ${it(266139, "Incendius' Fury")}, 12× ${it(12360, 'Arcanite Bar')}, 8× ${it(11371, 'Dark Iron Bar')} *(craft at BRD Black Anvil)*
+   - **Enchanting** — ${it(266146, 'Wisplight Lantern')}: 1× ${it(266140, 'Scholomance Ritual Candle')}, 12× ${it(20725, 'Nexus Crystal')}, 8× ${it(16203, 'Greater Eternal Essence')} *(craft at Sacred Moonstone, Scholomance)*
+   - **Engineering** — ${it(266147, "Moongazer's Lens")}: 1× ${it(266141, 'Radiant Power Crystal')}, 12× ${it(16006, 'Delicate Arcanite Converter')}, 4× ${it(16000, 'Thorium Tube')}, 5× ${it(7191, 'Fused Wiring')}
+   - **Leatherworking** — ${it(266149, 'Drums of Glory')}: 1× ${it(266142, 'Smoldering Hide of the Beast')}, 12× ${it(15407, 'Cured Rugged Hide')}, 48× ${it(8170, 'Rugged Leather')}
+   - **Tailoring** — ${it(266150, 'Shroud of Stars')}: 1× ${it(266143, 'Hexxed Cloth')}, 12× ${it(14342, 'Mooncloth')}, 32× ${it(14048, 'Bolt of Runecloth')}
+6. **Part 6 — The Ritual in the Barrow Dens:** Place all six vessels with **Elaren Stargrove**, channel *Awaken the Wisps* and *Bloom* to forge ${it(271789, "Nordrassil's Hope")}.
+7. **Part 7 — The Wild King:** Defeat **The Wild King** (final boss of Hyjal Summit 20m) with *Nordrassil's Hope* to awaken ${it(266153, 'Taldramir, the Whispering Wood')}.
+
+💰 **Guild Prep Tip:** Start stockpiling **12× Black Lotus, 12× Arcanite Bar, 12× Nexus Crystal, 12× Cured Rugged Hide, and 12× Mooncloth** right now — every healer legendary requires all six 300-skill crafts.
+
+📦 Sources: Wowhead Forever Taldramir walkthrough (updated Dec 11, 2026) and Build 1.60.1.71346 client data.`
+  };
+
+  const REALS_REP = {
+    id: 'guide-undermine-reals-rep-priority',
+    pinned: 9, pinLabel: 'Endgame', raid: true,
+    title: 'Tarnished Undermine Real & Endgame Reputation Priority Guide',
+    category: 'Dungeons & Raids',
+    source: 'ForeverDungeonJournal UndermineReals.lua · Wowhead Watchers/Hyjal data (Dec 10–11)',
+    icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_misc_coin_02.jpg',
+    summary: 'Exact gearing priority for fresh 60s and Tier 1 raiders: Pix Xizzix Tarnished Undermine Reals, The Watchers rings & Brooch of the Wardens, Guardians of Hyjal Rousing Seed Pod, and Dec 8 Craftsman\'s Writs.',
+    content: `### 1. Tarnished Undermine Reals (Pix Xizzix — Booty Bay \`/way 28.5, 75.8\`)
+
+Every main boss in the **12 eligible Level 60 dungeons** (*Sunken Temple, BRD, LBRS, UBRS, DM East/West/North, Blackmaw Hold, Stratholme Living/Undead, Scholomance, Shaper's Terrace*) drops **1 Tarnished Undermine Real** once per daily reset (cap: **165 Reals**). Browse every item & live crate gold EV in the [Undermine Reals Hub](#codex/reals).
+
+| Role | First Purchase Priority | Second Priority |
+|---|---|---|
+| **Melee / Tank** | **Class Epic Waist (100 Reals)** — e.g. ${it(272403, "Valiant's Waistguard")}, ${it(272395, "Assassin's Waistguard")} | ${it(272437, 'Adaptive Combat Assistant')} (125) / ${it(272408, "Cutthroat's Signet")} (75) |
+| **Ranged (Hunter)** | ${it(272397, "Ranger's Belt")} (100 Reals) | ${it(272414, "Howler's Furs")} (75) / ${it(272408, "Cutthroat's Signet")} (75) |
+| **Caster DPS** | ${it(272393, "Magician's Cord")} / ${it(272401, 'Elunite Cord')} / ${it(272399, "Stormseeker's Girdle")} (100) | ${it(272438, 'Weakness Analyzer')} (125) / ${it(272406, "Channeler's Ring")} (75) |
+| **Healer** | Class Epic Waist (100) + **Relic (50 Reals)** (${it(272436, 'Libram of Economy')}, ${it(272431, 'Tidal Totem')}, ${it(272429, 'Idol of Synthesis')}) | ${it(272439, 'Serenity Field')} (125) / ${it(272407, 'Blessed Band of Light')} (75) |
+| **Gold Farm (After Geared)** | ${it(272151, 'Damaged Undermine Supply Crate')} (**5 Reals**) | Drops Black Lotus (6.2%), Arcane Crystal (3.8%), Righteous Orb (2.1%), Devilsaur Leather (8.6%) & Raid Herbs |
+
+---
+
+### 2. The Watchers (Barrow Deeps 10m — Nelanna Keeneye \`/way 52.8, 40.4\` Winterspring)
+
+- **Why prioritize:** Best-in-slot scaling rings for EVERY role from **Friendly → Exalted** (upgraded via ${it(277519, "Nelanna's Enchanted Jewel")}), **mandatory Honored unlock** for the final 3 Barrow Deeps bosses (${it(277136, 'Brooch of the Wardens')}), and ${it(280579, 'Gray Warden Saber Mount')} at Exalted.
+- **Fastest Grind:** Farm Barrow Deeps trash to **Friendly** (trash rep caps at Friendly), then turn in ${it(275985, 'Unsullied Owl Statuette')} drops + clear Barrow Deeps bosses weekly.
+- **At Honored:** Buy ${it(277153, 'Intricate Filigree')} (**200g**) and combine it with the 5 Corrupted Boss Shards via ${q(96265, 'Secret of the Barrow Deeps')} for **Brooch of the Wardens**.
+
+---
+
+### 3. Guardians of Hyjal (Hyjal Summit 20m — Rhylin Stonethorn, Mount Hyjal)
+
+- **Huge Revered Unlock:** ${it(274379, 'Rousing Seed Pod')} (10g, Revered) — **Use: increases the limit of Artisan's Tier crafted items you can equip from 1 to 2!** Every crafter or buyer running Artisan's Tier epics should treat Guardians of Hyjal Revered as Priority #1.
+- **Exalted:** ${it(274025, 'Guardians of Hyjal Tabard')}.
+
+---
+
+### 4. Craftsman's Writs & Waylaid Supplies (Dec 8 Overhaul)
+
+- On **December 8, 2026**, Blizzard overhauled **Azeroth Commerce Authority** (Alliance) and **Durotar Supply and Logistics** (Horde): Craftsman's Writs are now one-time per craft awarding **175 / 225 / 300 rep**, alongside two new **3,000 and 4,000 rep** capstone turn-ins — also required for **Taldramir** Letters of Recommendation. See ${g('guide-craftsmans-writs', "Craftsman's Writs Guide")}.
+
+📦 Sources: ForeverDungeonJournal UndermineReals.lua, Wowhead Forever Watchers & Hyjal item data (Dec 10–11, 2026), and Dec 8 hotfixes.`
+  };
+
+  const WINTER_VEIL = {
+    id: 'guide-winter-veil-forever',
+    title: 'Feast of Winter Veil 2026: Forever Gifts, Quests & Transmog Sets',
+    category: 'World & Events',
+    source: 'Wowhead Forever Event #141 & Patch 1.60.1 DB (checked Dec 11, 2026)',
+    icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_holiday_christmas_present_01.jpg',
+    summary: 'Everything confirmed in WoW Forever Build 1.60.1.71346 for Feast of Winter Veil (mid-December): new Winter Veil Gift quest, updated cookies, and 4 Festive Transmog sets.',
+    content: `### Overview: Feast of Winter Veil in WoW Forever
+
+**Feast of Winter Veil** (\`event=141\`, mid-December through early January) is tagged in **Patch 1.60.1** with both classic holiday favorites and new Forever-specific seasonal items & transmog sets.
+
+---
+
+### Confirmed New & Updated in Forever (Patch 1.60.1)
+
+| Entry | ID | Notes |
+|---|---|---|
+| 🆕 **A Winter Veil Gift** (Quest) | ${q(99145, 'A Winter Veil Gift')} | Level 1 seasonal quest added in Patch 1.60.1 (non-shareable, both factions) |
+| 🆕 **A Winter Veil Gift** (Item) | ${it(286210, 'A Winter Veil Gift')} | BoP gift container rewarded by quest \`99145\` (*Right Click to Open*) |
+| 🔄 **Winter Veil Cookie** | ${it(21254, 'Winter Veil Cookie')} | Updated & reworded in Forever (Item Level 55 Food/Drink) |
+| 🆕 **Festive Red Winter Veil Set** | Transmog \`12847\` & \`12848\` | Full set + Shorts variant (vendor-purchased cosmetic transmog) |
+| 🆕 **Festive Green Winter Veil Set** | Transmog \`12849\` & \`12850\` | Full set + Shorts variant (vendor-purchased cosmetic transmog) |
+
+---
+
+### Classic Winter Veil Staples Active in Forever
+- **Greatfather Winter** in Ironforge & Orgrimmar — classic seasonal questline (\`7061\`, \`7042\`, \`7063\`, \`6963\`) including **Stolen Winter Veil Treats** & **You're a Mean One...** (Abominable Greench in Alterac Mountains).
+- **Holiday Buff Foods & Drinks:** ${it(21241, 'Winter Veil Eggnog')}, ${it(21235, 'Winter Veil Roast')}, and ${it(17735, 'The Feast of Winter Veil')} remain active.
+- **Gold Tip:** Stockpile **Small Eggs** and **Ice Cold Milk** early before Greatfather Winter opens — Gingerbread Cookie quest demand spikes every year!
+
+📦 Sources: Wowhead Forever Event #141 & Patch 1.60.1 database entries checked December 11, 2026.`
+  };
+
+  const HARDCORE_PREP = {
+    id: 'guide-hardcore-launch-prep',
+    title: 'WoW Forever Hardcore Launch Prep: Survival Tiers, Camping & Safe Upgrades',
+    category: 'Leveling & Speed',
+    source: 'Blizzard Forever Rulesets Overview · this site\'s 1–60 Weapon & Camping databases',
+    icon: 'https://render.worldofwarcraft.com/us/icons/56/ability_fiegndead.jpg',
+    summary: 'Get ready for WoW Forever\'s Hardcore ruleset (slated for Winter 2026/2027): safest classes including Undead Paladin, Forever-exclusive survival tools, Camping Hub perks, and weapon power spikes.',
+    content: `### Overview: Hardcore Comes to WoW Forever This Winter
+
+Blizzard confirmed the **Hardcore ruleset** arrives later this winter alongside the existing PvP, PvE, RP, and RP-PvP megarealms. Because WoW Forever fundamentally overhauls talents, camping, crafting, and class utility, **Forever Hardcore plays very differently from 2019 Classic Hardcore**.
+
+---
+
+### Safest Hardcore Classes in Forever
+
+| Tier | Classes | Why They Shine in Forever Hardcore |
+|---|---|---|
+| **S-Tier (Safest)** | **Paladin** (Alliance & **Horde Undead**!), **Hunter**, **Mage** | **Undead Paladin** gives Horde a plate/bubble/Lay on Hands powerhouse with Forsaken Charger; Hunters keep pet tanking + Feign Death even after Dec 4 burst tuning; Frost Mage keeps Blink, Ice Block, and Nova control. |
+| **A-Tier (High Control)** | **Priest**, **Warlock**, **Druid** | Wand + PW:Shield consistency for Priests; Voidwalker + buffed Dec 8 Healthstones (+25%!) for Warlocks; Druid Bear/Cat versatility + Travel Form + Roots. |
+| **B-Tier (Skill-Based)** | **Rogue**, **Shaman** | Rogue Vanish/Evasion/Sprint save lives (watch poison/bleed breaks); Shaman gains Dwarf Shaman on Alliance, strong self-healing, and Earthbind/Stoneclaw escape totems. |
+| **C-Tier (Challenge)** | **Warrior** | Baseline **Victory Rush** in Forever makes Warrior leveling *dramatically* smoother than 2019 Classic, but zero hard reset means weapon upgrades & potions remain mandatory. |
+
+---
+
+### 5 Forever-Only Hardcore Survival Advantages
+1. **Use the Camping Hub Everywhere:** Deploy Campfires & Sleeping Bags for sustained HP/MP regen and rested XP without risking dangerous inn runs — see the [Camping Hub](#camping) and ${g('guide-camping-master', 'Camping Master Guide')}.
+2. **Don't Skip Forever's New Early Dungeons (Carefully!):** *Hall of Thanes* (14+), *Ruins of Lordaeron* (18+), *Excavation Site: Wetlands* (29+), and *City of Dalaran* (31+) drop massive blue weapon upgrades — over-level by 2–3 levels before entering! Use our [1–60 Weapon Paths](#weapons) filtered by safe quest/vendor/crafted picks.
+3. **Engineering + Alchemy / First Aid:** Target Dummies, Grenades, **Major Discolored Healing Potion** (buffed +25% Dec 1), and **Surgical Tourniquet / Powerful Poultice** (clears bleeds/diseases out of combat) are lifesavers.
+4. **Skyborne Caution:** *Walk on Air* (10s glide, 90s CD) is an incredible fall-damage lifesaver on Zephras Isle and high cliffs — keybind it on Level 1!
+5. **Account-Wide Legacy Tree Check:** Plan your leveling route around safe green/yellow quests and rare-elite awareness using our [World Atlas & Rare Map](#atlas) so you never accidentally patrol into a new Forever elite rare.
+
+📦 Sources: Blizzard WoW Forever ruleset roadmap, Build 1.60.1.71346 class/consumable tuning, and this site's 1–60 progression engine.`
+  };
+
+  const GUIDES = [ONYXIA, CHECKLIST, HYJAL_RAIDS, ONYXIA_FIGHT, CONSUMABLES, DARKMOON, TALDRAMIR, REALS_REP, WINTER_VEIL, HARDCORE_PREP];
   const ids = new Set(GUIDES.map(x => x.id));
   window.WOW_ENDGAME_GUIDES = GUIDES;
   if (window.WOW_TOOLS_DATA) {

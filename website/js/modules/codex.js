@@ -31,6 +31,12 @@ function initCodex() {
       if (panelId === 'sets') {
         if (window.initCodexSets) window.initCodexSets();
       }
+      if (panelId === 'raids') {
+        if (window.initCodexRaids) window.initCodexRaids();
+      }
+      if (panelId === 'reals') {
+        if (window.initCodexReals) window.initCodexReals();
+      }
       if (panelId === 'events') {
         if (window.initCodexEvents) window.initCodexEvents();
       }
@@ -147,7 +153,7 @@ function renderDungeons(items) {
       <div>
         <div class="dungeon-card-header">
           <span class="dungeon-level-badge">${d.levelRange}</span>
-          ${d.playableNow ? '<span class="status-pulse-badge" style="font-size: 0.7rem;"><span class="pulse-dot"></span> Live Now</span>' : (d.type.includes('Raid') ? '<span class="status-pulse-badge" style="font-size: 0.7rem;"><span class="pulse-dot"></span> Opens Dec 9</span>' : '')}
+          ${d.playableNow || d.type.includes('Raid') ? '<span class="status-pulse-badge" style="font-size: 0.7rem;"><span class="pulse-dot"></span> Live Now</span>' : ''}
         </div>
         <h3 class="dungeon-name">${escapeHtml(d.name)}</h3>
         <p class="dungeon-zone">📍 ${escapeHtml(d.zone)} • ${escapeHtml(d.type)}</p>
