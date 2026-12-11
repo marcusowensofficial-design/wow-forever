@@ -374,6 +374,28 @@
           summaryHint: 'Click to expand · 12.0 Engine Verified',
           introHtml: 'Works natively on WoW Forever&rsquo;s 12.0 engine (<code>@mouseover</code>, <code>@focus</code>, <code>/targetexact</code>, <code>/startattack</code>, <code>/stopcasting</code>). <strong>Client tip:</strong> avoid <code>[mod:shift]</code> unless you disable <em>Options &rarr; Combat &rarr; Focus Cast Key (None)</em>.'
         }, isPage)}
+
+        ${renderMacrosFoldout({
+          groups: data.tankMacroGroups,
+          variant: 'is-tank',
+          pageHeadingId: 'sec-tank-utility-taunt-swap-macros',
+          modalHeadingId: 'modal-tank-utility-macros-heading',
+          heading: '🛡️ Tank Utility & Taunt-Swap Macros',
+          summaryTitle: (n) => `Open Tank Taunt-Swap & Threat Macros (${n} In-Game Macros)`,
+          summaryHint: 'Click to expand · Amethrax / Chillhowl / Tears',
+          introHtml: 'Built for instant threat-wipe swaps on <strong>Amethrax</strong> &amp; <strong>Chillhowl</strong>, snagging loose <strong>Corrupted Tears</strong> / <strong>Rumblers</strong>, and syncing emergency defensives on <em>Dreadful Pierce</em> or <em>Hydraulic Press</em>.'
+        }, isPage)}
+
+        ${renderMacrosFoldout({
+          groups: data.healerMacroGroups,
+          variant: 'is-healer',
+          pageHeadingId: 'sec-healer-utility-cleanse-macros',
+          modalHeadingId: 'modal-healer-utility-macros-heading',
+          heading: '💚 Healer Utility & Cleanse Macros',
+          summaryTitle: (n) => `Open Healer Mouseover, Cleanse & Emergency Macros (${n} In-Game Macros)`,
+          summaryHint: 'Click to expand · Mouseover & Auto-Tank Heal',
+          introHtml: 'Keep the boss targeted to track cast bars while mouseover-healing, cleansing <em>Ruinous Blight</em> poisons, auto-healing whichever tank holds aggro via <code>@targettarget</code>, and shouting instantly if trapped in <em>Crushing Waters</em>.'
+        }, isPage)}
       </div>
     `;
   }

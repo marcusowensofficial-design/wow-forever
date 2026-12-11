@@ -10169,20 +10169,54 @@ dialog.talent-user-builds-dialog::backdrop {
 }
 
 .raid-macros-foldout.is-dps {
-  border-color: rgba(56, 189, 248, 0.38);
+  border-color: rgba(251, 146, 60, 0.42);
 }
 
 .raid-macros-foldout.is-dps > .raid-macros-summary {
+  background: linear-gradient(90deg, rgba(251, 146, 60, 0.14), rgba(15, 23, 42, 0.72));
+  color: #fb923c;
+}
+
+.raid-macros-foldout.is-dps > .raid-macros-summary:hover {
+  background: linear-gradient(90deg, rgba(251, 146, 60, 0.22), rgba(30, 41, 59, 0.85));
+}
+
+.raid-macros-foldout.is-dps .raid-macros-summary-title {
+  color: #fed7aa;
+}
+
+.raid-macros-foldout.is-tank {
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+.raid-macros-foldout.is-tank > .raid-macros-summary {
   background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.72));
   color: #38bdf8;
 }
 
-.raid-macros-foldout.is-dps > .raid-macros-summary:hover {
-  background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(30, 41, 59, 0.85));
+.raid-macros-foldout.is-tank > .raid-macros-summary:hover {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.22), rgba(30, 41, 59, 0.85));
 }
 
-.raid-macros-foldout.is-dps .raid-macros-summary-title {
+.raid-macros-foldout.is-tank .raid-macros-summary-title {
   color: #bae6fd;
+}
+
+.raid-macros-foldout.is-healer {
+  border-color: rgba(52, 211, 153, 0.42);
+}
+
+.raid-macros-foldout.is-healer > .raid-macros-summary {
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.14), rgba(15, 23, 42, 0.72));
+  color: #34d399;
+}
+
+.raid-macros-foldout.is-healer > .raid-macros-summary:hover {
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.22), rgba(30, 41, 59, 0.85));
+}
+
+.raid-macros-foldout.is-healer .raid-macros-summary-title {
+  color: #a7f3d0;
 }
 
 .raid-macro-item-note {

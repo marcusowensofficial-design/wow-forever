@@ -488,6 +488,98 @@
           }
         ]
       }
+    ],
+    tankMacroGroups: [
+      {
+        boss: 'Boss Taunt-Swaps — Amethrax & Chillhowl',
+        icon: '💎',
+        theme: 'arcane',
+        macros: [
+          {
+            id: 'tank-macro-taunt-callout',
+            label: 'Instant Taunt-Swap + Callout (Crystal Breaker & Rime Slam)',
+            note: 'Taunts mouseover or target right after Amethrax threat wipe and announces in /s. Swap Taunt for Growl (Druid) or Hand of Reckoning (Paladin).',
+            code: '#showtooltip Taunt\n/cast [@mouseover,harm,nodead][] Taunt\n/s TAUNTED %t!'
+          },
+          {
+            id: 'tank-macro-emergency-wall',
+            label: 'Emergency Defensive + Panic Pot (Breaker #3 / Pierce / Press)',
+            note: 'Pops Healthstone + Potion + major defensive in one press for Amethrax Hit #3, Dreadful Pierce, or Hydraulic Press. Swap Shield Wall for Last Stand, Barkskin, or Divine Protection.',
+            code: '#showtooltip Shield Wall\n/use Healthstone\n/use Major Healing Potion\n/cast Shield Wall'
+          }
+        ]
+      },
+      {
+        boss: 'Add Pickup & Threat — Tears, Rumblers & All Bosses',
+        icon: '🛡️',
+        theme: 'abyss',
+        macros: [
+          {
+            id: 'tank-macro-mouseover-taunt',
+            label: 'Mouseover Loose-Add Snap Taunt (Corrupted Tears & Rumblers)',
+            note: 'Grabs loose Corrupted Tears or Raging Rumblers off healers without dropping main boss target. Swap Taunt for Growl or Hand of Reckoning.',
+            code: '#showtooltip Taunt\n/cast [@mouseover,harm,nodead][] Taunt\n/startattack [@mouseover,harm,nodead][]'
+          },
+          {
+            id: 'tank-macro-startattack-threat',
+            label: 'Zero-Downtime Tank Threat Starter (All 5 Bosses)',
+            note: 'Ensures instant white swings on target swaps. Swap Shield Slam for Mangle, Maul, Hammer of the Righteous, or Revenge.',
+            code: '#showtooltip Shield Slam\n/startattack\n/cast Shield Slam'
+          },
+          {
+            id: 'tank-macro-cotank-assist',
+            label: 'Co-Tank Focus Assist',
+            note: 'Press once while targeting your co-tank pre-pull to set Focus; press mid-fight to instantly target whatever they are holding.',
+            code: '/focus [help,nodead]\n/assist [@focus,exists,nodead]'
+          }
+        ]
+      }
+    ],
+    healerMacroGroups: [
+      {
+        boss: 'Mouseover Healing & Dispels — All 5 Bosses',
+        icon: '💚',
+        theme: 'venom',
+        macros: [
+          {
+            id: 'healer-macro-mouseover-heal',
+            label: 'Mouseover Direct Heal (Fast Tank & Raid Spot-Heals)',
+            note: 'Hover any raid frame to heal without clicking targets. Swap Flash Heal for Flash of Light, Healing Touch, Regrowth, Lesser Healing Wave, or Greater Heal.',
+            code: '#showtooltip Flash Heal\n/cast [@mouseover,help,nodead][help,nodead][@player] Flash Heal'
+          },
+          {
+            id: 'healer-macro-mouseover-cleanse',
+            label: 'Mouseover Poison Cleanse (Khalith Ruinous Blight)',
+            note: 'Rapidly cleanses Ruinous Blight (60% of raid damage) across raid frames. Swap Cleanse for Abolish Poison or Cure Poison.',
+            code: '#showtooltip Cleanse\n/cast [@mouseover,help,nodead][help,nodead][@player] Cleanse'
+          },
+          {
+            id: 'healer-macro-targettarget-tank',
+            label: 'Active-Tank Auto-Heal (Amethrax & Chillhowl Swaps)',
+            note: 'Keep the boss targeted to watch cast bars—automatically heals whichever tank currently holds aggro after every Crystal Breaker or Rime Slam swap.',
+            code: '#showtooltip Greater Heal\n/cast [@targettarget,help,nodead][help,nodead][@player] Greater Heal'
+          }
+        ]
+      },
+      {
+        boss: 'Emergencies & Trapped Healer Callout',
+        icon: '🚨',
+        theme: 'frost',
+        macros: [
+          {
+            id: 'healer-macro-stopcast-ns',
+            label: 'Cancel-Cast Instant Save (Nature\'s Swiftness / Panic Shield)',
+            note: 'Cancels slow casts for an instant tank rescue. Shamans swap Healing Touch for Healing Wave; Priests/Paladins swap for /stopcasting + Power Word: Shield or Lay on Hands.',
+            code: '#showtooltip Nature\'s Swiftness\n/stopcasting\n/cast Nature\'s Swiftness\n/cast [@mouseover,help,nodead][help,nodead][@player] Healing Touch'
+          },
+          {
+            id: 'healer-macro-trapped-callout',
+            label: 'Trapped Healer Alert (Tangleclaw Bubble & Khalith Cocoon)',
+            note: 'One-tap alert when caught in Crushing Waters or Coiled Gallows so DPS hard-swap immediately and your co-healer pops cooldowns.',
+            code: '/y HEALER TRAPPED! BREAK MY BUBBLE / WEB NOW!\n/ra HEALER TRAPPED — BREAK ME OUT ASAP!'
+          }
+        ]
+      }
     ]
   };
 
@@ -510,7 +602,11 @@
     '### Raid Leader Callout Macros',
     'Copy-and-paste /rw Raid Warning pre-pull briefings and live mid-fight callout macros for Chillhowl, Khalith & Broodweaver Arrax, Amethrax, Elder Tangleclaw, and Well of Sorrow.',
     '### DPS Utility & Target-Swap Macros',
-    'In-game working WoW Forever DPS macros: Khalith @focus and /targetexact slows, @mouseover single-target swaps for Elder Tangleclaw totems and Corrupted Tears, hybrid mouseover poison dispels, melee /startattack, trinket + CD burst sync, pet swap, and /stopcasting panic heal.'
+    'In-game working WoW Forever DPS macros: Khalith @focus and /targetexact slows, @mouseover single-target swaps for Elder Tangleclaw totems and Corrupted Tears, hybrid mouseover poison dispels, melee /startattack, trinket + CD burst sync, pet swap, and /stopcasting panic heal.',
+    '### Tank Utility & Taunt-Swap Macros',
+    'In-game working WoW Forever tank macros: instant mouseover taunt-swap callout for Amethrax Crystal Breaker and Chillhowl Rime Slam, emergency defensive + potion sync, loose Corrupted Tear and Rumbler mouseover taunt, /startattack threat starter, and co-tank focus assist.',
+    '### Healer Utility & Cleanse Macros',
+    'In-game working WoW Forever healer macros: mouseover direct heals and Ruinous Blight poison cleanses, @targettarget automatic active-tank heal across Amethrax and Chillhowl swaps, /stopcasting instant emergency saves, and trapped healer Crushing Waters / Coiled Gallows callout.'
   ].join('\n\n');
 
   const GUIDE_ENTRY = {
