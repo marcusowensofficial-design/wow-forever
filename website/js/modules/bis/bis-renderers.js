@@ -131,7 +131,7 @@
           <div><span class="bis-avail-num raid">${count('raid')}</span><span>Tier 1 Raid (Live)</span></div>
           <div><span class="bis-avail-num unavailable">${count('unavailable')}</span><span>Not in Forever</span></div>
         </div>
-        <p class="bis-stat-disclaimer">${spec.tier === 't1' ? `Tier 1 Raid target list (${escapeHtml(spec.tier1SetName || '5/6 T1')} + live boss drops). Verified for Build 1.60.1.71346.` : 'Level 60 pre-raid list verified for Build 1.60.1.71346. Tier 1 raids are live now.'}</p>
+        <p class="bis-stat-disclaimer">${spec.isWowheadVerbatim ? `1-to-1 verbatim Wowhead "${escapeHtml(spec.activeSetName || 'BiS')}" set (Build 1.60.1.71346).` : (spec.tier === 't1' ? 'Tier 1 Raid Target set (Wowhead Raid BiS tab still WIP for this spec). Build 1.60.1.71346.' : 'Level 60 pre-raid list verified for Build 1.60.1.71346.')}</p>
       </div>
 
       <div class="bis-talents-card">
@@ -263,7 +263,7 @@
               const rankBadgeClass = isRank1 ? 'rank-1' : `rank-${item.rank}`;
               const iconUrl = item.icon && item.icon.startsWith('http')
                 ? item.icon
-                : `https://render.worldofwarcraft.com/us/icons/56/${item.icon || 'inv_misc_questionmark.jpg'}`;
+                : `https://wow.zamimg.com/images/wow/icons/medium/${item.icon || 'inv_misc_questionmark.jpg'}`;
 
               const matchesFaction = item.side === 'both' || item.side === faction;
               const mats = item.mats || '';
@@ -332,7 +332,7 @@
     return enchants.map(ench => {
       const iconUrl = ench.icon && ench.icon.startsWith('http')
         ? ench.icon
-        : `https://render.worldofwarcraft.com/us/icons/56/${ench.icon || 'trade_engraving.jpg'}`;
+        : `https://wow.zamimg.com/images/wow/icons/medium/${ench.icon || 'trade_engraving.jpg'}`;
 
       return `
         <div class="bis-prep-item">
@@ -358,7 +358,7 @@
     return consumables.map(item => {
       const iconUrl = item.icon && item.icon.startsWith('http')
         ? item.icon
-        : `https://render.worldofwarcraft.com/us/icons/56/${item.icon || 'inv_potion_57.jpg'}`;
+        : `https://wow.zamimg.com/images/wow/icons/medium/${item.icon || 'inv_potion_57.jpg'}`;
 
       return `
         <div class="bis-prep-item">

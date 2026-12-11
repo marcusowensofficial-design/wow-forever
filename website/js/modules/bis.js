@@ -22,9 +22,10 @@
 const BIS_LEVEL_KEY = 'wow_forever_bis_level';
 
 let currentBiSState = {
-  level: "60", // 't1' = Tier 1 Raid BiS (js/data/bis-t1-data.js) | '60' = level 60 pre-raid (js/data/bis-60-data.js) | '30' = level 30 leveling
+  level: "60", // 't1' = Raid BiS tab | '60' = Pre-Raid BiS tab | '30' = level 30 leveling
   classId: "warrior",
   specId: "arms",
+  setId: null, // active Wowhead verbatim gear set tab ID (e.g. 'raid-raid-bis', 'preraid-pre-raid-bis', 'budget-budget-pre-raid', 't1-target')
   faction: "alliance", // 'alliance' | 'horde'
   searchFilter: "",
   sourceFilter: "all", // see getSourceChips()
@@ -34,23 +35,75 @@ let currentBiSState = {
 window.currentBiSState = currentBiSState;
 
 function isTier1() {
-  return currentBiSState.level === 't1' && !!window.WOW_BIS_DATA_T1;
+  return currentBiSState.level === 't1' && (!!window.WOW_BIS_DATA_T1 || !!window.WOW_BIS_DATA_60);
 }
 function isLevel60() {
-  return currentBiSState.level !== '30' && (isTier1() || !!window.WOW_BIS_DATA_60);
+  return currentBiSState.level !== '30' && !!window.WOW_BIS_DATA_60;
 }
 function activeBisData() {
-  if (currentBiSState.level === 't1' && window.WOW_BIS_DATA_T1) return window.WOW_BIS_DATA_T1;
   return isLevel60() ? window.WOW_BIS_DATA_60 : window.WOW_BIS_DATA;
 }
 function activeBisMeta() {
-  if (currentBiSState.level === 't1' && window.WOW_BIS_METADATA_T1) return window.WOW_BIS_METADATA_T1;
   return isLevel60() ? window.WOW_BIS_METADATA_60 : window.WOW_BIS_METADATA;
 }
 window.activeBisData = activeBisData;
 window.activeBisMeta = activeBisMeta;
 window.isBisLevel60 = isLevel60;
 window.isBisTier1 = isTier1;
+
+function getSpecGearTabs(spec, classId) {
+  if (!isLevel60() || !spec) return [];
+  const raw = Array.isArray(spec.wowheadSets) ? spec.wowheadSets.slice() : [];
+  const hasPopulatedWhRaid = raw.some(s => s.kind === 'raid' && !s.placeholder && Object.keys(s.doll?.alliance || {}).length > 0);
+  // Put verbatim Raid BiS tabs first, then Pre-Raid, then Budget (matching Wowhead's Raid BiS | Pre-Raid BiS | Budget Pre-Raid bar!)
+  const order = { raid: 0, preraid: 1, budget: 2 };
+  const tabs = raw.sort((a, b) => (order[a.kind] ?? 3) - (order[b.kind] ?? 3));
+
+  if (!hasPopulatedWhRaid) {
+    const t1Class = window.WOW_BIS_DATA_T1 && window.WOW_BIS_DATA_T1[classId];
+    const t1Spec = t1Class && t1Class.specs ? t1Class.specs.find(s => s.id === spec.id) : null;
+    tabs.unshift({
+      id: 't1-target',
+      tabName: 'Raid BiS (T1 Target)',
+      rawTabName: 'Tier 1 Raid BiS Target (Wowhead Raid Tab WIP)',
+      kind: 'raid',
+      isWowheadVerbatim: false,
+      isT1Fallback: true,
+      plannerUrl: spec.sourceUrl,
+      placeholder: !t1Spec,
+      placeholderText: 'Loading Tier 1 Raid Target set…',
+      doll: t1Spec ? t1Spec.doll : spec.doll,
+      slots: t1Spec ? t1Spec.slots : spec.slots,
+      enchants: t1Spec ? t1Spec.enchants : spec.enchants
+    });
+  }
+  return tabs;
+}
+
+function resolveActiveSet(spec, classId) {
+  const tabs = getSpecGearTabs(spec, classId);
+  if (!tabs.length) return { tabs: [], activeSet: null, viewSpec: spec };
+  let active = currentBiSState.setId ? tabs.find(t => t.id === currentBiSState.setId) : null;
+  if (!active) {
+    if (currentBiSState.level === 't1') {
+      active = tabs.find(t => t.kind === 'raid' && !t.placeholder) || tabs[0];
+    } else {
+      active = tabs.find(t => t.kind === 'preraid' && !t.placeholder) || tabs.find(t => !t.placeholder) || tabs[0];
+    }
+    currentBiSState.setId = active.id;
+  }
+  const viewSpec = active && !active.placeholder ? {
+    ...spec,
+    doll: active.doll || spec.doll,
+    slots: active.slots || spec.slots,
+    enchants: active.enchants || spec.enchants,
+    activeSetName: active.tabName,
+    activePlannerUrl: active.plannerUrl || spec.sourceUrl,
+    isWowheadVerbatim: active.isWowheadVerbatim,
+    tier: active.kind === 'raid' ? 't1' : '60'
+  } : { ...spec, activeSetName: active?.tabName || '', isPlaceholderSet: true, placeholderText: active?.placeholderText || '' };
+  return { tabs, activeSet: active, viewSpec };
+}
 
 function bisHash(classId, specId) {
   if (currentBiSState.level === 't1') return `#bis/${classId}/${specId}/t1`;
@@ -59,13 +112,12 @@ function bisHash(classId, specId) {
 
 function setBiSLevel(level) {
   currentBiSState.level = level === '30' ? '30' : (level === 't1' ? 't1' : '60');
+  currentBiSState.setId = null; // re-select matching Raid or Pre-Raid tab for this spec
   try { localStorage.setItem(BIS_LEVEL_KEY, currentBiSState.level); } catch { /* storage unavailable */ }
   if (currentBiSState.level === 't1' && !window.WOW_BIS_DATA_T1 && window.WOW_DATA_LOADER) {
     window.WOW_DATA_LOADER.ensure('bisT1').then(() => {
-      setBiSLevel('t1');
       renderBiSApp();
     }).catch(() => {});
-    return;
   }
   if (currentBiSState.level === '30' && !window.WOW_BIS_DATA && window.WOW_DATA_LOADER) {
     window.WOW_DATA_LOADER.ensure('bis30').then(() => {
@@ -168,28 +220,32 @@ function renderBiSApp() {
   const classData = activeBisData()[currentBiSState.classId];
   if (!classData || !classData.specs || classData.specs.length === 0) return;
 
-  let currentSpec = classData.specs.find(s => s.id === currentBiSState.specId);
-  if (!currentSpec) {
-    currentSpec = classData.specs[0];
-    currentBiSState.specId = currentSpec.id;
+  let rawSpec = classData.specs.find(s => s.id === currentBiSState.specId);
+  if (!rawSpec) {
+    rawSpec = classData.specs[0];
+    currentBiSState.specId = rawSpec.id;
   }
   const lvl60 = isLevel60();
-  const t1Mode = isTier1();
+  if (lvl60 && !window.WOW_BIS_DATA_T1 && window.WOW_DATA_LOADER) {
+    window.WOW_DATA_LOADER.ensure('bisT1').then(() => { renderBiSApp(); }).catch(() => {});
+  }
+  const { tabs: gearTabs, activeSet, viewSpec: currentSpec } = resolveActiveSet(rawSpec, currentClass.id);
+  const t1Mode = lvl60 && activeSet && activeSet.kind === 'raid';
   const meta = activeBisMeta() || {};
-  const levelLabel = t1Mode ? 'Tier 1 Raid (60)' : (lvl60 ? 'Level 60' : 'Level 30');
+  const levelLabel = t1Mode ? 'Raid BiS (60)' : (lvl60 ? 'Pre-Raid BiS (60)' : 'Level 30');
 
   container.innerHTML = `
     <!-- Top Metadata Banner -->
     <div class="bis-meta-banner">
       <div class="bis-meta-left">
-        <span class="bis-badge-beta">${t1Mode ? '🔥 TIER 1 RAID BiS (LIVE)' : (lvl60 ? '👑 LEVEL 60 PRE-RAID BiS' : '⚡ LEVEL 30 LEVELING BiS')}</span>
+        <span class="bis-badge-beta">${lvl60 ? '🔥 RAID BiS & PRE-RAID BiS (WOWHEAD 1-TO-1)' : '⚡ LEVEL 30 LEVELING BiS'}</span>
         <span class="bis-badge-build">Build ${escapeHtml(meta.version)}</span>
         <span class="bis-meta-updated">Updated: ${escapeHtml(meta.lastUpdated)}</span>
       </div>
       <div class="bis-meta-right">
         <div class="bis-level-toggle" role="group" aria-label="Select list tier">
-          <button type="button" class="bis-level-btn ${t1Mode ? 'active' : ''}" data-level="t1" aria-pressed="${t1Mode}">🔥 Tier 1 Raid (60)</button>
-          <button type="button" class="bis-level-btn ${lvl60 && !t1Mode ? 'active' : ''}" data-level="60" aria-pressed="${lvl60 && !t1Mode}">Level 60 Pre-Raid</button>
+          <button type="button" class="bis-level-btn ${t1Mode ? 'active' : ''}" data-level="t1" aria-pressed="${t1Mode}">🔥 Raid BiS (60)</button>
+          <button type="button" class="bis-level-btn ${lvl60 && !t1Mode ? 'active' : ''}" data-level="60" aria-pressed="${lvl60 && !t1Mode}">👑 Pre-Raid BiS (60)</button>
           <button type="button" class="bis-level-btn ${!lvl60 ? 'active' : ''}" data-level="30" aria-pressed="${!lvl60}">Level 30</button>
         </div>
         <!-- Faction Toggle -->
@@ -207,11 +263,11 @@ function renderBiSApp() {
     <!-- List Context Callout -->
     <div class="bis-leveling-callout" style="background: ${t1Mode ? 'rgba(245, 158, 11, 0.14)' : 'rgba(14, 116, 144, 0.15)'}; border: 1px solid ${t1Mode ? 'rgba(245, 158, 11, 0.35)' : 'rgba(56, 189, 248, 0.3)'}; border-radius: 6px; padding: 0.6rem 1rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
       <div style="font-size: 0.86rem; color: #cbd5e1;">
-        ${t1Mode
-          ? `<strong style="color: #fbbf24;">🔥 Tier 1 Raid BiS &amp; Upgrade Targets (Live Build 1.60.1.71346):</strong> Combines your spec's <strong>5-of-6 Tier 1 Class Set</strong> (with Dec 10 double-4pc bonuses), <strong>Barrow Deeps (10m)</strong>, <strong>Hyjal Summit (20m)</strong>, <strong>Onyxia's Lair (40m)</strong>, <strong>The Watchers Exalted Signets</strong>, and <strong>Darkmoon Decks</strong> (live Dec 9). Pre-raid pieces remain ranked right below as Rank 2 fallbacks.`
-          : (lvl60
-            ? `<strong style="color: #38bdf8;">👑 Level 60 Pre-Raid BiS (Tier 1 Raids Live Now):</strong> Verified pre-raid gear for stepping into <strong>Barrow Deeps (10m)</strong>, <strong>Hyjal Summit (20m)</strong>, and <strong>Onyxia's Lair (40m)</strong>. Switch to <em>🔥 Tier 1 Raid (60)</em> above to view live raid upgrade targets and 5/6 Tier 1 set loadouts.`
-            : `<strong style="color: #38bdf8;">⚡ Level 30 leveling gear:</strong> the beta-era list for characters around level 25–30 (Excavation Site, City of Dalaran, Razorfen Kraul, Gnomeregan). Switch to <em>Level 60 Pre-Raid</em> or <em>Tier 1 Raid</em> for max-level gear.`)}
+        ${lvl60
+          ? (activeSet && activeSet.isWowheadVerbatim
+            ? `<strong style="color: ${t1Mode ? '#fbbf24' : '#38bdf8'};">${t1Mode ? '🔥 Wowhead 1-to-1 Raid BiS:' : '👑 Wowhead 1-to-1 Pre-Raid / Budget BiS:'}</strong> Showing exact verbatim <strong>${escapeHtml(activeSet.tabName)}</strong> gear &amp; enchants from Wowhead Forever (updated ${escapeHtml(currentSpec.sourceUpdated || '2026-12-11')}). Click any tab directly above the gear doll below to switch between Raid BiS, Pre-Raid BiS, and Budget Pre-Raid.`
+            : `<strong style="color: #fbbf24;">🔥 Tier 1 Raid Target (Wowhead Raid Tab WIP):</strong> Wowhead's ${escapeHtml(currentSpec.name)} ${escapeHtml(currentClass.name)} guide hasn't published its Raid BiS planner yet — showing live 5/6 Tier 1 + Barrow Deeps/Hyjal/Onyxia targets. Switch to the <em>Pre-Raid BiS</em> tab below for Wowhead's 1-to-1 verbatim pre-raid gear.`)
+          : `<strong style="color: #38bdf8;">⚡ Level 30 leveling gear:</strong> the beta-era list for characters around level 25–30 (Excavation Site, City of Dalaran, Razorfen Kraul, Gnomeregan). Switch to <em>Pre-Raid BiS (60)</em> or <em>Raid BiS (60)</em> for max-level gear.`}
       </div>
     </div>
 
@@ -285,16 +341,44 @@ function renderBiSApp() {
       
       <!-- Left Column: Character Paper-Doll & Equipment Grid -->
       <div class="bis-paperdoll-panel">
+        ${lvl60 && gearTabs.length > 0 ? `
+          <div class="bis-wowhead-tabbar" role="tablist" aria-label="Wowhead Gear Sets" style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;padding:0.45rem 0.65rem;margin-bottom:0.85rem;background:rgba(2,6,23,0.75);border:1px solid rgba(255,255,255,0.1);border-radius:8px;">
+            <div style="display:flex;align-items:center;gap:0.3rem;flex-wrap:wrap;">
+              ${gearTabs.map(tab => {
+                const isAct = activeSet && activeSet.id === tab.id;
+                const badgeIcon = tab.kind === 'raid' ? '🔥 ' : (tab.kind === 'budget' ? '💰 ' : '👑 ');
+                return `
+                  <button type="button" role="tab" aria-selected="${isAct}" class="bis-wh-set-tab ${isAct ? 'active' : ''}" data-set-id="${escapeHtml(tab.id)}"
+                    style="padding:0.42rem 0.8rem;border-radius:6px;cursor:pointer;font-size:0.82rem;font-weight:700;border:1px solid ${isAct ? (tab.kind === 'raid' ? '#f59e0b' : '#38bdf8') : 'rgba(255,255,255,0.1)'};background:${isAct ? (tab.kind === 'raid' ? 'rgba(245,158,11,0.22)' : 'rgba(56,189,248,0.2)') : 'rgba(15,23,42,0.7)'};color:${isAct ? '#fff' : '#cbd5e1'};">
+                    ${badgeIcon}${escapeHtml(tab.tabName)}${tab.isWowheadVerbatim ? '' : ' *'}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${activeSet && activeSet.plannerUrl ? `
+              <a href="${escapeHtml(activeSet.plannerUrl)}" target="_blank" rel="noopener noreferrer"
+                 style="padding:0.36rem 0.68rem;border-radius:6px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.32);color:#7dd3fc;text-decoration:none;font-size:0.76rem;font-weight:700;white-space:nowrap;">
+                Open in Wowhead Planner ↗
+              </a>
+            ` : ''}
+          </div>
+        ` : ''}
         <div class="bis-panel-header">
           <div>
             <h3 class="bis-panel-title">
-              <span style="color: ${currentClass.color};">${currentClass.name}</span>: ${currentSpec.name} Best in Slot
+              <span style="color: ${currentClass.color};">${currentClass.name}</span>: ${currentSpec.name} — ${escapeHtml(activeSet ? activeSet.tabName : 'Best in Slot')}
             </h3>
-            <p class="bis-panel-subtitle">${t1Mode ? 'Tier 1 Raid BiS & Upgrade Targets' : (lvl60 ? 'Level 60 pre-raid gear' : 'Level 30 leveling milestone gear')} • Weapon Preference: ${currentSpec.weaponType || 'Standard'}</p>
+            <p class="bis-panel-subtitle">${activeSet && activeSet.isWowheadVerbatim ? '1-to-1 Verbatim Wowhead Gear Planner' : (t1Mode ? 'Tier 1 Raid BiS Target' : 'Level 30 leveling milestone gear')} • Updated ${escapeHtml(currentSpec.sourceUpdated || '2026-12-11')}</p>
           </div>
           <span class="bis-slot-count">${(currentSpec.slots && currentSpec.slots.length) || 0} Slots Ranked</span>
         </div>
 
+        ${currentSpec.isPlaceholderSet ? `
+          <div style="padding:1.5rem;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);color:#fde68a;font-size:0.88rem;line-height:1.55;">
+            <strong>⏳ Wowhead Notice:</strong> ${escapeHtml(currentSpec.placeholderText || 'This Raid BiS tab is not yet populated by the Wowhead guide author.')}
+            <div style="margin-top:0.65rem;color:#cbd5e1;">Use the <strong>🔥 Raid BiS (T1 Target)</strong> tab above to view our live 5/6 Tier 1 Raid target set, or switch to <strong>Pre-Raid BiS</strong>.</div>
+          </div>
+        ` : `
         <!-- Visual Equipment Layout -->
         <div class="bis-doll-grid">
           <!-- Left Column Slots -->
@@ -337,6 +421,7 @@ function renderBiSApp() {
             ${renderPaperDollSlot('trinket2', 'Trinket 2', currentSpec)}
           </div>
         </div>
+        `}
       </div>
 
       <!-- Right Column: Live Stat Budget & Level 30 Talent Build -->
@@ -553,7 +638,7 @@ function renderPaperDollSlot(slotKey, slotLabel, spec) {
   const name = equipped.name;
   const quality = equipped.quality || (fullItem ? fullItem.quality : 'q2');
   const icon = equipped.icon || (fullItem ? fullItem.icon : 'inv_misc_questionmark.jpg');
-  const iconUrl = icon.startsWith('http') ? icon : `https://render.worldofwarcraft.com/us/icons/56/${icon}`;
+  const iconUrl = icon.startsWith('http') ? icon : `https://wow.zamimg.com/images/wow/icons/large/${icon}`;
   const enchant = equipped.enchant || '';
   const stats = fullItem ? fullItem.stats : (equipped.stats || '');
   const source = fullItem ? fullItem.source : (equipped.source || '');
@@ -583,7 +668,7 @@ function renderPaperDollSlot(slotKey, slotLabel, spec) {
          data-item-reagents="${reagentsAttr}">
       <span class="bis-slot-label">${slotLabel}</span>
       <div class="bis-slot-main">
-        <img src="${iconUrl}" alt="${escapeHtml(name)}" class="bis-slot-icon ${quality}" loading="lazy" />
+        <img src="${iconUrl}" alt="${escapeHtml(name)}" class="bis-slot-icon ${quality}" loading="lazy" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg'" />
         <div class="bis-slot-details">
           <span class="bis-item-name ${quality}">${escapeHtml(name)}</span>
           ${stats ? `<span class="bis-item-stats">${escapeHtml(stats)}</span>` : ''}
@@ -623,6 +708,7 @@ function bindBiSEvents() {
       if (cls && activeBisData()[cls]) {
         currentBiSState.classId = cls;
         currentBiSState.specId = activeBisData()[cls].specs[0].id;
+        currentBiSState.setId = null;
         window.location.hash = bisHash(cls, currentBiSState.specId);
         renderBiSApp();
       }
@@ -635,9 +721,22 @@ function bindBiSEvents() {
       const spec = pill.getAttribute("data-spec");
       if (spec) {
         currentBiSState.specId = spec;
+        currentBiSState.setId = null;
         window.location.hash = bisHash(currentBiSState.classId, spec);
         renderBiSApp();
       }
+    });
+  });
+
+  // Wowhead Verbatim Gear Set Tabs (Raid BiS / Pre-Raid BiS / Budget Pre-Raid / Variants)
+  document.querySelectorAll(".bis-wh-set-tab").forEach(tabBtn => {
+    tabBtn.addEventListener("click", () => {
+      const setId = tabBtn.getAttribute("data-set-id");
+      if (!setId || setId === currentBiSState.setId) return;
+      currentBiSState.setId = setId;
+      currentBiSState.level = setId.startsWith('raid-') || setId === 't1-target' ? 't1' : '60';
+      history.replaceState(null, '', bisHash(currentBiSState.classId, currentBiSState.specId));
+      renderBiSApp();
     });
   });
 
@@ -652,11 +751,11 @@ function bindBiSEvents() {
     });
   });
 
-  // Level Toggle (60 pre-raid / 30 leveling)
+  // Level Toggle (Raid BiS 60 / Pre-Raid BiS 60 / Level 30)
   document.querySelectorAll(".bis-level-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const level = btn.getAttribute("data-level");
-      if (!level || level === currentBiSState.level) return;
+      if (!level) return;
       setBiSLevel(level);
       history.replaceState(null, '', bisHash(currentBiSState.classId, currentBiSState.specId));
       renderBiSApp();

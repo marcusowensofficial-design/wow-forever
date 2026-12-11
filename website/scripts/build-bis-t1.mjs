@@ -183,6 +183,26 @@ let totalUpgrades = 0;
 for (const cls of bis60.classes) {
   outData[cls.id] = { specs: [] };
   for (const preSpec of bis60[cls.id].specs) {
+    // If Wowhead has already published a verbatim Raid BiS set for this spec, use it 1-to-1!
+    const whRaidSet = (preSpec.wowheadSets || []).find(s => s.kind === 'raid' && !s.placeholder && Object.keys(s.doll?.alliance || {}).length > 0);
+    if (whRaidSet) {
+      totalUpgrades += Object.keys(whRaidSet.doll.alliance).length;
+      outData[cls.id].specs.push({
+        ...preSpec,
+        level: 60,
+        tier: 't1',
+        status: 'listed',
+        isWowheadVerbatim: true,
+        plannerUrl: whRaidSet.plannerUrl || preSpec.sourceUrl,
+        sourceUpdated: preSpec.sourceUpdated || '2026-12-11',
+        description: `1-to-1 verbatim Wowhead Forever "${whRaidSet.tabName}" loadout (Build 1.60.1.71346). Switch tabs above the paper-doll to compare Raid BiS, Pre-Raid BiS, and Budget Pre-Raid verbatim.`,
+        doll: whRaidSet.doll,
+        slots: whRaidSet.slots,
+        enchants: whRaidSet.enchants
+      });
+      continue;
+    }
+
     const cfg = SPEC_T1_CONFIG[`${cls.id}/${preSpec.id}`];
     const t1Set = cfg ? setsById.get(cfg.setId) : null;
 
