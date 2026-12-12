@@ -1947,7 +1947,7 @@ if (typeof window !== 'undefined') {
           "npcId": 249787,
           "wing": "Frozen Summit",
           "locked": false,
-          "hotfixDec10": "Health -20%, Lunar Cascade -20%, Singularity -20%; Starfall +0.5s delay & target lock.",
+          "hotfixDec10": "Dec 10: Health -20%, Lunar Cascade -20%, Singularity DoT -20%, Starfall +0.5s delay & target lock. Dec 11 Round 2: Singularity, Starfall & Lunar Venting -35% dmg (now resistable); Starfall start CD +2s; Lunar Mark CD +7s, 5 targets (was 6), -4% dmg; Lunar Fire CD -2s.",
           "dropHighlight": "Eventide Blade, Prism of Duality, Wand of Pale Light (16 drops)",
           "loot": [
             {

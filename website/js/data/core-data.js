@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Core Dataset
- * Up-to-date as of December 11, 2026 (Live build 1.60.1.71346)
+ * Up-to-date as of December 12, 2026 (Live build 1.60.1.71346)
  * Includes beta schedule, countdowns, news, zones, dungeons, camping, stats, and milestones.
  */
 
@@ -22,7 +22,7 @@ const WOW_FOREVER_DATA = {
     "currentBetaCap": 60,
     "preloadSize": "~50 GB (Battle.net)",
     "legacyPointsAtLaunch": 16,
-    "lastUpdated": "December 11, 2026"
+    "lastUpdated": "December 12, 2026"
   },
   "betaSchedule": {
     "totalDays": 37,
@@ -197,6 +197,93 @@ const WOW_FOREVER_DATA = {
     }
   ],
   "newsFeed": [
+    {
+      "id": "news-107",
+      "title": "WoW: Forever Class Tuning Incoming — December 15 Maintenance (Announced Dec 12): Major Buffs to Holy Paladin, Disc/Holy Priest, Resto Shaman & Arms/Fury/Prot Warrior",
+      "source": "Blizzard Official Blue Post (Kaivax)",
+      "sourceType": "blizzard",
+      "author": "Kaivax (Blizzard Entertainment)",
+      "date": "December 12, 2026",
+      "tag": "Class Tuning",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984",
+      "summary": "Announced Dec 12 for Tuesday, December 15 maintenance: Massive max-level healer buffs for Paladin (Holy Shock +100% base, Oath of Light 0 mana & +74%/+100% bonuses, Illumination 70%, Infusion of Light no charges), Priest (Soul Warding 60% discount, Penance +100%, Power Infusion self+target & works on PW:S), and Shaman (Riptide 8s CD / 20% SP / initial tick / 50% Chain Heal, Purification cast time, Tidal Focus 2–10%, Mana Tide +25%), plus Warrior PvP/PvE buffs (Spearing Strike generates 15 Rage & bonus vs absorbs, Mortal Strike 150%, Enrage crit+hit, Iron Will 3-pt).",
+      "content": `Class tuning announced December 12, 2026 by Kaivax — scheduled to go live with weekly maintenance on **Tuesday, December 15, 2026**:
+
+• **Paladin (Holy Healing Pass):**
+  - **Holy Shock:** Base healing (before spell power) increased by **100%**.
+  - **Oath of Light:** Bonus to *Holy Shock* increased by **74%** (max-level bonus **600**, was 345). Bonus to *Flash of Light* increased by **100%** (max-level bonus **350**, was 175). **No longer has a Mana cost.**
+  - **Infusion of Light:** No longer has charges; now reduces the cast time of *Holy Light* by **1 second for the full 15 seconds**.
+  - **Illumination:** Now refunds **70%** of the base mana cost of *Flash of Light*, *Holy Light*, *Light's Vigil*, or *Holy Shock* (was 50%).
+  - **Light's Vigil (all ranks):** Mana cost reduced by **20%**.
+• **Priest (Discipline & Holy Healing Pass):**
+  - **Soul Warding:** Mana discount to *Power Word: Shield* increased to **60%** (was 15%).
+  - **Penance:** Base healing increased by **100%**.
+  - **Power Infusion:** Now also **always applies its effect to the Priest** as well as the Priest's target.
+  - **Power Word: Shield:** Now receives the benefits of *Power Infusion*.
+• **Shaman (Restoration Healing Pass):**
+  - **Riptide:** Cooldown reduced to **8 seconds** (was 12s); spell power scaling increased to **20% per tick** (was 10%); now triggers an **initial tick on application**; bonus to *Chain Heal* increased to **50%** (was 25%).
+  - **Purification:** Now also reduces the cast time of *Healing Wave* and *Chain Heal* by **0.1 / 0.2 / 0.3 / 0.4 / 0.5 seconds**.
+  - **Tidal Focus:** Healing spell mana reduction doubled to **2 / 4 / 6 / 8 / 10%** (was 1–5%).
+  - **Mana Tide Totem:** Mana granted increased by **25%**.
+• **Warrior (Arms, Fury & Protection — PvP & Performance Pass):**
+  - **Arms — Spearing Strike:** Now **generates 15 Rage** (was a 15 Rage cost) and deals its increased damage against targets with an active **Physical damage Absorb** (e.g. *Ice Barrier*, *Mana Shield*, *Power Word: Shield*, or *Templar's Bulwark*).
+  - **Arms — Mortal Strike:** Now deals **150% weapon damage** (was 100%).
+  - **Fury — Enrage:** Now provides a **30% chance** to deal **2/4/6/8/10%** increased Physical damage after taking any damaging attack AND a **100% chance** to deal **5/10/15/20/25%** increased Physical damage after being critically struck (lasts 12 sec). *Dev Note:* The weaker 10% Enrage will only overwrite the 25% crit Enrage if less than 3 seconds remain.
+  - **Protection — Iron Will:** Condensed into a **3-point talent** granting **5 / 10 / 15%** duration reduction to Fear and Stun effects (was 5 points for 3–15%).`
+    },
+    {
+      "id": "news-106",
+      "title": "WoW: Forever Raid Items Update Incoming — Monday, December 14: Majority of Tier 1 Raid Drops Being Upgraded (Hold Your Loot!)",
+      "source": "Blizzard Official Blue Post (Kaivax)",
+      "sourceType": "blizzard",
+      "author": "Kaivax (Blizzard Entertainment)",
+      "date": "December 12, 2026",
+      "tag": "Raid Update",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823",
+      "summary": "Posted Dec 12 by Kaivax: Following player feedback on early Tier 1 raid loot desirability vs pre-raid gear, Blizzard will hotfix a majority of raid drops on Monday, December 14 — improving utility on first-half boss drops and adding modest item-level bumps on latter-half bosses. Raiders are advised to keep existing drops!",
+      "content": `Official announcement posted December 12, 2026 by Kaivax:
+
+• **Target Deployment:** Monday, **December 14, 2026** via live hotfixes.
+• **Scope:** A **majority of drops** across Tier 1 raids (*Barrow Deeps*, *Hyjal Summit*, and *Onyxia's Lair*) will be updated so they feel genuinely rewarding for heavily pre-raid geared characters.
+• **Early vs. Late Raid Tuning:**
+  - **First half of each raid:** Primarily improving item **usefulness, stat allocation, and utility** (examples previewed from *Ancient of Decay*, *Vaelorian*, and *Sylvestris Dusksong* in Hyjal Summit).
+  - **Latter half of each raid:** Adding **modest item-level increases** alongside stat improvements while respecting WoW: Forever's long-term commitment to minimizing power creep.
+• **Action for Raiders:** Blizzard explicitly encourages players to **hang onto all Tier 1 raid drops** currently in their bags or bank — existing items will update automatically once the Monday hotfixes go live.`
+    },
+    {
+      "id": "news-105",
+      "title": "WoW: Forever Hotfixes — December 11, 2026 (Posted Dec 12): Massive Alchemy & Consumables Overhaul (1-Hr Elixirs, Cheaper Flasks/Pots), Buffed Supply Crates, Anara Chillwind Round 2 Nerfs & Leveling Absorb Buffs",
+      "source": "Blizzard Official Hotfixes & Blue Post",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 11, 2026",
+      "tag": "Official Hotfix",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+      "summary": "Live Dec 11 (posted Dec 12): All 30m stat Elixirs extended to 1 hour, Firewater extended to 30m, 26 Flask/Elixir/Potion herb & vial costs slashed, Damaged Undermine Supply Crates buffed (+Dark Rune & Death Lotus, clutter removed), Anara Chillwind hit with -35% Singularity/Starfall/Lunar Venting nerfs, lower-rank Mage/Priest/Warlock absorbs & Drain Life buffed for leveling, Enchanting raid-craft DE fix, and Frost Mage Winter's Chill lower-rank proc change.",
+      "content": `Hotfixes deployed December 11, 2026 (official notes updated December 12):
+
+• **Professions — Alchemy & Raid Consumables Overhaul:**
+  - **Durations Extended:** All stat-increase Elixirs with a 30-minute duration now last **1 hour**. *Winterfall Firewater* and *Distilled Firewater* now last **30 minutes** (was 20 min).
+  - **Flasks (Herb & Oil Cuts):** *Flask of the Titans* (20 Gromsblood / 6 Stonescale Oil, was 30/10); *Flask of Distilled Wisdom* (20 Dreamfoil / 6 Icecap, was 30/10); *Flask of Supreme Power* (20 Dreamfoil / 6 Mountain Silversage, was 30/10); *Flask of Chromatic Resistance* (20 Icecap / 6 Mountain Silversage, was 30/10).
+  - **Potions (Herb & Vial Cuts):** *Major Mana Potion* (2 Dreamfoil / 1 Icecap, was 3/2); *Superior Mana Potion* (1 Sungrass / 1 Blindweed, was 2/2); *Mighty Rage Potion* (2 Gromsblood, was 3); *Major Mender's Potion* (2 Dreamfoil + **Crystal Vial**, was 3 + Imbued); *Major Frenzy Potion* (2 Plaguebloom + **Crystal Vial**, was 3 + Imbued); *Major Spellblasting Potion* (**Crystal Vial**, was Imbued).
+  - **Elixirs (16 Recipe Reductions):** *Greater Mageblood* (2 Blindweed / 1 Arthas' Tears), *Phalanx* (2 Sungrass), *Ferocity* (2 Gromsblood), *Cunning* (1 Gromsblood), *Grizzly* (2 Gromsblood), *Whale* (2 Dreamfoil), *Sages* & *Owl* (3 Dreamfoil + **Crystal Vial**), *Shadow Power* (2 Ghost Mushroom), *Greater Arcane* (2 Dreamfoil), *Nature Power* (3 Golden Sansam / 1 Sungrass), *Wicked Regeneration* (1 Dreamfoil), *Greater Spirit* & *Greater Cleric's* (2 Arthas' Tears), *Greater Fortitude* (3 Sungrass), *Distilled Firewater* (1 Gromsblood).
+• **Professions — Enchanting:**
+  - Disenchanting crafted raid items no longer grants a *Malleable Essence of Nature*.
+• **Rewards — Damaged Undermine Supply Crate Overhaul:**
+  - Significantly increased material yields with stronger weighting toward high-demand raiding herbs and a substantially higher rare bonus drop chance.
+  - Added **Dark Rune** and **Death Lotus** to the crate loot pool (plus higher yields on existing rare drops).
+  - Removed clutter drops: *Raw Winter Squid*, *Stonescale Eel*, *Devilsaur Leather*, and *Huge Emerald*.
+• **Dungeons & Raids — Hyjal Summit (Anara Chillwind Round 2 Nerfs):**
+  - *Singularity* & *Starfall* damage reduced by **35%** and can now be resisted; *Starfall* starting CD +2 sec.
+  - *Lunar Mark* CD +7 sec, hits **5 targets** (was 6), damage -4%.
+  - *Lunar Venting* damage reduced by **35%**; *Lunar Fire* CD decreased by 2 sec.
+• **Enemies:** Removed two enemies spawning directly outside the **Barrow Deeps** instance portal in Winterspring.
+• **Classes — Leveling Absorb & Drain Life Pass (Max Ranks Unchanged):**
+  - **Mage:** *Ice Barrier* R1–2 +20% / R3 +10%; *Mana Shield* R1–4 +20% / R5 +8%; *Fire Ward* & *Frost Ward* R1–3 +30% / R4 +15%.
+  - **Priest:** *Power Word: Shield* R1–6 +30%, R7 +20%, R8 +15%, R9 +7%.
+  - **Warlock:** *Drain Life* R1–4 +20%, R5 +9%.
+  - **Unannounced Game-Data Hotfix (Mage — Frost):** *Winter's Chill* proc chance from *Frostbolt* is now reduced for lower ranks with shorter base cast times (talent rank chance unchanged at 20%–100%).`
+    },
     {
       "id": "news-104",
       "title": "WoW: Forever Hotfixes — December 10, 2026 (Posted Dec 11): Sweeping Barrow Deeps & Hyjal Summit Nerfs (-25% Melee), Hunter Trap Fixes & Warsong Gulch Flag Honor 80 → 180",

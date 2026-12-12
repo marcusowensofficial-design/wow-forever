@@ -20,10 +20,10 @@
     "js/data/gear-sets-data.js": "2bde4989ae",
     "js/data/item-database-data.js": "af0ce77ccf",
     "js/data/market-data.js": "b9136d1ff1",
-    "js/data/professions-data.js": "f5e9036afc",
+    "js/data/professions-data.js": "98d89bf242",
     "js/data/spec-coach-data.js": "cf4ca6769b",
-    "js/data/tier1-raids-data.js": "79258a4405",
-    "js/data/undermine-reals-data.js": "f1c5b16903"
+    "js/data/tier1-raids-data.js": "8eb464ca8f",
+    "js/data/undermine-reals-data.js": "0b76bb093d"
   };
   // FILE_VERSIONS:END
   const inflight = new Map();

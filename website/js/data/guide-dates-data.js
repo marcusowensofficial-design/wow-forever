@@ -9,27 +9,29 @@
   'use strict';
   if (typeof window === 'undefined') return;
   const DATES = {
-    '2026-12-11': [
+    '2026-12-12': [
       'guide-barrow-deeps-boss-guide',
+      'guide-tier1-barrow-deeps-hyjal-prep',
+      'guide-tier1-raid-consumables',
+      'guide-undermine-reals-rep-priority',
+      'guide-class-mage-60',
+      'guide-class-paladin-60',
+      'guide-class-priest-60',
+      'guide-class-shaman-60',
+      'guide-class-warlock-60',
+      'guide-class-warrior-60'
+    ],
+    '2026-12-11': [
       'guide-level-60-checklist',
       'guide-onyxia-attunement',
       'guide-onyxia-encounter',
-      'guide-tier1-barrow-deeps-hyjal-prep',
-      'guide-tier1-raid-consumables',
       'guide-darkmoon-faire-decks',
       'guide-taldramir-legendary',
-      'guide-undermine-reals-rep-priority',
       'guide-winter-veil-forever',
       'guide-hardcore-launch-prep',
       'guide-class-druid-60',
       'guide-class-hunter-60',
-      'guide-class-mage-60',
-      'guide-class-paladin-60',
-      'guide-class-priest-60',
-      'guide-class-rogue-60',
-      'guide-class-shaman-60',
-      'guide-class-warlock-60',
-      'guide-class-warrior-60'
+      'guide-class-rogue-60'
     ],
     '2026-12-08': [
       'guide-craftsmans-writs'

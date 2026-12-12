@@ -15,7 +15,7 @@
   const DATA = {
     key: 'barrow-deeps',
     title: 'The Barrow Deeps (10-Player) — Complete Boss & Role Guide',
-    asOf: 'December 11, 2026 · Patch 1.60.1 (Post-Dec 10 Hotfixes)',
+    asOf: 'December 12, 2026 · Patch 1.60.1 (Post-Dec 10–11 Hotfixes)',
     statusNote: '5 of 8 bosses are currently open and can be killed in any order. The final 3 bosses inside Vord\'anaar Prison remain sealed behind The Watchers reputation gate (Brooch of the Wardens).',
     quickFacts: [
       { label: 'Raid Size', value: '10 Players · Level 60', tone: 'gold' },
@@ -42,12 +42,12 @@
       {
         title: 'No World Buffs · Bring Frost Res',
         tone: 'amber',
-        text: '**World Buffs fall off** on zone-in—bring standard consumables & Hyjal flasks instead. Frost Resistance Aura/Totem + optional Tank FR pieces soften Well of Sorrow\'s *Hydraulic Press* & *Merciless Flood*.'
+        text: '**World Buffs fall off** on zone-in—bring standard consumables (all stat elixirs now last **1 hr** as of Dec 11) & Hyjal flasks instead. Frost Resistance Aura/Totem + optional Tank FR pieces soften Well of Sorrow\'s *Hydraulic Press* & *Merciless Flood*.'
       },
       {
-        title: 'Dec 10 Hotfixes (Already Live)',
+        title: 'Dec 10–11 Hotfixes & Dec 14 Loot Buff',
         tone: 'violet',
-        text: 'All enemy melee damage **-25%**, plus boss tuning: Chillhowl (-20% HP, double-spike bug fixed), Khalith/Arrax (-10% HP), Amethrax (-10% Geode Pulse), Tangleclaw (-20% boss/totem/bubble HP), Well of Sorrow (-20% HP & Power Overwhelming stacks).'
+        text: 'All enemy melee damage **-25%**, boss nerfs across Chillhowl, Khalith, Amethrax, Tangleclaw & Well of Sorrow, plus the two portal-camp mobs outside Winterspring were removed Dec 11. **Hold all raid drops** — Blizzard is upgrading a majority of Tier 1 raid items on **Mon, Dec 14**!'
       }
     ],
     recommendedOrder: [

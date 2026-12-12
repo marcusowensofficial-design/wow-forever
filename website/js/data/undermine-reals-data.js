@@ -6,7 +6,7 @@ if (typeof window !== 'undefined') {
   window.WOW_UNDERMINE_REALS_DATA = {
   "meta": {
     "build": "1.60.1.71346",
-    "lastUpdated": "2026-12-11",
+    "lastUpdated": "2026-12-12",
     "itemId": 226404,
     "currencyId": 3469,
     "cap": 165,
@@ -560,22 +560,6 @@ if (typeof window !== 'undefined') {
       "chancePct": 8.8
     },
     {
-      "id": 15417,
-      "name": "Devilsaur Leather",
-      "quality": 1,
-      "minQty": 2,
-      "maxQty": 3,
-      "chancePct": 8.6
-    },
-    {
-      "id": 13755,
-      "name": "Raw Winter Squid",
-      "quality": 1,
-      "minQty": 2,
-      "maxQty": 4,
-      "chancePct": 8.4
-    },
-    {
       "id": 10620,
       "name": "Thorium Ore",
       "quality": 1,
@@ -590,14 +574,6 @@ if (typeof window !== 'undefined') {
       "minQty": 2,
       "maxQty": 5,
       "chancePct": 7.2
-    },
-    {
-      "id": 13422,
-      "name": "Stonescale Eel",
-      "quality": 1,
-      "minQty": 2,
-      "maxQty": 5,
-      "chancePct": 6.8
     },
     {
       "id": 12820,
@@ -672,12 +648,22 @@ if (typeof window !== 'undefined') {
       "chancePct": 2.1
     },
     {
-      "id": 12364,
-      "name": "Huge Emerald",
+      "id": 20520,
+      "name": "Dark Rune",
+      "quality": 1,
+      "minQty": 1,
+      "maxQty": 2,
+      "chancePct": 0,
+      "isNewDec11": true
+    },
+    {
+      "id": 248822,
+      "name": "Death Lotus",
       "quality": 2,
       "minQty": 1,
       "maxQty": 1,
-      "chancePct": 0.8
+      "chancePct": 0,
+      "isNewDec11": true
     }
   ],
   "eligibleDungeons": [

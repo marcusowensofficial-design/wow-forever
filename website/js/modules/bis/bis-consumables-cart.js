@@ -73,8 +73,8 @@
     const role = spec.role || 'Melee DPS';
     const hrs = state.hours;
     const wipes = state.wipes;
-    const buffUses = Math.max(1, hrs * 2 + Math.ceil(wipes * 0.6)); // 30m elixirs / foods
-    const hourUses = Math.max(1, hrs + Math.ceil(wipes * 0.3));      // 60m elixirs
+    const buffUses = Math.max(1, hrs * 2 + Math.ceil(wipes * 0.6)); // 30m foods / firewater / scrolls
+    const hourUses = Math.max(1, hrs + Math.ceil(wipes * 0.3));      // 60m elixirs (Dec 11 hotfix: all stat elixirs -> 1 hr)
     const flasks = Math.max(1, Math.ceil(hrs / 2));
     const potUses = Math.max(4, hrs * 4 + wipes * 2);
     const items = [];
@@ -100,8 +100,8 @@
       add('serious', isHybrid
         ? [{ id: 250350, name: 'Elixir of Ferocity' }, { id: 13452, name: 'Elixir of the Mongoose' }]
         : (isAgiMelee ? [{ id: 13452, name: 'Elixir of the Mongoose' }] : [{ id: 250351, name: 'Elixir of the Grizzly' }, { id: 13452, name: 'Elixir of the Mongoose' }]),
-        buffUses, 'Primary melee elixir');
-      add('serious', [{ id: 246948, name: 'Distilled Firewater' }, { id: 12820, name: 'Winterfall Firewater' }], buffUses, '+35 Melee AP (20m)');
+        hourUses, 'Primary melee elixir (1 hr)');
+      add('serious', [{ id: 246948, name: 'Distilled Firewater' }, { id: 12820, name: 'Winterfall Firewater' }], buffUses, '+35 Melee AP (30m)');
       add('serious', [{ id: 18262, name: 'Elemental Sharpening Stone' }], Math.max(2, hrs * 2), '+2% Melee Crit weapon stone');
       add('max', state.raid === 'hyjal'
         ? [{ id: 274274, name: 'Flask of Natural Aggression' }, { id: 274275, name: 'Flask of Natural Precision' }]
@@ -115,7 +115,7 @@
     } else if (role === 'Ranged DPS') {
       add('casual', [{ id: 250069, name: 'Flank au Poivre' }, { id: 250072, name: 'Swiftstrike Steak' }], buffUses, '+20 Agility Well Fed');
       add('casual', [{ id: 13444, name: 'Major Mana Potion' }], potUses, 'Mana sustain');
-      add('serious', [{ id: 250328, name: 'Elixir of Cunning' }, { id: 13452, name: 'Elixir of the Mongoose' }], buffUses, '+25 Agi & +25 Int (30m)');
+      add('serious', [{ id: 250328, name: 'Elixir of Cunning' }, { id: 13452, name: 'Elixir of the Mongoose' }], hourUses, '+25 Agi & +25 Int (1 hr)');
       add('max', state.raid === 'hyjal'
         ? [{ id: 274274, name: 'Flask of Natural Aggression' }, { id: 274273, name: 'Flask of Natural Accuracy' }]
         : [{ id: 13510, name: 'Flask of the Titans' }],
@@ -126,9 +126,9 @@
       add('casual', [{ id: 13933, name: 'Lobster Stew' }, { id: 13935, name: 'Baked Salmon' }, { id: 13931, name: 'Nightfin Soup' }], buffUses, '+28 Spell Dmg Well Fed');
       add('casual', [{ id: 13444, name: 'Major Mana Potion' }], potUses, 'Mana sustain');
       add('serious', [{ id: 13454, name: 'Greater Arcane Elixir' }], hourUses, '+35 Spell Dmg (1 hr)');
-      if (isShadow) add('serious', [{ id: 9264, name: 'Elixir of Shadow Power' }], buffUses, '+40 Shadow Dmg (30m)');
-      else if (isNature) add('serious', [{ id: 250343, name: 'Elixir of Nature Power' }], buffUses, '+40 Nature Dmg (30m)');
-      else add('serious', [{ id: 250337, name: 'Elixir of the Owl' }], buffUses, '+25 Int, +2% Spell Crit (30m)');
+      if (isShadow) add('serious', [{ id: 9264, name: 'Elixir of Shadow Power' }], hourUses, '+40 Shadow Dmg (1 hr)');
+      else if (isNature) add('serious', [{ id: 250343, name: 'Elixir of Nature Power' }], hourUses, '+40 Nature Dmg (1 hr)');
+      else add('serious', [{ id: 250337, name: 'Elixir of the Owl' }], hourUses, '+25 Int, +2% Spell Crit (1 hr)');
       add('serious', [{ id: 20749, name: 'Brilliant Wizard Oil' }], Math.max(1, Math.ceil(hrs / 2)), '+36 SP & +1% Crit (5 charges)');
       add('max', state.raid === 'hyjal'
         ? [{ id: 274273, name: 'Flask of Natural Accuracy' }, { id: 13512, name: 'Flask of Supreme Power' }]
@@ -139,9 +139,9 @@
     } else if (role === 'Healer') {
       add('casual', [{ id: 249870, name: "Sage's Tea" }, { id: 249876, name: 'Wicked Smoothie' }], buffUses, '+44 Healing Well Fed');
       add('casual', [{ id: 13444, name: 'Major Mana Potion' }], potUses + 2, 'Primary mana pot');
-      add('serious', [{ id: 250333, name: "Greater Cleric's Elixir" }], buffUses, '+40 Healing (30m)');
-      add('serious', [{ id: 250341, name: 'Greater Mageblood Elixir' }, { id: 20007, name: 'Mageblood Elixir' }], buffUses, '+20 MP5 (30m) or 12 MP5 (1 hr)');
-      add('serious', [{ id: 250348, name: 'Elixir of the Whale' }, { id: 250338, name: 'Elixir of Sages' }], buffUses, '+25 Spirit, +2% Crit (buy cheaper)');
+      add('serious', [{ id: 250333, name: "Greater Cleric's Elixir" }], hourUses, '+40 Healing (1 hr)');
+      add('serious', [{ id: 250341, name: 'Greater Mageblood Elixir' }, { id: 20007, name: 'Mageblood Elixir' }], hourUses, '+20 MP5 or +12 MP5 (1 hr)');
+      add('serious', [{ id: 250348, name: 'Elixir of the Whale' }, { id: 250338, name: 'Elixir of Sages' }], hourUses, '+25 Spirit, +2% Crit (1 hr)');
       add('serious', [{ id: 20748, name: 'Brilliant Mana Oil' }], Math.max(1, Math.ceil(hrs / 2)), '+30 Healing & 15 MP5');
       add('max', state.raid === 'hyjal'
         ? [{ id: 274276, name: 'Flask of Natural Swiftness' }, { id: 13511, name: 'Flask of Distilled Wisdom' }]
@@ -152,7 +152,7 @@
       // Tank
       add('casual', [{ id: 21023, name: "Dirge's Kickin' Chimaerok Chops" }, { id: 250068, name: 'Savory Turtle Stew' }], buffUses, '+25/+20 Stamina Well Fed');
       add('casual', [{ id: 13446, name: 'Major Healing Potion' }], Math.max(4, wipes + 2), 'Emergency heal');
-      add('serious', [{ id: 250329, name: 'Elixir of the Phalanx' }, { id: 13445, name: 'Elixir of Greater Defense' }], buffUses, '+400 HP & +500 Armor (30m)');
+      add('serious', [{ id: 250329, name: 'Elixir of the Phalanx' }, { id: 13445, name: 'Elixir of Greater Defense' }], hourUses, '+400 HP & +500 Armor (1 hr)');
       add('serious', [{ id: 13453, name: 'Elixir of Brute Force' }], hourUses, '+18 Str & +18 Sta (1 hr)');
       add('serious', [{ id: 13455, name: 'Greater Stoneshield Potion' }], Math.max(5, hrs * 4), '+2,000 Armor for 2m');
       add('max', [{ id: 13510, name: 'Flask of the Titans' }], flasks, '+1,200 Max Health (2 hr)');

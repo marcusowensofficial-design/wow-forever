@@ -131,15 +131,18 @@
 
       <div style="display:grid;grid-template-columns:minmax(280px,1.2fr) minmax(240px,1fr);gap:1rem;">
         <div style="background:#0f172a;border:1px solid rgba(16,185,129,0.28);border-radius:10px;padding:1rem;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem;">
             <h4 style="margin:0;color:#34d399;font-size:0.98rem;">📦 Damaged Undermine Supply Crate (5 Reals) — Live AH EV</h4>
-            <span style="font-size:0.85rem;color:#cbd5e1;">Expected Value: ${formatGold(crateEvCopper)} <span style="color:#64748b;font-size:0.74rem;">(${formatGold(crateEvCopper / 5)} / Real)</span></span>
+            <span style="font-size:0.85rem;color:#cbd5e1;">Baseline EV: ${formatGold(crateEvCopper)} <span style="color:#64748b;font-size:0.74rem;">(${formatGold(crateEvCopper / 5)} / Real)</span></span>
           </div>
+          <p style="margin:0 0 0.6rem;font-size:0.74rem;color:#a7f3d0;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);border-radius:6px;padding:0.4rem 0.6rem;line-height:1.4;">
+            <strong>Dec 11 Hotfix Buff:</strong> Higher yields weighted toward raid herbs, boosted rare bonus chance, added <strong>Dark Rune</strong> &amp; <strong>Death Lotus</strong>, and removed Winter Squid, Stonescale Eel, Devilsaur Leather &amp; Huge Emerald. True EV is higher than pre-buff baseline rates below.
+          </p>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0.35rem;font-size:0.75rem;">
             ${crateRows.map(c => `
               <div style="display:flex;justify-content:space-between;padding:0.28rem 0.45rem;border-radius:5px;background:rgba(255,255,255,0.03);">
                 <a href="https://www.wowhead.com/forever/item=${c.id}" target="_blank" rel="noopener noreferrer" style="color:${Q_COLORS[c.quality] || '#e2e8f0'};text-decoration:none;font-weight:600;">${esc(c.name)}</a>
-                <span style="color:#94a3b8;">${c.minQty === c.maxQty ? c.minQty : `${c.minQty}–${c.maxQty}`}× · ${c.chancePct}%</span>
+                <span style="color:${c.isNewDec11 ? '#34d399' : '#94a3b8'};">${c.isNewDec11 ? 'New Dec 11' : `${c.minQty === c.maxQty ? c.minQty : `${c.minQty}–${c.maxQty}`}× · ${c.chancePct}%`}</span>
               </div>
             `).join('')}
           </div>

@@ -47922,7 +47922,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "",
-        "effect": "Increases Physical damage by 1 for 30 min.",
+        "effect": "Increases Physical damage by 1 for 1 hr.",
         "isNew": true,
         "learn": 10,
         "yellow": 10,
@@ -47954,7 +47954,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "",
-        "effect": "Increases spell damage by up to 5 for 30 min.",
+        "effect": "Increases spell damage by up to 5 for 1 hr.",
         "isNew": true,
         "learn": 1,
         "yellow": 10,
@@ -48025,7 +48025,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 5",
-        "effect": "Drink to increase your Spirit by 3. Lasts for 30 min.",
+        "effect": "Drink to increase your Spirit by 3. Lasts for 1 hr.",
         "isNew": true,
         "learn": 15,
         "yellow": 20,
@@ -48135,7 +48135,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 5",
-        "effect": "Drink to regenerate 3 mana every 5 sec. Lasts for 30 min.",
+        "effect": "Drink to regenerate 3 mana every 5 sec. Lasts for 1 hr.",
         "isNew": true,
         "learn": 25,
         "yellow": 30,
@@ -48362,7 +48362,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 5",
-        "effect": "Drink to increase healing done by spells and effects by up to 10. Lasts 30 min.",
+        "effect": "Drink to increase healing done by spells and effects by up to 10. Lasts 1 hr.",
         "isNew": true,
         "learn": 45,
         "yellow": 50,
@@ -48699,7 +48699,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 25",
-        "effect": "Drink to increase your Spirit by 6. Lasts for 30 min.",
+        "effect": "Drink to increase your Spirit by 6. Lasts for 1 hr.",
         "isNew": true,
         "learn": 65,
         "yellow": 70,
@@ -48738,7 +48738,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 25",
-        "effect": "Drink to regenerate 6 mana every 5 sec. Lasts for 30 min.",
+        "effect": "Drink to regenerate 6 mana every 5 sec. Lasts for 1 hr.",
         "isNew": true,
         "learn": 75,
         "yellow": 80,
@@ -49082,7 +49082,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 10",
-        "effect": "Increases Intellect by 3 for 30 min.",
+        "effect": "Increases Intellect by 3 for 1 hr.",
         "isNew": false,
         "learn": 90,
         "yellow": 120,
@@ -49121,7 +49121,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 25",
-        "effect": "Drink to increase your Intellect by 6. Lasts for 30 min.",
+        "effect": "Drink to increase your Intellect by 6. Lasts for 1 hr.",
         "isNew": true,
         "learn": 95,
         "yellow": 100,
@@ -49153,7 +49153,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 25",
-        "effect": "Drink to increase healing done by spells and effects by up to 20. Lasts 30 min.",
+        "effect": "Drink to increase healing done by spells and effects by up to 20. Lasts 1 hr.",
         "isNew": true,
         "learn": 95,
         "yellow": 100,
@@ -49348,7 +49348,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 45",
-        "effect": "Drink to increase your Spirit by 10. Lasts for 30 min.",
+        "effect": "Drink to increase your Spirit by 10. Lasts for 1 hr.",
         "isNew": true,
         "learn": 115,
         "yellow": 120,
@@ -49387,7 +49387,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 25",
-        "effect": "Drink to increase spell damage by up to 15. Lasts for 30 min.",
+        "effect": "Drink to increase spell damage by up to 15. Lasts for 1 hr.",
         "isNew": true,
         "learn": 120,
         "yellow": 125,
@@ -49718,7 +49718,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 45",
-        "effect": "Drink to increase your Intellect by 10. Lasts for 30 min.",
+        "effect": "Drink to increase your Intellect by 10. Lasts for 1 hr.",
         "isNew": true,
         "learn": 135,
         "yellow": 140,
@@ -49906,7 +49906,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 18",
-        "effect": "Increases spell fire damage by up to 10 for 30 min.",
+        "effect": "Increases spell fire damage by up to 10 for 1 hr.",
         "isNew": false,
         "learn": 140,
         "yellow": 165,
@@ -49984,7 +49984,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 45",
-        "effect": "Drink to increase healing done by spells and effects by up to 30. Lasts 30 min.",
+        "effect": "Drink to increase healing done by spells and effects by up to 30. Lasts 1 hr.",
         "isNew": true,
         "learn": 145,
         "yellow": 150,
@@ -50023,7 +50023,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 45",
-        "effect": "Drink to increase your maximum health by 200. Lasts for 30 min.",
+        "effect": "Drink to increase your maximum health by 200. Lasts for 1 hr.",
         "isNew": true,
         "learn": 150,
         "yellow": 155,
@@ -50055,7 +50055,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 45",
-        "effect": "Drink to increase your Strength by 10. Lasts for 30 min.",
+        "effect": "Drink to increase your Strength by 10. Lasts for 1 hr.",
         "isNew": true,
         "learn": 150,
         "yellow": 155,
@@ -50211,7 +50211,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to increase your Spirit by 18. Lasts for 30 min.",
+        "effect": "Drink to increase your Spirit by 18. Lasts for 1 hr.",
         "isNew": true,
         "learn": 165,
         "yellow": 170,
@@ -50220,7 +50220,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 8836,
-            "count": 3,
+            "count": 2,
             "name": "Arthas' Tears",
             "icon": "inv_misc_herb_13",
             "quality": 1
@@ -50407,7 +50407,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to regenerate 20 mana every 5 sec. Lasts for 30 min.",
+        "effect": "Drink to regenerate 20 mana every 5 sec. Lasts for 1 hr.",
         "isNew": true,
         "learn": 175,
         "yellow": 180,
@@ -50416,14 +50416,14 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 8839,
-            "count": 3,
+            "count": 2,
             "name": "Blindweed",
             "icon": "inv_misc_herb_14",
             "quality": 1
           },
           {
             "id": 8836,
-            "count": 2,
+            "count": 1,
             "name": "Arthas' Tears",
             "icon": "inv_misc_herb_13",
             "quality": 1
@@ -50797,7 +50797,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 28",
-        "effect": "Increases spell frost damage by up to 15 for 30 min.",
+        "effect": "Increases spell frost damage by up to 15 for 1 hr.",
         "isNew": false,
         "learn": 190,
         "yellow": 210,
@@ -50836,7 +50836,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 25",
-        "effect": "Drink to increase spell damage by up to 15. Lasts for 30 min.",
+        "effect": "Drink to increase spell damage by up to 15. Lasts for 1 hr.",
         "isNew": true,
         "learn": 120,
         "yellow": 125,
@@ -50907,7 +50907,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to increase healing done by spells and effects by up to 40. Lasts 30 min.",
+        "effect": "Drink to increase healing done by spells and effects by up to 40. Lasts 1 hr.",
         "isNew": true,
         "learn": 195,
         "yellow": 200,
@@ -50916,7 +50916,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 8836,
-            "count": 3,
+            "count": 2,
             "name": "Arthas' Tears",
             "icon": "inv_misc_herb_13",
             "quality": 1
@@ -51095,7 +51095,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to increase your maximum health by 400. Lasts for 30 min.",
+        "effect": "Drink to increase your maximum health by 400. Lasts for 1 hr.",
         "isNew": true,
         "learn": 200,
         "yellow": 205,
@@ -51104,7 +51104,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 8838,
-            "count": 4,
+            "count": 3,
             "name": "Sungrass",
             "icon": "inv_misc_herb_18",
             "quality": 1
@@ -51914,7 +51914,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 37",
-        "effect": "Increases spell damage by up to 20 for 30 min.",
+        "effect": "Increases spell damage by up to 20 for 1 hr.",
         "isNew": false,
         "learn": 235,
         "yellow": 250,
@@ -52448,7 +52448,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to gain 400 Maximum Health and 500 Armor. Lasts for 30 min.",
+        "effect": "Drink to gain 400 Maximum Health and 500 Armor. Lasts for 1 hr.",
         "isNew": true,
         "learn": 250,
         "yellow": 255,
@@ -52464,7 +52464,7 @@ window.WOW_PROFESSIONS_DATA = {
           },
           {
             "id": 8838,
-            "count": 4,
+            "count": 2,
             "name": "Sungrass",
             "icon": "inv_misc_herb_18",
             "quality": 1
@@ -52487,7 +52487,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 45",
-        "effect": "Increases your melee attack power by 35 and size for 20 min.",
+        "effect": "Increases your melee attack power by 35 and size for 30 min.",
         "isNew": true,
         "learn": 250,
         "yellow": 260,
@@ -52503,7 +52503,7 @@ window.WOW_PROFESSIONS_DATA = {
           },
           {
             "id": 8846,
-            "count": 2,
+            "count": 1,
             "name": "Gromsblood",
             "icon": "inv_misc_herb_16",
             "quality": 1
@@ -52558,7 +52558,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 40",
-        "effect": "Increases spell Holy damage by up to 40 for 30 min.",
+        "effect": "Increases spell Holy damage by up to 40 for 1 hr.",
         "isNew": false,
         "learn": 250,
         "yellow": 265,
@@ -52597,7 +52597,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 40",
-        "effect": "Increases spell shadow damage by up to 40 for 30 min.",
+        "effect": "Increases spell shadow damage by up to 40 for 1 hr.",
         "isNew": false,
         "learn": 250,
         "yellow": 265,
@@ -52606,7 +52606,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 8845,
-            "count": 3,
+            "count": 2,
             "name": "Ghost Mushroom",
             "icon": "inv_mushroom_08",
             "quality": 1
@@ -52755,7 +52755,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 8846,
-            "count": 3,
+            "count": 2,
             "name": "Gromsblood",
             "icon": "inv_misc_herb_16",
             "quality": 1
@@ -52787,14 +52787,14 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 8838,
-            "count": 2,
+            "count": 1,
             "name": "Sungrass",
             "icon": "inv_misc_herb_18",
             "quality": 1
           },
           {
             "id": 8839,
-            "count": 2,
+            "count": 1,
             "name": "Blindweed",
             "icon": "inv_misc_herb_14",
             "quality": 1
@@ -53198,7 +53198,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to gain 25 Agility and Intellect. Lasts for 30 min.",
+        "effect": "Drink to gain 25 Agility and Intellect. Lasts for 1 hr.",
         "isNew": true,
         "learn": 275,
         "yellow": 280,
@@ -53214,7 +53214,7 @@ window.WOW_PROFESSIONS_DATA = {
           },
           {
             "id": 8846,
-            "count": 2,
+            "count": 1,
             "name": "Gromsblood",
             "icon": "inv_misc_herb_16",
             "quality": 1
@@ -53237,7 +53237,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to increase your Strength and Agility by 18. Lasts for 30 min.",
+        "effect": "Drink to increase your Strength and Agility by 18. Lasts for 1 hr.",
         "isNew": true,
         "learn": 275,
         "yellow": 280,
@@ -53246,7 +53246,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 8846,
-            "count": 3,
+            "count": 2,
             "name": "Gromsblood",
             "icon": "inv_misc_herb_16",
             "quality": 1
@@ -53276,7 +53276,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 30 min.",
+        "effect": "Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 1 hr.",
         "isNew": true,
         "learn": 275,
         "yellow": 280,
@@ -53285,7 +53285,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 13463,
-            "count": 4,
+            "count": 3,
             "name": "Dreamfoil",
             "icon": "inv_misc_herb_dreamfoil",
             "quality": 1
@@ -53298,10 +53298,10 @@ window.WOW_PROFESSIONS_DATA = {
             "quality": 1
           },
           {
-            "id": 18256,
+            "id": 8925,
             "count": 1,
-            "name": "Imbued Vial",
-            "icon": "inv_potion_87",
+            "name": "Crystal Vial",
+            "icon": "inv_potion_86",
             "quality": 1
           }
         ],
@@ -53315,7 +53315,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 30 min.",
+        "effect": "Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 1 hr.",
         "isNew": true,
         "learn": 275,
         "yellow": 280,
@@ -53324,7 +53324,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 13463,
-            "count": 3,
+            "count": 2,
             "name": "Dreamfoil",
             "icon": "inv_misc_herb_dreamfoil",
             "quality": 1
@@ -53577,7 +53577,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to increase your Intellect by 25 and chance to critically hit by 2%. Lasts for 30 min.",
+        "effect": "Drink to increase your Intellect by 25 and chance to critically hit by 2%. Lasts for 1 hr.",
         "isNew": true,
         "learn": 280,
         "yellow": 285,
@@ -53586,7 +53586,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 13463,
-            "count": 4,
+            "count": 3,
             "name": "Dreamfoil",
             "icon": "inv_misc_herb_dreamfoil",
             "quality": 1
@@ -53599,10 +53599,10 @@ window.WOW_PROFESSIONS_DATA = {
             "quality": 1
           },
           {
-            "id": 18256,
+            "id": 8925,
             "count": 1,
-            "name": "Imbued Vial",
-            "icon": "inv_potion_87",
+            "name": "Crystal Vial",
+            "icon": "inv_potion_86",
             "quality": 1
           }
         ],
@@ -53625,7 +53625,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 13463,
-            "count": 3,
+            "count": 2,
             "name": "Dreamfoil",
             "icon": "inv_misc_herb_dreamfoil",
             "quality": 1
@@ -53638,10 +53638,10 @@ window.WOW_PROFESSIONS_DATA = {
             "quality": 1
           },
           {
-            "id": 18256,
+            "id": 8925,
             "count": 1,
-            "name": "Imbued Vial",
-            "icon": "inv_potion_87",
+            "name": "Crystal Vial",
+            "icon": "inv_potion_86",
             "quality": 1
           }
         ],
@@ -53733,7 +53733,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 46",
-        "effect": "Increases Agility by 25 and chance to get a critical hit by 2%. Lasts for 30 min.",
+        "effect": "Increases Agility by 25 and chance to get a critical hit by 2%. Lasts for 1 hr.",
         "isNew": false,
         "learn": 280,
         "yellow": 295,
@@ -53811,7 +53811,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to increase nature spell damage by up to 40. Lasts for 30 min.",
+        "effect": "Drink to increase nature spell damage by up to 40. Lasts for 1 hr.",
         "isNew": true,
         "learn": 285,
         "yellow": 290,
@@ -53820,14 +53820,14 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 13464,
-            "count": 4,
+            "count": 3,
             "name": "Golden Sansam",
             "icon": "inv_misc_herb_sansamroot",
             "quality": 1
           },
           {
             "id": 8838,
-            "count": 2,
+            "count": 1,
             "name": "Sungrass",
             "icon": "inv_misc_herb_18",
             "quality": 1
@@ -53850,7 +53850,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to restore 9 health and 10 mana every 5 sec. Lasts for 30 min.",
+        "effect": "Drink to restore 9 health and 10 mana every 5 sec. Lasts for 1 hr.",
         "isNew": true,
         "learn": 285,
         "yellow": 290,
@@ -53866,7 +53866,7 @@ window.WOW_PROFESSIONS_DATA = {
           },
           {
             "id": 13463,
-            "count": 2,
+            "count": 1,
             "name": "Dreamfoil",
             "icon": "inv_misc_herb_dreamfoil",
             "quality": 1
@@ -53911,10 +53911,10 @@ window.WOW_PROFESSIONS_DATA = {
             "quality": 1
           },
           {
-            "id": 18256,
+            "id": 8925,
             "count": 1,
-            "name": "Imbued Vial",
-            "icon": "inv_potion_87",
+            "name": "Crystal Vial",
+            "icon": "inv_potion_86",
             "quality": 1
           }
         ],
@@ -53937,7 +53937,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 13463,
-            "count": 3,
+            "count": 2,
             "name": "Dreamfoil",
             "icon": "inv_misc_herb_dreamfoil",
             "quality": 1
@@ -54061,7 +54061,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 13466,
-            "count": 3,
+            "count": 2,
             "name": "Plaguebloom",
             "icon": "inv_misc_herb_plaguebloom",
             "quality": 1
@@ -54074,10 +54074,10 @@ window.WOW_PROFESSIONS_DATA = {
             "quality": 1
           },
           {
-            "id": 18256,
+            "id": 8925,
             "count": 1,
-            "name": "Imbued Vial",
-            "icon": "inv_potion_87",
+            "name": "Crystal Vial",
+            "icon": "inv_potion_86",
             "quality": 1
           }
         ],
@@ -54373,14 +54373,14 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 13463,
-            "count": 3,
+            "count": 2,
             "name": "Dreamfoil",
             "icon": "inv_misc_herb_dreamfoil",
             "quality": 1
           },
           {
             "id": 13467,
-            "count": 2,
+            "count": 1,
             "name": "Icecap",
             "icon": "inv_misc_herb_icecap",
             "quality": 1
@@ -54468,7 +54468,7 @@ window.WOW_PROFESSIONS_DATA = {
         "quality": 1,
         "cat": "Elixirs",
         "kind": "level 55",
-        "effect": "Drink to increase your Strength by 25 and chance to critically hit by 2%. Lasts for 30 min.",
+        "effect": "Drink to increase your Strength by 25 and chance to critically hit by 2%. Lasts for 1 hr.",
         "isNew": true,
         "learn": 300,
         "yellow": 305,
@@ -54477,7 +54477,7 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 8846,
-            "count": 3,
+            "count": 2,
             "name": "Gromsblood",
             "icon": "inv_misc_herb_16",
             "quality": 1
@@ -54562,14 +54562,14 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 13467,
-            "count": 30,
+            "count": 20,
             "name": "Icecap",
             "icon": "inv_misc_herb_icecap",
             "quality": 1
           },
           {
             "id": 13465,
-            "count": 10,
+            "count": 6,
             "name": "Mountain Silversage",
             "icon": "inv_misc_herb_mountainsilversage",
             "quality": 1
@@ -54608,14 +54608,14 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 13463,
-            "count": 30,
+            "count": 20,
             "name": "Dreamfoil",
             "icon": "inv_misc_herb_dreamfoil",
             "quality": 1
           },
           {
             "id": 13467,
-            "count": 10,
+            "count": 6,
             "name": "Icecap",
             "icon": "inv_misc_herb_icecap",
             "quality": 1
@@ -54700,14 +54700,14 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 13463,
-            "count": 30,
+            "count": 20,
             "name": "Dreamfoil",
             "icon": "inv_misc_herb_dreamfoil",
             "quality": 1
           },
           {
             "id": 13465,
-            "count": 10,
+            "count": 6,
             "name": "Mountain Silversage",
             "icon": "inv_misc_herb_mountainsilversage",
             "quality": 1
@@ -54746,14 +54746,14 @@ window.WOW_PROFESSIONS_DATA = {
         "reagents": [
           {
             "id": 8846,
-            "count": 30,
+            "count": 20,
             "name": "Gromsblood",
             "icon": "inv_misc_herb_16",
             "quality": 1
           },
           {
             "id": 13423,
-            "count": 10,
+            "count": 6,
             "name": "Stonescale Oil",
             "icon": "inv_potion_68",
             "quality": 1

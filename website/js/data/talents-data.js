@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Interactive Talent Tree Calculator Dataset
- * Talent text verified against live client build 1.60.1.71346 and official hotfixes through December 11, 2026.
+ * Talent text verified against live client build 1.60.1.71346 and official hotfixes through December 12, 2026 (including Dec 15 incoming class tuning previews).
  */
 
 if (typeof window !== 'undefined') {
@@ -184,7 +184,7 @@ if (typeof window !== 'undefined') {
         "spellId": 1310222,
         "req": null,
         "descriptions": [
-          "A brutal attack that deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, and mounted targets. Mounted targets are dismounted."
+          "A brutal attack that deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, and mounted targets. Mounted targets are dismounted. [Incoming Dec 15: Generates 15 Rage instead of costing 15 Rage, and also deals bonus damage against targets with an active Physical damage absorb (PW:S, Ice Barrier, Mana Shield, Templar's Bulwark).]"
         ]
       },
       {
@@ -323,7 +323,7 @@ if (typeof window !== 'undefined') {
         "spellId": 12294,
         "req": 13,
         "descriptions": [
-          "A vicious strike that deals weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec."
+          "A vicious strike that deals weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec. [Incoming Dec 15: Deals 150% weapon damage (was 100%).]"
         ]
       },
       {
@@ -491,11 +491,11 @@ if (typeof window !== 'undefined') {
         "spellId": 12317,
         "req": null,
         "descriptions": [
-          "Gives you a 30% chance to deal 2% increased Physical damage for 12 sec after being the victim of any damaging attack.",
-          "Gives you a 30% chance to deal 4% increased Physical damage for 12 sec after being the victim of any damaging attack.",
-          "Gives you a 30% chance to deal 6% increased Physical damage for 12 sec after being the victim of any damaging attack.",
-          "Gives you a 30% chance to deal 8% increased Physical damage for 12 sec after being the victim of any damaging attack.",
-          "Gives you a 30% chance to deal 10% increased Physical damage for 12 sec after being the victim of any damaging attack."
+          "Gives you a 30% chance to deal 2% increased Physical damage for 12 sec after being the victim of any damaging attack. [Incoming Dec 15: Also grants 100% chance to deal 5% increased Physical damage for 12 sec after being critically struck (weaker Enrage won't overwrite crit proc unless <3s remain).]",
+          "Gives you a 30% chance to deal 4% increased Physical damage for 12 sec after being the victim of any damaging attack. [Incoming Dec 15: Also grants 100% chance to deal 10% increased Physical damage for 12 sec after being critically struck (weaker Enrage won't overwrite crit proc unless <3s remain).]",
+          "Gives you a 30% chance to deal 6% increased Physical damage for 12 sec after being the victim of any damaging attack. [Incoming Dec 15: Also grants 100% chance to deal 15% increased Physical damage for 12 sec after being critically struck (weaker Enrage won't overwrite crit proc unless <3s remain).]",
+          "Gives you a 30% chance to deal 8% increased Physical damage for 12 sec after being the victim of any damaging attack. [Incoming Dec 15: Also grants 100% chance to deal 20% increased Physical damage for 12 sec after being critically struck (weaker Enrage won't overwrite crit proc unless <3s remain).]",
+          "Gives you a 30% chance to deal 10% increased Physical damage for 12 sec after being the victim of any damaging attack. [Incoming Dec 15: Also grants 100% chance to deal 25% increased Physical damage for 12 sec after being critically struck (weaker Enrage won't overwrite crit proc unless <3s remain).]"
         ]
       },
       {
@@ -666,11 +666,11 @@ if (typeof window !== 'undefined') {
         "spellId": 12962,
         "req": null,
         "descriptions": [
-          "Reduces the duration of Stun and Fear effects inflicted on you by 3%.",
-          "Reduces the duration of Stun and Fear effects inflicted on you by 6%.",
-          "Reduces the duration of Stun and Fear effects inflicted on you by 9%.",
-          "Reduces the duration of Stun and Fear effects inflicted on you by 12%.",
-          "Reduces the duration of Stun and Fear effects inflicted on you by 15%."
+          "Reduces the duration of Stun and Fear effects inflicted on you by 3%. [Incoming Dec 15: Condensed to a 3-point talent granting 5/10/15% Stun and Fear duration reduction.]",
+          "Reduces the duration of Stun and Fear effects inflicted on you by 6%. [Incoming Dec 15: Condensed to a 3-point talent granting 5/10/15% Stun and Fear duration reduction.]",
+          "Reduces the duration of Stun and Fear effects inflicted on you by 9%. [Incoming Dec 15: Condensed to a 3-point talent granting 5/10/15% Stun and Fear duration reduction.]",
+          "Reduces the duration of Stun and Fear effects inflicted on you by 12%. [Incoming Dec 15: Condensed to a 3-point talent granting 5/10/15% Stun and Fear duration reduction.]",
+          "Reduces the duration of Stun and Fear effects inflicted on you by 15%. [Incoming Dec 15: Condensed to a 3-point talent granting 5/10/15% Stun and Fear duration reduction.]"
         ]
       },
       {
@@ -1135,11 +1135,11 @@ if (typeof window !== 'undefined') {
         "maxRank": 5,
         "spellId": 20210,
         "descriptions": [
-          "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 20% chance to gain Mana equal to 50% of the base cost of the spell.",
-          "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 40% chance to gain Mana equal to 50% of the base cost of the spell.",
-          "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 60% chance to gain Mana equal to 50% of the base cost of the spell.",
-          "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 80% chance to gain Mana equal to 50% of the base cost of the spell.",
-          "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 100% chance to gain Mana equal to 50% of the base cost of the spell."
+          "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 20% chance to gain Mana equal to 50% of the base cost of the spell. [Incoming Dec 15: Refunds 70% of base mana cost (was 50%).]",
+          "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 40% chance to gain Mana equal to 50% of the base cost of the spell. [Incoming Dec 15: Refunds 70% of base mana cost (was 50%).]",
+          "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 60% chance to gain Mana equal to 50% of the base cost of the spell. [Incoming Dec 15: Refunds 70% of base mana cost (was 50%).]",
+          "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 80% chance to gain Mana equal to 50% of the base cost of the spell. [Incoming Dec 15: Refunds 70% of base mana cost (was 50%).]",
+          "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 100% chance to gain Mana equal to 50% of the base cost of the spell. [Incoming Dec 15: Refunds 70% of base mana cost (was 50%).]"
         ],
         "req": 63
       },
@@ -1189,8 +1189,8 @@ if (typeof window !== 'undefined') {
         "maxRank": 2,
         "spellId": 426065,
         "descriptions": [
-          "Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 0.5 sec.",
-          "Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 1.0 sec."
+          "Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 0.5 sec. [Incoming Dec 15: No longer has charges; reduces Holy Light cast time by 1 sec for the full 15 sec.]",
+          "Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 1.0 sec. [Incoming Dec 15: No longer has charges; reduces Holy Light cast time by 1 sec for the full 15 sec.]"
         ],
         "req": null
       },
@@ -1206,7 +1206,7 @@ if (typeof window !== 'undefined') {
         "maxRank": 1,
         "spellId": 1328548,
         "descriptions": [
-          "Swear an Oath to protect target ally for 1 hr, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time."
+          "Swear an Oath to protect target ally for 1 hr, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time. [Incoming Dec 15: No longer costs Mana; max-level Holy Shock bonus 345 → 600 (+74%) and Flash of Light bonus 175 → 350 (+100%).]"
         ],
         "req": null
       },
@@ -1239,7 +1239,7 @@ if (typeof window !== 'undefined') {
         "maxRank": 1,
         "spellId": 1311606,
         "descriptions": [
-          "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 132 to 142 healing to an ally."
+          "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 132 to 142 healing to an ally. [Incoming Dec 15: Base healing (before spell power) increased by 100%.]"
         ],
         "req": null
       },
@@ -1292,7 +1292,7 @@ if (typeof window !== 'undefined') {
         "maxRank": 1,
         "spellId": 1310911,
         "descriptions": [
-          "Applies Light's Vigil to a friendly target for 30 sec. The caster's next Holy Shock on the target incurs no cooldown and heals the target and their party for 326 to 344. Only one Vigil per Paladin may be active in each party."
+          "Applies Light's Vigil to a friendly target for 30 sec. The caster's next Holy Shock on the target incurs no cooldown and heals the target and their party for 326 to 344. Only one Vigil per Paladin may be active in each party. [Incoming Dec 15: Mana cost reduced by 20% at all ranks.]"
         ],
         "req": 69
       },
@@ -4053,7 +4053,7 @@ if (typeof window !== 'undefined') {
         "spellId": 402000,
         "req": 215,
         "descriptions": [
-          "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 15%."
+          "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 15%. [Incoming Dec 15: Power Word: Shield mana discount increased to 60% (was 15%).]"
         ]
       },
       {
@@ -4086,7 +4086,7 @@ if (typeof window !== 'undefined') {
         "spellId": 402174,
         "req": null,
         "descriptions": [
-          "Launches a volley of holy light at the target, causing 45 Holy damage to an enemy, or 134 healing to an ally, instantly and every 1 sec for 2 sec."
+          "Launches a volley of holy light at the target, causing 45 Holy damage to an enemy, or 134 healing to an ally, instantly and every 1 sec for 2 sec. [Incoming Dec 15: Base healing increased by 100%.]"
         ]
       },
       {
@@ -4140,7 +4140,7 @@ if (typeof window !== 'undefined') {
         "spellId": 10060,
         "req": 224,
         "descriptions": [
-          "Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec."
+          "Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec. [Incoming Dec 15: Also always applies to the Priest as well as the target; Power Word: Shield now benefits from Power Infusion.]"
         ]
       },
       {
@@ -5472,11 +5472,11 @@ if (typeof window !== 'undefined') {
         "spellId": 16179,
         "req": null,
         "descriptions": [
-          "Reduces the Mana cost of your healing spells by 1% and improves your chance to hit by 1%.",
-          "Reduces the Mana cost of your healing spells by 2% and improves your chance to hit by 2%.",
-          "Reduces the Mana cost of your healing spells by 3% and improves your chance to hit by 3%.",
-          "Reduces the Mana cost of your healing spells by 4% and improves your chance to hit by 4%.",
-          "Reduces the Mana cost of your healing spells by 5% and improves your chance to hit by 5%."
+          "Reduces the Mana cost of your healing spells by 1% and improves your chance to hit by 1%. [Incoming Dec 15: Healing spell mana reduction doubled to 2%.]",
+          "Reduces the Mana cost of your healing spells by 2% and improves your chance to hit by 2%. [Incoming Dec 15: Healing spell mana reduction doubled to 4%.]",
+          "Reduces the Mana cost of your healing spells by 3% and improves your chance to hit by 3%. [Incoming Dec 15: Healing spell mana reduction doubled to 6%.]",
+          "Reduces the Mana cost of your healing spells by 4% and improves your chance to hit by 4%. [Incoming Dec 15: Healing spell mana reduction doubled to 8%.]",
+          "Reduces the Mana cost of your healing spells by 5% and improves your chance to hit by 5%. [Incoming Dec 15: Healing spell mana reduction doubled to 10%.]"
         ]
       },
       {
@@ -5601,7 +5601,7 @@ if (typeof window !== 'undefined') {
         "spellId": 16190,
         "req": null,
         "descriptions": [
-          "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 88 mana every 3 seconds to group members within 30 yards."
+          "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 88 mana every 3 seconds to group members within 30 yards. [Incoming Dec 15: Mana granted increased by 25%.]"
         ]
       },
       {
@@ -5651,11 +5651,11 @@ if (typeof window !== 'undefined') {
         "spellId": 16178,
         "req": null,
         "descriptions": [
-          "Increases the effectiveness of your healing spells by 2%.",
-          "Increases the effectiveness of your healing spells by 4%.",
-          "Increases the effectiveness of your healing spells by 6%.",
-          "Increases the effectiveness of your healing spells by 8%.",
-          "Increases the effectiveness of your healing spells by 10%."
+          "Increases the effectiveness of your healing spells by 2%. [Incoming Dec 15: Also reduces Healing Wave and Chain Heal cast time by 0.1 sec.]",
+          "Increases the effectiveness of your healing spells by 4%. [Incoming Dec 15: Also reduces Healing Wave and Chain Heal cast time by 0.2 sec.]",
+          "Increases the effectiveness of your healing spells by 6%. [Incoming Dec 15: Also reduces Healing Wave and Chain Heal cast time by 0.3 sec.]",
+          "Increases the effectiveness of your healing spells by 8%. [Incoming Dec 15: Also reduces Healing Wave and Chain Heal cast time by 0.4 sec.]",
+          "Increases the effectiveness of your healing spells by 10%. [Incoming Dec 15: Also reduces Healing Wave and Chain Heal cast time by 0.5 sec.]"
         ]
       },
       {
@@ -5671,7 +5671,7 @@ if (typeof window !== 'undefined') {
         "spellId": 408521,
         "req": 309,
         "descriptions": [
-          "Heals a friendly target for 445 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%."
+          "Heals a friendly target for 445 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%. [Incoming Dec 15: 8 sec cooldown (was 12s), 20% spell power per tick (was 10%), triggers an initial tick on application, and Chain Heal bonus increased to 50% (was 25%).]"
         ]
       }
     ]
@@ -6611,11 +6611,11 @@ if (typeof window !== 'undefined') {
         "spellId": 11180,
         "req": null,
         "descriptions": [
-          "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 20% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times.",
-          "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 40% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times.",
-          "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 60% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times.",
-          "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 80% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times.",
-          "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 100% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times."
+          "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 20% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times. [Dec 11 Hotfix: Frostbolt proc chance is reduced for lower ranks with shorter base cast times.]",
+          "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 40% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times. [Dec 11 Hotfix: Frostbolt proc chance is reduced for lower ranks with shorter base cast times.]",
+          "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 60% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times. [Dec 11 Hotfix: Frostbolt proc chance is reduced for lower ranks with shorter base cast times.]",
+          "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 80% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times. [Dec 11 Hotfix: Frostbolt proc chance is reduced for lower ranks with shorter base cast times.]",
+          "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 100% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times. [Dec 11 Hotfix: Frostbolt proc chance is reduced for lower ranks with shorter base cast times.]"
         ]
       },
       {

@@ -21,6 +21,7 @@ export const CLASSES = {
     onyxia: 'Fury and Arms warriors are rage-starved without incoming damage; save Bloodrage and Berserker Rage for the pull. Tanks should stack fire resistance for the breath phases.',
     tier1Update: [
       '**Tier 1 Sets (Harbinger Token — Loren Ravenlock):** *Battlegear of Glory* (Arms/Fury, gained **second 4pc bonus +24 AP** on Dec 10) and *Battleplate of Glory* (Protection). Always keep **Lionheart Helm** as your 1 flex off-piece slot for 5/6 DPS Tier 1.',
+      '**Dec 15 Class Tuning Incoming (Announced Dec 12):** **Arms** *Spearing Strike* now **generates 15 Rage** (was 15 cost) & deals bonus dmg vs Physical absorbs, *Mortal Strike* buffed to **150% weapon dmg** (was 100%); **Fury** *Enrage* grants 100% +5–25% dmg on crit plus 30% +2–10% on hit (weaker won\'t overwrite crit proc unless <3s left); **Protection** *Iron Will* condensed to a **3-point talent** (5/10/15%).',
       '**Dec 7–10 Raid Meta:** Tank survival buffs and Barrow Deeps / Hyjal Summit -25% melee damage nerf (Dec 10) let Prot Warriors gear more threat/hit; Onyxia enrage extended to 12 minutes.',
       '**Chase Raid Drops & Decks:** *Vis\'kag the Bloodletter* / *Deathbringer* / *Onyxia Tooth Pendant* (Onyxia), *Wyr\'raendor* & *Bulwark of Lost Seasons* (Ancient of Decay), *Warden\'s Signet of Ferocity* (Watchers Exalted), and **Darkmoon Card: Maelstrom / Heroism** (live Dec 9).'
     ]
@@ -38,6 +39,7 @@ export const CLASSES = {
     onyxia: 'Put a paladin with **Fire Resistance Aura** in each melee group for the breath phases.',
     tier1Update: [
       '**Tier 1 Sets (Sentinel Token — Loren Ravenlock):** *Justice Armor* (Holy), *Justice Battleplate* (Protection), and *Justice Battlegear* (Retribution — gained **second 4pc bonus +24 AP** on Dec 10; keep **Lionheart Helm** as your 1 flex off-piece).',
+      '**Dec 15 Holy Paladin Buffs Incoming (Announced Dec 12):** *Holy Shock* base healing **+100%**, *Oath of Light* **0 Mana** with max-level bonuses raised to **600** Holy Shock (+74%) and **350** Flash of Light (+100%), *Infusion of Light* loses charges (-1s Holy Light cast for full 15s), *Illumination* refunds **70% mana** (was 50%), and *Light\'s Vigil* mana cost **-20%**.',
       '**Dec 4–10 Tuning:** Major Dec 7 buffs to **Holy & Protection Paladins** (plus Dec 3 Retribution *Eye for an Eye* / *Sanctified Judgements* fixes) and Dec 8 **Undead Touch of the Grave** rebalance for Horde Paladins.',
       '**Chase Raid Drops & Decks:** *Matron\'s Call* (Onyxia), *Hexcalibur* (Well of Sorrow), *Libram of the Wild Sky* (Sylvestris Dusksong), *Bulwark of Lost Seasons* (Ancient of Decay), and **Darkmoon Card: Blue Dragon** (Holy) / **Maelstrom** (Ret).'
     ]
@@ -88,6 +90,7 @@ export const CLASSES = {
     ],
     onyxia: 'Onyxia\'s fear is the biggest danger for tanks: keep anti-fear tools ready and assign tank healers in advance.',
     tier1Update: [
+      '**Dec 11–15 Tuning:** **Incoming Dec 15:** *Soul Warding* PW:S mana discount **15% → 60%**, *Penance* base healing **+100%**, and *Power Infusion* always self-applies + buffs *Power Word: Shield*. **Live Dec 11:** Lower-rank *Power Word: Shield* (R1–9) buffed +7% to +30% for leveling (R10 unchanged).',
       '**Dec 4–10 Tuning:** Huge Dec 7 **Shadow Priest buffs** and a **Dec 9 rework to Shadow Priest Tier 1 5-piece** (*Raiments of Conviction*), plus a **second 4pc bonus (+14 Spell Power)** on Dec 10!',
       '**Tier 1 Sets (Sentinel Token — Loren Ravenlock):** *Vestments of Conviction* (Holy/Disc) and *Raiments of Conviction* (Shadow).',
       '**Healer Legendary Chase:** Priests can wield [**Taldramir, the Whispering Wood**](#guides/guide-taldramir-legendary) (Stage 1 drops from *Nythus the Dreambound* in Hyjal Summit; +176 Healing + 720-heal Wisp proc). Pair with **Darkmoon Card: Blue Dragon** (live Dec 9).'
@@ -105,6 +108,7 @@ export const CLASSES = {
     ],
     onyxia: 'Drop **Fire Resistance Totem** and **Tremor Totem** for melee and tank groups during the ground phases.',
     tier1Update: [
+      '**Dec 15 Restoration Shaman Buffs Incoming (Announced Dec 12):** *Riptide* **8s CD** (was 12s), **20% SP/tick** (was 10%), initial tick on cast, and **50% Chain Heal bonus** (was 25%); *Purification* also cuts *Healing Wave* & *Chain Heal* cast time by **0.1–0.5s**; *Tidal Focus* doubled to **2–10%**; *Mana Tide Totem* **+25% mana**.',
       '**Dec 4–10 Tuning:** Major Dec 7 buffs to **Elemental & Enhancement Shaman** put both DPS specs firmly in raid contention alongside Restoration.',
       '**Tier 1 Sets (Harbinger Token — Loren Ravenlock):** *The Spiritcaller* (Resto), *The Spiritcaller\'s Rage* (Enhancement — **2× 4pc +24 AP** Dec 10), and *The Spiritcaller\'s Storm* (Elemental — **2× 4pc +14 SP** Dec 10).',
       '**Legendary & Relics:** Restoration Shamans are eligible for [**Taldramir, the Whispering Wood**](#guides/guide-taldramir-legendary) (Hyjal Summit). Chase *Totem of Elders* (Elder Tangleclaw) and *Totem of The Undergrove* (Gharalis the Abyssal).'
@@ -122,6 +126,7 @@ export const CLASSES = {
     ],
     onyxia: 'Watch your threat when Onyxia lands again, and save Ice Block for a Deep Breath you cannot dodge.',
     tier1Update: [
+      '**Dec 11 Hotfixes:** Lower-rank *Ice Barrier* (R1–3), *Mana Shield* (R1–5), and *Fire/Frost Ward* (R1–4) buffed +8% to +30% for leveling (max ranks unchanged). Unannounced Frost fix: lower-rank *Frostbolt* with shorter base cast times has reduced *Winter\'s Chill* proc chance.',
       '**Tier 1 Set (Warden Token — Loren Ravenlock):** *Manaflare Regalia* gained a **second 4pc bonus (+14 Spell Power)** on Dec 10, while 5pc cuts *Arcane Power* CD by 60s, extends *Combustion* to 4 crits, and adds +5% *Fingers of Frost* proc chance.',
       '**Chase Raid Drops & Decks:** *Key to the Kingdom* & *Sapphiron Drape* (Onyxia), *Prism of Duality* & *Wand of Pale Light* (Anara Chillwind), *The Hanging Thread* (Khalith), *Warden\'s Signet of Brilliance* (Watchers Exalted), and **Darkmoon Card: Blue Dragon** for Arcane mana sustain.',
       '**Guardians of Hyjal Tip:** Hit Revered for **Rousing Seed Pod** (`item=274379`) to equip 2 Artisan\'s Tier crafted items simultaneously.'
@@ -139,7 +144,7 @@ export const CLASSES = {
     ],
     onyxia: 'Soulstone a healer before the pull, and keep Healthstones handy for the breath phases.',
     tier1Update: [
-      '**Dec 8–10 Tuning:** **Healthstones received a +25% buff** on Dec 8, *Demonic Aegis* fixed Dec 3, and pet auto-attack nerf softened from -20% to **-17%** on Dec 10.',
+      '**Dec 8–11 Tuning:** **Healthstones received a +25% buff** on Dec 8, pet auto-attack nerf softened to **-17%** (Dec 10), and lower-rank *Drain Life* (R1–4 +20%, R5 +9%) buffed for leveling on Dec 11 (R6 unchanged).',
       '**Tier 1 Set (Harbinger Token — Loren Ravenlock):** *Demonheart Raiment* gained a **second 4pc bonus (+14 Spell Power)** on Dec 10; run 5/6 pieces with Feet or Chest as your flex off-piece.',
       '**Chase Raid Drops:** *Soulrip Staff* (Kathris), *Gallowsbough* & *The Hanging Thread* (Khalith), *Key to the Kingdom* (Onyxia), *Prism of Duality* (Anara Chillwind), and *Warden\'s Signet of Brilliance* (Watchers Exalted).'
     ]

@@ -238,14 +238,16 @@ See the ${g('guide-legacy-talents', 'Legacy System guide')} for the perk trees.
   const HYJAL_RAIDS = {
     id: 'guide-tier1-barrow-deeps-hyjal-prep',
     pinned: 3, pinLabel: 'Raid Prep', raid: true,
-    title: 'Barrow Deeps & Hyjal Summit: Boss Rosters, Dec 10 Tuning & Raid Prep',
+    title: 'Barrow Deeps & Hyjal Summit: Boss Rosters, Dec 10–11 Tuning & Raid Prep',
     category: 'Dungeons & Raids',
-    source: 'Blizzard raid overview & Dec 10 hotfixes · ForeverDungeonJournal · Wowhead Forever item data (checked Dec 11, 2026)',
+    source: 'Blizzard raid overview & Dec 10–12 hotfixes · ForeverDungeonJournal · Wowhead Forever item data (checked Dec 12, 2026)',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_misc_herb_heartblossom.jpg',
-    summary: 'Confirmed sizes, entrances, live boss rosters (including Chillhowl), the sweeping Dec 10 raid tuning nerfs (-25% melee across both raids), Hyjal-only flasks with live prices, and a prep checklist.',
-    content: `### Overview: Live Tier 1 Raids & Dec 10 Tuning
+    summary: 'Confirmed sizes, entrances, live boss rosters, the Dec 10–11 raid tuning nerfs (-25% melee & Anara Chillwind Round 2), incoming Dec 14 Raid Items Update, Hyjal flasks with live prices, and a prep checklist.',
+    content: `### Overview: Live Tier 1 Raids & Dec 10–12 Updates
 
-The two brand-new Tier 1 raids, **The Barrow Deeps** (10-player) and **Hyjal Summit** (20-player), are **live now** (opened **December 9, 2026**) alongside ${g('guide-onyxia-encounter', 'Onyxia\'s Lair')}. On **December 10, 2026**, Blizzard deployed a major tuning pass across both raids — reducing **all enemies' melee damage by 25%** and cutting health and ability damage across early bosses and trash so dungeon-geared groups can make steady first-week progress.
+The two brand-new Tier 1 raids, **The Barrow Deeps** (10-player) and **Hyjal Summit** (20-player), are **live now** (opened **December 9, 2026**) alongside ${g('guide-onyxia-encounter', 'Onyxia\'s Lair')}. On **December 10–11, 2026**, Blizzard deployed major tuning passes across both raids — reducing **all enemies' melee damage by 25%**, hitting *Anara Chillwind* with a second wave of -35% damage nerfs, and removing two enemies spawning outside the Winterspring Barrow Deeps portal.
+
+📦 **Incoming Monday, December 14 — Raid Items Update:** Blizzard announced on December 12 that a **majority of Tier 1 raid drops** will be upgraded via hotfix on Monday, Dec 14 (improved utility/usefulness on first-half bosses and modest item-level increases on latter-half bosses). **Hold onto all raid drops** — existing items will update automatically!
 
 This guide labels every fact by verification status:
 
@@ -296,7 +298,7 @@ ${LEGEND}
 | 5 | **Old Gloomlurker** | ✅ *Mist-Forgotten Horrors* health -25%; *Gruesome Wail* damage -10% |
 | 6 | **Gharalis the Abyssal** | ✅ *Boiling Scream* initial damage -10%, periodic damage -20% |
 | 7 | **Kathris the Haunted** | Confirmed live encounter |
-| 8 | **Anara Chillwind** | ✅ Health -20%, *Lunar Cascade* -20%, *Singularity* DoT -20%; *Starfall* +0.5s delay, new impact visual, locks target on cast finish |
+| 8 | **Anara Chillwind** | ✅ Dec 10: Health -20%, *Lunar Cascade* -20%, *Singularity* DoT -20%, *Starfall* +0.5s delay & target lock. **Dec 11 Round 2:** *Singularity*, *Starfall* & *Lunar Venting* -35% dmg (now resistable); *Starfall* start CD +2s; *Lunar Mark* CD +7s, 5 targets (was 6), -4% dmg; *Lunar Fire* CD -2s |
 | 9 | **Elder Minderel** | ✅ *Elder Minderel* & *Ala'ro* health -10%; *Moonfire* direct & DoT damage -10% |
 | 10 | **Tracker Stillwind** | Confirmed live encounter |
 | 11 | **Council of Thorns** | Multi-boss council encounter |
@@ -435,16 +437,17 @@ ${LEGEND}
     pinned: 4, pinLabel: 'Raid Prep', raid: true,
     title: 'Tier 1 Raid Consumables by Role: What to Bring (New Forever Items Included)',
     category: 'Dungeons & Raids',
-    source: 'Wowhead Forever item tooltips · Blizzard hotfixes (checked Dec 11, 2026) · this site\'s AH scans',
+    source: 'Wowhead Forever item tooltips · Blizzard hotfixes (checked Dec 12, 2026) · this site\'s AH scans',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_potion_97.jpg',
-    summary: 'The flasks, elixirs, food, potions and class items each role should bring to Onyxia, Hyjal Summit and the Barrow Deeps, plus engineering explosives and the many consumables that are new in Forever. Every item shows today\'s AH price.',
-    content: `### Overview: Raid Night Consumables
+    summary: 'The flasks, elixirs, food, potions and class items each role should bring to Onyxia, Hyjal Summit and the Barrow Deeps — updated for the Dec 11 Consumables Overhaul (1-hr stat elixirs, 30m Firewater, cheaper flasks/pots). Every item shows today\'s AH price.',
+    content: `### Overview: Raid Night Consumables (Dec 11 Overhaul Live!)
 
 World buffs do nothing inside Forever raids, so consumables are the main way to boost your raid performance. Forever added a set of **new consumables** (marked 🆕) that most players haven't heard of yet. Many of them replace or beat the Classic options.
 
+- **Dec 11 Consumables & Economy Overhaul:** All 30-minute stat-increase Elixirs now last **1 hour**, *Winterfall Firewater* & *Distilled Firewater* now last **30 minutes** (was 20m), and **26 Flask, Elixir, and Potion recipes** had their herb and vial costs slashed (including *Crystal Vial* replacing *Imbued Vial* on Sages, Owl, Major Mender's, Major Frenzy, and Major Spellblasting).
 - **Plan per boss:** bring extra pots, food, and protection potions for progression wipes.
 - **Prices:** each item shows its live AH price from this site's latest scan.
-- **Stats** were checked against Forever's live client tooltips (Build **1.60.1.71346**) and hotfixes through **December 11, 2026** (including the Dec 1 **+25%** healing potion, bandage, food, and drink buff and the Dec 8 **+25%** Healthstone / Whipper Root / Night Dragon's Breath / absorb buff).
+- **Stats** were checked against Forever's live client tooltips (Build **1.60.1.71346**) and hotfixes through **December 12, 2026** (including the Dec 1 **+25%** healing potion/food buff, Dec 8 **+25%** Healthstone/absorb buff, and Dec 11 duration & recipe overhaul).
 
 | Tier | What to bring |
 |---|---|
@@ -458,12 +461,12 @@ World buffs do nothing inside Forever raids, so consumables are the main way to 
 
 | Item | Effect | Who |
 |---|---|---|
-| ${it(13452, 'Elixir of the Mongoose')} | +25 Agility, +2% crit, 30 min | Agility users |
-| 🆕 ${it(250328, 'Elixir of Cunning')} | +25 Agility and +25 Intellect, 30 min | Hunters (instead of Mongoose) |
-| 🆕 ${it(250351, 'Elixir of the Grizzly')} | +25 Strength, +2% crit, 30 min | Strength users |
-| 🆕 ${it(250350, 'Elixir of Ferocity')} | +18 Strength and +18 Agility, 30 min | Hybrids that use both (Feral, Enhancement) |
-| ${it(12820, 'Winterfall Firewater')} | +35 melee attack power, 20 min | Melee |
-| 🆕 ${it(246948, 'Distilled Firewater')} | +35 melee attack power, 20 min | Melee. A craftable version of Winterfall Firewater, same effect |
+| ${it(13452, 'Elixir of the Mongoose')} | +25 Agility, +2% crit, 1 hr | Agility users |
+| 🆕 ${it(250328, 'Elixir of Cunning')} | +25 Agility and +25 Intellect, 1 hr | Hunters (instead of Mongoose) |
+| 🆕 ${it(250351, 'Elixir of the Grizzly')} | +25 Strength, +2% crit, 1 hr | Strength users |
+| 🆕 ${it(250350, 'Elixir of Ferocity')} | +18 Strength and +18 Agility, 1 hr | Hybrids that use both (Feral, Enhancement) |
+| ${it(12820, 'Winterfall Firewater')} | +35 melee attack power, 30 min | Melee (buffed from 20m Dec 11) |
+| 🆕 ${it(246948, 'Distilled Firewater')} | +35 melee attack power, 30 min | Melee. Craftable Winterfall Firewater (now 1 Gromsblood) |
 | 🆕 ${it(250069, 'Flank au Poivre')} / ${it(250072, 'Swiftstrike Steak')} | Well Fed: +20 Agility | Agility users |
 | ${it(20452, 'Smoked Desert Dumplings')} / 🆕 ${it(250070, 'Bear Bruscitti')} / 🆕 ${it(250071, 'Steaming Stag Steak')} | Well Fed: +20 Strength | Strength users. Buy whichever is cheapest |
 | 🆕 ${it(250943, 'Major Frenzy Potion')} | +80 attack power for 30 sec | Burst, uses the potion cooldown |
@@ -482,11 +485,11 @@ World buffs do nothing inside Forever raids, so consumables are the main way to 
 | Item | Effect | Who |
 |---|---|---|
 | ${it(13454, 'Greater Arcane Elixir')} | +35 spell damage, 1 hr | All casters |
-| ${it(9264, 'Elixir of Shadow Power')} | +40 Shadow damage, 30 min | Warlock, Shadow Priest |
-| 🆕 ${it(250343, 'Elixir of Nature Power')} | +40 Nature damage, 30 min | Balance, Elemental |
-| 🆕 ${it(250337, 'Elixir of the Owl')} | +25 Intellect, +2% crit, 30 min | Mages and healers |
-| ${it(21546, 'Elixir of Holy Power')} | +40 Holy damage, 30 min | Holy damage dealers |
-| ${it(17708, 'Elixir of Frost Power')} | +15 Frost damage, 30 min | Frost mages |
+| ${it(9264, 'Elixir of Shadow Power')} | +40 Shadow damage, 1 hr | Warlock, Shadow Priest |
+| 🆕 ${it(250343, 'Elixir of Nature Power')} | +40 Nature damage, 1 hr | Balance, Elemental |
+| 🆕 ${it(250337, 'Elixir of the Owl')} | +25 Intellect, +2% crit, 1 hr | Mages and healers |
+| ${it(21546, 'Elixir of Holy Power')} | +40 Holy damage, 1 hr | Holy damage dealers |
+| ${it(17708, 'Elixir of Frost Power')} | +15 Frost damage, 1 hr | Frost mages |
 | ${it(20749, 'Brilliant Wizard Oil')} | +36 spell damage and healing, +1% spell crit, 30 min | All casters. One of the biggest boosts on this list |
 | ${it(13933, 'Lobster Stew')} | Well Fed: +28 spell damage | All casters |
 | ${it(13931, 'Nightfin Soup')} | Well Fed: +22 spell damage | Cheaper Lobster Stew alternative |
@@ -506,11 +509,11 @@ World buffs do nothing inside Forever raids, so consumables are the main way to 
 
 | Item | Effect |
 |---|---|
-| 🆕 ${it(250333, 'Greater Cleric\'s Elixir')} | +40 healing, 30 min |
-| 🆕 ${it(250337, 'Elixir of the Owl')} | +25 Intellect, +2% crit, 30 min |
-| 🆕 ${it(250341, 'Greater Mageblood Elixir')} | +20 mana every 5 sec, 30 min |
-| 🆕 ${it(250348, 'Elixir of the Whale')} | +25 Spirit, +2% crit, 30 min |
-| 🆕 ${it(250336, 'Elixir of Wicked Regeneration')} | 9 health and 10 mana every 5 sec, 30 min |
+| 🆕 ${it(250333, 'Greater Cleric\'s Elixir')} | +40 healing, 1 hr |
+| 🆕 ${it(250337, 'Elixir of the Owl')} | +25 Intellect, +2% crit, 1 hr |
+| 🆕 ${it(250341, 'Greater Mageblood Elixir')} | +20 mana every 5 sec, 1 hr |
+| 🆕 ${it(250348, 'Elixir of the Whale')} | +25 Spirit, +2% crit, 1 hr |
+| 🆕 ${it(250336, 'Elixir of Wicked Regeneration')} | 9 health and 10 mana every 5 sec, 1 hr |
 | ${it(20007, 'Mageblood Elixir')} | 12 mana every 5 sec, 1 hr (cheaper than Greater Mageblood) |
 | ${it(20748, 'Brilliant Mana Oil')} | +30 healing and 15 mana every 5 sec, 30 min |
 | 🆕 ${it(249870, 'Sage\'s Tea')} | Well Fed: +44 healing |
@@ -528,10 +531,10 @@ World buffs do nothing inside Forever raids, so consumables are the main way to 
 
 | Item | Effect |
 |---|---|
-| 🆕 ${it(250329, 'Elixir of the Phalanx')} | +400 max health and +500 armor, 30 min |
+| 🆕 ${it(250329, 'Elixir of the Phalanx')} | +400 max health and +500 armor, 1 hr |
 | ${it(13453, 'Elixir of Brute Force')} | +18 Strength and Stamina, 1 hr |
 | ${it(13445, 'Elixir of Greater Defense')} | +450 armor, 1 hr |
-| 🆕 ${it(250335, 'Elixir of Greater Fortitude')} | +400 max health, 30 min |
+| 🆕 ${it(250335, 'Elixir of Greater Fortitude')} | +400 max health, 1 hr |
 | ${it(20004, 'Major Troll\'s Blood Elixir')} | 20 health every 5 sec, 1 hr |
 | ${it(21023, 'Dirge\'s Kickin\' Chimaerok Chops')} | Well Fed: +25 Stamina (best Stamina food) |
 | 🆕 ${it(250068, 'Savory Turtle Stew')} | Well Fed: +20 Stamina (cheaper option) |
@@ -606,7 +609,7 @@ These are Classic rules. We'll confirm them in Forever raids after launch.
 | **World buffs** | ✅ No effect inside Forever raids, including Dire Maul tributes and Darkmoon Faire |
 | **Juju & Blasted Lands buffs** | ❓ Juju Power, R.O.I.D.S. and similar items aren't in Forever's crafting data yet. Unknown whether they exist |
 
-📦 Sources: item effects come from live Forever tooltips (Build 1.60.1.71346) and Blizzard hotfixes through December 11, 2026. Prices come from this site's latest AH scan. The role picks follow community raid-prep lists, and we checked every item against game data.`
+📦 Sources: item effects come from live Forever tooltips (Build 1.60.1.71346) and Blizzard hotfixes through December 12, 2026 (including the Dec 11 Alchemy duration & recipe cost overhaul). Prices come from this site's latest AH scan. The role picks follow community raid-prep lists, and we checked every item against game data.`
   };
 
   const DARKMOON = {
@@ -697,9 +700,9 @@ ${it(266153, 'Taldramir, the Whispering Wood')} is World of Warcraft: Forever's 
     pinned: 9, pinLabel: 'Endgame', raid: true,
     title: 'Tarnished Undermine Real & Endgame Reputation Priority Guide',
     category: 'Dungeons & Raids',
-    source: 'ForeverDungeonJournal UndermineReals.lua · Wowhead Watchers/Hyjal data (Dec 10–11)',
+    source: 'ForeverDungeonJournal UndermineReals.lua · Blizzard Dec 11 Crate Hotfix · Wowhead Watchers/Hyjal data (Dec 12)',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_misc_coin_02.jpg',
-    summary: 'Exact gearing priority for fresh 60s and Tier 1 raiders: Pix Xizzix Tarnished Undermine Reals, The Watchers rings & Brooch of the Wardens, Guardians of Hyjal Rousing Seed Pod, and Dec 8 Craftsman\'s Writs.',
+    summary: 'Exact gearing priority for fresh 60s and Tier 1 raiders: Pix Xizzix Tarnished Undermine Reals (including Dec 11 buffed Supply Crates with Dark Rune & Death Lotus), The Watchers rings & Brooch of the Wardens, Guardians of Hyjal Rousing Seed Pod, and Dec 8 Craftsman\'s Writs.',
     content: `### 1. Tarnished Undermine Reals (Pix Xizzix — Booty Bay \`/way 28.5, 75.8\`)
 
 Every main boss in the **12 eligible Level 60 dungeons** (*Sunken Temple, BRD, LBRS, UBRS, DM East/West/North, Blackmaw Hold, Stratholme Living/Undead, Scholomance, Shaper's Terrace*) drops **1 Tarnished Undermine Real** once per daily reset (cap: **165 Reals**). Browse every item & live crate gold EV in the [Undermine Reals Hub](#codex/reals).
@@ -710,7 +713,7 @@ Every main boss in the **12 eligible Level 60 dungeons** (*Sunken Temple, BRD, L
 | **Ranged (Hunter)** | ${it(272397, "Ranger's Belt")} (100 Reals) | ${it(272414, "Howler's Furs")} (75) / ${it(272408, "Cutthroat's Signet")} (75) |
 | **Caster DPS** | ${it(272393, "Magician's Cord")} / ${it(272401, 'Elunite Cord')} / ${it(272399, "Stormseeker's Girdle")} (100) | ${it(272438, 'Weakness Analyzer')} (125) / ${it(272406, "Channeler's Ring")} (75) |
 | **Healer** | Class Epic Waist (100) + **Relic (50 Reals)** (${it(272436, 'Libram of Economy')}, ${it(272431, 'Tidal Totem')}, ${it(272429, 'Idol of Synthesis')}) | ${it(272439, 'Serenity Field')} (125) / ${it(272407, 'Blessed Band of Light')} (75) |
-| **Gold Farm (After Geared)** | ${it(272151, 'Damaged Undermine Supply Crate')} (**5 Reals**) | Drops Black Lotus (6.2%), Arcane Crystal (3.8%), Righteous Orb (2.1%), Devilsaur Leather (8.6%) & Raid Herbs |
+| **Gold Farm (After Geared)** | ${it(272151, 'Damaged Undermine Supply Crate')} (**5 Reals**) | **Buffed Dec 11:** Significantly higher raid herb yields & rare drop chance; **now drops Dark Rune & Death Lotus** alongside Black Lotus, Arcane Crystal & Righteous Orb (Squid, Eel, Devilsaur Leather & Huge Emerald removed) |
 
 ---
 

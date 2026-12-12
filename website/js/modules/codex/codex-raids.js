@@ -92,7 +92,7 @@
                 </span>
               </div>
               <p style="margin:0.35rem 0 0;font-size:0.8rem;color:#94a3b8;line-height:1.45;">
-                <strong style="color:#fbbf24;">Dec 10 Live Tuning:</strong> ${esc(b.hotfixDec10)}
+                <strong style="color:#fbbf24;">Dec 10–11 Live Tuning:</strong> ${esc(b.hotfixDec10)}
               </p>
             </div>
             <span style="font-size:0.74rem;color:#94a3b8;white-space:nowrap;">${filteredLoot.length} ${filteredLoot.length === 1 ? 'drop' : 'drops'}</span>
@@ -143,6 +143,9 @@
             <a href="${esc(raid.wowheadLoot)}" target="_blank" rel="noopener noreferrer" style="padding:0.45rem 0.8rem;border-radius:6px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;text-decoration:none;font-size:0.78rem;font-weight:700;">Wowhead Loot ↗</a>
             <a href="#guides/guide-tier1-barrow-deeps-hyjal-prep" style="padding:0.45rem 0.8rem;border-radius:6px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.35);color:#fde68a;text-decoration:none;font-size:0.78rem;font-weight:700;">Raid Prep Guide →</a>
           </div>
+        </div>
+        <div style="margin-top:0.7rem;padding:0.5rem 0.75rem;border-radius:7px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);font-size:0.78rem;color:#fde68a;line-height:1.45;">
+          <strong>📦 Incoming Mon, Dec 14 — Raid Items Update:</strong> Blizzard announced a hotfix upgrading a majority of Tier 1 raid drops (utility improvements on first-half bosses, modest iLvl bumps on latter-half bosses). <strong>Hang onto all raid loot</strong> — existing items will update automatically!
         </div>
       </div>
 

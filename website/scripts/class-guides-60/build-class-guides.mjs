@@ -18,7 +18,7 @@ import { CLASSES } from './curated.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = path.join(ROOT, 'js', 'data', 'class-guides-60-data.js');
-const BUILD_DATE = 'December 11, 2026';
+const BUILD_DATE = 'December 12, 2026';
 
 // Some deep-dive files use the bare global WOW_FOREVER_DATA (as in the browser, where window is the global).
 const FOREVER = {};
@@ -150,7 +150,7 @@ function buildClassGuide(classId) {
   out.push('', `🎯 **Onyxia tip:** ${meta.onyxia} Every raider needs the Drakefire Amulet: [Onyxia Attunement guide](#guides/guide-onyxia-attunement).`, '');
 
   if (Array.isArray(meta.tier1Update) && meta.tier1Update.length) {
-    out.push('---', '', '### 🔥 Tier 1 Raid Meta & Build 1.60.1.71346 Tuning (Dec 4–10, 2026)', '');
+    out.push('---', '', '### 🔥 Tier 1 Raid Meta & Build 1.60.1.71346 Tuning (Dec 4–12, 2026 & Dec 15 Preview)', '');
     meta.tier1Update.forEach(line => out.push(`- ${line}`));
     out.push('', `🗺️ Explore all boss drops & Tier 1 token redemptions in the [Tier 1 Raid Hub](#codex/raids) and compare 5/6 loadouts in the [Tier 1 Raid BiS Planner](#bis/${classId}/${bisSpecs[0]?.id || 'arms'}/t1).`, '');
   }
