@@ -220,22 +220,26 @@ for (const cls of bis60.classes) {
       totalUpgrades++;
       const prevA = allianceDoll[dollKey];
       const prevH = hordeDoll[dollKey];
-      allianceDoll[dollKey] = newItem;
-      hordeDoll[dollKey] = newItem;
+      const tagged = { ...newItem, altLabel: newItem.altLabel || 'Raid BiS' };
+      allianceDoll[dollKey] = tagged;
+      hordeDoll[dollKey] = tagged;
       const group = dollKey.replace(/[12]$/, '');
-      const list = slotItems[group] || [];
-      if (!list.some(x => String(x.itemId) === String(newItem.itemId))) {
-        const demoted = list.map((x, idx) => ({ ...x, rank: idx + 2 }));
-        // If finger2/trinket2, put after rank 1
-        if (dollKey.endsWith('2') && demoted.length >= 1) {
-          slotItems[group] = [demoted[0], { ...newItem, rank: 2 }, ...demoted.slice(1).map((x, i) => ({ ...x, rank: i + 3 }))];
-          slotItems[group][0].rank = 1;
-        } else {
-          slotItems[group] = [{ ...newItem, rank: 1 }, ...demoted];
-        }
+      const existing = (slotItems[group] || []).filter(x => String(x.itemId) !== String(tagged.itemId));
+      // If finger2/trinket2, keep rank 1 intact and insert at rank 2
+      if (dollKey.endsWith('2') && existing.length >= 1) {
+        slotItems[group] = [
+          { ...existing[0], rank: 1 },
+          { ...tagged, rank: 2 },
+          ...existing.slice(1).map((x, i) => ({ ...x, rank: i + 3 }))
+        ];
+      } else {
+        slotItems[group] = [
+          { ...tagged, rank: 1 },
+          ...existing.map((x, idx) => ({ ...x, rank: idx + 2 }))
+        ];
       }
       // If upgrading to a 2H staff/weapon, clear offHand on the doll
-      if (dollKey === 'mainHand' && /Two-Hand|Taldramir|Sorlandris|Key to the Kingdom|Soulrip|Gallowsbough|Hexcalibur|Wyr'raendor|Blackmaw Chopper|Dreampiercer|Strataspike/i.test(newItem.name + ' ' + newItem.stats + ' ' + (newItem.lines || []).join(' '))) {
+      if (dollKey === 'mainHand' && /Two-Hand|Taldramir|Sorlandris|Key to the Kingdom|Soulrip|Gallowsbough|Hexcalibur|Wyr'raendor|Blackmaw Chopper|Dreampiercer|Strataspike/i.test(tagged.name + ' ' + tagged.stats + ' ' + (tagged.lines || []).join(' '))) {
         delete allianceDoll.offHand;
         delete hordeDoll.offHand;
       }
@@ -286,7 +290,7 @@ const meta = {
   tier: 't1',
   title: 'Level 60 Tier 1 Raid BiS & Upgrade Targets',
   phase: 'Tier 1 Raids Live (Barrow Deeps 10m · Hyjal Summit 20m · Onyxia 40m)',
-  lastUpdated: '2026-12-11',
+  lastUpdated: '2026-12-12',
   source: 'WoW Forever Live Build 1.60.1.71346 Tier 1 Sets, Boss Loot Tables, Watchers Exalted & Darkmoon Decks',
   sourceUrl: 'https://www.wowhead.com/forever/guide/season-1-tier-set-bonus-appearance-overview',
   stats: { specs: 28, listed: 28, pending: 0, partial: 0, raidUpgrades: totalUpgrades }

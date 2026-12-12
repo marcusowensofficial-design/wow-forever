@@ -226,6 +226,20 @@
     `).join('');
   }
 
+  function renderAltTierPill(item, isPrimaryBis) {
+    const raw = String(item?.altLabel || '').trim();
+    if (!raw) return '';
+    if (isPrimaryBis) {
+      if (/^(bis|great|good|option|optional|okay|pre-raid\s+(great|good|bis)|pre-bis)$/i.test(raw)) return '';
+    }
+    const label = (!isPrimaryBis && /^bis$/i.test(raw)) ? 'BiS Alt' : raw;
+    let cls = 'tier-option';
+    if (/raid bis|true bis|bis/i.test(raw)) cls = 'tier-bis';
+    else if (/great|near|offensive|defensive|balanced/i.test(raw)) cls = 'tier-great';
+    else if (/good|craft|boe/i.test(raw)) cls = 'tier-good';
+    return `<span class="bis-tier-pill ${cls}" title="Wowhead Forever slot rating: ${escapeHtml(raw)}">${escapeHtml(label)}</span>`;
+  }
+
   function renderSlotsAlternativesTable(spec, state) {
     if (!spec) return '';
     if (!spec.slots || spec.slots.length === 0) {
@@ -233,6 +247,7 @@
     }
 
     const faction = state.faction || 'alliance';
+    const doll = (spec.doll && spec.doll[faction]) || {};
 
     return spec.slots.map(slot => {
       const slotId = slot.slotId;
@@ -242,13 +257,15 @@
 
       const factionItems = items.filter(i => i.side === 'both' || i.side === faction);
       const topItem = factionItems.length > 0 ? factionItems[0] : items[0];
+      const isDualSlot = slotId === 'finger' || slotId === 'trinket';
+      const dualEquipped2 = isDualSlot ? (doll[`${slotId}2`] || (factionItems.length > 1 ? factionItems[1] : null)) : null;
 
       return `
         <div class="bis-slot-alt-group" data-slot-key="${slotId}">
           <div class="bis-alt-slot-heading">
             <div style="display: flex; align-items: center; gap: 0.6rem;">
               <span class="bis-alt-slot-tag">${escapeHtml(slotName)}</span>
-              <span class="bis-slot-items-count">${items.length} Options</span>
+              <span class="bis-slot-items-count">${items.length} ${items.length === 1 ? 'Item' : 'Options'}</span>
             </div>
             <span class="bis-alt-bis-summary">
               Top ${faction === 'alliance' ? '<img src="images/icons/faction-alliance.jpg" class="bis-mini-faction-icon" alt="" onerror="this.src=\'https://render.worldofwarcraft.com/us/icons/56/achievement_pvp_a_a.jpg\'" /> Alliance' : '<img src="images/icons/faction-horde.jpg" class="bis-mini-faction-icon" alt="" onerror="this.src=\'https://render.worldofwarcraft.com/us/icons/56/achievement_pvp_h_h.jpg\'" /> Horde'} BiS: 
@@ -259,11 +276,13 @@
           <div class="bis-alt-items-list">
             ${items.map(item => {
               const isRank1 = item.name === topItem.name;
-              const rankLabel = isRank1 ? '#1 BiS' : `#${item.rank}`;
-              const rankBadgeClass = isRank1 ? 'rank-1' : `rank-${item.rank}`;
+              const isDualBiS2 = isDualSlot && dualEquipped2 && item.name === dualEquipped2.name && !isRank1;
+              const isPrimaryBis = isRank1 || isDualBiS2;
+              const rankLabel = isRank1 ? '#1 BiS' : (isDualBiS2 ? '#2 BiS' : `#${item.rank}`);
+              const rankBadgeClass = isPrimaryBis ? 'rank-1' : `rank-${item.rank}`;
               const iconUrl = item.icon && item.icon.startsWith('http')
                 ? item.icon
-                : `https://wow.zamimg.com/images/wow/icons/medium/${item.icon || 'inv_misc_questionmark.jpg'}`;
+                : `https://wow.zamimg.com/images/wow/icons/medium/${item.icon || 'inv_misc_orb_05.jpg'}`;
 
               const matchesFaction = item.side === 'both' || item.side === faction;
               const mats = item.mats || '';
@@ -273,7 +292,8 @@
 
               const customKey = `${state.classId}_${state.specId}_${slotId}`;
               const customItem = state.customEquipped && state.customEquipped[customKey];
-              const isEquipped = customItem ? (customItem.name === item.name) : isRank1;
+              const isEquipped = customItem ? (customItem.name === item.name) : isPrimaryBis;
+              const tierPillHtml = renderAltTierPill(item, isPrimaryBis);
 
               return `
                 <div class="bis-alt-row ${isEquipped ? 'bis-rank-1' : ''} ${matchesFaction ? '' : 'bis-faction-mismatch'}"
@@ -291,10 +311,11 @@
                      data-item-avail="${escapeHtml(item.avail || '')}"
                      data-item-reagents="${reagentsAttr}">
                   <span class="bis-rank-badge ${rankBadgeClass}">${rankLabel}</span>
-                  <img src="${iconUrl}" alt="${escapeHtml(item.name)}" class="bis-alt-icon ${item.quality || 'q2'}" loading="lazy" />
+                  <img src="${iconUrl}" alt="${escapeHtml(item.name)}" class="bis-alt-icon ${item.quality || 'q2'}" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f='1';this.src=this.src.replace('/icons/','/icons/forever/');}else{this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/medium/inv_misc_orb_05.jpg';}" />
                   <div class="bis-alt-info">
                     <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
                       <span class="bis-alt-name ${item.quality || 'q2'}">${escapeHtml(item.name)}</span>
+                      ${tierPillHtml}
                       ${item.side === 'alliance' ? `<span class="bis-side-pill alliance"><img src="images/icons/faction-alliance.jpg" class="bis-mini-faction-icon" alt="" onerror="this.src='https://render.worldofwarcraft.com/us/icons/56/achievement_pvp_a_a.jpg'" /> Alliance</span>` : ''}
                       ${item.side === 'horde' ? `<span class="bis-side-pill horde"><img src="images/icons/faction-horde.jpg" class="bis-mini-faction-icon" alt="" onerror="this.src='https://render.worldofwarcraft.com/us/icons/56/achievement_pvp_h_h.jpg'" /> Horde</span>` : ''}
                     </div>
@@ -308,7 +329,7 @@
                     <div>📍 ${escapeHtml(item.source || 'Unknown')}</div>
                     ${renderAvailPill(item)}
                     ${matsHtml}
-                    <button type="button" class="btn-bis-equip ${isEquipped ? 'is-equipped' : ''}" style="${isEquipped ? 'background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #6ee7b7;' : 'background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); color: #cbd5e1;'} padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.76rem; cursor: pointer;" onclick="event.stopPropagation(); equipBiSItem('${slotId}', '${escapeHtml(item.name).replace(/'/g, "\\'")}')">
+                    <button type="button" class="btn-bis-equip ${isEquipped ? 'is-equipped' : ''}" data-equip-slot="${slotId}" data-equip-item="${escapeHtml(item.name)}" style="${isEquipped ? 'background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #6ee7b7;' : 'background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); color: #cbd5e1;'} padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.76rem; cursor: pointer;" onclick="event.stopPropagation(); equipBiSItem(this.dataset.equipSlot, this.dataset.equipItem)">
                       ${isEquipped ? '✓ Equipped' : '⚡ Equip Item'}
                     </button>
                   </div>

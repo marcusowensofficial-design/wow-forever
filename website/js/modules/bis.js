@@ -668,7 +668,7 @@ function renderPaperDollSlot(slotKey, slotLabel, spec) {
          data-item-reagents="${reagentsAttr}">
       <span class="bis-slot-label">${slotLabel}</span>
       <div class="bis-slot-main">
-        <img src="${iconUrl}" alt="${escapeHtml(name)}" class="bis-slot-icon ${quality}" loading="lazy" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg'" />
+        <img src="${iconUrl}" alt="${escapeHtml(name)}" class="bis-slot-icon ${quality}" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f='1';this.src=this.src.replace('/icons/','/icons/forever/');}else{this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/large/inv_misc_orb_05.jpg';}" />
         <div class="bis-slot-details">
           <span class="bis-item-name ${quality}">${escapeHtml(name)}</span>
           ${stats ? `<span class="bis-item-stats">${escapeHtml(stats)}</span>` : ''}
@@ -1171,7 +1171,9 @@ const WOW_TALENT_ICONS = {
 function equipBiSItem(slotId, itemName) {
   const classData = activeBisData()[currentBiSState.classId];
   if (!classData || !classData.specs) return;
-  const currentSpec = classData.specs.find(s => s.id === currentBiSState.specId);
+  const rawSpec = classData.specs.find(s => s.id === currentBiSState.specId);
+  if (!rawSpec) return;
+  const { viewSpec: currentSpec } = resolveActiveSet(rawSpec, currentBiSState.classId);
   if (!currentSpec || !currentSpec.slots) return;
 
   const slot = currentSpec.slots.find(s => s.slotId === slotId);

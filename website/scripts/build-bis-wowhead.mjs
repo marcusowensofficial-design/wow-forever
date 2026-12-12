@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const WH_FILE = path.join(ROOT, 'data', 'scraped', 'wowhead-bis-verbatim.json');
+const WH_ALTS_FILE = path.join(ROOT, 'data', 'scraped', 'wowhead-bis-alternatives.json');
 const OLD_SRC_FILE = path.join(ROOT, 'data', 'scraped', 'bis-60-sources.json');
 const FDJ_DUNGEONS = path.join(ROOT, '..', 'addons', 'ForeverDungeonJournal', 'Data', 'Dungeons.lua');
 const OUT_60 = path.join(ROOT, 'js', 'data', 'bis-60-data.js');
@@ -26,7 +27,21 @@ function loadWindow(relPath) {
 }
 
 const WH = JSON.parse(fs.readFileSync(WH_FILE, 'utf8'));
+const WH_ALTS = fs.existsSync(WH_ALTS_FILE) ? JSON.parse(fs.readFileSync(WH_ALTS_FILE, 'utf8')) : { specs: {} };
 const OLD_SRC = fs.existsSync(OLD_SRC_FILE) ? JSON.parse(fs.readFileSync(OLD_SRC_FILE, 'utf8')) : { items: {} };
+
+// Global icon index across all Wowhead verbatim planner slots + local raids/reals/reps/old tooltips
+const extraIconById = new Map();
+for (const sp of Object.values(WH.specs || {})) {
+  for (const s of sp.sets || []) {
+    for (const sl of s.slots || []) {
+      if (sl[4] && sl[4] !== 'inv_misc_questionmark') extraIconById.set(Number(sl[1]), sl[4].replace(/\.jpg$/i, ''));
+    }
+  }
+}
+for (const [id, v] of Object.entries(OLD_SRC.items || {})) {
+  if (v?.tt?.icon && !extraIconById.has(Number(id))) extraIconById.set(Number(id), String(v.tt.icon).replace(/\.jpg$/i, ''));
+}
 
 // 1. Load local enrichment truth tables
 const itemDb = loadWindow('js/data/item-database-data.js').WOW_ITEM_DATABASE;
@@ -58,10 +73,14 @@ for (const raid of raidsData.raids) {
   for (const boss of raid.bosses) {
     for (const it of boss.loot) {
       raidSourceById.set(it.id, `${boss.name} — ${raid.name} (${raid.size}m)`);
+      if (it.icon && !extraIconById.has(it.id)) extraIconById.set(it.id, String(it.icon).replace(/\.jpg$/i, ''));
     }
   }
   for (const it of raid.trashLoot || []) {
-    if (it.id > 0) raidSourceById.set(it.id, `Trash Drops — ${raid.name} (${raid.size}m)`);
+    if (it.id > 0) {
+      raidSourceById.set(it.id, `Trash Drops — ${raid.name} (${raid.size}m)`);
+      if (it.icon && !extraIconById.has(it.id)) extraIconById.set(it.id, String(it.icon).replace(/\.jpg$/i, ''));
+    }
   }
 }
 const T1_SLOT_BOSS = {
@@ -75,11 +94,15 @@ const T1_SLOT_BOSS = {
 for (const set of raidsData.tier1Sets) {
   for (const p of set.pieces) {
     raidSourceById.set(p.itemId, `${set.name} (Tier 1) — ${T1_SLOT_BOSS[p.slotName] || 'Loren Ravenlock, Mount Hyjal'}`);
+    if (p.icon && !extraIconById.has(p.itemId)) extraIconById.set(p.itemId, String(p.icon).replace(/\.jpg$/i, ''));
   }
 }
 
 const realsData = loadWindow('js/data/undermine-reals-data.js').WOW_UNDERMINE_REALS_DATA;
 const realsById = new Map((realsData?.rewards || []).map(r => [r.id, r]));
+for (const r of realsData?.rewards || []) {
+  if (r.icon && !extraIconById.has(r.id)) extraIconById.set(r.id, String(r.icon).replace(/\.jpg$/i, ''));
+}
 
 const repData = loadWindow('js/data/reputation-data.js').WOW_REPUTATION_DATA;
 const repById = new Map();
@@ -87,6 +110,7 @@ for (const f of repData?.factions || []) {
   for (const r of f.rewards || []) {
     const qm = (f.quartermasters || [])[0];
     repById.set(r.id, `${f.name} — ${r.standing}${qm ? ` (${qm.name}, ${qm.zone})` : ''}`);
+    if (r.icon && !extraIconById.has(r.id)) extraIconById.set(r.id, String(r.icon).replace(/\.jpg$/i, ''));
   }
 }
 
@@ -203,7 +227,56 @@ function tooltipLines(html) {
   return decodeHtml(parts).split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
 }
 
-function classifySource(id, name) {
+const SLOT_FALLBACK_ICON = {
+  head: 'inv_helmet_06',
+  neck: 'inv_jewelry_necklace_07',
+  shoulder: 'inv_shoulder_22',
+  back: 'inv_misc_cape_18',
+  chest: 'inv_chest_cloth_17',
+  wrist: 'inv_bracer_07',
+  hands: 'inv_gauntlets_05',
+  waist: 'inv_belt_03',
+  legs: 'inv_pants_06',
+  feet: 'inv_boots_05',
+  finger: 'inv_jewelry_ring_25',
+  trinket: 'inv_misc_gem_pearl_05',
+  mainHand: 'inv_weapon_shortblade_05',
+  offHand: 'inv_misc_book_09',
+  ranged: 'inv_relics_idolofrejuvenation'
+};
+
+function cleanAltLabel(raw) {
+  const s = String(raw || '').trim()
+    .replace(/\bBIS\b/g, 'BiS')
+    .replace(/\bAgaisnt\b/gi, 'Against')
+    .replace(/\bRealist\b(?!ic)/gi, 'Realistic')
+    .replace(/\s+/g, ' ');
+  return s;
+}
+
+function cleanWowheadSource(raw) {
+  let s = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (!s || /^npc=\d+\]?$/i.test(s) || /^unconfirmed$/i.test(s) || /^\(Quest #\d+\)$/i.test(s)) return '';
+  s = s.replace(/\s*\(\s+/g, ' (').replace(/\s+\)/g, ')').replace(/([A-Za-z0-9])\(/g, '$1 (');
+  // Strip verbose truncated crafting reagent lists: "Item Name (Leatherworking): Rugged Leather x30..."
+  const craftM = s.match(/\((Leatherworking|Tailoring|Blacksmithing|Engineering|Enchanting|Alchemy)\)\s*:/i);
+  if (craftM) return `Crafted (${craftM[1]})`;
+  // Normalize Pix Xizzix vendor text
+  const pixM = s.match(/Pix Xizzix[^:]*:\s*(\d+)/i);
+  if (pixM) return `Pix Xizzix, Booty Bay (${pixM[1]} Tarnished Undermine Reals)`;
+  if (/^(\d+)\s+Tarnished Undermine Real/i.test(s)) {
+    const n = s.match(/^(\d+)/)[1];
+    return `Pix Xizzix, Booty Bay (${n} Tarnished Undermine Reals)`;
+  }
+  // Strip trailing "Vendor: 100" / "Vendor: 79 53 21"
+  s = s.replace(/\s*Vendor:\s*[\d\s]*$/i, '').trim();
+  // Deduplicate "Quest Name & Quest Name"
+  s = s.replace(/^(.{6,40}?)\s*(?:&|\/)\s*\1\b/i, '$1');
+  if (s.length > 82) s = `${s.slice(0, 79).trim()}…`;
+  return s;
+}
+
+function classifySource(id, name, whSource = '') {
   if (MANUAL_SOURCES[id]) return { ...MANUAL_SOURCES[id] };
   if (raidSourceById.has(id)) return { cat: 'raid', avail: 'raid', source: raidSourceById.get(id) };
   if (realsById.has(id)) {
@@ -222,12 +295,34 @@ function classifySource(id, name) {
   if (db && db.sources.length) return { cat: 'dungeon', avail: 'available', source: db.sources[0] };
   if (vendorById.has(id)) return { cat: 'vendor', avail: 'available', source: vendorById.get(id) };
   const old = OLD_SRC.items[id];
-  if (old?.fdbSource && !/Not known yet/i.test(old.fdbSource)) {
+  if (old?.fdbSource && !/not known|isn't known/i.test(old.fdbSource)) {
     const clean = old.fdbSource.split(';')[0].replace(/\s*\((?:seen in WoW Forever|Forever client|Classic data)\)/gi, '').trim();
     if (/Crafted/i.test(clean)) return { cat: 'craft', avail: 'available', source: clean };
     if (/Quest|Reward/i.test(clean)) return { cat: 'quest', avail: 'available', source: clean };
     if (/World drop/i.test(clean)) return { cat: 'world', avail: 'available', source: clean };
     return { cat: 'dungeon', avail: 'available', source: clean };
+  }
+  const cleanWh = cleanWowheadSource(whSource);
+  if (cleanWh) {
+    if (/Hyjal Summit|Barrow Deeps|Onyxia|Raid Drop/i.test(cleanWh) || (id >= 278000 && id < 282000 && !/Blackmaw|Shaper's Terrace|Alcaz|Barrow Deeps Reputation/i.test(cleanWh))) {
+      return { cat: 'raid', avail: 'raid', source: cleanWh };
+    }
+    if (/Tailoring|Leatherworking|Blacksmithing|Engineering|Enchanting|Crafted|Pattern:|Plans:|Formula:/i.test(cleanWh)) {
+      return { cat: 'craft', avail: 'available', source: cleanWh };
+    }
+    if (/PvP|Rank \d+|Honor|Arathi Basin|Warsong|Alterac|Stormpike|Frostwolf|League of Arathor|Defilers/i.test(cleanWh)) {
+      return { cat: 'pvp', avail: 'available', source: cleanWh };
+    }
+    if (/Pix Xizzix|Undermine Real|Exalted|Revered|Honored|Tickets|Darkmoon|Vendor/i.test(cleanWh)) {
+      return { cat: 'vendor', avail: 'available', source: cleanWh };
+    }
+    if (/World Drop|World BoE|Random Drop|BoE$/i.test(cleanWh)) {
+      return { cat: 'world', avail: 'available', source: cleanWh };
+    }
+    if (/Quest|T0\.5|In Dreams|Work Well Done|Your Final Reward|Saving Sharpbeak|Job Opening|Return to Jereman|For The Horde|Drakkisath's Demise|Princess/i.test(cleanWh)) {
+      return { cat: 'quest', avail: 'available', source: cleanWh };
+    }
+    return { cat: 'dungeon', avail: 'available', source: cleanWh };
   }
   if (id >= 278000 && id < 282000) return { cat: 'raid', avail: 'raid', source: 'Tier 1 Raid Drop (Barrow Deeps / Hyjal Summit / Onyxia)' };
   if (/of (Shadow|Fiery|Arcane|Frost|Nature) Wrath|of the Defender|of Magic/.test(name)) return { cat: 'world', avail: 'available', source: 'World / Dungeon Random Enchant Drop (BoE AH)' };
@@ -308,15 +403,32 @@ function classifyTab(tabName, slots, isPlaceholder) {
   return { kind: 'preraid', label: clean };
 }
 
-function buildItem(slotEntry, rank) {
+function cleanZamSlug(raw) {
+  if (!raw) return null;
+  const s = String(raw).trim();
+  if (/^https?:|\.webp/i.test(s)) return null;
+  const slug = s.replace(/\.jpg$/i, '');
+  if (!slug || slug === 'inv_misc_questionmark' || /^\d+$/.test(slug) || !/^[a-z0-9_-]+$/i.test(slug)) return null;
+  return slug;
+}
+
+function resolveIcon(id, iconSlug, slotGroup) {
+  const fromArg = cleanZamSlug(iconSlug);
+  if (fromArg) return `${fromArg}.jpg`;
+  const fromDb = cleanZamSlug(dbById.get(id)?.icon);
+  if (fromDb) return `${fromDb}.jpg`;
+  const fromExtra = cleanZamSlug(extraIconById.get(id));
+  if (fromExtra) return `${fromExtra}.jpg`;
+  return `${SLOT_FALLBACK_ICON[slotGroup] || 'inv_misc_orb_05'}.jpg`;
+}
+
+function buildItem(slotEntry, rank, opts = {}) {
   const [, id, name, quality, iconSlug, enchants] = slotEntry;
-  const srcInfo = classifySource(id, name);
+  const srcInfo = classifySource(id, name, opts.whSource || '');
   const db = dbById.get(id);
   const old = OLD_SRC.items[id];
   const oldLines = old?.tt?.html ? tooltipLines(old.tt.html) : [];
-  const icon = (iconSlug && iconSlug !== 'inv_misc_questionmark')
-    ? `${iconSlug.replace(/\.jpg$/i, '')}.jpg`
-    : (db?.icon ? `${db.icon}.jpg` : 'inv_misc_questionmark.jpg');
+  const icon = resolveIcon(id, iconSlug, opts.slotGroup);
   const enchantText = (enchants || []).map(e => (e.name || '').replace(/^Enchant\s+/i, '').replace(/\s*-\s*/, ' ')).filter(Boolean).join(', ');
   const ilvl = db?.ilvl || (srcInfo.avail === 'raid' ? 65 : (quality === 4 ? 60 : 58));
   const lines = oldLines.length ? oldLines : [name, `Item Level ${ilvl}`, db?.stats || srcInfo.source].filter(Boolean);
@@ -333,6 +445,7 @@ function buildItem(slotEntry, rank) {
     sourceDetails: [srcInfo.source],
     cat: srcInfo.cat,
     avail: srcInfo.avail,
+    altLabel: cleanAltLabel(opts.altLabel || ''),
     stats: db?.stats || (srcInfo.avail === 'raid' ? `iLvl ${ilvl} Tier 1 Raid` : ''),
     ilvl,
     reqLevel: db?.reqLevel || 60,
@@ -342,17 +455,37 @@ function buildItem(slotEntry, rank) {
   };
 }
 
-function buildGearSet(rawSet, idx) {
+function buildGearSet(rawSet, idx, whSpecAlts) {
   const meta = classifyTab(rawSet.tabName, rawSet.slots, rawSet.placeholder);
   const doll = {};
   const slotsMap = {};
   const enchants = [];
+  const altSlots = whSpecAlts?.slots || {};
+
+  // Index Wowhead alternative labels/sources by itemId for each slot so #1 equipped items inherit extra notes if any
+  const altMetaBySlotId = {};
+  for (const [slotGroup, rows] of Object.entries(altSlots)) {
+    altMetaBySlotId[slotGroup] = new Map();
+    for (const r of rows || []) {
+      const id = Number(r[0]);
+      if (!altMetaBySlotId[slotGroup].has(id)) {
+        altMetaBySlotId[slotGroup].set(id, { altLabel: r[4] || '', whSource: r[5] || '' });
+      }
+    }
+  }
+
+  // 1. Place the active set's equipped paper-doll item(s) strictly at Rank #1 (and #2 for dual Finger/Trinket)
   for (const entry of rawSet.slots || []) {
     const key = WH_SLOT[entry[0]];
     if (!key) continue; // skip quiver/shirt/tabard/ammo
     const group = key.replace(/[12]$/, '');
     slotsMap[group] = slotsMap[group] || [];
-    const item = buildItem(entry, slotsMap[group].length + 1);
+    const altMeta = altMetaBySlotId[group]?.get(Number(entry[1])) || {};
+    const item = buildItem(entry, slotsMap[group].length + 1, {
+      slotGroup: group,
+      altLabel: altMeta.altLabel,
+      whSource: altMeta.whSource
+    });
     doll[key] = item;
     slotsMap[group].push(item);
     if (item.enchant) {
@@ -365,6 +498,48 @@ function buildGearSet(rawSet, idx) {
       });
     }
   }
+
+  // 2. Append all Wowhead-listed per-slot alternatives ranked #2, #3, #4... below the #1 BiS item(s)
+  for (const [group] of SLOT_ORDER) {
+    const altRows = altSlots[group];
+    if (!altRows || !altRows.length) continue;
+    if (!slotsMap[group]) {
+      // Skip offHand alternatives when the equipped loadout uses a 2H weapon and has no offHand
+      if (group === 'offHand' && doll.mainHand && !doll.offHand) {
+        // Still include offHand alternatives so players comparing 1H+OH vs 2H can see Wowhead's full off-hand list
+        slotsMap[group] = [];
+      } else {
+        slotsMap[group] = [];
+      }
+    }
+    const seenIds = new Set(slotsMap[group].map(it => String(it.itemId)));
+    const seenNames = new Set(slotsMap[group].map(it => it.name.toLowerCase()));
+
+    for (const r of altRows) {
+      const [id, name, quality, iconSlug, rawLabel, whSource] = r;
+      if (!id || !name) continue;
+      if (seenIds.has(String(id)) || seenNames.has(name.toLowerCase())) continue;
+
+      const altLabel = cleanAltLabel(rawLabel);
+      const item = buildItem([0, Number(id), name, Number(quality) || 3, iconSlug || '', []], slotsMap[group].length + 1, {
+        slotGroup: group,
+        altLabel,
+        whSource
+      });
+
+      // On Pre-Raid / Budget tabs, keep Raid-only drops out of the pre-raid alternatives list
+      // (Raid drops belong on the Raid BiS tab, keeping Pre-Raid BiS alternatives 100% pre-raid obtainable!)
+      if (meta.kind !== 'raid' && (item.avail === 'raid' || /^raid\b/i.test(altLabel))) {
+        continue;
+      }
+
+      item.rank = slotsMap[group].length + 1;
+      slotsMap[group].push(item);
+      seenIds.add(String(id));
+      seenNames.add(name.toLowerCase());
+    }
+  }
+
   const slug = meta.label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `set-${idx}`;
   return {
     id: `${meta.kind}-${slug}`,
@@ -376,7 +551,7 @@ function buildGearSet(rawSet, idx) {
     placeholder: Boolean(rawSet.placeholder),
     placeholderText: rawSet.placeholderText || '',
     doll: { alliance: doll, horde: doll },
-    slots: SLOT_ORDER.filter(([k]) => slotsMap[k]).map(([k, label]) => ({ slotId: k, slotName: label, items: slotsMap[k] })),
+    slots: SLOT_ORDER.filter(([k]) => slotsMap[k] && slotsMap[k].length > 0).map(([k, label]) => ({ slotId: k, slotName: label, items: slotsMap[k] })),
     enchants
   };
 }
@@ -409,7 +584,8 @@ for (const [classId] of CLASSES) {
   for (const [specId, specName, role, icon, whPath, talentSpec] of SPECS[classId]) {
     const raw = WH.specs[whPath];
     if (!raw) throw new Error(`Missing verbatim Wowhead scrape for ${whPath}`);
-    const builtSets = (raw.sets || []).map((s, idx) => buildGearSet(s, idx));
+    const whSpecAlts = WH_ALTS.specs?.[whPath] || null;
+    const builtSets = (raw.sets || []).map((s, idx) => buildGearSet(s, idx, whSpecAlts));
     const hasRaidVerbatim = builtSets.some(s => s.kind === 'raid' && !s.placeholder && Object.keys(s.doll.alliance).length > 0);
     // Primary Pre-Raid set for default pre-raid paper-doll & backwards-compat with class-guides-60
     const primaryPreRaid = builtSets.find(s => s.kind === 'preraid' && !s.placeholder)
@@ -454,8 +630,8 @@ const meta = {
   level: 60,
   title: 'Level 60 Raid BiS & Pre-Raid BiS (Wowhead 1-to-1)',
   phase: 'Tier 1 Raids Live — Verbatim Wowhead Gear Planners (Dec 11, 2026)',
-  lastUpdated: '2026-12-11',
-  source: 'Wowhead Forever Class BiS Gear Planners (1-to-1 Verbatim)',
+  lastUpdated: '2026-12-12',
+  source: 'Wowhead Forever Class BiS Gear Planners & Per-Slot Alternatives (1-to-1 Verbatim)',
   sourceUrl: 'https://www.wowhead.com/forever/guides/classes',
   stats
 };
