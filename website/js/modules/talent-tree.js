@@ -31,6 +31,7 @@
     originalPoints: {}, // Snapshot when opened
     isBlankSlate: false,
     activeUserBuildId: null,
+    activeWowheadBuildId: null,
     buildCode: '',
     buildUrl: ''
   };
@@ -236,6 +237,7 @@
     state.specId = 'user';
     state.specName = build.name || 'User Submitted Build';
     state.activeUserBuildId = build.id || null;
+    state.activeWowheadBuildId = null;
     state.points = Object.assign({}, build.points);
     state.originalPoints = Object.assign({}, build.points);
     const recBuild = getRecommendedBuildForClass(state.classId);
@@ -485,6 +487,11 @@
     const lvl60Api = window.WOW_TALENT_BUILDS_60_API;
     const lvl60Builds = (lvl60Api && state.capMode === 'lvl60') ? lvl60Api.getBuilds(state.classId) : [];
     const activeLvl60SpecId = getActiveLvl60SpecId();
+    const wowheadApi = window.WOW_WOWHEAD_BUILDS_API;
+    const activeWowheadBuild = (wowheadApi && state.capMode === 'lvl60')
+      ? wowheadApi.getActiveBuild(state.classId, state.points, state.activeWowheadBuildId)
+      : null;
+    const highlightedSpecId = activeLvl60SpecId || (activeWowheadBuild ? activeWowheadBuild.specId : null);
     const userBuildsApi = window.WOW_USER_BUILDS_API;
     const activeUserBuild = userBuildsApi ? userBuildsApi.getActiveUserBuild(state.classId, state.points, state.activeUserBuildId) : null;
 
@@ -559,7 +566,7 @@
             <button type="button" class="bis-talent-pill-btn ${state.isBlankSlate && totalPoints === 0 ? 'active-mode' : ''}" id="btn-toggle-blank-slate" title="Start with empty talent trees (0 points)">
               <span>✨</span> Blank Slate
             </button>
-            ${lvl60Builds.length ? lvl60Api.renderPresetButtons(state.classId, activeLvl60SpecId, escapeHtml) : availableSpecs.map(s => `
+            ${lvl60Builds.length ? lvl60Api.renderPresetButtons(state.classId, highlightedSpecId, escapeHtml) : availableSpecs.map(s => `
               <button type="button" class="bis-talent-pill-btn ${!state.isBlankSlate && state.specId === s.id ? 'active-mode' : ''}" data-action="load-spec" data-spec-id="${s.id}" title="Load ${escapeHtml(s.name)} recommended build">
                 <span>⚔️</span> ${escapeHtml(s.name.replace(/\s*\(.*\)/, ''))}
               </button>
@@ -596,7 +603,13 @@
         </div>
       </div>
 
-      ${activeUserBuild ? userBuildsApi.renderActiveStrip(activeUserBuild, escapeHtml) : (activeLvl60SpecId ? lvl60Api.renderSourceStrip(state.classId, activeLvl60SpecId, escapeHtml) : '')}
+      ${(wowheadApi && state.capMode === 'lvl60') ? wowheadApi.renderPickerBar(state.classId, state.specId, activeWowheadBuild, state.points, escapeHtml) : ''}
+
+      ${activeUserBuild
+        ? userBuildsApi.renderActiveStrip(activeUserBuild, escapeHtml)
+        : (activeWowheadBuild
+            ? wowheadApi.renderBuildInfoCard(activeWowheadBuild, escapeHtml)
+            : (activeLvl60SpecId ? lvl60Api.renderSourceStrip(state.classId, activeLvl60SpecId, escapeHtml) : ''))}
 
       <!-- Main Body: 3-Column Talent Grid or Detailed Cards List -->
       ${state.viewMode === 'grid' ? `
@@ -706,6 +719,7 @@
           hideTalentTooltip();
           state.classId = newClassId;
           state.activeUserBuildId = null;
+          state.activeWowheadBuildId = null;
           const recBuild = getRecommendedBuildForClass(newClassId);
           if (recBuild) {
             state.recommendedPoints = Object.assign({}, recBuild.points);
@@ -736,6 +750,7 @@
         hideTalentTooltip();
         state.isBlankSlate = true;
         state.activeUserBuildId = null;
+        state.activeWowheadBuildId = null;
         state.points = {};
         const clsData = getClassData(state.classId);
         state.specName = clsData ? `${clsData.name} Custom Build` : 'Custom Blank Slate';
@@ -770,6 +785,7 @@
         if (specObj && specObj.talents && specObj.talents.buildUrl) {
           state.isBlankSlate = false;
           state.activeUserBuildId = null;
+          state.activeWowheadBuildId = null;
           state.specId = specObj.id;
           state.specName = specObj.name;
           state.points = parseBuildUrl(state.classId, specObj.talents.buildUrl);
@@ -789,6 +805,7 @@
         if (!b60) return;
         state.isBlankSlate = false;
         state.activeUserBuildId = null;
+        state.activeWowheadBuildId = null;
         state.specId = b60.specId;
         state.specName = `${b60.name} (Popular Lvl 60)`;
         state.points = Object.assign({}, b60.points);
@@ -797,6 +814,37 @@
         if (window.showToast) {
           window.showToast(`Loaded the popular level 60 ${b60.name} build`, 'info');
         }
+      };
+    });
+
+    const loadWowheadBuild = (buildId) => {
+      if (!buildId || !window.WOW_WOWHEAD_BUILDS_API) return;
+      const whBuild = window.WOW_WOWHEAD_BUILDS_API.getBuildById(state.classId, buildId);
+      if (!whBuild) return;
+      hideTalentTooltip();
+      state.isBlankSlate = false;
+      state.activeUserBuildId = null;
+      state.activeWowheadBuildId = whBuild.id;
+      state.specId = whBuild.specId;
+      state.specName = `${whBuild.specName} — ${whBuild.label}`;
+      state.points = Object.assign({}, whBuild.points);
+      state.recommendedPoints = Object.assign({}, whBuild.points);
+      renderModalBody();
+      if (window.showToast) {
+        window.showToast(`Loaded Wowhead ${whBuild.specName} — ${whBuild.label} (${whBuild.split.join('/')})`, 'info');
+      }
+    };
+
+    const whSelect = content.querySelector('#talent-wh-build-select');
+    if (whSelect) {
+      whSelect.onchange = (e) => {
+        loadWowheadBuild(e.target.value);
+      };
+    }
+
+    content.querySelectorAll('[data-action="load-wowhead-build"]').forEach(btn => {
+      btn.onclick = () => {
+        loadWowheadBuild(btn.getAttribute('data-wh-build-id'));
       };
     });
 
@@ -842,6 +890,8 @@
     if (clearAllBtn) {
       clearAllBtn.onclick = () => {
         hideTalentTooltip();
+        state.activeWowheadBuildId = null;
+        state.activeUserBuildId = null;
         state.points = {};
         renderModalBody();
       };
@@ -1119,6 +1169,7 @@
 
     state.targetContainerId = containerId;
     state.classId = classId || 'warrior';
+    state.activeWowheadBuildId = null;
     state.capMode = options.capMode || state.capMode || 'lvl60';
     state.maxPoints = state.capMode === 'lvl60' ? 51 : (state.capMode === 'lvl30_base' ? 21 : 26);
     state.isBlankSlate = options.blankSlate !== undefined ? !!options.blankSlate : false;
@@ -1164,6 +1215,7 @@
     }
     state.classId = options.classId || 'priest';
     state.specId = options.specId || 'custom';
+    state.activeWowheadBuildId = null;
     state.capMode = options.capMode || 'lvl60';
     state.maxPoints = options.maxPoints || (state.capMode === 'lvl60' ? 51 : (state.capMode === 'lvl30_base' ? 21 : 26));
     state.buildUrl = options.buildUrl || '';

@@ -736,6 +736,65 @@ check('Level 60 popular talent builds are legal 51-point builds for every spec (
   }
 });
 
+check('Wowhead Talent Builds catalog is legal for every class and spec (wowhead-talent-builds-data.js)', () => {
+  const data = loadAllData(ROOT);
+  const talentsData = data.talentsData;
+  const whPath = path.join(ROOT, 'js', 'data', 'wowhead-talent-builds-data.js');
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(whPath, 'utf8'), ctx);
+  const wh = ctx.window.WOW_WOWHEAD_TALENT_BUILDS;
+  if (!wh || !wh.classes) throw new Error('window.WOW_WOWHEAD_TALENT_BUILDS.classes is missing');
+
+  let totalBuilds = 0;
+  for (const [cls, cData] of Object.entries(talentsData)) {
+    const specs = wh.classes[cls];
+    if (!Array.isArray(specs) || specs.length !== 3) {
+      throw new Error(`${cls}: expected 3 specs in wowhead-talent-builds-data.js, got ${specs ? specs.length : 0}`);
+    }
+    const byName = Object.fromEntries(cData.talents.map(t => [t.name, t]));
+    const byId = Object.fromEntries(cData.talents.map(t => [t.id, t]));
+
+    specs.forEach((spec, idx) => {
+      if (spec.tree !== idx) throw new Error(`${cls}/${spec.specId}: tree index ${spec.tree} does not match ${idx}`);
+      if (!Array.isArray(spec.builds) || spec.builds.length < 2) {
+        throw new Error(`${cls}/${spec.specId}: expected at least 2 Wowhead builds, got ${spec.builds ? spec.builds.length : 0}`);
+      }
+      const seenIds = new Set();
+      spec.builds.forEach(b => {
+        totalBuilds++;
+        const tag = `${cls}/${spec.specId}/${b.id}`;
+        if (!b.id || seenIds.has(b.id)) throw new Error(`${tag}: missing or duplicate build id`);
+        seenIds.add(b.id);
+        if (!b.label || !b.category || !b.description) throw new Error(`${tag}: missing label, category, or description`);
+        if (!/^https:\/\/www\.wowhead\.com\/forever\/guide\/classes\//.test(b.guideUrl || '')) throw new Error(`${tag}: invalid Wowhead guideUrl`);
+        if (!/^https:\/\/www\.wowhead\.com\/forever\/talent-calc\//.test(b.wowheadCalcUrl || '')) throw new Error(`${tag}: invalid Wowhead calc URL`);
+        const pts = {};
+        for (const [name, rank] of Object.entries(b.talents || {})) {
+          const t = byName[name];
+          if (!t) throw new Error(`${tag}: talent "${name}" not found in talents-data.js`);
+          if (!Number.isInteger(rank) || rank < 1 || rank > t.maxRank) throw new Error(`${tag}: "${name}" rank ${rank} outside 1-${t.maxRank}`);
+          pts[t.id] = rank;
+        }
+        const treeTotals = [0, 1, 2].map(i => cData.talents.filter(t => t.tree === i).reduce((a, t) => a + (pts[t.id] || 0), 0));
+        const total = treeTotals.reduce((a, v) => a + v, 0);
+        if (total < 40 || total > 51) throw new Error(`${tag}: unexpected point total ${total}`);
+        if (total !== b.totalPoints) throw new Error(`${tag}: totalPoints ${b.totalPoints} != computed ${total}`);
+        if (treeTotals.join('/') !== (b.split || []).join('/')) throw new Error(`${tag}: split ${b.split} != ${treeTotals.join('/')}`);
+        for (const [id] of Object.entries(pts)) {
+          const t = byId[id];
+          const below = cData.talents.filter(o => o.tree === t.tree && o.row < t.row).reduce((a, o) => a + (pts[o.id] || 0), 0);
+          if (below < 5 * (t.row - 1)) throw new Error(`${tag}: "${t.name}" needs ${5 * (t.row - 1)} points above it, has ${below}`);
+          if (t.req && (pts[t.req] || 0) < byId[t.req].maxRank) throw new Error(`${tag}: "${t.name}" requires ${byId[t.req].name} at max rank`);
+        }
+      });
+    });
+  }
+  if (totalBuilds !== wh.meta.totalBuilds) {
+    throw new Error(`meta.totalBuilds (${wh.meta.totalBuilds}) does not match counted builds (${totalBuilds})`);
+  }
+});
+
 check('Every BiS talent build link in bis-data.js is a legal 26-point Level 30 build', () => {
   const data = loadAllData(ROOT);
   const talentsData = data.talentsData;

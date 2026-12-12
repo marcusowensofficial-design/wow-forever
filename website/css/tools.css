@@ -1770,6 +1770,498 @@
   text-underline-offset: 2px;
 }
 
+/* ==========================================================================
+   Wowhead Talent Builds Picker & Info Card (talent-wowhead-builds.js)
+   ========================================================================== */
+.talent-wh-picker-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0 0 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(243, 192, 67, 0.28);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 41, 59, 0.72));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+}
+
+.talent-wh-picker-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+}
+
+.talent-wh-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.talent-wh-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #fef08a;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.talent-wh-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: rgba(243, 192, 67, 0.14);
+  border: 1px solid rgba(243, 192, 67, 0.35);
+  color: #fde68a;
+  font-size: 0.71rem;
+  font-weight: 700;
+}
+
+.talent-wh-select-shell {
+  flex: 1 1 280px;
+  min-width: 240px;
+  max-width: 520px;
+}
+
+/* Branded customizable <select> with graceful native fallback */
+.talent-wh-select {
+  width: 100%;
+  min-height: 2.2rem;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid rgba(243, 192, 67, 0.42);
+  border-radius: var(--radius-sm);
+  background-color: rgba(15, 23, 42, 0.95);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.talent-wh-select:hover {
+  border-color: rgba(250, 204, 21, 0.75);
+  background-color: rgba(23, 33, 56, 0.98);
+}
+
+.talent-wh-select:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+}
+
+.talent-wh-select optgroup {
+  background-color: #0f172a;
+  color: #facc15;
+  font-weight: 700;
+}
+
+.talent-wh-select option {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+@supports (appearance: base-select) {
+  .talent-wh-select,
+  .talent-wh-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .talent-wh-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .talent-wh-select::picker-icon {
+    color: #facc15;
+    font-size: 0.75rem;
+    margin-left: auto;
+  }
+
+  .talent-wh-select::picker(select) {
+    min-width: anchor-size(width);
+    max-width: min(540px, 92vw);
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 0.4rem;
+    border: 1px solid rgba(243, 192, 67, 0.48);
+    border-radius: var(--radius-sm);
+    background-color: #0b1120;
+    color: #f1f5f9;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  }
+
+  .talent-wh-select optgroup {
+    padding: 0.25rem 0;
+  }
+
+  .talent-wh-select option {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.6rem;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+
+  .talent-wh-select option:hover {
+    background-color: rgba(243, 192, 67, 0.14);
+    color: #ffffff;
+  }
+
+  .talent-wh-select option:checked {
+    background-color: rgba(243, 192, 67, 0.24);
+    border-color: rgba(250, 204, 21, 0.55);
+    color: #fef9c3;
+    font-weight: 700;
+  }
+
+  .talent-wh-select option::checkmark {
+    color: #facc15;
+    font-weight: 700;
+  }
+
+  .talent-wh-select .wh-opt-sep {
+    display: none;
+  }
+
+  .talent-wh-select .wh-opt-cat {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.08rem 0.42rem;
+    border-radius: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+  }
+
+  .talent-wh-select .wh-opt-label {
+    color: inherit;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .talent-wh-select .wh-opt-split {
+    margin-left: auto;
+    color: #94a3b8;
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .talent-wh-select selectedcontent {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .talent-wh-select selectedcontent .wh-opt-split {
+    color: #fde68a;
+  }
+}
+
+.talent-wh-credit-link {
+  margin-left: auto;
+  color: #facc15;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.28rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(243, 192, 67, 0.28);
+  background: rgba(243, 192, 67, 0.08);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.talent-wh-credit-link:hover {
+  background: rgba(243, 192, 67, 0.2);
+  border-color: rgba(250, 204, 21, 0.65);
+  color: #fef9c3;
+}
+
+/* Quick-switch chips for the currently selected spec */
+.talent-wh-spec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.talent-wh-spec-chips-label {
+  color: #94a3b8;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.talent-wh-chips-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.talent-wh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.58rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.75);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.talent-wh-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(250, 204, 21, 0.45);
+  color: #ffffff;
+}
+
+.talent-wh-chip.is-active {
+  background: rgba(243, 192, 67, 0.2);
+  border-color: #facc15;
+  color: #fef9c3;
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.28);
+}
+
+.talent-wh-chip-cat {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.06rem 0.32rem;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.talent-wh-chip-split {
+  color: #94a3b8;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.talent-wh-chip.is-active .talent-wh-chip-split {
+  color: #fde68a;
+}
+
+/* Category color accents shared by pills, dropdown tags, and info card */
+.wh-cat-raid .talent-wh-chip-cat,
+.wh-opt-cat.wh-cat-raid,
+.talent-wh-cat-pill.wh-cat-raid {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+
+.wh-cat-raid-dungeon .talent-wh-chip-cat,
+.wh-opt-cat.wh-cat-raid-dungeon,
+.talent-wh-cat-pill.wh-cat-raid-dungeon {
+  background: rgba(234, 179, 8, 0.2);
+  color: #fef08a;
+  border: 1px solid rgba(234, 179, 8, 0.42);
+}
+
+.wh-cat-dungeon .talent-wh-chip-cat,
+.wh-opt-cat.wh-cat-dungeon,
+.talent-wh-cat-pill.wh-cat-dungeon {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+}
+
+.wh-cat-pvp .talent-wh-chip-cat,
+.wh-opt-cat.wh-cat-pvp,
+.talent-wh-cat-pill.wh-cat-pvp {
+  background: rgba(244, 63, 94, 0.22);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.45);
+}
+
+.wh-cat-tank .talent-wh-chip-cat,
+.wh-opt-cat.wh-cat-tank,
+.talent-wh-cat-pill.wh-cat-tank {
+  background: rgba(129, 140, 248, 0.22);
+  color: #c7d2fe;
+  border: 1px solid rgba(129, 140, 248, 0.45);
+}
+
+.wh-cat-leveling .talent-wh-chip-cat,
+.wh-opt-cat.wh-cat-leveling,
+.talent-wh-cat-pill.wh-cat-leveling,
+.wh-cat-world .talent-wh-chip-cat,
+.wh-opt-cat.wh-cat-world,
+.talent-wh-cat-pill.wh-cat-world {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.42);
+}
+
+.wh-cat-pve .talent-wh-chip-cat,
+.wh-opt-cat.wh-cat-pve,
+.talent-wh-cat-pill.wh-cat-pve {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fef08a;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+}
+
+/* Active Wowhead Build Description & Credit Card */
+.talent-wh-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0 0 0.85rem;
+  padding: 0.72rem 0.95rem;
+  border: 1px solid rgba(243, 192, 67, 0.34);
+  border-left: 3px solid #f3c043;
+  border-radius: var(--radius-sm);
+  background: rgba(243, 192, 67, 0.06);
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+
+.talent-wh-info-card.wh-cat-dungeon {
+  border-color: rgba(56, 189, 248, 0.35);
+  border-left-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.talent-wh-info-card.wh-cat-pvp {
+  border-color: rgba(244, 63, 94, 0.38);
+  border-left-color: #fb7185;
+  background: rgba(244, 63, 94, 0.06);
+}
+
+.talent-wh-info-card.wh-cat-leveling,
+.talent-wh-info-card.wh-cat-world {
+  border-color: rgba(16, 185, 129, 0.36);
+  border-left-color: #34d399;
+  background: rgba(16, 185, 129, 0.06);
+}
+
+.talent-wh-info-card.wh-cat-tank {
+  border-color: rgba(129, 140, 248, 0.38);
+  border-left-color: #818cf8;
+  background: rgba(129, 140, 248, 0.06);
+}
+
+.talent-wh-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.talent-wh-card-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+}
+
+.talent-wh-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.48rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.talent-wh-card-name {
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.talent-wh-card-meta {
+  color: #fde68a;
+  font-size: 0.77rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.talent-wh-card-key-talents {
+  color: #cbd5e1;
+  font-size: 0.77rem;
+}
+
+.talent-wh-card-key-talents span {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.talent-wh-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.talent-wh-card-desc {
+  margin: 0;
+  color: #dbeafe;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.talent-wh-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.45rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.talent-wh-card-foot a {
+  color: #facc15;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.talent-wh-card-foot a:hover {
+  color: #fef08a;
+}
+
+.talent-wh-foot-sep {
+  opacity: 0.55;
+}
+
+@media (max-width: 720px) {
+  .talent-wh-select-shell {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .talent-wh-credit-link {
+    margin-left: 0;
+  }
+}
+
 /* User Submitted Talent Builds (talent-user-builds.js) */
 .bis-preset-toggle-group .bis-user-builds-btn {
   border-left: 1px solid rgba(56, 189, 248, 0.35);
