@@ -246,7 +246,7 @@
       return '<p class="bis-empty-text">No slot breakdowns available.</p>';
     }
 
-    const faction = state.faction || 'alliance';
+    const faction = state.faction || 'horde';
     const doll = (spec.doll && spec.doll[faction]) || {};
 
     return spec.slots.map(slot => {

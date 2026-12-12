@@ -26,7 +26,7 @@ let currentBiSState = {
   classId: "warrior",
   specId: "arms",
   setId: null, // active Wowhead verbatim gear set tab ID (e.g. 'raid-raid-bis', 'preraid-pre-raid-bis', 'budget-budget-pre-raid', 't1-target')
-  faction: "alliance", // 'alliance' | 'horde'
+  faction: "horde", // 'horde' | 'alliance'
   searchFilter: "",
   sourceFilter: "all", // see getSourceChips()
   customEquipped: {}
@@ -250,11 +250,11 @@ function renderBiSApp() {
         </div>
         <!-- Faction Toggle -->
         <div class="bis-faction-toggle" role="group" aria-label="Select Faction">
-          <button type="button" class="bis-faction-btn ${currentBiSState.faction === 'alliance' ? 'active' : ''}" data-faction="alliance">
-            <img src="images/icons/faction-alliance.jpg" class="faction-icon" alt="Alliance" onerror="this.src='https://render.worldofwarcraft.com/us/icons/56/achievement_pvp_a_a.jpg'" /> Alliance
-          </button>
           <button type="button" class="bis-faction-btn ${currentBiSState.faction === 'horde' ? 'active' : ''}" data-faction="horde">
             <img src="images/icons/faction-horde.jpg" class="faction-icon" alt="Horde" onerror="this.src='https://render.worldofwarcraft.com/us/icons/56/achievement_pvp_h_h.jpg'" /> Horde
+          </button>
+          <button type="button" class="bis-faction-btn ${currentBiSState.faction === 'alliance' ? 'active' : ''}" data-faction="alliance">
+            <img src="images/icons/faction-alliance.jpg" class="faction-icon" alt="Alliance" onerror="this.src='https://render.worldofwarcraft.com/us/icons/56/achievement_pvp_a_a.jpg'" /> Alliance
           </button>
         </div>
       </div>
@@ -556,7 +556,7 @@ function renderLevel60ConsumablesNote(spec) {
 function renderPaperDollSlot(slotKey, slotLabel, spec) {
   if (!spec) return '';
 
-  const faction = currentBiSState.faction || 'alliance';
+  const faction = currentBiSState.faction || 'horde';
   let equipped = null;
 
   // 0. Check customEquipped overrides
