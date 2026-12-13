@@ -495,7 +495,7 @@
             <h3><span>${cfg.icon}</span> ${escapeHtml(cfg.title)}</h3>
             <p>${escapeHtml(cfg.desc)}</p>
           </div>
-          <div class="progression-header-badge ${currentTrack === 'healer' ? 'healer-header-badge' : currentTrack === 'tank' ? 'tank-header-badge' : ''}">${currentTrack === 'healer' ? '💚 ' : currentTrack === 'tank' ? '🛡️ ' : ''}${displayedCount} Progression Steps</div>
+          <div class="progression-header-badge ${currentTrack === 'healer' ? 'healer-header-badge' : (currentTrack === 'tank' || currentTrack === 'feral_tank') ? 'tank-header-badge' : ''}">${currentTrack === 'healer' ? '💚 ' : (currentTrack === 'tank' || currentTrack === 'feral_tank') ? '🛡️ ' : ''}${displayedCount} Progression Steps</div>
         </div>
 
         <!-- Controls Bar with Faction, Source, Slot Filter & Track Selection -->
@@ -561,7 +561,7 @@
             <div class="progression-track-tabs role-pill-box">
               <span class="track-tab-label">Role:</span>
               ${data.tracks.map(tr => `
-                <button type="button" class="progression-track-btn ${tr.id === 'healer' ? 'track-btn-healer' : tr.id === 'tank' ? 'track-btn-tank' : 'track-btn-dps'} ${currentTrack === tr.id ? 'active' : ''}" data-track="${tr.id}" data-key="${datasetKey}" data-class="${classId}">
+                <button type="button" class="progression-track-btn ${tr.id === 'healer' ? 'track-btn-healer' : (tr.id === 'tank' || tr.id === 'feral_tank') ? 'track-btn-tank' : 'track-btn-dps'} ${currentTrack === tr.id ? 'active' : ''}" data-track="${tr.id}" data-key="${datasetKey}" data-class="${classId}">
                   ${escapeHtml(tr.name)}
                 </button>
               `).join('')}

@@ -328,14 +328,27 @@ export const BOSS_TO_DUNGEON_MAP = {
 };
 
 export const SPECIFIC_ITEM_GATING = {
-  // Master Hunter's Spellsword — Big Game Hunter (King Bangalash, lvl 43 elite in STV)
+  // Master Hunter's Spellsword & sibling Big Game Hunter rewards (King Bangalash, lvl 43 elite in STV)
   270085: { effectiveLevel: 40, quest: 'Big Game Hunter' },
+  17686: { effectiveLevel: 39, quest: 'Big Game Hunter' },
+  17687: { effectiveLevel: 39, quest: 'Big Game Hunter' },
+  270084: { effectiveLevel: 39, quest: 'Big Game Hunter' },
+  // Hidden Enemies (Ragefire Chasm quest chain — practical RFC floor 13)
+  15424: { effectiveLevel: 13, quest: 'Hidden Enemies' },
+  15443: { effectiveLevel: 13, quest: 'Hidden Enemies' },
+  15444: { effectiveLevel: 13, quest: 'Hidden Enemies' },
+  15445: { effectiveLevel: 13, quest: 'Hidden Enemies' },
   // Bonebiter — In the Name of the Light (SM Cathedral Mograine/Whitemane)
   6807: { effectiveLevel: 39, quest: 'In the Name of the Light' },
   // Whirlwind Weapon quests (Warrior level 30 quest chain)
   6975: { effectiveLevel: 30, quest: 'Whirlwind Weapon' },
   6976: { effectiveLevel: 30, quest: 'Whirlwind Weapon' },
   6977: { effectiveLevel: 30, quest: 'Whirlwind Weapon' },
+  // Forever Shaman Level 30 class quest rewards
+  280604: { effectiveLevel: 30, quest: 'Shaman Level 30 Class Quest' },
+  280605: { effectiveLevel: 30, quest: 'Shaman Level 30 Class Quest' },
+  280607: { effectiveLevel: 30, quest: 'Shaman Level 30 Class Quest' },
+  280696: { effectiveLevel: 30, quest: 'Shaman Level 30 Class Quest' },
   // Verigan's Fist (Paladin level 20 quest)
   6953: { effectiveLevel: 20, quest: 'The Test of Righteousness' },
   // Ironfoe
@@ -609,32 +622,63 @@ export function parseItem17Stats(item) {
     if (m) res.spirit = parseInt(m[1], 10);
   }
   if (!res.attackPower) {
-    const m = combinedText.match(/\+?(\d+)\s+Attack Power/i);
-    if (m) res.attackPower = parseInt(m[1], 10);
+    // Exclude enemy AP debuffs ("Lowers the Attack Power of the target by 40") and discount creature-specific AP
+    const apLines = Array.isArray(item.lines) ? item.lines : [combinedText];
+    let generalAp = 0;
+    let creatureAp = 0;
+    for (const line of apLines) {
+      if (/(?:lowers|reduces|decreases).{0,25}attack power/i.test(line)) continue;
+      const feralM = line.match(/\+(\d+)\s+Attack Power in (?:Cat|Bear)/i);
+      if (feralM) {
+        res.feralAttackPower = (res.feralAttackPower || 0) + parseInt(feralM[1], 10);
+        continue;
+      }
+      const cM = line.match(/\+?(\d+)\s+Attack Power against\s+(?:Beasts|Humanoids|Undead|Demons|Dragonkin|Elementals|Giants)/i);
+      if (cM) {
+        creatureAp += parseInt(cM[1], 10);
+        continue;
+      }
+      const gM = line.match(/\+?(\d+)\s+(?:Ranged\s+)?Attack Power\b/i);
+      if (gM) generalAp += parseInt(gM[1], 10);
+    }
+    res.attackPower = generalAp + Math.round(creatureAp * 0.2);
   }
   if (!res.crit) {
-    const m = combinedText.match(/(\d+)%\s+chance to get a critical strike|(\d+)%?\s+Crit/i);
-    if (m) res.crit = parseInt(m[1] || m[2], 10);
+    // Handles WoW Forever decimal percentages (0.5%, 1.0%, 1.5%, 2.0%) as well as Classic integers
+    const m = combinedText.match(/chance to get a critical strike(?: with (?:all spells and attacks|spells))? by ([\d.]+)%|([\d.]+)%\s+chance to get a critical strike|([\d.]+)%?\s+Crit\b/i);
+    if (m) res.crit = parseFloat(m[1] || m[2] || m[3]) || 0;
   }
   if (!res.hit) {
-    const m = combinedText.match(/(\d+)%\s+chance to hit|(\d+)%?\s+Hit/i);
-    if (m) res.hit = parseInt(m[1] || m[2], 10);
+    const m = combinedText.match(/Improves your chance to hit(?: with (?:all spells and attacks|spells))? by ([\d.]+)%|([\d.]+)%\s+chance to hit|([\d.]+)%?\s+Hit\b/i);
+    if (m) res.hit = parseFloat(m[1] || m[2] || m[3]) || 0;
+  }
+  res.schoolDamage = { fire: 0, frost: 0, arcane: 0, shadow: 0, nature: 0, holy: 0 };
+  for (const sm of combinedText.matchAll(/Increases damage done by (Arcane|Fire|Frost|Nature|Shadow|Holy) spells and effects by up to\s+(\d+)/gi)) {
+    const sch = sm[1].toLowerCase();
+    res.schoolDamage[sch] = Math.max(res.schoolDamage[sch], parseInt(sm[2], 10) || 0);
   }
   if (!res.spellDamage) {
     const spEquipM = combinedText.match(/Increases damage and healing done by magical spells and effects by up to\s+(\d+)/i);
     const spTokenM = combinedText.match(/\+(\d+)\s*(?:Spell Power|Spell Damage)/i);
-    const spVal = spEquipM ? parseInt(spEquipM[1], 10) : (spTokenM ? parseInt(spTokenM[1], 10) : 0);
+    // Forever healer wording: "Increases healing done by up to 13 and damage done by up to 5 for all magical spells and effects."
+    const splitM = combinedText.match(/and damage done by up to\s+(\d+)\s+for all magical spells/i);
+    const spVal = spEquipM ? parseInt(spEquipM[1], 10)
+      : (spTokenM ? parseInt(spTokenM[1], 10)
+        : (splitM ? parseInt(splitM[1], 10) : 0));
     if (spVal) {
       res.spellDamage = spVal;
-      if (!res.healing) res.healing = spVal;
+      if (!res.healing && (spEquipM || spTokenM)) res.healing = spVal;
     }
   }
   if (!res.healing) {
-    const healM = combinedText.match(/(?:Increases healing done by spells and effects by up to|\+)\s*(\d+)\s*Healing/i);
-    if (healM) res.healing = parseInt(healM[1], 10);
+    // "Increases healing done by spells and effects by up to 44." or "+44 Healing"
+    const healM = combinedText.match(/Increases healing done by (?:spells and effects by )?up to\s+(\d+)|\+(\d+)\s*Healing\b/i);
+    if (healM) res.healing = parseInt(healM[1] || healM[2], 10);
   }
   if (!res.mp5) {
-    const mp5M = combinedText.match(/(\d+)\s*mana per 5 sec|\+(\d+)\s*MP5|\b(\d+)\s*MP5\b/i);
+    // Permanent regen only ("Restores 3 mana per 5 sec.", "+3 MP5"); a proc such as
+    // "chance when struck … to gain 12 mana per 5 sec for 10 sec" is not mp5.
+    const mp5M = combinedText.match(/Restores \+?(\d+)\s*mana per 5 sec|\+(\d+)\s*MP5|\b(\d+)\s*MP5\b/i);
     if (mp5M) res.mp5 = parseInt(mp5M[1] || mp5M[2] || mp5M[3], 10);
   }
   if (!res.armor) {
@@ -645,9 +689,18 @@ export function parseItem17Stats(item) {
     const blkM = combinedText.match(/\b(\d+)\s+Block\b/i);
     if (blkM) res.block = parseInt(blkM[1], 10);
   }
+  const blkBonusM = combinedText.match(/Increases the Block Value of your shield by (\d+)/i);
+  res.blockValueBonus = blkBonusM ? parseInt(blkBonusM[1], 10) : 0;
+  const defM = combinedText.match(/Increased Defense \+(\d+)/i);
+  res.defense = defM ? parseInt(defM[1], 10) : 0;
+  const feralSkillM = combinedText.match(/Increased Feral Combat \+(\d+)/i);
+  res.feralSkill = feralSkillM ? parseInt(feralSkillM[1], 10) : 0;
+  res.feralAttackPower = res.feralAttackPower || 0;
+  res.isPureSpellCrit = /critical strike with spells/i.test(combinedText);
+  res.isPureSpellHit = /chance to hit with spells/i.test(combinedText);
 
   for (const k of Object.keys(res)) {
-    if (Number.isNaN(res[k])) res[k] = 0;
+    if (typeof res[k] === 'number' && Number.isNaN(res[k])) res[k] = 0;
   }
   return res;
 }
@@ -728,37 +781,144 @@ export function calculateLevelingStatWeight(item, role, playerLevel = 30) {
   const stats = parseItem17Stats(item);
   const speed = stats.speed || (typeof item.speed === 'string' ? parseFloat(item.speed) : 2.50) || 2.50;
   const dps = stats.dps || (typeof item.dps === 'string' ? parseFloat(item.dps) : 0) || 0;
+  const topEnd = dps * speed;
+  const sch = stats.schoolDamage || {};
+  const bestSchool = (schools) => Math.max(0, ...schools.map(s => sch[s] || 0));
+  const anySchool = Math.max(0, ...Object.values(sch));
+  const physCrit = stats.isPureSpellCrit ? 0 : stats.crit;
+  const physHit = stats.isPureSpellHit ? 0 : stats.hit;
+  const isPureCasterWeapon = (stats.spellDamage > 0 || stats.healing > 0 || anySchool > 0)
+    && stats.strength === 0 && stats.agility === 0 && stats.attackPower === 0 && stats.feralAttackPower === 0;
+  const isPureHealerWeapon = stats.healing > stats.spellDamage * 1.5 && stats.healing > 0;
+  const is1H = item.slot === 13 || item.slot === 21 || /^(One-Hand|Main Hand)/i.test(item.weaponType || '');
+
+  // Helper for caster DPS scoring across schools (never scores melee staff DPS!)
+  const scoreCaster = (allowedSchools, { spiritW = 2.6, intW = 2.4, staW = 0.8, spW = 6.5 } = {}) => {
+    const schoolSp = bestSchool(allowedSchools);
+    const effSp = stats.spellDamage + schoolSp * 0.80;
+    // Slight 1H bonus at 30+ since 1H pairs with a Held-in-Offhand (+14-29 SP)
+    const oneHandBonus = (is1H && playerLevel >= 30 && effSp > 0) ? 35 : 0;
+    // Early levels (1-20) have sparse SP; Int & Spirit carry leveling uptime, SP still wins when present
+    const spScale = playerLevel <= 20 ? 4.5 : spW;
+    let sc = (effSp * spScale) +
+             (stats.crit * 18.0) +
+             (stats.hit * 22.0) +
+             (stats.intellect * intW) +
+             (stats.spirit * (playerLevel <= 30 ? spiritW : spiritW * 0.55)) +
+             (stats.mp5 * 4.5) +
+             (stats.stamina * staW) +
+             oneHandBonus;
+    // Tiny tie-breaker for iLvl only when stats are otherwise zero (lvl 1-4 starters)
+    if (sc === 0) sc = (item.iLvl || stats.iLvl || 1) * 0.5 + dps * 0.25;
+    // Penalize pure physical melee sticks with zero caster stats
+    if (effSp === 0 && stats.intellect === 0 && stats.spirit === 0 && stats.mp5 === 0 && (stats.strength > 0 || stats.agility > 0)) {
+      sc *= 0.1;
+    }
+    // Penalize healing-skewed weapons on pure DPS caster tracks (still visible as alts, won't beat DPS staves)
+    if (isPureHealerWeapon && stats.spellDamage < stats.healing * 0.5) {
+      sc *= 0.72;
+    }
+    return sc;
+  };
 
   let score;
 
   switch (role) {
     case 'melee_dps':
-      // Warrior / Rogue Main Hand: instant attack weapon damage + slow speed bias (MS, Overpower, Sinister Strike)
+      // Warrior 2H Arms / Fury: weapon DPS + slow swing speed (MS, Overpower, Sweeping Strikes)
       score = (dps * 12.0) +
               (speed >= 3.0 ? speed * 15.0 : (speed >= 2.6 ? speed * 10.0 : speed * 4.0)) +
-              (stats.strength * 1.5) +
+              (stats.strength * 1.8) +
               (stats.agility * 1.3) +
-              (stats.attackPower * 0.7) +
-              (stats.crit * 10.0) +
-              (stats.hit * 8.0) +
+              (stats.attackPower * 0.75) +
+              (physCrit * 18.0) +
+              (physHit * 15.0) +
               (stats.stamina * 0.8);
-      // Penalize pure caster weapons
-      if ((stats.spellDamage > 0 || stats.healing > 0) && stats.strength === 0 && stats.agility === 0 && stats.attackPower === 0) {
-        score *= 0.15;
-      }
+      if (isPureCasterWeapon) score *= 0.15;
+      break;
+
+    case 'ret_2h':
+      // Retribution Paladin 2H: slow 2H swing (Seal of Command / Crusader Strike) + Str + Crit + modest SP/Int
+      score = (dps * 12.0) +
+              (speed >= 3.2 ? speed * 16.0 : (speed >= 2.8 ? speed * 11.0 : speed * 4.0)) +
+              (stats.strength * 1.9) +
+              (stats.agility * 1.1) +
+              (stats.attackPower * 0.75) +
+              (physCrit * 18.0) +
+              (physHit * 14.0) +
+              (stats.spellDamage * 0.9) +
+              (stats.intellect * 0.6) +
+              (stats.stamina * 0.8);
+      if (isPureCasterWeapon) score *= 0.15;
+      break;
+
+    case 'enh_2h':
+      // Enhancement Shaman 2H: slow 2H Axe/Mace (Windfury / Stormstrike) + Str + Agi + Crit + modest SP/Int
+      score = (dps * 12.0) +
+              (speed >= 3.2 ? speed * 16.0 : (speed >= 2.8 ? speed * 11.0 : speed * 4.0)) +
+              (stats.strength * 1.8) +
+              (stats.agility * 1.4) +
+              (stats.attackPower * 0.75) +
+              (physCrit * 18.0) +
+              (physHit * 14.0) +
+              (stats.spellDamage * 0.85) +
+              (stats.intellect * 0.5) +
+              (stats.stamina * 0.8);
+      if (isPureCasterWeapon) score *= 0.15;
+      break;
+
+    case 'melee_1h_mh':
+      // Dual-Wield Fury Warrior Main Hand: slow 1H (2.4-2.9s) for Whirlwind/Bloodthirst + DPS + Str/Crit/Hit
+      score = (dps * 11.5) +
+              (speed >= 2.5 ? speed * 16.0 : (speed >= 2.2 ? speed * 10.0 : speed * 3.0)) +
+              (stats.strength * 1.8) +
+              (stats.agility * 1.4) +
+              (stats.attackPower * 0.75) +
+              (physCrit * 18.0) +
+              (physHit * 16.0) +
+              (stats.stamina * 0.7);
+      if (isPureCasterWeapon) score *= 0.15;
+      break;
+
+    case 'rogue_mh':
+      // Combat Rogue Main Hand: slow 1H Sword/Mace/Axe/Fist (>= 2.5s) for Sinister Strike + Agi/AP/Crit/Hit
+      score = (dps * 11.5) +
+              (speed >= 2.5 ? speed * 18.0 : (speed >= 2.2 ? speed * 10.0 : speed * 2.0)) +
+              (stats.agility * 1.9) +
+              (stats.strength * 1.1) +
+              (stats.attackPower * 0.8) +
+              (physCrit * 18.0) +
+              (physHit * 16.0) +
+              (stats.stamina * 0.6);
+      if (isPureCasterWeapon) score *= 0.15;
+      break;
+
+    case 'rogue_dagger':
+      // Assassination / Subtlety Dagger: high top-end damage (slow >= 1.7s dagger) for Backstab/Ambush + Agi/Crit
+      score = (dps * 10.5) +
+              (topEnd * 1.8) +
+              (speed >= 1.7 ? (speed - 1.4) * 30.0 : 0) +
+              (stats.agility * 2.0) +
+              (stats.strength * 1.0) +
+              (stats.attackPower * 0.8) +
+              (physCrit * 20.0) +
+              (physHit * 15.0) +
+              (stats.stamina * 0.6);
+      if (isPureCasterWeapon) score *= 0.15;
       break;
 
     case 'rogue_offhand':
-      // Fast speed bias (poison application)
+      // Fast speed bias (poison application + Combat Potency/Slice and Dice uptime)
       score = (dps * 9.0) +
-              (speed <= 1.80 ? (2.20 - speed) * 20.0 : 0) +
-              Math.max(0, (2.60 - speed) * 12.0) +
-              (stats.agility * 1.5) +
+              (speed <= 1.80 ? (2.20 - speed) * 28.0 : 0) +
+              Math.max(0, (2.40 - speed) * 12.0) +
+              (stats.agility * 1.9) +
               (stats.strength * 1.0) +
-              (stats.attackPower * 0.6) +
-              (stats.crit * 10.0) +
-              (stats.hit * 8.0) +
-              (stats.stamina * 0.8);
+              (stats.attackPower * 0.75) +
+              (physCrit * 16.0) +
+              (physHit * 16.0) +
+              (stats.stamina * 0.6);
+      if (isPureCasterWeapon) score *= 0.15;
       break;
 
     case 'hunter':
@@ -766,72 +926,153 @@ export function calculateLevelingStatWeight(item, role, playerLevel = 30) {
       score = (dps * 14.0) +
               (speed >= 2.60 ? speed * 14.0 : speed * 5.0) +
               Math.max(0, (speed - 2.50) * 16.0) +
-              (stats.agility * 2.0) +
-              (stats.attackPower * 0.8) +
+              (stats.agility * 2.2) +
+              (stats.attackPower * 0.85) +
               (stats.stamina * 1.0) +
-              (stats.intellect * 0.4) +
-              (stats.crit * 10.0) +
-              (stats.hit * 8.0);
+              (stats.intellect * 0.5) +
+              (physCrit * 18.0) +
+              (physHit * 15.0);
+      break;
+
+    case 'hunter_melee':
+      // Hunter 2H Melee / Stat Stick (Survival + Raptor Strike weaving): Agi, AP, Crit, Hit, Sta, Int + melee DPS
+      score = (stats.agility * 5.5) +
+              (stats.attackPower * 2.2) +
+              (physCrit * 35.0) +
+              (physHit * 30.0) +
+              (stats.stamina * 2.0) +
+              (stats.intellect * 1.8) +
+              (stats.strength * 1.2) +
+              (dps * 4.5);
+      if (isPureCasterWeapon) score *= 0.25;
+      break;
+
+    case 'feral_cat':
+      // Feral Cat Druid: ignores weapon swing speed & base melee DPS in form! Pure stat/AP/crit/hit/Feral stick.
+      score = (stats.feralAttackPower * 1.3) +
+              (stats.feralSkill * 55.0) +
+              (stats.strength * 4.4) +
+              (stats.agility * 4.2) +
+              (stats.attackPower * 2.0) +
+              (physCrit * 36.0) +
+              (physHit * 32.0) +
+              (stats.stamina * 1.6) +
+              (stats.armor * 0.12) +
+              (stats.intellect * 0.6) +
+              (stats.spirit * 0.4) +
+              (dps * 0.5);
+      // Iconic Manual Crowd Pummeler haste clicky bonus for Feral Cat leveling (29-38 spike)
+      if (Number(item.itemId || item.id) === 9449) score += 45;
+      if (isPureCasterWeapon) score *= 0.2;
+      break;
+
+    case 'feral_tank':
+      // Feral Bear Tank Druid: Bonus Armor, Stamina, Agility (dodge/crit), Defense, Strength, Feral Skill
+      score = (stats.armor * 0.75) +
+              (stats.stamina * 5.0) +
+              (stats.agility * 4.0) +
+              (stats.defense * 10.0) +
+              (stats.feralSkill * 55.0) +
+              (stats.feralAttackPower * 1.0) +
+              (stats.strength * 2.8) +
+              (stats.attackPower * 1.2) +
+              (physHit * 24.0) +
+              (physCrit * 18.0) +
+              (dps * 0.4);
+      if (isPureCasterWeapon) score *= 0.2;
       break;
 
     case 'caster_dps':
-      // Levels 1–30: Wand DPS + Spirit (5SR mana regen) + Int
-      // Levels 31–60: Spell Power + Spell Hit/Crit + Int
-      if (playerLevel <= 30) {
-        score = (dps * 16.0) +
-                (stats.spirit * 2.5) +
-                (stats.intellect * 1.6) +
-                (stats.spellDamage * 1.2) +
-                (stats.stamina * 0.6);
-      } else {
-        score = (stats.spellDamage * 8.0) +
-                (stats.crit * 10.0) +
-                (stats.hit * 12.0) +
-                (stats.intellect * 1.8) +
-                (stats.spirit * 1.0) +
-                (stats.stamina * 0.7) +
-                (dps * 2.0);
-      }
+      score = scoreCaster(['fire', 'frost', 'arcane', 'shadow', 'nature'], { spiritW: 2.5, intW: 2.2, staW: 0.7, spW: 6.5 });
+      break;
+
+    case 'caster_mage':
+      score = scoreCaster(['fire', 'frost', 'arcane'], { spiritW: 2.0, intW: 2.6, staW: 0.7, spW: 6.8 });
+      break;
+
+    case 'caster_warlock':
+      score = scoreCaster(['shadow', 'fire'], { spiritW: 1.4, intW: 2.1, staW: 1.5, spW: 7.0 });
+      break;
+
+    case 'caster_shadow':
+      score = scoreCaster(['shadow'], { spiritW: 3.2, intW: 2.0, staW: 0.8, spW: 6.8 });
+      break;
+
+    case 'caster_nature':
+      // Elemental Shaman: Nature + Generic SP, Spell Crit/Hit, Int, MP5
+      score = scoreCaster(['nature', 'fire'], { spiritW: 1.5, intW: 2.5, staW: 0.9, spW: 6.8 });
+      break;
+
+    case 'caster_balance':
+      // Balance Druid: Nature + Arcane + Generic SP, Spell Crit/Hit, Int, Spirit
+      score = scoreCaster(['nature', 'arcane'], { spiritW: 2.4, intW: 2.5, staW: 0.8, spW: 6.8 });
       break;
 
     case 'caster_wand':
       // Dedicated wand progression
-      score = (dps * (playerLevel <= 30 ? 18.0 : 8.0)) +
+      score = (dps * (playerLevel <= 30 ? 18.0 : 8.5)) +
               (stats.spirit * 2.0) +
-              (stats.intellect * 1.5) +
-              (stats.spellDamage * 2.0) +
+              (stats.intellect * 1.8) +
+              (stats.spellDamage * 3.5) +
+              (anySchool * 2.2) +
+              (stats.crit * 14.0) +
+              (stats.hit * 14.0) +
               (stats.stamina * 0.6);
       break;
 
     case 'healer':
-      // Healing Power, MP5, Spirit, Int
-      score = (stats.healing * 2.5) +
-              (stats.mp5 * 8.0) +
-              (stats.spirit * 2.0) +
-              (stats.intellect * 1.5) +
-              (stats.spellDamage * 0.6) +
-              (stats.stamina * 0.6);
+      // Healing Power, MP5, Spirit, Int (1H slightly boosted at 30+ to reflect OH/shield pairing)
+      score = (stats.healing * 2.6) +
+              (stats.mp5 * 8.5) +
+              (stats.spirit * 2.2) +
+              (stats.intellect * 1.8) +
+              (stats.spellDamage * 0.5) +
+              (stats.crit * 10.0) +
+              (stats.stamina * 0.6) +
+              ((is1H && playerLevel >= 30 && stats.healing > 0) ? 16 : 0);
       break;
 
     case 'tank':
     case 'tank_shield':
       // Shield Armor, Block Value, Sta, Defense
       score = (stats.block * 3.0) +
+              (stats.blockValueBonus * 2.5) +
               (stats.armor * 0.15) +
-              (stats.stamina * 2.0) +
-              (stats.strength * 0.8) +
-              (stats.agility * 0.7) +
+              (stats.defense * 6.0) +
+              (stats.stamina * 2.4) +
+              (stats.strength * 0.9) +
+              (stats.agility * 0.8) +
+              (stats.spellDamage * 0.5) +
               (speed <= 2.0 ? (2.5 - speed) * 10.0 : 0) +
               (dps * 4.0);
       break;
 
     case 'tank_1h':
-      // Fast 1H weapon for Heroic Strike rage dumping
+      // Fast 1H weapon for Warrior Heroic Strike rage dumping + Defense/Stamina/Hit/DPS
       score = (dps * 9.0) +
-              Math.max(0, (2.60 - speed) * 12.0) +
-              (stats.stamina * 1.6) +
-              (stats.strength * 1.0) +
-              (stats.agility * 0.8);
+              Math.max(0, (2.60 - speed) * 14.0) +
+              (stats.stamina * 2.2) +
+              (stats.defense * 8.0) +
+              (stats.strength * 1.2) +
+              (stats.agility * 1.0) +
+              (physHit * 14.0) +
+              (physCrit * 10.0);
+      if (isPureCasterWeapon) score *= 0.2;
+      break;
+
+    case 'paladin_tank':
+      // Protection Paladin Tank: Fast 1H for Seal/Consecration/Righteous Fury threat — Spell Power + Fast Speed + Sta/Int/Def
+      score = (dps * 7.0) +
+              Math.max(0, (2.50 - speed) * 16.0) +
+              ((stats.spellDamage + bestSchool(['holy'])) * 3.8) +
+              (stats.defense * 8.0) +
+              (stats.stamina * 2.2) +
+              (stats.intellect * 1.6) +
+              (stats.strength * 1.1) +
+              (stats.mp5 * 4.0) +
+              (stats.hit * 12.0) +
+              (stats.crit * 10.0);
+      if (isPureHealerWeapon && stats.spellDamage < stats.healing * 0.5) score *= 0.65;
       break;
 
     default:
