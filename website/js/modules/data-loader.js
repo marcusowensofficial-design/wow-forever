@@ -15,7 +15,7 @@
     "js/data/bis-enhancements-data.js": "613652f4d5",
     "js/data/bis-t1-data.js": "a32edd0b2c",
     "js/data/changes-data.js": "a0abcef45f",
-    "js/data/class-progression-data.js": "9060c5bfad",
+    "js/data/class-progression-data.js": "4ae001c8c9",
     "js/data/forever-instances-data.js": "49bfc9a573",
     "js/data/gear-sets-data.js": "2bde4989ae",
     "js/data/item-database-data.js": "af0ce77ccf",

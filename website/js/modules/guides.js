@@ -327,7 +327,7 @@ function renderMasterDetailReader(mountElem, filteredGuides) {
           <div class="guide-footer-left">
             <span>📖 World of Warcraft: Forever Living Compendium</span>
             <span style="color: #64748b;">•</span>
-            <span>Checked against live realms · Nov 2026</span>
+            <span>Checked against live realms · Dec 2026</span>
           </div>
           <button type="button" class="guide-back-to-top-btn" onclick="window.scrollToGuideTop()">
             <span>▲</span> Back to Top
