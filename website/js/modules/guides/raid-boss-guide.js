@@ -266,21 +266,39 @@
     `;
   }
 
+  const STRUCTURED_RAID_DATASETS = {
+    'barrow-deeps': () => window.WOW_BARROW_DEEPS_GUIDE_DATA,
+    'hyjal-summit': () => window.WOW_HYJAL_SUMMIT_GUIDE_DATA
+  };
+
   function renderStructuredRaidGuide(guide, isPage = true) {
-    if (!guide || guide.structuredRaidKey !== 'barrow-deeps') return null;
-    const data = window.WOW_BARROW_DEEPS_GUIDE_DATA;
+    if (!guide || !guide.structuredRaidKey) return null;
+    const getter = STRUCTURED_RAID_DATASETS[guide.structuredRaidKey];
+    const data = getter ? getter() : null;
     if (!data) return null;
 
     ensureRaidMacroCopyEvents();
 
     const overviewId = isPage ? ' id="sec-raid-wide-overview-prep"' : '';
-    const lockedId = isPage ? ` id="${escapeHtml(data.lockedWing.id)}"` : '';
+    const hasLockedWing = !!(data.lockedWing && data.lockedWing.title);
+    const lockedId = isPage && hasLockedWing ? ` id="${escapeHtml(data.lockedWing.id)}"` : '';
+    const eyebrow = data.eyebrow || '🏰 10-PLAYER ENDGAME RAID';
+    const entrancesTitle = data.entrancesTitle || '🗺️ Raid Entrances & Access';
+    const tankHint = data.key === 'hyjal-summit'
+      ? 'Click to expand · Breath / Bleed / Threat Swaps'
+      : 'Click to expand · Amethrax / Chillhowl / Tears';
+    const tankIntro = data.key === 'hyjal-summit'
+      ? 'Built for rapid swaps on <strong>Ancient of Decay</strong>, <strong>Old Gloomlurker</strong>, <strong>Kathris</strong>, <strong>Tracker Stillwind</strong>, <strong>Nythus</strong>, and <strong>The Wild King</strong>, plus snapping <em>Mist-Forgotten Horrors</em> out of <em>Renewing Fog</em>.'
+      : 'Built for instant threat-wipe swaps on <strong>Amethrax</strong> &amp; <strong>Chillhowl</strong>, snagging loose <strong>Corrupted Tears</strong> / <strong>Rumblers</strong>, and syncing emergency defensives on <em>Dreadful Pierce</em> or <em>Hydraulic Press</em>.';
+    const healerIntro = data.key === 'hyjal-summit'
+      ? 'Keep the boss targeted to track tank swaps while mouseover-decursing <em>Tortured Mind</em>, wall-cleansing <em>Mycosis</em>, and auto-healing whichever tank currently holds aggro via <code>@targettarget</code>.'
+      : 'Keep the boss targeted to track cast bars while mouseover-healing, cleansing <em>Ruinous Blight</em> poisons, auto-healing whichever tank holds aggro via <code>@targettarget</code>, and shouting instantly if trapped in <em>Crushing Waters</em>.';
 
     return `
       <div class="raid-guide-shell">
         <section class="raid-overview-panel"${overviewId}>
           <div class="raid-overview-banner">
-            <div class="raid-overview-eyebrow">🏰 10-PLAYER ENDGAME RAID · ${escapeHtml(data.asOf)}</div>
+            <div class="raid-overview-eyebrow">${escapeHtml(eyebrow)} · ${escapeHtml(data.asOf)}</div>
             <p class="raid-overview-status">${escapeHtml(data.statusNote)}</p>
           </div>
 
@@ -294,7 +312,7 @@
           </div>
 
           <div class="raid-entrances-bar">
-            <div class="raid-subblock-title">🗺️ All 3 Barrow Deeps Entrances</div>
+            <div class="raid-subblock-title">${escapeHtml(entrancesTitle)}</div>
             <div class="raid-entrances-grid">
               ${(data.entrances || []).map(e => `
                 <div class="raid-entrance-card">
@@ -339,6 +357,7 @@
           ${(data.bosses || []).map(boss => renderBossCard(boss, isPage)).join('')}
         </div>
 
+        ${hasLockedWing ? `
         <section class="raid-locked-wing"${lockedId}>
           <div class="raid-locked-header">
             <span class="raid-locked-icon" aria-hidden="true">🔒</span>
@@ -353,6 +372,7 @@
             ${(data.lockedWing.steps || []).map(step => `<li>${formatRichText(step)}</li>`).join('')}
           </ol>
         </section>
+        ` : ''}
 
         ${renderMacrosFoldout({
           groups: data.macroGroups,
@@ -382,8 +402,8 @@
           modalHeadingId: 'modal-tank-utility-macros-heading',
           heading: '🛡️ Tank Utility & Taunt-Swap Macros',
           summaryTitle: (n) => `Open Tank Taunt-Swap & Threat Macros (${n} In-Game Macros)`,
-          summaryHint: 'Click to expand · Amethrax / Chillhowl / Tears',
-          introHtml: 'Built for instant threat-wipe swaps on <strong>Amethrax</strong> &amp; <strong>Chillhowl</strong>, snagging loose <strong>Corrupted Tears</strong> / <strong>Rumblers</strong>, and syncing emergency defensives on <em>Dreadful Pierce</em> or <em>Hydraulic Press</em>.'
+          summaryHint: tankHint,
+          introHtml: tankIntro
         }, isPage)}
 
         ${renderMacrosFoldout({
@@ -394,7 +414,7 @@
           heading: '💚 Healer Utility & Cleanse Macros',
           summaryTitle: (n) => `Open Healer Mouseover, Cleanse & Emergency Macros (${n} In-Game Macros)`,
           summaryHint: 'Click to expand · Mouseover & Auto-Tank Heal',
-          introHtml: 'Keep the boss targeted to track cast bars while mouseover-healing, cleansing <em>Ruinous Blight</em> poisons, auto-healing whichever tank holds aggro via <code>@targettarget</code>, and shouting instantly if trapped in <em>Crushing Waters</em>.'
+          introHtml: healerIntro
         }, isPage)}
       </div>
     `;

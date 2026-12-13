@@ -121,7 +121,12 @@
     const isForeverDb = !!(spec.sourceUrl && spec.sourceUrl.includes('foreverdb.net'));
     const providerName = isForeverDb ? 'ForeverDB' : 'Wowhead';
 
+    const liveStatsHtml = window.WOW_BIS_STATS
+      ? window.WOW_BIS_STATS.renderLiveStatSummaryCard(spec, cls)
+      : '';
+
     return `
+      ${liveStatsHtml}
       <div class="bis-stats-card">
         <div class="bis-card-title-row">
           <h4><span>📊</span> What's in this list</h4>

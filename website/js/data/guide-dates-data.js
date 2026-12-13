@@ -9,6 +9,15 @@
   'use strict';
   if (typeof window === 'undefined') return;
   const DATES = {
+    '2026-12-13': [
+      'guide-hyjal-summit-boss-guide',
+      'guide-zephras-isle-zone',
+      'guide-pvp-battlegrounds-hub',
+      'guide-world-buffs-stacking-rules',
+      'guide-class-mounts-epic-quests',
+      'guide-forever-reputations-farming',
+      'guide-world-bosses-resistance-prep'
+    ],
     '2026-12-12': [
       'guide-barrow-deeps-boss-guide',
       'guide-tier1-barrow-deeps-hyjal-prep',
@@ -103,8 +112,7 @@
       'guide-camping-crafting-stations',
       'guide-darkspear-islands-pvp',
       'guide-dungeon-quests-master-tour',
-      'guide-level30-druid',
-      'guide-zephras-isle-zone'
+      'guide-level30-druid'
     ],
     '2026-10-17': [
       'guide-dwarf-shaman-totems',

@@ -71,6 +71,15 @@ function buildSearchIndex() {
   });
 
   searchIndex.push({
+    title: 'World Bosses & Raid Resistance Gear Lookup (Fire / Nature / Frost / Shadow / Arcane)',
+    category: 'Tier 1 Raids',
+    icon: '🐉',
+    desc: 'Filter 47 verified resistance items, Greater Protection Potions & enchants for Onyxia, Hyjal Summit, Barrow Deeps, Lord Kazzak, Azuregos & Dragons of Nightmare.',
+    tab: 'codex',
+    targetId: 'codex-raids'
+  });
+
+  searchIndex.push({
     title: 'Tier 1 Set Bonuses & 4pc/5pc Breakpoint Explorer',
     category: 'Tier 1 Raids',
     icon: '🛡️',

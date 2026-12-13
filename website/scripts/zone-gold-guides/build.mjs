@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = path.join(ROOT, 'js', 'data', 'zone-gold-guides-data.js');
-const BUILD_DATE = 'November 22, 2026';
+const BUILD_DATE = 'December 13, 2026';
 
 const ctx = { window: {} };
 vm.createContext(ctx);
@@ -102,6 +102,47 @@ function raresSection(zone) {
   }
   out.push('', 'See the World Atlas tab → Rares for respawn timers and all spawn points.', '');
   return out;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Zephras Isle (129 Forever Quests · Skyborne Starting Zone & Nightclaw Druids)
+// ---------------------------------------------------------------------------------------------
+function zephrasIsle() {
+  const data = questHubs('Zephras Isle');
+  const nightclaw = (W.WOW_REPUTATION_DATA?.factions || []).find(f => f.name === 'Nightclaw Druids');
+  const qm = nightclaw?.quartermasters?.[0];
+  const rewardCount = (nightclaw?.rewards || []).length;
+  const minLvl = Math.min(...data.hubs.map(h => h.min));
+  const maxLvl = Math.max(...data.hubs.map(h => h.max));
+  const out = [];
+  out.push('### Overview: Zephras Isle', '');
+  out.push('WoW Forever\'s flagship floating-island starting and low-to-mid-level zone, home of the playable **Skyborne** race and the **Nightclaw Druids**. Suspended above the western seas and linked by Skyboats, Zephras Isle blends starter progression (levels 1–12) with higher-level exploration, rares, and faction rewards extending up to level 40.', '');
+  out.push('| Parameter | Zone Profile |', '|---|---|');
+  out.push(`| **Levels** | ${minLvl}–${maxLvl} (Skyborne 1–12 starter + mid-level quests & Nightclaw rep) |`);
+  out.push(`| **Quests** | ${data.total} new Forever quests in ForeverDB's data |`);
+  out.push('| **Getting there** | Skyboat transit routes connecting to mainland Alliance & Horde hubs (see the ' + g('guide-master-transit-routes', 'Master Transit Directory') + ') |');
+  out.push(`| **Reputation** | **Nightclaw Druids** (${rewardCount} cataloged rewards) — Quartermaster **${qm ? qm.name : 'Vayn Moongaze'}** (\`${qm ? `${qm.x}, ${qm.y}` : '63.8, 36.1'}\`) |`);
+  out.push('| **Racial Tip** | Skyborne players start with **Walk on Air** (10s glide, 90s CD) — keybind it immediately for cliff drops and sky-island shortcuts |');
+  out.push('');
+  out.push('---', '', '### Quest Hubs (All ' + data.total + ' Forever Quests)', '', ...hubSection(data));
+  out.push('---', '', ...raresSection('Zephras Isle'));
+  out.push('---', '', '### Nightclaw Druids Reputation & Quartermaster', '');
+  out.push(`- **Quartermaster:** **${qm ? qm.name : 'Vayn Moongaze'}** at \`${qm ? `${qm.x}, ${qm.y}` : '63.8, 36.1'}\` (Neutral — open to both Alliance and Horde).`);
+  out.push(`- **Cataloged Rewards:** ${rewardCount} faction rewards spanning leveling upgrades, recipes, and cosmetics — inspect the full item list in the [Reputation Tracker](#codex/reputation) and ${g('guide-forever-reputations-farming', 'Forever Reputations Guide')}.`);
+  out.push('- **Starter Tip:** Complete the local **The Great Outdoors: Zephras Isle** exploration quest while sweeping your starter hubs for early XP and travel convenience.');
+  out.push('', '---', '', '### Practical Tips & Next Zones', '');
+  out.push('- **Watch the Edges:** Zephras Isle has sheer sky-cliffs; keep *Walk on Air*, *Slow Fall*, *Levitate*, or *Noggenfogger* ready when cutting across islands (critical for Hardcore).');
+  out.push('- **Return Later for High-Level Quests:** Don\'t assume the isle ends at level 12—several hubs and rares scale into the 20s–40s for bonus gear and Nightclaw Druids rep.');
+  out.push(`- **Continue Your Forever Tour:** ${g('guide-zone-riverglades', 'The Riverglades (36–45)')}, ${g('guide-zone-shendralas', 'Shen\'dralas (38–49)')}, and ${g('guide-zone-mount-hyjal', 'Mount Hyjal (55–60)')}.`);
+  out.push('', `📦 Data: ForeverDB quest export (${data.total} quests with giver coordinates), world rares data, and Nightclaw Druids reputation vendor records. Compiled ${BUILD_DATE}.`);
+  return {
+    id: 'guide-zephras-isle-zone', category: 'Leveling & Quests',
+    title: `Zephras Isle Zone Guide: All ${data.total} Quest Hubs, Rares & Nightclaw Druids (Levels ${minLvl}–${maxLvl})`,
+    source: 'ForeverDB quest data · world rares data · Nightclaw Druids reputation catalog',
+    icon: 'https://render.worldofwarcraft.com/us/icons/56/spell_nature_cyclone.jpg',
+    summary: `Complete Zephras Isle walkthrough: all ${data.total} new Forever quests grouped into hubs with coordinates and level ranges, all 6 live world rares, Nightclaw Druids quartermaster (Vayn Moongaze, 50 rewards), and Skyboat transit tips.`,
+    content: out.join('\n')
+  };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -295,9 +336,9 @@ function goldGuide() {
   };
 }
 
-const guides = [riverglades(), shendralas(), mountHyjal(), goldGuide()];
+const guides = [zephrasIsle(), riverglades(), shendralas(), mountHyjal(), goldGuide()];
 const js = `/**
- * World of Warcraft: Forever - Zone guides (The Riverglades, Shen'dralas, Mount Hyjal) and the gold guide
+ * World of Warcraft: Forever - Zone guides (Zephras Isle, The Riverglades, Shen'dralas, Mount Hyjal) and the gold guide
  * GENERATED by scripts/zone-gold-guides/build.mjs on ${BUILD_DATE}. Do not edit by hand.
  */
 (function () {

@@ -141,6 +141,11 @@
           </div>
           <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
             <a href="${esc(raid.wowheadLoot)}" target="_blank" rel="noopener noreferrer" style="padding:0.45rem 0.8rem;border-radius:6px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;text-decoration:none;font-size:0.78rem;font-weight:700;">Wowhead Loot ↗</a>
+            ${raid.id === 'hyjal-summit'
+              ? '<a href="#guides/guide-hyjal-summit-boss-guide" style="padding:0.45rem 0.8rem;border-radius:6px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;text-decoration:none;font-size:0.78rem;font-weight:700;">13-Boss Guide &amp; Macros →</a>'
+              : raid.id === 'barrow-deeps'
+                ? '<a href="#guides/guide-barrow-deeps-boss-guide" style="padding:0.45rem 0.8rem;border-radius:6px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;text-decoration:none;font-size:0.78rem;font-weight:700;">Boss Guide &amp; Macros →</a>'
+                : '<a href="#guides/guide-onyxia-encounter" style="padding:0.45rem 0.8rem;border-radius:6px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;text-decoration:none;font-size:0.78rem;font-weight:700;">Onyxia Boss Guide →</a>'}
             <a href="#guides/guide-tier1-barrow-deeps-hyjal-prep" style="padding:0.45rem 0.8rem;border-radius:6px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.35);color:#fde68a;text-decoration:none;font-size:0.78rem;font-weight:700;">Raid Prep Guide →</a>
           </div>
         </div>
@@ -325,7 +330,8 @@
           ${[
             ['bosses', '⚔️ Bosses & Loot Tables'],
             ['tokens', '👑 Token Drops & Redemption'],
-            ['sets', '🛡️ 18 Tier 1 Sets (4pc / 5pc)']
+            ['sets', '🛡️ 18 Tier 1 Sets (4pc / 5pc)'],
+            ['resistance', '🐉 World Bosses & Resistance Gear']
           ].map(([k, lbl]) => `
             <button type="button" class="codex-raid-view-btn" data-view="${k}"
               style="padding:0.45rem 0.85rem;border-radius:7px;cursor:pointer;font-size:0.82rem;font-weight:700;border:1px solid ${state.view === k ? '#f59e0b' : 'rgba(255,255,255,0.14)'};background:${state.view === k ? 'rgba(245,158,11,0.2)' : 'rgba(15,23,42,0.85)'};color:${state.view === k ? '#fde68a' : '#cbd5e1'};">
@@ -334,12 +340,21 @@
           `).join('')}
         </div>
       </div>
-      ${state.view === 'bosses' ? renderBossesView(data) : state.view === 'tokens' ? renderTokensView(data) : renderSetsView(data)}
+      ${state.view === 'bosses'
+        ? renderBossesView(data)
+        : state.view === 'tokens'
+          ? renderTokensView(data)
+          : state.view === 'sets'
+            ? renderSetsView(data)
+            : (window.WOW_CODEX_RESISTANCE ? window.WOW_CODEX_RESISTANCE.renderHtml() : '')}
     `;
 
     mount.querySelectorAll('.codex-raid-view-btn').forEach(btn => {
       btn.addEventListener('click', () => { state.view = btn.dataset.view; render(); });
     });
+    if (state.view === 'resistance' && window.WOW_CODEX_RESISTANCE) {
+      window.WOW_CODEX_RESISTANCE.bindEvents(mount, render);
+    }
     mount.querySelectorAll('.raid-selector-btn').forEach(btn => {
       btn.addEventListener('click', () => { state.raidId = btn.dataset.raidId; render(); });
     });
@@ -363,6 +378,9 @@
   }
 
   window.initCodexRaids = function () {
+    if ((window.location.hash || '').toLowerCase().includes('/resistance')) {
+      state.view = 'resistance';
+    }
     render();
   };
 })();
