@@ -133,6 +133,8 @@ if (typeof window !== 'undefined') {
   window.addEventListener('error', (event) => {
     if (event.target && event.target.tagName === 'IMG') {
       const img = event.target;
+      // Never swap full-width editorial charts/screenshots into 36x36 WoW item icons
+      if (img.closest && img.closest('.guide-figure, .na-figure, figure')) return;
       const cdnBase = 'https://wow.zamimg.com/images/wow/icons/medium/';
       const fallback = `${cdnBase}inv_misc_questionmark.jpg`;
 
