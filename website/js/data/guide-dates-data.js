@@ -9,6 +9,9 @@
   'use strict';
   if (typeof window === 'undefined') return;
   const DATES = {
+    '2026-12-14': [
+      'guide-dawn-waker-secret'
+    ],
     '2026-12-13': [
       'guide-hyjal-summit-boss-guide',
       'guide-zephras-isle-zone',
@@ -49,7 +52,6 @@
       'guide-alcaz-prison',
       'guide-bags-storage',
       'guide-blackmaw-hold',
-      'guide-dawn-waker-secret',
       'guide-kroldok-stronghold',
       'guide-riding-first-mount',
       'guide-secret-toys',

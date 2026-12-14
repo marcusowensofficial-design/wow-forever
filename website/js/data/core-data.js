@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Core Dataset
- * Up-to-date as of December 12, 2026 (Live build 1.60.1.71346)
+ * Up-to-date as of December 14, 2026 (Live build 1.60.1.71346)
  * Includes beta schedule, countdowns, news, zones, dungeons, camping, stats, and milestones.
  */
 
@@ -22,7 +22,7 @@ const WOW_FOREVER_DATA = {
     "currentBetaCap": 60,
     "preloadSize": "~50 GB (Battle.net)",
     "legacyPointsAtLaunch": 16,
-    "lastUpdated": "December 12, 2026"
+    "lastUpdated": "December 14, 2026"
   },
   "betaSchedule": {
     "totalDays": 37,
@@ -198,6 +198,42 @@ const WOW_FOREVER_DATA = {
   ],
   "newsFeed": [
     {
+      "id": "news-110",
+      "title": "Dawn Waker Secret SOLVED! 40-Player Altairus Finale on Zephras Isle Unlocks Eluvi'tor & Shen'dorei Wisp Pet",
+      "source": "WoW Secret Finding Discord · Wowhead · Icy Veins",
+      "sourceType": "community",
+      "author": "WoW Secret Finding Community",
+      "date": "December 13, 2026",
+      "tag": "Secret Solved",
+      "url": "https://www.wowhead.com/forever/guide/dawn-waker-secret-walkthrough",
+      "summary": "WoW Forever's flagship multi-zone secret chain has finally been solved! Placing the bound Ancient Hilt in Altairus's breath during a 40-player Zephras Isle raid and channeling Eluvi'ana + Quel'Serrar onto it rewards the epic main-hand sword Eluvi'tor (The Dawn Waker) and the Shen'dorei Wisp companion pet.",
+      "content": `The multi-week **Dawn Waker** secret hunt in *World of Warcraft: Forever* has officially been solved by the secret-finding community:
+
+• **The Finale (Zephras Isle — 40-Player Raid):** After completing the 7-zone cleansing ritual and binding the **Ancient Hilt** with an *Arcanum of Binding* at Prince Tortheldrin in Dire Maul West, bring a 40-player raid to **Altairus, Caller of the North Wind** at the *Ruins of Ban'aethal* on Zephras Isle (\`58.1, 24.1\`).
+• **Breath & Dual-Blade Channel:** Place the bound **Ancient Hilt** directly in front of Altairus so his signature breath attack heats it, then have two players wielding **Eluvi'ana** and **Quel'Serrar** *(or Quel'shalla)* channel their blades onto the hilt simultaneously.
+• **Confirmed Rewards:**
+  - **Eluvi'tor** (*The Dawn Waker*, Item \`284042\`): Epic Level 55 Main-Hand Sword (32–68 damage, 1.50 speed, 33.3 DPS, +8 Spirit; **Use:** *Shen'dorei Spirit* — +25 Spirit and 100% combat Health regeneration for 20 sec, 3-min cooldown).
+  - **Shen'dorei Wisp** (Item \`282291\`): Non-combat companion pet.
+• **Updated Walkthrough:** Our full [Dawn Waker Secret Guide](#guides/guide-dawn-waker-secret) and Exploration & Secrets checklist have been updated with the complete solved steps.`
+    },
+    {
+      "id": "news-109",
+      "title": "Tier 1 Race to World First Recap: Vexillum Claims World First Hyjal Summit (13/13), Hanterbart Takes Onyxia in 9 Min",
+      "source": "Warcraft Tavern · Archon · Community Coverage",
+      "sourceType": "community",
+      "author": "WoW Forever Raid Coverage",
+      "date": "December 13, 2026",
+      "tag": "Raid Update",
+      "url": "https://www.warcrafttavern.com/forever/",
+      "summary": "EU Horde guild Vexillum cleared all 13 bosses of Hyjal Summit (20-player) in ~4h 23m to claim World First ahead of Numen and Progress; Hanterbart downed Onyxia in ~9 minutes; Barrow Deeps bosses 6–8 remain gated behind The Watchers Honored (Brooch of the Wardens).",
+      "content": `Results from *World of Warcraft: Forever*'s opening Tier 1 Race to World First (launched December 9, 2026):
+
+• **Hyjal Summit (20-Player, 13 Bosses) — World First:** EU PvP Horde guild **Vexillum** defeated *The Wild King* to complete the first full 13/13 clear in roughly **4 hours and 23 minutes**, edging out top Alliance rivals **Numen** and **Progress** (who battled neck-and-neck through 12/13 before finishing right behind).
+• **Onyxia's Lair (40-Player) — World First:** Horde guild **Hanterbart** sprinted through Onyxia's Lair and secured the first kill just **9 minutes** after raid gates opened.
+• **The Barrow Deeps (10-Player, 8 Bosses):** Early groups cleared the 5 open bosses on launch night, while the final 3 bosses inside *Vord'anaar Prison* remain reputation-gated behind **The Watchers (Honored)** and crafting the **Brooch of the Wardens**.
+• **Raid Guides Live:** Check our full [Hyjal Summit 13-Boss Guide](#guides/guide-hyjal-summit-boss-guide) and [Barrow Deeps 10-Man Guide](#guides/guide-barrow-deeps-boss-guide) for updated post-nerf tactics and raid macros.`
+    },
+    {
       "id": "news-107",
       "title": "WoW: Forever Class Tuning Incoming — December 15 Maintenance (Announced Dec 12): Major Buffs to Holy Paladin, Disc/Holy Priest, Resto Shaman & Arms/Fury/Prot Warrior",
       "source": "Blizzard Official Blue Post (Kaivax)",
@@ -357,6 +393,23 @@ const WOW_FOREVER_DATA = {
 • **Classic Raid Sets Updated for Forever:**
   - *Spirit of Eskhandar:* Forever set bonuses live in data — **(2)** +30 Attack Power vs Humanoids, **(3)** +1% Crit (doubled at night), **(4)** procs on **any melee hit** (not only crits).
   - *Scale of the Gods:* Paired with the new trinket *Bark of the Scale* with a second **(2) Set** bonus granting up to **+53 spell damage against Dragonkin**.`
+    },
+    {
+      "id": "news-108",
+      "title": "WoW: Forever Permanent Free Trial Now Live on Windows PC (Play Free to Level 10)",
+      "source": "Blizzard / Battle.net · Icy Veins",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 9, 2026",
+      "tag": "Official News",
+      "url": "https://www.icy-veins.com/wow-forever/",
+      "summary": "Blizzard launched a permanent Windows PC Free Trial for World of Warcraft: Forever alongside Tier 1 raids: test all 9 base classes free up to Level 10 via Battle.net with standard trial limits (100g cap, no AH/mail/trade/guilds); all progress carries over on subscription.",
+      "content": `Blizzard officially opened a permanent **Free Trial** for *World of Warcraft: Forever* on **December 9, 2026**:
+
+• **Level Cap & Platform:** Free to play up to **Level 10** on **Windows PC** via Battle.net (separate from modern Retail WoW's Level 20 trial).
+• **Playable Content:** All **9 base classes** are playable in the trial so newcomers can test Forever's reworked class kits, dual-faction Paladin/Shaman options, and Classic+ starting zones. *(Expansion/edition-locked content such as the Skyborne race requires a full subscription/edition.)*
+• **Standard Trial Restrictions:** 100-gold cap; trading, in-game mail, Auction House access, guild creation/joining, solo group formation, and whispers outside your Friends List are disabled until upgrading.
+• **Seamless Upgrade:** All character progress carries over automatically if you upgrade to an active subscription.`
     },
     {
       "id": "news-102",

@@ -88,19 +88,20 @@ function sunkenTemple({ item, stats, quest: q, guide, bisSpecs, money, price, ce
 }
 
 /* ------------------------------------------------------------------ Dawn Waker */
-function dawnWaker({ item, quest: q, guide, CHECKED }) {
-  const content = `### Overview: Forever's First Big Secret
+function dawnWaker({ item, quest: q, guide }) {
+  const content = `### Overview: Forever's First Big Secret (Solved!)
 
-The **Dawn Waker** hunt begins with a plain ring on Zephras Isle and leads through seven zones to Prince Tortheldrin in Dire Maul. It appears to concern two blades, **Eluvi'ana** and **Eluvi'tor**.
+The **Dawn Waker** hunt begins with a plain ring on Zephras Isle and leads through seven zones to Prince Tortheldrin in Dire Maul before culminating in a **40-player world-boss ritual** against **Altairus** on Zephras Isle to forge **Eluvi'tor, The Dawn Waker**.
 
-⚠️ **This secret is unsolved.** Players have completed the steps below, but nobody has reported an ending or final reward. Don't vendor or delete anything from the chain.
+✅ **Secret Solved (December 2026):** Keep every item from the chain in your bags until the Altairus finale is complete!
 
 | Detail | What to Know |
 |---|---|
-| **Suggested level** | About 22 for the water globe, 40 or more for the rest, plus a Dire Maul group |
-| **Group needed** | 5 players for the Star of Elune |
-| **Reward so far** | ${item(276188)}, an uncommon one-hand sword from Part 1 |
-| **Keep** | ${item(264908)}, the Ancient Hilt, Eluvi'ana and the Scrawled Note |
+| **Suggested level** | About 22 for the water globe, 40–55+ for the cleansing chain, plus a Dire Maul group and a 40-player raid for Altairus |
+| **Group needed** | 5 players for the Star of Elune; **40-player raid** (including wielders of **Eluvi'ana** and **Quel'Serrar / Quel'shalla**) for the Altairus finale |
+| **Part 1 Reward** | ${item(276188)}, an uncommon one-hand sword from Zephras Isle |
+| **Final Rewards** | **Eluvi'tor** (*The Dawn Waker*, Epic 1H Main-Hand Sword, Req. 55, 32–68 dmg, 1.50 spd, 33.3 DPS, +8 Spirit, Use: *Shen'dorei Spirit* — +25 Spirit & 100% combat HP regen for 20s, 3m CD) & **Shen'dorei Wisp** companion pet |
+| **Keep** | ${item(264908)}, the bound Ancient Hilt, Eluvi'ana, and the Scrawled Note |
 
 ---
 
@@ -118,7 +119,7 @@ You need ${item(280612)}. It works from level 1 for both factions and lights dar
 
 - **Ring, Skyborne:** take ${q(92460, 'Coming of Age')} from Ailee Farheart in Thendal Village (\`42.8, 23.5\`) and hand it in to Rorian the Dayseeker nearby.
 - **Ring, everyone else:** it is also on the top floor of a building at \`41.7, 23.4\`.
-- **Hilt:** use the torch at the Ruins of Ban'aethal (\`58.1, 24.1\`), then take the hilt to **Ealaane Nimbuswalker** (\`65.9, 74.4\`).
+- **Hilt:** use the torch at the Ruins of Ban'aethal (\`58.1, 24.1\`), then take the hilt to **Ealaane Nimbuswalker** (\`65.9, 74.4\`). *(Avoid combat with Altairus while using the torch, as entering combat extinguishes it.)*
 - **Blade:** find the Ancient Skyborne Blade and bring it to Ealaane for Eluvi'ana. It has been seen at \`48.9, 72.7\`, \`50.4, 44.3\`, \`66.3, 43.2\` and \`59.9, 82.2\`.
 
 ---
@@ -165,20 +166,28 @@ Then go back to Mordent.
 
 ---
 
-### Part 6: Prince Tortheldrin (Current Frontier)
+### Part 6: Prince Tortheldrin & the Arcanum of Binding
 
-- Speak to the Prince. He names the two blades and says more is for those Honored in his court. One player who reached Honored with the ${guide('guide-shendralar-reputation', 'Shen\'dralar')} got **no new dialogue**, so reputation alone isn't the answer.
-- Make an ${item(282707)}: 1 ${item(282712)}, 1 ${item(18335)}, 2 ${item(14344)} and 1 ${item(12363)}.
-- Use it on the Ancient Hilt and speak to the Prince again for the ${item(283387)}. The riddle talks about a pair, a pure-hearted wielder and flames born of air.
-- **Being tested:** place the Hilt in front of **Altairus**; the dragon flies off after its breath. With the Night Dancer sword in your bags, clicking the hilt you placed starts a 10-second channel. Nothing has followed it so far.
+- Speak to **Prince Tortheldrin** in Dire Maul West.
+- Craft an ${item(282707)}: 1 ${item(282712)}, 1 ${item(18335)}, 2 ${item(14344)} and 1 ${item(12363)}.
+- Use the Arcanum on the **Ancient Hilt** and speak to the Prince again for the ${item(283387)}, whose riddle points to a pair of blades, a pure-hearted wielder, and flames born of air.
+
+---
+
+### Part 7: The Finale — Altairus on Zephras Isle (40-Player Raid)
+
+1. **Assemble a 40-player raid** at **Altairus, Caller of the North Wind** on ${guide('guide-zephras-isle-zone', 'Zephras Isle')} (\`Ruins of Ban'aethal\`, \`58.1, 24.1\`). Make sure your group includes players wielding ${item(276188)} and **Quel'Serrar** *(or Quel'shalla)*.
+2. **Temper the Hilt in Breath:** Engage Altairus and place the bound **Ancient Hilt** on the ground directly in front of him so his signature breath attack strikes the hilt.
+3. **Dual-Blade Channel:** Once Altairus's breath heats the hilt, two players wielding **Eluvi'ana** and **Quel'Serrar** simultaneously channel their weapons onto the hilt to complete the ritual.
+4. **Claim Your Rewards:** Completing the sequence unlocks **Eluvi'tor** (*The Dawn Waker*, epic main-hand sword with *Shen'dorei Spirit* on-use) and the **Shen'dorei Wisp** non-combat pet.
 
 🗺️ The same steps are a checklist under Guides → Exploration & Secrets.
 
-📦 All discoveries belong to the **WoW Secret Finding Discord** (write-up by Miko, Aerinis and Padwarle; later findings by Blikey), published through [Wowhead](https://www.wowhead.com/forever/guide/dawn-waker-secret-walkthrough). Torch locations from [Wowhead](https://www.wowhead.com/forever/guide/night-watchmans-torch-guide-quest-location). Checked ${CHECKED}.`;
+📦 All discoveries belong to the **WoW Secret Finding Discord** (Miko, Aerinis, Padwarle, Blikey and the December 2026 Altairus solve team), published through [Wowhead](https://www.wowhead.com/forever/guide/dawn-waker-secret-walkthrough) and Warcraft Secrets. Torch locations from [Wowhead](https://www.wowhead.com/forever/guide/night-watchmans-torch-guide-quest-location). Updated December 14, 2026.`;
   return {
-    id: 'guide-dawn-waker-secret', title: 'Dawn Waker Secret (Unsolved): Every Known Step, plus the Night Watchman\'s Torch',
-    category: 'Exploration & Secrets', source: 'WoW Secret Finding Discord · Wowhead Forever', icon: ICON('inv_jewelry_ring_03'),
-    summary: 'All known steps of the unsolved Dawn Waker chain for both factions: torch, ring, hilt, water globe, cleansing items, the Hyjal ritual and where the hunt stands now.',
+    id: 'guide-dawn-waker-secret', title: 'Dawn Waker Secret (Solved!): Full Walkthrough to Eluvi\'tor & Shen\'dorei Wisp',
+    category: 'Exploration & Secrets', source: 'WoW Secret Finding Discord · Wowhead Forever · Warcraft Secrets', icon: ICON('inv_jewelry_ring_03'),
+    summary: 'Complete solved walkthrough of WoW Forever\'s Dawn Waker secret chain: Night Watchman\'s Torch, Zephras Isle ring & hilt, cleansing items, Dire Maul binding, and the 40-player Altairus finale for Eluvi\'tor & Shen\'dorei Wisp.',
     content
   };
 }

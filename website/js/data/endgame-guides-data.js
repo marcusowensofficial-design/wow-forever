@@ -743,12 +743,12 @@ Every main boss in the **12 eligible Level 60 dungeons** (*Sunken Temple, BRD, L
     id: 'guide-winter-veil-forever',
     title: 'Feast of Winter Veil 2026: Forever Gifts, Quests & Transmog Sets',
     category: 'World & Events',
-    source: 'Wowhead Forever Event #141 & Patch 1.60.1 DB (checked Dec 11, 2026)',
+    source: 'Wowhead Forever Event #141 & Patch 1.60.1 DB (updated Dec 14, 2026)',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_holiday_christmas_present_01.jpg',
-    summary: 'Everything confirmed in WoW Forever Build 1.60.1.71346 for Feast of Winter Veil (mid-December): new Winter Veil Gift quest, updated cookies, and 4 Festive Transmog sets.',
+    summary: 'Everything confirmed in WoW Forever Build 1.60.1.71346 for Feast of Winter Veil (Dec 15, 2026 – Jan 2, 2027): new Winter Veil Gift quest, updated cookies, Dec 25 presents, and 4 Festive Transmog sets.',
     content: `### Overview: Feast of Winter Veil in WoW Forever
 
-**Feast of Winter Veil** (\`event=141\`, mid-December through early January) is tagged in **Patch 1.60.1** with both classic holiday favorites and new Forever-specific seasonal items & transmog sets.
+**Feast of Winter Veil** (\`event=141\`) runs from **Tuesday, December 15, 2026 (06:00 Realm Time) through January 2, 2027** (with wrapped presents opening under the trees in Ironforge and Orgrimmar starting **December 25**). It is tagged in **Patch 1.60.1** with both classic holiday favorites and new Forever-specific seasonal items & transmog sets.
 
 ---
 
@@ -765,11 +765,11 @@ Every main boss in the **12 eligible Level 60 dungeons** (*Sunken Temple, BRD, L
 ---
 
 ### Classic Winter Veil Staples Active in Forever
-- **Greatfather Winter** in Ironforge & Orgrimmar — classic seasonal questline (\`7061\`, \`7042\`, \`7063\`, \`6963\`) including **Stolen Winter Veil Treats** & **You're a Mean One...** (Abominable Greench in Alterac Mountains).
+- **Greatfather Winter** in Ironforge (The Commons) & Orgrimmar (Valley of Strength) — classic seasonal questline (\`7061\`, \`7042\`, \`7063\`, \`6963\`) including **Treats for Greatfather Winter** (Level 10), **Stolen Winter Veil Treats** / **You're a Mean One...** (Level 30, Abominable Greench in Alterac Mountains), and rescuing **Metzen the Reindeer** (Level 40).
 - **Holiday Buff Foods & Drinks:** ${it(21241, 'Winter Veil Eggnog')}, ${it(21235, 'Winter Veil Roast')}, and ${it(17735, 'The Feast of Winter Veil')} remain active.
-- **Gold Tip:** Stockpile **Small Eggs** and **Ice Cold Milk** early before Greatfather Winter opens — Gingerbread Cookie quest demand spikes every year!
+- **Gold Tip:** Stockpile **Small Eggs** and **Ice Cold Milk** early before Greatfather Winter opens on Dec 15 — Gingerbread Cookie quest demand spikes every year!
 
-📦 Sources: Wowhead Forever Event #141 & Patch 1.60.1 database entries checked December 11, 2026.`
+📦 Sources: Wowhead Forever Event #141 & Patch 1.60.1 database entries verified December 14, 2026.`
   };
 
   const HARDCORE_PREP = {
