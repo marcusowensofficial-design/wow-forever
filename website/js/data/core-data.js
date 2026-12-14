@@ -207,7 +207,7 @@ const WOW_FOREVER_DATA = {
       "tag": "Site Editorial",
       "url": "https://www.warcraftlogs.com/forever/",
       "guideId": "guide-t1-raid-dps-meta-analysis",
-      "image": "images/screenshots/barrow-deeps-wcl-dps-2026-12-14.png",
+      "image": "images/editorial/barrow-deeps-wcl-dps-2026-12-14.png",
       "imageAlt": "Warcraft Logs Forever Barrow Deeps DPS rankings across all percentiles and normalized scores as of December 14, 2026",
       "imageCaption": "Warcraft Logs Forever — Barrow Deeps (All Bosses, All Percentiles, Normalized Scores) as of December 14, 2026. Only the 5 open bosses meet the 50-kill public threshold while Vord'anaar Prison remains Watcher-gated.",
       "summary": "Our Week 1 DPS meta deep dive using live December 14 Barrow Deeps Warcraft Logs: all 3 Rogue specs lock down the top 4, Affliction & Shadow Priest lead casters, hybrids shine, all 3 Mage specs sit in the bottom 5, plus 5 log traps players misread and our prioritized class buff wishlist.",

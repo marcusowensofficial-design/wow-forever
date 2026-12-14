@@ -310,7 +310,7 @@ Five days after **The Barrow Deeps (10-player)**, **Hyjal Summit (20-player)**, 
 
 And the Week 1 picture is wild: **Rogues have built a yellow fortress at the top of the meters**, hybrid DPS specs have pulled off the biggest Classic+ glow-up in Warcraft history, and **Mages—every single spec of them—are shivering in the bottom five**.
 
-<figure class="guide-figure"><img src="images/screenshots/barrow-deeps-wcl-dps-2026-12-14.png" alt="Warcraft Logs Forever Barrow Deeps DPS rankings across all percentiles and normalized scores as of December 14, 2026" loading="lazy" /><figcaption><strong>Warcraft Logs — Barrow Deeps (All Bosses · All Percentiles · Normalized Scores)</strong> captured <strong>December 14, 2026</strong> via <a href="https://www.warcraftlogs.com/forever/" target="_blank" rel="noopener noreferrer">warcraftlogs.com/forever</a>. Note the 50-public-kill threshold banner: Vord'anaar Prison (Bosses 6–8) is still reputation-gated behind The Watchers Honored, so this snapshot reflects the 5 open bosses.</figcaption></figure>
+<figure class="guide-figure"><img src="images/editorial/barrow-deeps-wcl-dps-2026-12-14.png" alt="Warcraft Logs Forever Barrow Deeps DPS rankings across all percentiles and normalized scores as of December 14, 2026" loading="lazy" /><figcaption><strong>Warcraft Logs — Barrow Deeps (All Bosses · All Percentiles · Normalized Scores)</strong> captured <strong>December 14, 2026</strong> via <a href="https://www.warcraftlogs.com/forever/" target="_blank" rel="noopener noreferrer">warcraftlogs.com/forever</a>. Note the 50-public-kill threshold banner: Vord'anaar Prison (Bosses 6–8) is still reputation-gated behind The Watchers Honored, so this snapshot reflects the 5 open bosses.</figcaption></figure>
 
 ---
 
