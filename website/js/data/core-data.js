@@ -198,6 +198,39 @@ const WOW_FOREVER_DATA = {
   ],
   "newsFeed": [
     {
+      "id": "news-111",
+      "title": "Editorial: The Rogue Monopoly & The Frost Abyss — Dissecting Week 1 Barrow Deeps Raid Logs, Sims vs. Reality & Who Needs Buffs Next",
+      "source": "WoW Forever Compendium Editorial",
+      "sourceType": "editorial",
+      "author": "WoW Forever Editorial Team",
+      "date": "December 14, 2026",
+      "tag": "Site Editorial",
+      "url": "https://www.warcraftlogs.com/forever/",
+      "guideId": "guide-t1-raid-dps-meta-analysis",
+      "image": "images/screenshots/barrow-deeps-wcl-dps-2026-12-14.png",
+      "imageAlt": "Warcraft Logs Forever Barrow Deeps DPS rankings across all percentiles and normalized scores as of December 14, 2026",
+      "imageCaption": "Warcraft Logs Forever — Barrow Deeps (All Bosses, All Percentiles, Normalized Scores) as of December 14, 2026. Only the 5 open bosses meet the 50-kill public threshold while Vord'anaar Prison remains Watcher-gated.",
+      "summary": "Our Week 1 DPS meta deep dive using live December 14 Barrow Deeps Warcraft Logs: all 3 Rogue specs lock down the top 4, Affliction & Shadow Priest lead casters, hybrids shine, all 3 Mage specs sit in the bottom 5, plus 5 log traps players misread and our prioritized class buff wishlist.",
+      "content": `Five days into Tier 1 raiding, public **Barrow Deeps** Warcraft Logs (as of **December 14, 2026**) paint a dramatic Week 1 meta picture—and shatter several pre-launch simulator assumptions:
+
+• **The Yellow Wall (All 3 Rogue Specs in the Top 4):**
+  - **Subtlety Rogue** (~74.5 median, ~107.2 peak dot) is in a league of its own—its 25th-percentile floor (~66) beats the median of every non-Rogue spec in the game.
+  - **Assassination** (~69.5) and **Combat** (~61.5) claim #2 and #4, thriving in a zero-World-Buff raid ruleset where Energy regeneration and mobile burst never stall.
+• **Classic+ Hybrids & DoT Casters Shine:**
+  - **Affliction Warlock (#3, ~63.0)** and **Shadow Priest (#5, ~58.5)** lead all casters thanks to movement-proof DoT uptime and 10-man utility.
+  - **Enhancement Shaman (#7, ~91.8 ceiling)**, **Elemental Shaman (#9)**, **Balance Druid (#11)**, and all three **Hunter** specs (#10/#12/#13 within ~1.3 points of each other!) show remarkably healthy mid-pack balance.
+• **5 Log Traps Players Misread Before Rerolling:**
+  - **Vord'anaar Prison Blindspot:** Only Bosses 1–5 meet the 50-public-kill threshold; Bosses 6–8 are still gated behind *The Watchers* Honored (*Brooch of the Wardens*).
+  - **Outlier Compression:** Subtlety/Assassination pushing ~103–107 normalized scores visually flattens spots #6–#18, which are actually within ~6 points of each other.
+  - **Dots Beat Boxes:** **Feral Druid (#14 median ~50.8)** has an **~89.0 peak dot**—out-peaking Shadow Priest, Demo Warlock, and every Hunter and Mage when played at the ceiling.
+  - **Incoming Whiplash:** Today's **Dec 14 Raid Loot Overhaul** and tomorrow's **Dec 15 Warrior & Healer Class Tuning** will immediately reshape weapon-scaling specs.
+• **Our Buff Wishlist (After Dec 15 Maintenance):**
+  - **🚨 Urgent — Frost Mage (#20, ~42.0 median / ~68.8 ceiling):** Needs a PvE-only boss damage bump (+15–20% on max-rank Frostbolt / Freeze-immune Shatter value) after catching collateral damage from Dec 11's PvP *Winter's Chill* nerf.
+  - **🔥 High Priority — Fire/Arcane Mage & Destruction Warlock:** Direct-cast casters (#15–#18) need stronger turret payoff and cleaner mana sustain to offset Forever's modern movement mechanics.
+  - **🛡️ Wait & Watch — Arms/Fury Warrior & Ret Paladin:** Let Dec 14 raid weapons and Dec 15 *Mortal Strike* (150%) / *Spearing Strike* (+15 Rage) / *Enrage* buffs hit Week 2 logs first.
+  - **⚖️ Subtlety Rogue:** Buff struggling casters upward first, then apply a gentle ~6–8% ceiling trim only if Subtlety still sits 10+ normalized points ahead in 20-man Hyjal Summit.`
+    },
+    {
       "id": "news-110",
       "title": "Dawn Waker Secret SOLVED! 40-Player Altairus Finale on Zephras Isle Unlocks Eluvi'tor & Shen'dorei Wisp Pet",
       "source": "WoW Secret Finding Discord · Wowhead · Icy Veins",

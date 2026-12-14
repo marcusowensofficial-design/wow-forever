@@ -10,6 +10,7 @@
   if (typeof window === 'undefined') return;
   const DATES = {
     '2026-12-14': [
+      'guide-t1-raid-dps-meta-analysis',
       'guide-dawn-waker-secret'
     ],
     '2026-12-13': [

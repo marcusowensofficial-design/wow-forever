@@ -309,13 +309,34 @@ window.openNewsModal = function(id) {
     modalAuthor.textContent = article.author && article.author !== article.source ? `by ${article.author}` : '';
   }
   if (modalBody) {
-    modalBody.innerHTML = renderNewsBody(article.content || article.summary || '');
+    let figureHtml = '';
+    if (article.image && !/^javascript:/i.test(article.image)) {
+      const alt = escapeHtml(article.imageAlt || article.title || 'Article chart');
+      const cap = article.imageCaption ? `<figcaption>${newsInline(article.imageCaption)}</figcaption>` : '';
+      figureHtml = `<figure class="na-figure"><img src="${escapeHtml(article.image)}" alt="${alt}" loading="lazy" />${cap}</figure>`;
+    }
+    modalBody.innerHTML = figureHtml + renderNewsBody(article.content || article.summary || '');
     modalBody.scrollTop = 0;
   }
 
   if (modalFooter) {
     const url = String(article.url || '');
-    if (/^https?:\/\//.test(url)) {
+    const guideId = String(article.guideId || '');
+    if (guideId) {
+      const extLink = /^https?:\/\//.test(url)
+        ? `<a class="news-article-host" href="${escapeHtml(encodeURI(url))}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Source: ${escapeHtml(url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))} ↗</a>`
+        : `<span class="news-article-host">WoW Forever Living Compendium</span>`;
+      modalFooter.innerHTML = `
+        ${extLink}
+        <a class="news-article-link" href="#guides/${escapeHtml(encodeURIComponent(guideId))}" data-open-guide="${escapeHtml(guideId)}">Read Full Deep-Dive &amp; 20-Spec Table <span aria-hidden="true">→</span></a>`;
+      modalFooter.hidden = false;
+      const guideBtn = modalFooter.querySelector('[data-open-guide]');
+      if (guideBtn) {
+        guideBtn.addEventListener('click', () => {
+          modalBackdrop.classList.remove('open');
+        });
+      }
+    } else if (/^https?:\/\//.test(url)) {
       let host = url;
       try { host = new URL(url).hostname.replace(/^www\./, ''); } catch { /* keep raw url */ }
       const label = article.sourceType === 'blizzard' ? 'Read the official notes' : 'View the original source';

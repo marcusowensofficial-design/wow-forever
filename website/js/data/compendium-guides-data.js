@@ -291,7 +291,128 @@ Client faction tables also track **Emerald Wardens**, **Bolder'ok Clan** (Horde)
 💡 **Don't Forget Classic Endgame Reps:** Pair your Forever grind with ${g('guide-shendralar-reputation', 'Shen\'dralar (Dire Maul Arcanums)')}, ${g('guide-craftsmans-writs', 'Craftsman\'s Writs (Argent Dawn)')}, and ${g('guide-undermine-reals-rep-priority', 'Undermine Reals & Rep Priority')}.`
   };
 
-  const GUIDES = [PVP_PLAYBOOK, BUFF_STACKING, CLASS_MOUNTS_QUESTS, FOREVER_REPS];
+  // =========================================================================
+  // 5. Editorial: Tier 1 Raid DPS Meta, Warcraft Logs & Class Buff Wishlist
+  // =========================================================================
+  const DPS_META_EDITORIAL = {
+    id: 'guide-t1-raid-dps-meta-analysis',
+    pinned: 1,
+    pinLabel: 'DPS Meta',
+    raid: true,
+    category: 'Dungeons & Raids',
+    title: 'The Rogue Monopoly & The Frost Abyss: Reading Week 1 Barrow Deeps Raid Logs (Dec 14, 2026)',
+    source: 'WoW Forever Compendium Editorial · Warcraft Logs Forever (Dec 14, 2026) · MythicSim',
+    icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_misc_spyglass_03.jpg',
+    summary: 'Deep-dive editorial on Week 1 Barrow Deeps Warcraft Logs (Dec 14, 2026): why all three Rogue specs rule the top 4, why Mages are freezing in the bottom 5, 5 log traps players misread, Sims vs. Live reality, and our prioritized class buff wishlist.',
+    content: `### Editorial Overview: Week 1 Reality Check (December 14, 2026)
+
+Five days after **The Barrow Deeps (10-player)**, **Hyjal Summit (20-player)**, and **Onyxia's Lair (40-player)** swung open on December 9, we finally have enough public combat logs on [Warcraft Logs Forever](https://www.warcraftlogs.com/forever/) to separate pre-launch spreadsheet hype from live raid reality.
+
+And the Week 1 picture is wild: **Rogues have built a yellow fortress at the top of the meters**, hybrid DPS specs have pulled off the biggest Classic+ glow-up in Warcraft history, and **Mages—every single spec of them—are shivering in the bottom five**.
+
+<figure class="guide-figure"><img src="images/screenshots/barrow-deeps-wcl-dps-2026-12-14.png" alt="Warcraft Logs Forever Barrow Deeps DPS rankings across all percentiles and normalized scores as of December 14, 2026" loading="lazy" /><figcaption><strong>Warcraft Logs — Barrow Deeps (All Bosses · All Percentiles · Normalized Scores)</strong> captured <strong>December 14, 2026</strong> via <a href="https://www.warcraftlogs.com/forever/" target="_blank" rel="noopener noreferrer">warcraftlogs.com/forever</a>. Note the 50-public-kill threshold banner: Vord'anaar Prison (Bosses 6–8) is still reputation-gated behind The Watchers Honored, so this snapshot reflects the 5 open bosses.</figcaption></figure>
+
+---
+
+### 1. The Yellow Wall: Why All Three Rogue Specs Rule the Top 4
+
+If you thought 2019 Classic Era was "World of Warriorcraft," welcome to **Week 1 World of Roguecraft**:
+
+- **Subtlety Rogue (#1, ~74.5 median / ~107.2 peak)** isn't merely winning—it is in a different zip code. Look at the left edge of Subtlety's yellow box: its **25th-percentile floor (~66)** sits *above the 50th-percentile median of every non-Rogue spec in the entire raid* (even #3 Affliction Warlock at ~63).
+- **Assassination Rogue (#2, ~69.5 median / ~103.6 peak)** and **Combat Rogue (#4, ~61.5 median / ~92.6 peak)** lock down three of the top four slots.
+- **Why did Rogues pull away so hard in Forever?** Two structural reasons collide in Barrow Deeps:
+  1. **Zero World Buffs Flatten Warrior Scaling:** Without *Rallying Cry*, *Songflower*, and *Warchief's Blessing* supercharging white-hit crit rates inside raids (${g('guide-world-buffs-stacking-rules', 'Raid Buff Rules')}), early-tier Warriors don't swim in infinite Rage the way they did in 2019 Classic. Energy, meanwhile, ticks at full speed on every single pull regardless of gear level.
+  2. **Self-Contained Burst & Mechanic Uptime:** Forever's revamped Subtlety and Assassination kits thrive on short-to-medium 10-man boss kills, movement-heavy dodges, and rapid target swaps (like **Elder Tangleclaw's** four totems and **Well of Sorrow** adds).
+
+---
+
+### 2. The Classic+ Plot Twist: Hybrids Arrived, Mages Froze
+
+Zoom past the yellow wall and the middle of the chart tells an awesome story for Classic+ design:
+
+- **DoT Casters Are Eating Well:** **Affliction Warlock (#3, ~63.0)** and **Shadow Priest (#5, ~58.5)** are the undisputed caster kings of Week 1. On movement-heavy fights like **Chillhowl** and **Amethrax**, keeping DoTs rolling while repositioning beats hard-casting every time—and Shadow Priest's off-healing/mana utility makes it an auto-invite in 10-man groups.
+- **Shamans & Boomkins Are Legitimate Raid DPS:** **Enhancement Shaman (#7, ~56.0, ~91.8 ceiling)**, **Elemental Shaman (#9, ~54.3, ~88.6 ceiling)**, and **Balance Druid (#11, ~53.5, ~85.0 ceiling)** are right in the meat of the pack—and Enhancement's top-end parse dot (~91.8) is actually **higher than Fury Warrior's (~91.0)**!
+- **The Best Intra-Class Balance Award Goes to Hunters:** **Survival (#10, ~55.2)**, **Beast Mastery (#12, ~55.3)**, and **Marksmanship (#13, ~54.0)** are clustered within ~1.3 normalized points of each other. Play whichever Hunter spec you enjoy most.
+- **The Mage Meltdown:** **Arcane (#16, ~52.5)**, **Fire (#18, ~51.2)**, and **Frost (#20, ~42.0)** are all trapped in the bottom five. Worse yet, **Frost Mage's absolute 99th-percentile ceiling (~68.8) doesn't even touch Subtlety Rogue's average median (~74.5)**.
+
+---
+
+### 3. Complete 20-Spec Barrow Deeps Snapshot (Dec 14, 2026)
+
+Approximate normalized score readings from the December 14 Warcraft Logs whisker plot (All Percentiles, Barrow Deeps open bosses):
+
+| Rank | Specialization | Median | 25th–75th Box | Peak Dot | Week 1 Meta Verdict |
+|---|---|---:|---:|---:|---|
+| **1** | **Subtlety Rogue** | ~74.5 | ~66.0 – 83.5 | ~107.2 | 🏆 **Outlier King** — dominant floor & ceiling; expect a gentle tap later |
+| **2** | **Assassination Rogue** | ~69.5 | ~60.5 – 78.5 | ~103.6 | 🗡️ **S-Tier** — poison scaling + Energy reliability shine in 10-man |
+| **3** | **Affliction Warlock** | ~63.0 | ~53.0 – 72.5 | ~93.2 | 🟣 **#1 Caster** — thrives on movement & multi-target uptime |
+| **4** | **Combat Rogue** | ~61.5 | ~53.5 – 70.3 | ~92.6 | ⚔️ **A+ Tier** — "worst" Rogue spec is still #4 overall |
+| **5** | **Shadow Priest** | ~58.5 | ~50.0 – 67.5 | ~85.8 | 🌑 **10-Man MVP** — top-5 median plus massive raid utility |
+| **6** | **Demonology Warlock** | ~57.5 | ~48.5 – 66.5 | ~86.4 | 😈 **Strong A-Tier** — benefits from Dec 10 pet auto-attack easing (-17%) |
+| **7** | **Enhancement Shaman** | ~56.0 | ~47.3 – 65.5 | ~91.8 | ⚡ **High-Ceiling Hybrid** — top-end dot rivals Combat & Fury |
+| **8** | **Fury Warrior** | ~55.8 | ~46.2 – 65.5 | ~91.0 | 🪓 **Scaling Monster** — Dec 14 raid weapons + Dec 15 *Enrage* rework inbound |
+| **9** | **Elemental Shaman** | ~54.3 | ~44.7 – 64.1 | ~88.6 | 🌩️ **Healthy Mid-Pack** — strong burst ceiling with solid caster synergy |
+| **10** | **Survival Hunter** | ~55.2 | ~47.0 – 63.7 | ~84.5 | 🏹 **Balanced** — trailed pre-launch sim hype, still rock-solid |
+| **11** | **Balance Druid** | ~53.5 | ~43.5 – 63.4 | ~85.0 | 🦉 **Viable Caster** — Moonkin Aura + competitive throughput |
+| **12** | **Beast Mastery Hunter** | ~55.3 | ~48.3 – 63.0 | ~81.6 | 🐾 **High Floor** — tightest consistency among Hunters, lower top dot |
+| **13** | **Marksmanship Hunter** | ~54.0 | ~45.8 – 62.6 | ~84.8 | 🎯 **Balanced** — Trueshot Aura value makes MM an easy 10-man slot |
+| **14** | **Feral Druid** | ~50.8 | ~40.4 – 62.5 | ~89.0 | 🐆 **Highest Skill Spread** — mediocre median, massive ~89 ceiling dot |
+| **15** | **Destruction Warlock** | ~51.2 | ~41.7 – 61.7 | ~81.0 | 🔥 **Needs Direct-Cast Love** — overshadowed by Affliction & Demo |
+| **16** | **Arcane Mage** | ~52.5 | ~43.7 – 61.6 | ~82.4 | ✨ **Best Mage, Still Lagging** — burst windows pay a steep mana/movement tax |
+| **17** | **Retribution Paladin** | ~52.3 | ~43.6 – 61.5 | ~85.6 | 🛡️ **Watch Dec 14 Weapons** — strong ~85.6 peak dot + mandatory dual-faction Blessings |
+| **18** | **Fire Mage** | ~51.2 | ~41.3 – 61.0 | ~83.3 | 🔥 **Needs Scaling** — lacks crit mass & Ignite snowball in pre-raid gear |
+| **19** | **Arms Warrior** | ~46.4 | ~37.7 – 55.2 | ~79.9 | 🔧 **Buffs Landing Dec 15** — Mortal Strike 150% + Spearing Strike +15 Rage! |
+| **20** | **Frost Mage** | ~42.0 | ~34.7 – 49.3 | ~68.8 | 🚨 **Emergency Buff Needed** — dead last by a mile; collateral from PvP nerf |
+
+---
+
+### 4. Five Things People Misread About These Logs (Before You Reroll!)
+
+⚠️ **Never take a Week 1 aggregate bar chart at face value.** Before anyone in your guild demands a reroll, read the five statistical traps baked straight into this screenshot:
+
+1. **The "50 Public Kills" Banner & Vord'anaar Prison Blindspot:** Look right above the graph: *"Bosses will only be included in the aggregated data below after 50 public kills of that boss have been logged."* Because **Barrow Deeps Bosses 6–8** inside *Vord'anaar Prison* require **The Watchers (Honored)** and the *Brooch of the Wardens*, **this chart ONLY measures Bosses 1–5** (*Chillhowl, Khalith the Dreadspinner, Amethrax, Elder Tangleclaw, Well of Sorrow*). Frost-themed mechanics and heavy movement skew early numbers heavily against turret casters.
+2. **Normalized Scores Magnify One Outlier Spec:** Warcraft Logs normalizes every boss around the top parse on that boss. Because Subtlety and Assassination Rogues are firing ~103–107 normalized rockets, every other spec gets visually squashed downward into the 50s—even though spots **#6 through #18 are actually clustered within just ~6 normalized points of each other**! That middle band is surprisingly tight.
+3. **Read the Dots, Not Just the Boxes (Ceiling vs. Floor):** Look at **Feral Druid (#14)**. Its median (~50.8) looks sleepy, yet its **max dot (~89.0)** beats Shadow Priest, Demonology, all three Hunters, and all three Mages! Same story for **Enhancement Shaman (~91.8)**, **Fury Warrior (~91.0)**, and **Retribution Paladin (~85.6)**. Wide boxes mean high execution/gear/comp variance—not a broken spec.
+4. **10-Man Synergy Tax vs. Self-Sufficient Specs:** In a 10-player Barrow Deeps roster, you rarely have every single raid debuff (5x Sunder, Faerie Fire, Curse of Recklessness, Windfury, Curse of the Elements, Improved Scorch, Judgement of Wisdom) unless your raid leader plugs missing buffs with **Camping Objects** (${g('guide-world-buffs-stacking-rules', 'Camping Buff Matrix')}). Synergy-hungry specs (Warriors, Fire Mages, Ret Paladins) always look noticeably stronger in **20-player Hyjal Summit** than in 10-player Barrow Deeps.
+5. **Mixed Pre-Nerf / Post-Nerf Data + Two Massive Patches Inbound:** This 2-week window mixes brutal December 9 launch-night pulls with post-December 10 nerfs (-25% melee damage, -20% boss HP). Even more importantly, **Monday Dec 14's Raid Loot Overhaul** and **Tuesday Dec 15's Class Tuning** will reshuffle weapon-scaling classes and healer mana endurance within 48 hours!
+
+---
+
+### 5. Sims vs. Live Reality: Why Patchwerk Spreadsheets Missed Week 1
+
+Pre-launch **MythicSim** profiles and community tier lists hyped specs like **Survival Hunter** and theoretical turret-caster rotations as runaway S-tier picks. So why did live Barrow Deeps logs flip the script?
+
+- **Target-Swap & Movement Tax:** Patchwerk sims assume 100% standstill uptime on one training dummy. Barrow Deeps forces constant dodging (*Chillhowl's Blizzard / Stalagmite Upheaval*, *Amethrax's Geode Pulse*) and rapid add swaps (*Elder Tangleclaw's* four totems, *Well of Sorrow's Corrupted Tears*). Instant-cast melee, Energy banking, and rolling DoTs preserve ~95% of their sim output; hard-casting Mages and Destruction Warlocks bleed 15–25% of theirs.
+- **No-World-Buff Crit Starvation:** Fire Mage and Fury Warrior sims scale super-linearly with crit chance and weapon DPS. In Week 1 pre-raid blues without World Buffs, Fire hasn't crossed the crit threshold where procs snowball, while Rogues and Affliction Warlocks operate near peak efficiency out of the gate.
+- **Consumable Friction (Just Fixed Dec 11):** Launch-week raiders were stingy with 30-minute elixirs and pricey flasks. Following the December 11 overhaul (1-hour elixirs, slashed flask/potion herbs, buffed Supply Crates — see ${g('guide-tier1-raid-consumables', 'Tier 1 Raid Consumables')}), caster spell-power and mana uptime will climb sharply in Week 2.
+
+---
+
+### 6. Our Editorial Buff & Tuning Wishlist: Who Needs Help Next?
+
+Blizzard already nailed the first priority with tomorrow's **December 15 Healer & Warrior Pass** (huge buffs to Holy Paladin, Disc/Holy Priest, Resto Shaman, Arms, and Fury). Looking strictly at DPS balance after those land, here is where the tuning hammer should swing next:
+
+#### 🚨 Tier 1 Emergency: **Frost Mage** (Immediate PvE Buff Needed)
+- Sitting dead last at **~42.0 median** and **~68.8 ceiling**—nearly **33 normalized points** behind Subtlety Rogue—Frost Mage also caught stray fire from the unannounced December 11 *Winter's Chill* lower-rank Frostbolt proc nerf aimed at PvP.
+- **Our Fix:** Keep PvP burst in check, but give max-rank **Frostbolt** and Frost's PvE capstone talents a clean **+15–20% boss-only damage boost** (for example, granting a partial Shatter crit/damage bonus against Freeze-immune bosses). Frost should be the reliable, mana-safe progression spec—not a 20th-place anchor.
+
+#### 🔥 Tier 2 Priority: **Fire Mage, Arcane Mage & Destruction Warlock** (Direct-Cast Payoff)
+- All three direct-damage caster specs sit bunched between **#15 and #18 (~51–52.5 median)**. If cast-time casters have to eat a heavy movement tax in Forever's modern encounters, they deserve noticeably higher turret payoff when they plant their feet—plus slightly gentler mana burn on Arcane and Fire before Tier 1 set bonuses kick in.
+- **Our Fix:** Modest **+6–10% direct-spell scaling** on *Fireball / Pyroblast*, *Arcane* sustain tuning, and a small **Destruction** *Immolate / Conflagrate / Shadowburn* boss bump so Warlocks have three genuinely distinct raid specs instead of "play Affliction or Demo."
+
+#### 🛡️ Tier 3 Watchlist: **Retribution Paladin & Arms/Fury Warrior** (Wait for Dec 14–15 Data First!)
+- **Warriors:** Arms (#19, ~46.4) looks grim *today*, but tomorrow's **December 15** buff to **Mortal Strike (150% weapon damage)** and **Spearing Strike (+15 Rage generator)**—paired with Fury's crit-guaranteed **Enrage** and today's **Dec 14 raid weapon buffs**—could easily vault both specs 5–8 spots up the chart overnight. Hold off on further Warrior changes until Week 2 logs settle.
+- **Retribution Paladin (#17, ~52.3, ~85.6 ceiling):** Dual-faction Paladins (Alliance + Horde Undead!) already earn a raid slot on utility alone, and Ret's ~85.6 peak dot proves it scales with strong two-handers. Let today's **Dec 14 raid loot upgrades** hit live weapons first; if Ret's median still trails ~55 next week, give Seal/Crusader Strike a light **+5–7% nudge**.
+
+#### ⚖️ The Rogue Question: **Buff Up First, Tap Gently Second**
+- Classic+ feels best when Blizzard lifts struggling specs into the fun zone rather than swinging a sledgehammer at the #1 class. Bring **Mages** and **Destruction** up first, let **Dec 14 raid loot** and **Dec 15 Warrior buffs** roll into 20-man **Hyjal Summit** logs, and *then*—if **Subtlety Rogue** is still sitting 10+ normalized points above the entire field—apply a surgical **6–8% ceiling trim** rather than gutting a genuinely fun spec.
+
+---
+
+💡 **Explore More:** Pair this meta snapshot with our ${g('guide-barrow-deeps-boss-guide', 'Barrow Deeps 10-Man Boss Guide')}, ${g('guide-hyjal-summit-boss-guide', 'Hyjal Summit 13-Boss Guide')}, ${g('guide-class-mage-60', 'Level 60 Mage Guide')}, ${g('guide-class-warrior-60', 'Level 60 Warrior Guide')}, and the live [Pre-Raid & Tier 1 BiS Planner](#bis).`
+  };
+
+  const GUIDES = [DPS_META_EDITORIAL, PVP_PLAYBOOK, BUFF_STACKING, CLASS_MOUNTS_QUESTS, FOREVER_REPS];
   const ids = new Set(GUIDES.map(x => x.id));
   window.WOW_COMPENDIUM_GUIDES = GUIDES;
   if (window.WOW_TOOLS_DATA) {
