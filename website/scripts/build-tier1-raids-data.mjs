@@ -2,7 +2,7 @@
 /**
  * World of Warcraft: Forever - Tier 1 Raids Dataset Builder
  * Parses ../addons/ForeverDungeonJournal/Data/Raids.lua + js/data/gear-sets-data.js
- * + js/data/item-database-data.js + verified Dec 10-11, 2026 Wowhead Forever data
+ * + js/data/item-database-data.js + data/scraped/raid-items-dec14.json (Dec 14, 2026 Overhaul)
  * to emit js/data/tier1-raids-data.js (window.WOW_TIER1_RAIDS_DATA).
  */
 import fs from 'node:fs';
@@ -43,6 +43,12 @@ let itemCache = {};
 const cachePath = path.join(ROOT, 'scratch', 'forever_items_cache.json');
 if (fs.existsSync(cachePath)) {
   try { itemCache = JSON.parse(fs.readFileSync(cachePath, 'utf8')); } catch { itemCache = {}; }
+}
+
+let dec14Items = {};
+const dec14Path = path.join(ROOT, 'data', 'scraped', 'raid-items-dec14.json');
+if (fs.existsSync(dec14Path)) {
+  try { dec14Items = JSON.parse(fs.readFileSync(dec14Path, 'utf8')).items || {}; } catch { dec14Items = {}; }
 }
 
 function slotFallbackIcon(slot) {
@@ -110,18 +116,23 @@ function parseLootMap(block) {
       const quality = Number(im[4]);
       const db = dbById.get(id);
       const cached = itemCache[String(id)];
-      const rawIcon = (cached?.icon && cached.icon !== 'inv_misc_questionmark')
-        ? cached.icon
-        : (db?.icon && db.icon !== 'inv_misc_questionmark' ? db.icon : slotFallbackIcon(slot));
+      const live14 = dec14Items[String(id)];
+      const rawIcon = (live14?.icon && live14.icon !== 'inv_misc_questionmark')
+        ? live14.icon
+        : ((cached?.icon && cached.icon !== 'inv_misc_questionmark')
+          ? cached.icon
+          : (db?.icon && db.icon !== 'inv_misc_questionmark' ? db.icon : slotFallbackIcon(slot)));
       items.push({
         id,
-        name,
+        name: live14?.name || name,
         slot,
         quality,
-        ilvl: db?.ilvl || (quality === 4 ? 65 : 60),
+        ilvl: live14?.ilvl || db?.ilvl || (quality === 4 ? 65 : 60),
         icon: rawIcon.replace(/\.jpg$/i, ''),
-        stats: cached?.stats || db?.stats || '',
-        isToken: /^Corrupted (Helm|Pauldrons|Chestguard|Boots) of the (Harbinger|Sentinel|Warden)$/.test(name),
+        stats: live14?.stats || cached?.stats || db?.stats || '',
+        lines: live14?.lines || undefined,
+        buffedDec14: !!live14?.buffedDec14,
+        isToken: /^Corrupted (Helm|Pauldrons|Chestguard|Boots|Gloves|Leggings) of the (Harbinger|Sentinel|Warden)$/.test(name),
         isShard: /^Corrupted .+ Shard$/.test(name)
       });
     }
@@ -190,7 +201,7 @@ const RAIDS = [
     lockout: 'Weekly',
     attunement: 'None for first 5 bosses; Brooch of the Wardens (Honored Watchers + 5 shards + 200g Intricate Filigree) unlocks final 3 Vord\'anaar Prison bosses.',
     reputation: 'The Watchers',
-    ilvlRange: '65 standard · 75 chaser',
+    ilvlRange: '68–70 standard · 75 chaser (Dec 14 Buff)',
     worldBuffs: false,
     wowheadOverview: 'https://www.wowhead.com/forever/guide/raids/barrow-deeps-overview',
     wowheadLoot: 'https://www.wowhead.com/forever/guide/raids/barrow-deeps/rewards-loot-item-levels',
@@ -209,7 +220,7 @@ const RAIDS = [
     lockout: 'Weekly',
     attunement: 'None (Level 60 required). Bandalar must be defeated first to open upper & underground wings.',
     reputation: 'Guardians of Hyjal',
-    ilvlRange: '65 standard · 75 chaser · T1 Tokens',
+    ilvlRange: '68–72 standard · 75 chaser · T1 Tokens (Dec 14 Buff)',
     worldBuffs: false,
     wowheadOverview: 'https://www.wowhead.com/forever/guide/raids/hyjal-summit-overview',
     wowheadLoot: 'https://www.wowhead.com/forever/guide/raids/hyjal-summit/rewards-loot-item-levels',
@@ -229,7 +240,7 @@ const RAIDS = [
     lockout: 'Weekly (changed from Classic 5-day)',
     attunement: 'Drakefire Amulet (item=16309) required in bags for every raider.',
     reputation: 'None (Conqueror of the Lair Legacy Point)',
-    ilvlRange: '65–75 · T1 Helm Tokens',
+    ilvlRange: '68–70 · 75 chaser · T1 Helm Tokens (Dec 14 Buff)',
     worldBuffs: false,
     wowheadOverview: 'https://www.wowhead.com/forever/guide/raids/onyxias-lair-overview',
     wowheadLoot: 'https://www.wowhead.com/forever/guide/raids/onyxias-lair-overview',
@@ -303,18 +314,18 @@ const TOKEN_MATRIX = {
     {
       slot: 'Hands',
       boss: 'Undiscovered (Vord\'anaar Prison / Hyjal)',
-      raid: 'Tier 1 (TBA)',
+      raid: 'Tier 1 (iLvl 70 Token)',
       questName: 'Redemption at Loren Ravenlock',
       dungeonReqs: [],
-      tokens: { harbinger: 0, sentinel: 0, warden: 0 }
+      tokens: { harbinger: 279036, sentinel: 279035, warden: 279034 }
     },
     {
       slot: 'Legs',
       boss: 'Undiscovered (Vord\'anaar Prison / Hyjal)',
-      raid: 'Tier 1 (TBA)',
+      raid: 'Tier 1 (iLvl 72 Token)',
       questName: 'Redemption at Loren Ravenlock',
       dungeonReqs: [],
-      tokens: { harbinger: 0, sentinel: 0, warden: 0 }
+      tokens: { harbinger: 279039, sentinel: 279038, warden: 279037 }
     }
   ]
 };
@@ -359,13 +370,19 @@ const tier1Sets = allSets
       piecesCount: s.piecesCount || (s.pieces || []).length,
       pieces: (s.pieces || []).map(p => {
         const db = dbById.get(Number(p.itemId));
+        const live14 = dec14Items[String(p.itemId)];
         return {
           itemId: p.itemId,
           slotName: p.slotName,
-          name: p.name,
+          name: live14?.name || p.name,
           quality: p.quality || 4,
-          ilvl: db?.ilvl || 65,
-          icon: (p.icon && p.icon !== 'inv_misc_questionmark') ? p.icon : (db?.icon && db.icon !== 'inv_misc_questionmark' ? db.icon : slotFallbackIcon(p.slotName))
+          ilvl: live14?.ilvl || p.ilvl || db?.ilvl || 65,
+          stats: live14?.stats || p.stats || db?.stats || '',
+          lines: live14?.lines || undefined,
+          buffedDec14: !!live14?.buffedDec14,
+          icon: (live14?.icon && live14.icon !== 'inv_misc_questionmark')
+            ? live14.icon
+            : ((p.icon && p.icon !== 'inv_misc_questionmark') ? p.icon : (db?.icon && db.icon !== 'inv_misc_questionmark' ? db.icon : slotFallbackIcon(p.slotName)))
         };
       }),
       bonuses: s.bonuses || [],
@@ -375,8 +392,8 @@ const tier1Sets = allSets
 
 const payload = {
   meta: {
-    build: '1.60.1.71346',
-    lastUpdated: '2026-12-11',
+    build: '1.60.1.71346 (Dec 14 Loot Overhaul)',
+    lastUpdated: '2026-12-14',
     raidsOpened: '2026-12-09',
     totalRaids: RAIDS.length,
     totalBosses: RAIDS.reduce((acc, r) => acc + r.bosses.length, 0),
@@ -400,8 +417,8 @@ const payload = {
 
 const out = `/**
  * World of Warcraft: Forever - Tier 1 Raids, Boss Loot, Token Matrix & 18 Tier 1 Sets
- * GENERATED by scripts/build-tier1-raids-data.mjs (Build 1.60.1.71346 · December 11, 2026)
- * Sources: ForeverDungeonJournal/Data/Raids.lua, gear-sets-data.js, live Wowhead Forever Dec 10-11 guides.
+ * GENERATED by scripts/build-tier1-raids-data.mjs (December 14, 2026 Raid Loot Overhaul — 375+ items buffed)
+ * Sources: ForeverDungeonJournal/Data/Raids.lua, gear-sets-data.js, data/scraped/raid-items-dec14.json.
  */
 if (typeof window !== 'undefined') {
   window.WOW_TIER1_RAIDS_DATA = ${JSON.stringify(payload, null, 2)};

@@ -1,0 +1,4550 @@
+[
+  {
+    "id": 17064,
+    "name": "Shard of the Scale",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 33858 \u279e 39195",
+      "Manaregeneration: 10 \u279e 8"
+    ]
+  },
+  {
+    "id": 17067,
+    "name": "Ancient Cornerstone Grimoire",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 33858 \u279e 43213",
+      "Spellpower: 20 \u279e 21"
+    ]
+  },
+  {
+    "id": 17068,
+    "name": "Deathbringer",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 96 - 178 \u279e 104 - 195",
+      "DPS: 47.2414 \u279e 51.5517",
+      "Sell Price: 84646 \u279e 108032"
+    ]
+  },
+  {
+    "id": 17075,
+    "name": "Vis'kag the Bloodletter",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 86 - 160 \u279e 93 - 175",
+      "DPS: 47.3077 \u279e 51.5385",
+      "Sell Price: 84646 \u279e 108032"
+    ]
+  },
+  {
+    "id": 17078,
+    "name": "Sapphiron Drape",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 25393 \u279e 29396",
+      "Spellpower: 16 \u279e 18",
+      "Armor: 50 \u279e 52"
+    ]
+  },
+  {
+    "id": 18205,
+    "name": "Eskhandar's Collar",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 33858 \u279e 39195",
+      "Attackpower: 0 \u279e 22",
+      "Stamina: 14 \u279e 12",
+      "Dodgerating: 12 \u279e 0"
+    ]
+  },
+  {
+    "id": 18813,
+    "name": "Ring of Binding",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 33858 \u279e 39195",
+      "Defenserating: 4 \u279e 6",
+      "Expertiserating: 0 \u279e 5"
+    ]
+  },
+  {
+    "id": 228162,
+    "name": "Deceit",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 53 - 98 \u279e 57 - 107",
+      "DPS: 47.1875 \u279e 51.25",
+      "Sell Price: 88726 \u279e 113239",
+      "Stamina: 7 \u279e 9"
+    ]
+  },
+  {
+    "id": 228165,
+    "name": "Dragonslayer's Javelin",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 77 - 144 \u279e 84 - 157",
+      "DPS: 42.5 \u279e 46.3462",
+      "Stamina: 8 \u279e 4"
+    ]
+  },
+  {
+    "id": 228166,
+    "name": "Key to the Kingdom",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 120 - 181 \u279e 131 - 198",
+      "DPS: 45.6061 \u279e 49.8485",
+      "Sell Price: 101871 \u279e 1317",
+      "Intellect: 20 \u279e 23",
+      "Spirit: 17 \u279e 18",
+      "Stamina: 27 \u279e 22",
+      "Criticalstrikerating: 0 \u279e 14",
+      "Healingspell: 94 \u279e 98",
+      "Damagespell: 94 \u279e 98"
+    ]
+  },
+  {
+    "id": 278548,
+    "name": "Sash of the Broodmother",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 17740 \u279e 2536",
+      "Intellect: 0 \u279e 10",
+      "Spirit: 15 \u279e 10",
+      "Spellpower: 14 \u279e 15",
+      "Healingspell: 28 \u279e 29",
+      "Armor: 56 \u279e 59"
+    ]
+  },
+  {
+    "id": 278549,
+    "name": "Bracers of Royal Authority",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 28347 \u279e 32815",
+      "Strength: 22 \u279e 23",
+      "Spirit: 5 \u279e 0",
+      "Hitrating: 0 \u279e 5",
+      "Armor: 323 \u279e 337"
+    ]
+  },
+  {
+    "id": 278550,
+    "name": "Regent's Veil",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 24253 \u279e 28076",
+      "Stamina: 20 \u279e 21",
+      "Hitrating: 0 \u279e 10",
+      "Healthregeneration: 15 \u279e 0",
+      "Armor: 50 \u279e 52"
+    ]
+  },
+  {
+    "id": 278551,
+    "name": "Matron's Call",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 50 - 94 \u279e 55 - 103",
+      "DPS: 31.3043 \u279e 34.3478",
+      "Sell Price: 81158 \u279e 103581",
+      "Intellect: 0 \u279e 5",
+      "Spirit: 10 \u279e 11",
+      "Stamina: 11 \u279e 9",
+      "Healingspell: 176 \u279e 184",
+      "Damagespell: 58 \u279e 61"
+    ]
+  },
+  {
+    "id": 278552,
+    "name": "Grips of Influence",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 2528 \u279e 23764",
+      "Stamina: 17 \u279e 8",
+      "Spellpower: 0 \u279e 18",
+      "Armor: 123 \u279e 128"
+    ]
+  },
+  {
+    "id": 278553,
+    "name": "Prestor's Stride",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 49065 \u279e 568",
+      "Agility: 25 \u279e 26",
+      "Hitrating: 0 \u279e 10",
+      "Armor: 364 \u279e 380",
+      "Fireresistance: 15 \u279e 10"
+    ]
+  },
+  {
+    "id": 279031,
+    "name": "Corrupted Helm of the Warden",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 68"
+    ]
+  },
+  {
+    "id": 279032,
+    "name": "Corrupted Helm of the Sentinel",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 68"
+    ]
+  },
+  {
+    "id": 279033,
+    "name": "Corrupted Helm of the Harbinger",
+    "section": "Onyxia",
+    "changes": [
+      "Item Level: 65 \u279e 68"
+    ]
+  },
+  {
+    "id": 18204,
+    "name": "Eskhandar's Pelt",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Attackpower: 0 \u279e 16",
+      "Stamina: 15 \u279e 10"
+    ]
+  },
+  {
+    "id": 278555,
+    "name": "Deepscar Knucklebreaker",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 89 - 166 \u279e 97 - 181",
+      "DPS: 47.2222 \u279e 51.4815",
+      "Sell Price: 8243 \u279e 105169",
+      "Stamina: 13 \u279e 5"
+    ]
+  },
+  {
+    "id": 278607,
+    "name": "Auroral Epaulets",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Intellect: 21 \u279e 10",
+      "Hitrating: 10 \u279e 21"
+    ]
+  },
+  {
+    "id": 278615,
+    "name": "Crown of the Hollow Queen",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Stamina: 23 \u279e 19",
+      "Hitrating: 0 \u279e 10"
+    ]
+  },
+  {
+    "id": 278616,
+    "name": "Winterhide Cinch",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Agility: 13 \u279e 0",
+      "Strength: 14 \u279e 13",
+      "Criticalstrikerating: 0 \u279e 14"
+    ]
+  },
+  {
+    "id": 278657,
+    "name": "Deepwell Armguards",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Hasterating: 0 \u279e 10",
+      "Manaregeneration: 4 \u279e 0"
+    ]
+  },
+  {
+    "id": 278666,
+    "name": "Crystalstring Hornbow",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 69 - 130 \u279e 76 - 141",
+      "DPS: 36.8519 \u279e 40.1852",
+      "Sell Price: 61332 \u279e 78277",
+      "Hitrating: 10 \u279e 11"
+    ]
+  },
+  {
+    "id": 278661,
+    "name": "Hexcalibur",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 157 - 236 \u279e 182 - 274",
+      "Weapon Speed: 3.2 \u279e 3.4",
+      "DPS: 61.4063 \u279e 67.0588",
+      "Sell Price: 11876 \u279e 14159",
+      "Strength: 27 \u279e 28",
+      "Intellect: 19 \u279e 16",
+      "Stamina: 19 \u279e 20",
+      "Holyspell: 0 \u279e 13"
+    ]
+  },
+  {
+    "id": 278667,
+    "name": "Sorrow's Reflection",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 96 - 180 \u279e 107 - 201",
+      "DPS: 76.6667 \u279e 85.5556",
+      "Sell Price: 61567 \u279e 78577",
+      "Spellpower: 7 \u279e 8",
+      "Healingspell: 15 \u279e 16"
+    ]
+  },
+  {
+    "id": 278927,
+    "name": "Purified Loop",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 32978 \u279e 38176",
+      "Holyspell: 21 \u279e 23"
+    ]
+  },
+  {
+    "id": 278928,
+    "name": "Manaflow Bracers",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 16551 \u279e 19160",
+      "Stamina: 11 \u279e 8",
+      "Manaregeneration: 5 \u279e 4",
+      "Frostspell: 17 \u279e 21",
+      "Armor: 44 \u279e 46"
+    ]
+  },
+  {
+    "id": 278929,
+    "name": "Moonmist Mask",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 31231 \u279e 36154",
+      "Intellect: 19 \u279e 28",
+      "Spirit: 27 \u279e 19",
+      "Armor: 160 \u279e 167"
+    ]
+  },
+  {
+    "id": 278930,
+    "name": "Stillwater Striders",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 31349 \u279e 36291",
+      "Agility: 24 \u279e 26",
+      "Armor: 136 \u279e 141"
+    ]
+  },
+  {
+    "id": 278931,
+    "name": "Breastplate of the Drowned Moon",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 5213 \u279e 58129",
+      "Stamina: 23 \u279e 12",
+      "Criticalstrikerating: 7 \u279e 21",
+      "Armor: 416 \u279e 434"
+    ]
+  },
+  {
+    "id": 278932,
+    "name": "Undertow Legplates",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 5881 \u279e 68071",
+      "Strength: 27 \u279e 28",
+      "Armor: 646 \u279e 674"
+    ]
+  },
+  {
+    "id": 278933,
+    "name": "Riptide Pendant",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 33722 \u279e 39038",
+      "Strength: 13 \u279e 17",
+      "Frostresistance: 10 \u279e 7"
+    ]
+  },
+  {
+    "id": 279495,
+    "name": "Leggings of Overwhelming Power",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Stamina: 15 \u279e 10",
+      "Hitrating: 0 \u279e 10"
+    ]
+  },
+  {
+    "id": 278614,
+    "name": "Strataspike",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 177 - 266 \u279e 193 - 290",
+      "DPS: 61.5278 \u279e 67.0833",
+      "Sell Price: 105374 \u279e 134487",
+      "Agility: 24 \u279e 25",
+      "Intellect: 23 \u279e 24",
+      "Stamina: 16 \u279e 14"
+    ]
+  },
+  {
+    "id": 278658,
+    "name": "Crystalline Rampart",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 56167 \u279e 71685",
+      "Stamina: 14 \u279e 11",
+      "Hitrating: 5 \u279e 10",
+      "Spellpower: 18 \u279e 19",
+      "Armor: 2468 \u279e 2645"
+    ]
+  },
+  {
+    "id": 278662,
+    "name": "Garb of Endless Gleam",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Intellect: 0 \u279e 12",
+      "Spirit: 18 \u279e 0",
+      "Arcaneresistance: 12 \u279e 18"
+    ]
+  },
+  {
+    "id": 278663,
+    "name": "Cabochon-Stitched Leggings",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Intellect: 24 \u279e 13",
+      "Spellpower: 15 \u279e 28"
+    ]
+  },
+  {
+    "id": 278918,
+    "name": "Gemcutter's Grips",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Stamina: 14 \u279e 12"
+    ]
+  },
+  {
+    "id": 278919,
+    "name": "Pulsewalker Boots",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Stamina: 16 \u279e 12"
+    ]
+  },
+  {
+    "id": 278920,
+    "name": "Talusguard Legplates",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Stamina: 27 \u279e 20"
+    ]
+  },
+  {
+    "id": 278921,
+    "name": "Ring of Violet Diamonds",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Strength: 16 \u279e 11",
+      "Intellect: 0 \u279e 10"
+    ]
+  },
+  {
+    "id": 279494,
+    "name": "Vambraces of Echoing Stone",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Intellect: 12 \u279e 7",
+      "Stamina: 11 \u279e 8",
+      "Spellpower: 16 \u279e 23"
+    ]
+  },
+  {
+    "id": 278668,
+    "name": "The Tangleclaw",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 53 - 98 \u279e 57 - 107",
+      "DPS: 31.4583 \u279e 34.1667",
+      "Sell Price: 8243 \u279e 105169",
+      "Stamina: 10 \u279e 8",
+      "Healingspell: 94 \u279e 98",
+      "Damagespell: 94 \u279e 98"
+    ]
+  },
+  {
+    "id": 278669,
+    "name": "Blackmaw Chopper",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 157 - 236 \u279e 177 - 266",
+      "Weapon Speed: 3.2 \u279e 3.3",
+      "DPS: 61.4063 \u279e 67.1212",
+      "Sell Price: 106188 \u279e 135527",
+      "Agility: 31 \u279e 32",
+      "Intellect: 14 \u279e 15",
+      "Stamina: 22 \u279e 23",
+      "Hitrating: 14 \u279e 15"
+    ]
+  },
+  {
+    "id": 278959,
+    "name": "Skyhowl Spaulder",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Intellect: 16 \u279e 11",
+      "Hitrating: 0 \u279e 10"
+    ]
+  },
+  {
+    "id": 278960,
+    "name": "Crown of the Blackmaw",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Parryrating: 15 \u279e 0"
+    ]
+  },
+  {
+    "id": 278961,
+    "name": "Earthshaker Sabatons",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Expertiserating: 10 \u279e 13",
+      "Fireresistance: 8 \u279e 0",
+      "Natureresistance: 9 \u279e 10"
+    ]
+  },
+  {
+    "id": 278962,
+    "name": "Omenfur Pelt",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Stamina: 16 \u279e 10",
+      "Hitrating: 5 \u279e 13"
+    ]
+  },
+  {
+    "id": 279497,
+    "name": "Warbelt of the Wildlord",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Agility: 12 \u279e 0",
+      "Intellect: 8 \u279e 12",
+      "Hitrating: 0 \u279e 8"
+    ]
+  },
+  {
+    "id": 278659,
+    "name": "Webwoven Sash",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 17614 \u279e 2391",
+      "Intellect: 0 \u279e 16",
+      "Spirit: 24 \u279e 0",
+      "Armor: 56 \u279e 59"
+    ]
+  },
+  {
+    "id": 278660,
+    "name": "Twin Fang Mantle",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 33233 \u279e 38472",
+      "Strength: 16 \u279e 19",
+      "Stamina: 18 \u279e 16",
+      "Armor: 148 \u279e 154"
+    ]
+  },
+  {
+    "id": 278664,
+    "name": "Gallowsbough",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 120 - 181 \u279e 131 - 198",
+      "DPS: 45.6061 \u279e 49.8485",
+      "Sell Price: 101448 \u279e 129477",
+      "Intellect: 31 \u279e 32",
+      "Spirit: 21 \u279e 0",
+      "Stamina: 22 \u279e 24",
+      "Criticalstrikerating: 0 \u279e 21",
+      "Healingspell: 176 \u279e 184",
+      "Damagespell: 58 \u279e 61"
+    ]
+  },
+  {
+    "id": 278934,
+    "name": "Dreadspun Legwraps",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 33848 \u279e 39183",
+      "Intellect: 0 \u279e 10",
+      "Spirit: 20 \u279e 0",
+      "Hitrating: 0 \u279e 15",
+      "Armor: 88 \u279e 92"
+    ]
+  },
+  {
+    "id": 278935,
+    "name": "Scarletfang Vest",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 42466 \u279e 49161",
+      "Agility: 33 \u279e 38",
+      "Expertiserating: 0 \u279e 11",
+      "Spellpenetration: 6 \u279e 0",
+      "Armor: 197 \u279e 205"
+    ]
+  },
+  {
+    "id": 278936,
+    "name": "Mask of the Dreadmother",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 32052 \u279e 3715",
+      "Stamina: 27 \u279e 28",
+      "Armor: 160 \u279e 167"
+    ]
+  },
+  {
+    "id": 278938,
+    "name": "Venomclasp Gauntlets",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 3224 \u279e 34988",
+      "Stamina: 18 \u279e 19",
+      "Spellpower: 10 \u279e 11",
+      "Healingspell: 21 \u279e 22",
+      "Armor: 461 \u279e 482"
+    ]
+  },
+  {
+    "id": 278939,
+    "name": "The Hanging Thread",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 34471 \u279e 3995",
+      "Stamina: 0 \u279e 10",
+      "Shadowresistance: 20 \u279e 15"
+    ]
+  },
+  {
+    "id": 278942,
+    "name": "Gravesilk Mantle",
+    "section": "Barrow Deeps",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 36557 \u279e 42320",
+      "Stamina: 20 \u279e 21",
+      "Armor: 312 \u279e 326"
+    ]
+  },
+  {
+    "id": 18202,
+    "name": "Eskhandar's Left Claw",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 49 - 92 \u279e 54 - 101",
+      "DPS: 47 \u279e 51.6667",
+      "Sell Price: 84646 \u279e 108032",
+      "Agility: 8 \u279e 9"
+    ]
+  },
+  {
+    "id": 278202,
+    "name": "Dreampiercer",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 147 - 222 \u279e 171 - 258",
+      "Weapon Speed: 3 \u279e 3.2",
+      "DPS: 61.5 \u279e 67.0313",
+      "Sell Price: 105342 \u279e 134446",
+      "Strength: 21 \u279e 22",
+      "Spirit: 14 \u279e 15",
+      "Stamina: 18 \u279e 19"
+    ]
+  },
+  {
+    "id": 278204,
+    "name": "Wildkeeper's Cord",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 14 \u279e 11",
+      "Stamina: 18 \u279e 13",
+      "Spellpower: 0 \u279e 16"
+    ]
+  },
+  {
+    "id": 278207,
+    "name": "Ironoak Breastplate",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Stamina: 32 \u279e 37"
+    ]
+  },
+  {
+    "id": 278209,
+    "name": "Bandalar's Grasp",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 57 - 107 \u279e 62 - 116",
+      "DPS: 31.5385 \u279e 34.2308",
+      "Sell Price: 887 \u279e 11327",
+      "Spirit: 10 \u279e 0",
+      "Stamina: 11 \u279e 6",
+      "Hitrating: 0 \u279e 11",
+      "Healingspell: 94 \u279e 98",
+      "Damagespell: 94 \u279e 98"
+    ]
+  },
+  {
+    "id": 278210,
+    "name": "Moonwake Bands",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 10 \u279e 0",
+      "Hitrating: 0 \u279e 10"
+    ]
+  },
+  {
+    "id": 278211,
+    "name": "Grovewalker Treads",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Strength: 15 \u279e 10",
+      "Hitrating: 0 \u279e 10"
+    ]
+  },
+  {
+    "id": 278212,
+    "name": "Mantle of the Greatstag",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Strength: 0 \u279e 11",
+      "Spirit: 16 \u279e 0",
+      "Defenserating: 7 \u279e 11"
+    ]
+  },
+  {
+    "id": 278213,
+    "name": "Stormroot Bindings",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 0 \u279e 7",
+      "Spirit: 10 \u279e 6"
+    ]
+  },
+  {
+    "id": 278214,
+    "name": "Rootbreaker Boots",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Agility: 13 \u279e 14",
+      "Natureresistance: 11 \u279e 10"
+    ]
+  },
+  {
+    "id": 278215,
+    "name": "Drape of the Black Thorn",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Attackpower: 14 \u279e 28",
+      "Stamina: 18 \u279e 14"
+    ]
+  },
+  {
+    "id": 278496,
+    "name": "Starbreaker Gauntlets",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 0 \u279e 15",
+      "Stamina: 19 \u279e 10"
+    ]
+  },
+  {
+    "id": 278509,
+    "name": "Vest of the Lightless Sky",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Stamina: 23 \u279e 15",
+      "Hitrating: 0 \u279e 10",
+      "Criticalstrikerating: 14 \u279e 21"
+    ]
+  },
+  {
+    "id": 278216,
+    "name": "Bulwark of Lost Seasons",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 52737 \u279e 6738",
+      "Stamina: 0 \u279e 13",
+      "Defenserating: 12 \u279e 8",
+      "Armor: 2468 \u279e 2645"
+    ]
+  },
+  {
+    "id": 278217,
+    "name": "Wyr'raendor, the Rotcleaver",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 167 - 251 \u279e 198 - 298",
+      "Weapon Speed: 3.4 \u279e 3.7",
+      "DPS: 61.4706 \u279e 67.027",
+      "Sell Price: 103385 \u279e 131948",
+      "Strength: 27 \u279e 29",
+      "Stamina: 23 \u279e 24"
+    ]
+  },
+  {
+    "id": 278236,
+    "name": "Robe of Withered Boughs",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 17 \u279e 12",
+      "Stamina: 20 \u279e 11",
+      "Hitrating: 0 \u279e 20"
+    ]
+  },
+  {
+    "id": 278237,
+    "name": "Mask of Festering Madness",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Attackpower: 0 \u279e 22",
+      "Stamina: 22 \u279e 17"
+    ]
+  },
+  {
+    "id": 278238,
+    "name": "Thornrot Treads",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 0 \u279e 18",
+      "Stamina: 18 \u279e 8"
+    ]
+  },
+  {
+    "id": 278247,
+    "name": "Hood of Twisted Renewal",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 21 \u279e 22",
+      "Spirit: 21 \u279e 16",
+      "Spellpower: 0 \u279e 10",
+      "Healingspell: 0 \u279e 19"
+    ]
+  },
+  {
+    "id": 278248,
+    "name": "Leggings of Forgotten Duty",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Strength: 0 \u279e 24",
+      "Stamina: 37 \u279e 24"
+    ]
+  },
+  {
+    "id": 278250,
+    "name": "Sporebloom Bracers",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 0 \u279e 7",
+      "Stamina: 13 \u279e 10"
+    ]
+  },
+  {
+    "id": 278251,
+    "name": "Blightbark Hauberk",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 0 \u279e 14",
+      "Spirit: 21 \u279e 14",
+      "Stamina: 24 \u279e 16",
+      "Hitrating: 0 \u279e 16"
+    ]
+  },
+  {
+    "id": 278253,
+    "name": "Fallen Grove Sabatons",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 0 \u279e 12",
+      "Stamina: 21 \u279e 16"
+    ]
+  },
+  {
+    "id": 278270,
+    "name": "Decayer's Drape",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Spellpower: 0 \u279e 16",
+      "Spellpenetration: 7 \u279e 5"
+    ]
+  },
+  {
+    "id": 278271,
+    "name": "Seed of Unreason",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 0 \u279e 9",
+      "Spirit: 9 \u279e 0"
+    ]
+  },
+  {
+    "id": 278497,
+    "name": "Cord of Ancient Burden",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Agility: 15 \u279e 26",
+      "Stamina: 26 \u279e 15"
+    ]
+  },
+  {
+    "id": 278511,
+    "name": "Kaldorei Resistance Leggings",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Agility: 12 \u279e 10",
+      "Stamina: 24 \u279e 22"
+    ]
+  },
+  {
+    "id": 279485,
+    "name": "Gloves of Unbound Thought",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 26 \u279e 20",
+      "Stamina: 14 \u279e 13",
+      "Criticalstrikerating: 7 \u279e 14",
+      "Spellpower: 12 \u279e 18"
+    ]
+  },
+  {
+    "id": 279486,
+    "name": "Dynastic Breastplate",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Stamina: 27 \u279e 21",
+      "Hitrating: 0 \u279e 13"
+    ]
+  },
+  {
+    "id": 278218,
+    "name": "Rumination",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 82 - 154 \u279e 90 - 168",
+      "DPS: 47.2 \u279e 51.6",
+      "Sell Price: 83021 \u279e 105958",
+      "Attackpower: 20 \u279e 24"
+    ]
+  },
+  {
+    "id": 278254,
+    "name": "Footwraps of the Fallen Watch",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 252 \u279e 29173",
+      "Intellect: 0 \u279e 14",
+      "Spirit: 14 \u279e 12",
+      "Stamina: 20 \u279e 14",
+      "Armor: 69 \u279e 72"
+    ]
+  },
+  {
+    "id": 278255,
+    "name": "Echoesworn Brigandine",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 42153 \u279e 48798",
+      "Intellect: 20 \u279e 27",
+      "Spirit: 18 \u279e 20",
+      "Stamina: 26 \u279e 18",
+      "Armor: 197 \u279e 205"
+    ]
+  },
+  {
+    "id": 278256,
+    "name": "Belt of Endless Marches",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 25386 \u279e 29387",
+      "Agility: 26 \u279e 27",
+      "Intellect: 8 \u279e 15",
+      "Stamina: 15 \u279e 8",
+      "Armor: 234 \u279e 244"
+    ]
+  },
+  {
+    "id": 278257,
+    "name": "Spiritbound Wristguards",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 25480 \u279e 29496",
+      "Intellect: 0 \u279e 9",
+      "Spirit: 18 \u279e 15",
+      "Armor: 182 \u279e 190"
+    ]
+  },
+  {
+    "id": 278258,
+    "name": "Greathelm of the Colossus",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 44669 \u279e 51710",
+      "Strength: 32 \u279e 33",
+      "Stamina: 0 \u279e 23",
+      "Armor: 599 \u279e 626"
+    ]
+  },
+  {
+    "id": 278259,
+    "name": "Phantom Commander Cloak",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 25665 \u279e 29711",
+      "Agility: 22 \u279e 23",
+      "Armor: 50 \u279e 52"
+    ]
+  },
+  {
+    "id": 278260,
+    "name": "Wraithfang Knives",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 53 - 100 \u279e 58 - 109",
+      "DPS: 42.5 \u279e 46.3889",
+      "Hitrating: 10 \u279e 11"
+    ]
+  },
+  {
+    "id": 278263,
+    "name": "Spritewing Mantle",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 26038 \u279e 3143",
+      "Intellect: 14 \u279e 26",
+      "Stamina: 25 \u279e 11",
+      "Spellpower: 8 \u279e 10",
+      "Healingspell: 16 \u279e 21",
+      "Armor: 75 \u279e 78"
+    ]
+  },
+  {
+    "id": 278264,
+    "name": "Vaelorian's Clutches",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 21951 \u279e 25411",
+      "Strength: 0 \u279e 10",
+      "Stamina: 16 \u279e 11",
+      "Armor: 123 \u279e 128"
+    ]
+  },
+  {
+    "id": 278266,
+    "name": "Legionstriders",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 39652 \u279e 4593",
+      "Attackpower: 32 \u279e 50",
+      "Intellect: 10 \u279e 12",
+      "Stamina: 24 \u279e 11",
+      "Armor: 286 \u279e 298"
+    ]
+  },
+  {
+    "id": 278267,
+    "name": "Legguards of the Last Stand",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 57267 \u279e 66294",
+      "Intellect: 21 \u279e 12",
+      "Stamina: 31 \u279e 32",
+      "Spellpower: 14 \u279e 25",
+      "Armor: 646 \u279e 674"
+    ]
+  },
+  {
+    "id": 278268,
+    "name": "Girdle of Living Granite",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 2897 \u279e 33464",
+      "Spellpower: 12 \u279e 13",
+      "Healingspell: 25 \u279e 27",
+      "Armor: 415 \u279e 433"
+    ]
+  },
+  {
+    "id": 278269,
+    "name": "Basaltus' Seal",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 32974 \u279e 38172",
+      "Strength: 0 \u279e 9",
+      "Stamina: 18 \u279e 15"
+    ]
+  },
+  {
+    "id": 278520,
+    "name": "Moonscribe Trousers",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 33590 \u279e 38885",
+      "Intellect: 31 \u279e 32",
+      "Spirit: 10 \u279e 0",
+      "Hitrating: 0 \u279e 10",
+      "Armor: 88 \u279e 92"
+    ]
+  },
+  {
+    "id": 278526,
+    "name": "Pauldrons of Zin-Azshari",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 46155 \u279e 53430",
+      "Strength: 21 \u279e 17",
+      "Expertiserating: 0 \u279e 10",
+      "Armor: 553 \u279e 578"
+    ]
+  },
+  {
+    "id": 278539,
+    "name": "Astral Veil",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 25096 \u279e 29052",
+      "Spellpower: 18 \u279e 19",
+      "Armor: 50 \u279e 52"
+    ]
+  },
+  {
+    "id": 279489,
+    "name": "Starcaller Cord",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 24454 \u279e 2839",
+      "Intellect: 20 \u279e 15",
+      "Spellpower: 18 \u279e 25",
+      "Armor: 234 \u279e 244"
+    ]
+  },
+  {
+    "id": 18203,
+    "name": "Eskhandar's Right Claw",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 49 - 92 \u279e 54 - 101",
+      "DPS: 47 \u279e 51.6667",
+      "Sell Price: 84646 \u279e 108032"
+    ]
+  },
+  {
+    "id": 278219,
+    "name": "Featherstorm Longbow",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 74 - 139 \u279e 81 - 152",
+      "DPS: 36.7241 \u279e 40.1724",
+      "Sell Price: 64183 \u279e 81915"
+    ]
+  },
+  {
+    "id": 278220,
+    "name": "Stormwraith's Talon",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 69 - 129 \u279e 75 - 141",
+      "DPS: 47.1429 \u279e 51.4286",
+      "Sell Price: 85890 \u279e 109620",
+      "Stamina: 15 \u279e 11",
+      "Expertiserating: 0 \u279e 11"
+    ]
+  },
+  {
+    "id": 278272,
+    "name": "Belt of Restorative Gales",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 16673 \u279e 21280",
+      "Intellect: 14 \u279e 15",
+      "Spirit: 14 \u279e 15",
+      "Spellpower: 19 \u279e 20",
+      "Healingspell: 38 \u279e 39",
+      "Armor: 56 \u279e 60"
+    ]
+  },
+  {
+    "id": 278273,
+    "name": "Roostkeeper's Visage",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 31464 \u279e 4157",
+      "Strength: 21 \u279e 22",
+      "Stamina: 31 \u279e 32",
+      "Defenserating: 10 \u279e 11",
+      "Armor: 160 \u279e 171"
+    ]
+  },
+  {
+    "id": 278274,
+    "name": "Summitrider Footpads",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 31578 \u279e 433",
+      "Intellect: 14 \u279e 15",
+      "Spirit: 10 \u279e 11",
+      "Stamina: 22 \u279e 18",
+      "Hitrating: 18 \u279e 19",
+      "Spellpower: 0 \u279e 14",
+      "Armor: 136 \u279e 144"
+    ]
+  },
+  {
+    "id": 278275,
+    "name": "Cuirass of the Broken Oath",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 5579 \u279e 64554",
+      "Agility: 26 \u279e 27",
+      "Intellect: 16 \u279e 18",
+      "Stamina: 24 \u279e 21",
+      "Criticalstrikerating: 14 \u279e 21",
+      "Armor: 416 \u279e 446"
+    ]
+  },
+  {
+    "id": 278277,
+    "name": "Huntmaster's Gauntlets",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 29893 \u279e 38153",
+      "Agility: 10 \u279e 0",
+      "Strength: 22 \u279e 23",
+      "Intellect: 11 \u279e 12",
+      "Stamina: 15 \u279e 16",
+      "Expertiserating: 0 \u279e 11",
+      "Spellpower: 12 \u279e 13",
+      "Armor: 461 \u279e 495"
+    ]
+  },
+  {
+    "id": 278278,
+    "name": "Libram of the Wild Sky",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 25569 \u279e 32633"
+    ]
+  },
+  {
+    "id": 278280,
+    "name": "Tempestwing Circlet",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 25756 \u279e 32873",
+      "Intellect: 27 \u279e 28",
+      "Spirit: 0 \u279e 9",
+      "Stamina: 20 \u279e 15",
+      "Spellpower: 9 \u279e 20",
+      "Armor: 81 \u279e 87"
+    ]
+  },
+  {
+    "id": 278294,
+    "name": "Dusksong Dungarees",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 41988 \u279e 53589",
+      "Agility: 26 \u279e 27",
+      "Stamina: 20 \u279e 21",
+      "Expertiserating: 0 \u279e 11",
+      "Armor: 173 \u279e 184",
+      "Shadowresistance: 17 \u279e 15"
+    ]
+  },
+  {
+    "id": 278295,
+    "name": "Girdle of Soothing Winds",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 25287 \u279e 32273",
+      "Intellect: 24 \u279e 21",
+      "Stamina: 15 \u279e 16",
+      "Spellpower: 5 \u279e 12",
+      "Healingspell: 10 \u279e 25",
+      "Armor: 234 \u279e 251"
+    ]
+  },
+  {
+    "id": 278296,
+    "name": "Aerieguard Breastplate",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 59216 \u279e 75577",
+      "Intellect: 31 \u279e 32",
+      "Spirit: 17 \u279e 10",
+      "Stamina: 22 \u279e 18",
+      "Spellpower: 7 \u279e 17",
+      "Healingspell: 15 \u279e 34",
+      "Armor: 738 \u279e 792"
+    ]
+  },
+  {
+    "id": 278297,
+    "name": "Thundercrest Pauldrons",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 44492 \u279e 56784",
+      "Agility: 10 \u279e 11",
+      "Strength: 24 \u279e 25",
+      "Stamina: 16 \u279e 17",
+      "Defenserating: 7 \u279e 8",
+      "Hitrating: 10 \u279e 0",
+      "Expertiserating: 0 \u279e 11",
+      "Armor: 553 \u279e 594"
+    ]
+  },
+  {
+    "id": 278298,
+    "name": "Skywarden Pendant",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 34088 \u279e 4357",
+      "Stamina: 10 \u279e 6",
+      "Criticalstrikerating: 0 \u279e 7"
+    ]
+  },
+  {
+    "id": 278537,
+    "name": "Great-Horn Gauntlets",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 29226 \u279e 3731",
+      "Strength: 21 \u279e 22",
+      "Stamina: 21 \u279e 15",
+      "Hitrating: 10 \u279e 11",
+      "Criticalstrikerating: 0 \u279e 14",
+      "Armor: 461 \u279e 495"
+    ]
+  },
+  {
+    "id": 278546,
+    "name": "Shockseed Amulet",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 35229 \u279e 44963",
+      "Intellect: 10 \u279e 0",
+      "Spellpower: 0 \u279e 15"
+    ]
+  },
+  {
+    "id": 278547,
+    "name": "Nighthunt Signet",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 35354 \u279e 45123",
+      "Intellect: 12 \u279e 8",
+      "Spellpower: 6 \u279e 14",
+      "Spellpenetration: 2 \u279e 0"
+    ]
+  },
+  {
+    "id": 278226,
+    "name": "Wand of Forgotten Wails",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 107 - 199 \u279e 119 - 223",
+      "DPS: 76.5 \u279e 85.5",
+      "Sell Price: 65814 \u279e 83998",
+      "Spellpower: 13 \u279e 14"
+    ]
+  },
+  {
+    "id": 278227,
+    "name": "Dreadmire Hatchet",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 89 - 166 \u279e 97 - 181",
+      "DPS: 47.2222 \u279e 51.4815",
+      "Sell Price: 88066 \u279e 112397",
+      "Strength: 11 \u279e 12",
+      "Stamina: 13 \u279e 7"
+    ]
+  },
+  {
+    "id": 278413,
+    "name": "Mirewoven Mitts",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Stamina: 18 \u279e 12",
+      "Hitrating: 0 \u279e 12"
+    ]
+  },
+  {
+    "id": 278414,
+    "name": "Miststalker Leggings",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 26 \u279e 12",
+      "Criticalstrikerating: 14 \u279e 28"
+    ]
+  },
+  {
+    "id": 278416,
+    "name": "Belt of Faded Steps",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Strength: 14 \u279e 18",
+      "Stamina: 18 \u279e 14"
+    ]
+  },
+  {
+    "id": 278417,
+    "name": "Helm of the Murkwatch",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Spirit: 12 \u279e 10",
+      "Hitrating: 10 \u279e 12"
+    ]
+  },
+  {
+    "id": 278420,
+    "name": "Robe of Unseen Whispers",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Stamina: 23 \u279e 18",
+      "Spellpower: 13 \u279e 17",
+      "Healingspell: 27 \u279e 34"
+    ]
+  },
+  {
+    "id": 278421,
+    "name": "Spaulders of Lost Paths",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Dodgerating: 12 \u279e 0"
+    ]
+  },
+  {
+    "id": 278422,
+    "name": "Gloomhide Chestguard",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 15 \u279e 21",
+      "Spirit: 31 \u279e 15",
+      "Spellpower: 15 \u279e 23",
+      "Healingspell: 31 \u279e 45"
+    ]
+  },
+  {
+    "id": 278425,
+    "name": "Patient Terror Pauldrons",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 14 \u279e 16",
+      "Spirit: 16 \u279e 0",
+      "Criticalstrikerating: 0 \u279e 14"
+    ]
+  },
+  {
+    "id": 278503,
+    "name": "Boots of Hidden Tracks",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Agility: 20 \u279e 30",
+      "Stamina: 26 \u279e 12"
+    ]
+  },
+  {
+    "id": 278510,
+    "name": "Thunderwake Handguards",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 14 \u279e 10",
+      "Hitrating: 10 \u279e 14"
+    ]
+  },
+  {
+    "id": 278228,
+    "name": "Halberd of Regret",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 118 - 177 \u279e 128 - 193",
+      "DPS: 61.4583 \u279e 66.875",
+      "Sell Price: 11474 \u279e 14996",
+      "Strength: 16 \u279e 17",
+      "Stamina: 30 \u279e 31",
+      "Defenserating: 10 \u279e 11",
+      "Shadowresistance: 12 \u279e 13"
+    ]
+  },
+  {
+    "id": 278428,
+    "name": "Cincture of Possession",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 1733 \u279e 230",
+      "Intellect: 13 \u279e 16",
+      "Stamina: 16 \u279e 6",
+      "Spellpower: 7 \u279e 15",
+      "Armor: 56 \u279e 59"
+    ]
+  },
+  {
+    "id": 278430,
+    "name": "Rothide Handguards",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 21960 \u279e 25421",
+      "Stamina: 18 \u279e 19",
+      "Armor: 123 \u279e 128"
+    ]
+  },
+  {
+    "id": 278431,
+    "name": "Pauldrons of the Hollow God",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 39530 \u279e 45761",
+      "Intellect: 21 \u279e 22",
+      "Stamina: 15 \u279e 10",
+      "Spellpower: 12 \u279e 18",
+      "Armor: 312 \u279e 326"
+    ]
+  },
+  {
+    "id": 278432,
+    "name": "Helm of the Empty Vessel",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 45986 \u279e 53235",
+      "Agility: 12 \u279e 0",
+      "Expertiserating: 0 \u279e 12",
+      "Armor: 599 \u279e 626"
+    ]
+  },
+  {
+    "id": 278433,
+    "name": "Loop of Lingering Echoes",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 35229 \u279e 4783",
+      "Intellect: 8 \u279e 9"
+    ]
+  },
+  {
+    "id": 278434,
+    "name": "Specterskin Bracers",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 17677 \u279e 2464",
+      "Intellect: 0 \u279e 10",
+      "Spirit: 13 \u279e 6",
+      "Armor: 44 \u279e 46"
+    ]
+  },
+  {
+    "id": 278435,
+    "name": "Bands of the Abyss",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 22352 \u279e 25876",
+      "Agility: 16 \u279e 17",
+      "Stamina: 13 \u279e 8",
+      "Armor: 86 \u279e 90"
+    ]
+  },
+  {
+    "id": 278436,
+    "name": "Leggings of Borrowed Flesh",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 48319 \u279e 55936",
+      "Rangedattackpower: 0 \u279e 24",
+      "Agility: 31 \u279e 32",
+      "Spirit: 10 \u279e 0",
+      "Armor: 364 \u279e 380"
+    ]
+  },
+  {
+    "id": 278438,
+    "name": "Soulwake Gauntlets",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 24347 \u279e 28185",
+      "Intellect: 0 \u279e 9",
+      "Spirit: 18 \u279e 14",
+      "Stamina: 18 \u279e 19",
+      "Armor: 260 \u279e 271"
+    ]
+  },
+  {
+    "id": 278439,
+    "name": "Monolith Sabatons",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 42691 \u279e 49420",
+      "Strength: 21 \u279e 17",
+      "Hitrating: 0 \u279e 10",
+      "Armor: 507 \u279e 530"
+    ]
+  },
+  {
+    "id": 278440,
+    "name": "Totem of The Undergrove",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 24532 \u279e 284"
+    ]
+  },
+  {
+    "id": 278442,
+    "name": "Sunken Spaulders",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 3983 \u279e 35867",
+      "Intellect: 0 \u279e 22",
+      "Spirit: 21 \u279e 0",
+      "Armor: 148 \u279e 154"
+    ]
+  },
+  {
+    "id": 278545,
+    "name": "Dawnbloom Bracers",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 3891 \u279e 35761",
+      "Intellect: 16 \u279e 17",
+      "Armor: 323 \u279e 337"
+    ]
+  },
+  {
+    "id": 279491,
+    "name": "Stagspeaker Sash",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 16426 \u279e 19015",
+      "Spirit: 21 \u279e 22",
+      "Armor: 56 \u279e 59"
+    ]
+  },
+  {
+    "id": 279492,
+    "name": "Boots of Gentle Rain",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 37265 \u279e 43139",
+      "Armor: 286 \u279e 298"
+    ]
+  },
+  {
+    "id": 280206,
+    "name": "Abysswalker Greathammer",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 177 - 266 \u279e 193 - 290",
+      "DPS: 61.5278 \u279e 67.0833",
+      "Sell Price: 101469 \u279e 12954",
+      "Strength: 26 \u279e 27",
+      "Stamina: 24 \u279e 25"
+    ]
+  },
+  {
+    "id": 278229,
+    "name": "Soulrip Staff",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 113 - 170 \u279e 123 - 186",
+      "DPS: 45.6452 \u279e 49.8387",
+      "Sell Price: 11855 \u279e 141482",
+      "Intellect: 15 \u279e 19",
+      "Spirit: 31 \u279e 0",
+      "Stamina: 21 \u279e 28",
+      "Criticalstrikerating: 0 \u279e 28",
+      "Healingspell: 94 \u279e 98",
+      "Damagespell: 94 \u279e 98"
+    ]
+  },
+  {
+    "id": 278445,
+    "name": "Vambraces of Bound Spirit",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 3123 \u279e 38445",
+      "Stamina: 18 \u279e 19",
+      "Armor: 323 \u279e 346"
+    ]
+  },
+  {
+    "id": 278449,
+    "name": "Tunic of the Restless",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 43410 \u279e 5544",
+      "Agility: 30 \u279e 31",
+      "Stamina: 22 \u279e 20",
+      "Hitrating: 10 \u279e 13",
+      "Armor: 197 \u279e 210",
+      "Shadowresistance: 12 \u279e 10"
+    ]
+  },
+  {
+    "id": 278450,
+    "name": "Phantomspeaker Mask",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 39384 \u279e 5266",
+      "Intellect: 23 \u279e 24",
+      "Spirit: 21 \u279e 15",
+      "Stamina: 18 \u279e 19",
+      "Criticalstrikerating: 0 \u279e 14",
+      "Spellpower: 10 \u279e 12",
+      "Healingspell: 21 \u279e 23",
+      "Armor: 338 \u279e 362"
+    ]
+  },
+  {
+    "id": 278453,
+    "name": "Whisperchain Amulet",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 35226 \u279e 44959",
+      "Stamina: 10 \u279e 13",
+      "Spellpower: 7 \u279e 8",
+      "Healingspell: 13 \u279e 16",
+      "Shadowresistance: 13 \u279e 10"
+    ]
+  },
+  {
+    "id": 278474,
+    "name": "Legplates of Mourning",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 61853 \u279e 78942",
+      "Intellect: 25 \u279e 26",
+      "Stamina: 19 \u279e 15",
+      "Spellpower: 10 \u279e 13",
+      "Healingspell: 21 \u279e 27",
+      "Armor: 646 \u279e 693"
+    ]
+  },
+  {
+    "id": 279028,
+    "name": "Corrupted Pauldrons of the Warden",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70"
+    ]
+  },
+  {
+    "id": 279029,
+    "name": "Corrupted Pauldrons of the Sentinel",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70"
+    ]
+  },
+  {
+    "id": 279030,
+    "name": "Corrupted Pauldrons of the Harbinger",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70"
+    ]
+  },
+  {
+    "id": 278221,
+    "name": "Eventide Blade",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 48 - 90 \u279e 53 - 98",
+      "DPS: 31.3636 \u279e 34.3182",
+      "Sell Price: 86195 \u279e 119",
+      "Stamina: 10 \u279e 0",
+      "Healingspell: 94 \u279e 98",
+      "Damagespell: 94 \u279e 98"
+    ]
+  },
+  {
+    "id": 278300,
+    "name": "Astral Bindings",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Attackpower: 20 \u279e 0",
+      "Strength: 0 \u279e 10"
+    ]
+  },
+  {
+    "id": 278302,
+    "name": "Crown of the Crescent Hunt",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Spirit: 13 \u279e 0",
+      "Hitrating: 0 \u279e 13"
+    ]
+  },
+  {
+    "id": 278305,
+    "name": "Wand of Pale Light",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 91 - 170 \u279e 101 - 189",
+      "DPS: 76.7647 \u279e 85.2941",
+      "Sell Price: 6875 \u279e 77694",
+      "Stamina: 10 \u279e 11",
+      "Spellpower: 7 \u279e 8",
+      "Healingspell: 15 \u279e 16"
+    ]
+  },
+  {
+    "id": 278306,
+    "name": "Moonstep Slippers",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 0 \u279e 14",
+      "Stamina: 24 \u279e 17"
+    ]
+  },
+  {
+    "id": 278307,
+    "name": "Starshaper Vestments",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 31 \u279e 21",
+      "Stamina: 21 \u279e 15",
+      "Spellpower: 18 \u279e 36"
+    ]
+  },
+  {
+    "id": 278309,
+    "name": "Starfall Leggings",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 0 \u279e 12",
+      "Stamina: 21 \u279e 15"
+    ]
+  },
+  {
+    "id": 278311,
+    "name": "Ring of Last Light",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Strength: 15 \u279e 12",
+      "Hitrating: 0 \u279e 8"
+    ]
+  },
+  {
+    "id": 278524,
+    "name": "Moon Guard Warhelm",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Criticalstrikerating: 21 \u279e 7"
+    ]
+  },
+  {
+    "id": 279487,
+    "name": "Shoulders of the First Priestess",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Intellect: 0 \u279e 10",
+      "Stamina: 16 \u279e 11"
+    ]
+  },
+  {
+    "id": 278222,
+    "name": "Beastbreaker",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 62 - 117 \u279e 68 - 128",
+      "DPS: 47.1053 \u279e 51.5789",
+      "Sell Price: 8658 \u279e 1149"
+    ]
+  },
+  {
+    "id": 278312,
+    "name": "Frozen Shoulderpads",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 2502 \u279e 28943",
+      "Intellect: 12 \u279e 22",
+      "Frostspell: 26 \u279e 27",
+      "Armor: 75 \u279e 78",
+      "Frostresistance: 15 \u279e 10"
+    ]
+  },
+  {
+    "id": 278313,
+    "name": "Cowl of Winter's Grace",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 31454 \u279e 36412",
+      "Spellpower: 8 \u279e 12",
+      "Healingspell: 16 \u279e 23",
+      "Armor: 160 \u279e 167",
+      "Frostresistance: 15 \u279e 10"
+    ]
+  },
+  {
+    "id": 278314,
+    "name": "Chain of the Dark Elder",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 5381 \u279e 58323",
+      "Strength: 27 \u279e 28",
+      "Armor: 416 \u279e 434"
+    ]
+  },
+  {
+    "id": 278315,
+    "name": "Helm of the Unbreakable",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 44159 \u279e 51120",
+      "Stamina: 28 \u279e 29",
+      "Armor: 599 \u279e 626"
+    ]
+  },
+  {
+    "id": 278317,
+    "name": "Shroud of Vitality",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 26142 \u279e 3263",
+      "Spirit: 14 \u279e 15",
+      "Healingspell: 23 \u279e 25",
+      "Armor: 50 \u279e 52"
+    ]
+  },
+  {
+    "id": 278318,
+    "name": "Headdress of Enduring Faith",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 26236 \u279e 3372",
+      "Intellect: 15 \u279e 22",
+      "Spirit: 29 \u279e 30",
+      "Stamina: 22 \u279e 15",
+      "Armor: 81 \u279e 85"
+    ]
+  },
+  {
+    "id": 278319,
+    "name": "Leggings of the White Summit",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 43880 \u279e 5797",
+      "Stamina: 27 \u279e 28",
+      "Hitrating: 0 \u279e 13",
+      "Armor: 173 \u279e 179",
+      "Frostresistance: 17 \u279e 10"
+    ]
+  },
+  {
+    "id": 278320,
+    "name": "Waistband of Ala'ro",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 26422 \u279e 3587",
+      "Stamina: 18 \u279e 19",
+      "Armor: 234 \u279e 244"
+    ]
+  },
+  {
+    "id": 278321,
+    "name": "Snowdrift Bindings",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 26516 \u279e 3696",
+      "Intellect: 12 \u279e 19",
+      "Stamina: 18 \u279e 12",
+      "Armor: 182 \u279e 190"
+    ]
+  },
+  {
+    "id": 278322,
+    "name": "Bearclaw Bracers",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 31222 \u279e 36144",
+      "Strength: 13 \u279e 14",
+      "Stamina: 14 \u279e 15",
+      "Armor: 323 \u279e 337"
+    ]
+  },
+  {
+    "id": 278480,
+    "name": "Foreststalker Treads",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 31585 \u279e 36563",
+      "Agility: 18 \u279e 21",
+      "Stamina: 20 \u279e 19",
+      "Armor: 136 \u279e 141"
+    ]
+  },
+  {
+    "id": 278541,
+    "name": "Vest of Unshackled Beasts",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 3466 \u279e 461",
+      "Intellect: 25 \u279e 23",
+      "Stamina: 23 \u279e 13",
+      "Spellpower: 18 \u279e 30",
+      "Armor: 100 \u279e 105"
+    ]
+  },
+  {
+    "id": 278542,
+    "name": "Dreamsap Wristguards",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 21881 \u279e 25330",
+      "Armor: 86 \u279e 90"
+    ]
+  },
+  {
+    "id": 278544,
+    "name": "Wildfang Chainmail",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 52473 \u279e 6745",
+      "Stamina: 20 \u279e 16",
+      "Armor: 416 \u279e 434"
+    ]
+  },
+  {
+    "id": 278389,
+    "name": "Wildweave Pants",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 33844 \u279e 43195",
+      "Intellect: 23 \u279e 21",
+      "Stamina: 18 \u279e 19",
+      "Hitrating: 10 \u279e 16",
+      "Spellpower: 26 \u279e 27",
+      "Armor: 88 \u279e 94"
+    ]
+  },
+  {
+    "id": 278390,
+    "name": "Godhunter Grips",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 2141 \u279e 27314",
+      "Agility: 14 \u279e 19",
+      "Strength: 17 \u279e 18",
+      "Intellect: 8 \u279e 0",
+      "Stamina: 18 \u279e 15",
+      "Hitrating: 0 \u279e 5",
+      "Armor: 123 \u279e 131"
+    ]
+  },
+  {
+    "id": 278410,
+    "name": "Spaulders of the King's Hunt",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 38378 \u279e 48982",
+      "Agility: 14 \u279e 19",
+      "Intellect: 14 \u279e 15",
+      "Spirit: 9 \u279e 0",
+      "Stamina: 18 \u279e 15",
+      "Hitrating: 10 \u279e 11",
+      "Armor: 312 \u279e 335"
+    ]
+  },
+  {
+    "id": 278412,
+    "name": "Cloak of the Unerring",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 26333 \u279e 3369",
+      "Strength: 15 \u279e 16",
+      "Armor: 50 \u279e 54"
+    ]
+  },
+  {
+    "id": 279040,
+    "name": "Corrupted Boots of the Warden",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70"
+    ]
+  },
+  {
+    "id": 279041,
+    "name": "Corrupted Boots of the Sentinel",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70"
+    ]
+  },
+  {
+    "id": 279042,
+    "name": "Corrupted Boots of the Harbinger",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70"
+    ]
+  },
+  {
+    "id": 278408,
+    "name": "Chaps of Faded Reverie",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 42145 \u279e 5932",
+      "Intellect: 19 \u279e 27",
+      "Manaregeneration: 10 \u279e 8",
+      "Spellpower: 21 \u279e 22",
+      "Healingspell: 41 \u279e 44",
+      "Armor: 173 \u279e 188"
+    ]
+  },
+  {
+    "id": 278454,
+    "name": "Astralthorn Dagger",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 37 - 70 \u279e 40 - 76",
+      "DPS: 31.4706 \u279e 34.1176",
+      "Sell Price: 88379 \u279e 112797",
+      "Healingspell: 94 \u279e 98",
+      "Damagespell: 94 \u279e 98",
+      "Spellpenetration: 5 \u279e 3"
+    ]
+  },
+  {
+    "id": 278456,
+    "name": "Rootbinder's Boots",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 3276 \u279e 38642",
+      "Intellect: 10 \u279e 11",
+      "Spirit: 10 \u279e 0",
+      "Stamina: 20 \u279e 21",
+      "Spellpower: 0 \u279e 8",
+      "Healingspell: 0 \u279e 16",
+      "Armor: 136 \u279e 144"
+    ]
+  },
+  {
+    "id": 278457,
+    "name": "Starsong Circlet",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 3394 \u279e 38792",
+      "Intellect: 16 \u279e 13",
+      "Stamina: 25 \u279e 21",
+      "Hitrating: 0 \u279e 18",
+      "Spellpower: 28 \u279e 29",
+      "Armor: 160 \u279e 171"
+    ]
+  },
+  {
+    "id": 279488,
+    "name": "Nightsaber Leggings",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 43715 \u279e 55793",
+      "Agility: 27 \u279e 28",
+      "Stamina: 28 \u279e 29",
+      "Armor: 173 \u279e 184"
+    ]
+  },
+  {
+    "id": 278407,
+    "name": "Gloves of Flourishing Grace",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 16795 \u279e 21435",
+      "Intellect: 13 \u279e 14",
+      "Stamina: 23 \u279e 24",
+      "Spellpower: 9 \u279e 10",
+      "Healingspell: 17 \u279e 21",
+      "Armor: 63 \u279e 67"
+    ]
+  },
+  {
+    "id": 278409,
+    "name": "Ashleaf Treads",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 3187 \u279e 4596",
+      "Strength: 15 \u279e 16",
+      "Stamina: 25 \u279e 26",
+      "Defenserating: 7 \u279e 8",
+      "Hitrating: 11 \u279e 12",
+      "Armor: 136 \u279e 144"
+    ]
+  },
+  {
+    "id": 278443,
+    "name": "Leggings of Ancient Council",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 49624 \u279e 63335",
+      "Intellect: 14 \u279e 15",
+      "Stamina: 24 \u279e 19",
+      "Spellpower: 23 \u279e 30",
+      "Armor: 364 \u279e 390"
+    ]
+  },
+  {
+    "id": 278447,
+    "name": "Sacred Glade Talwar",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 72 - 135 \u279e 79 - 148",
+      "DPS: 47.0455 \u279e 51.5909",
+      "Sell Price: 86195 \u279e 119",
+      "Strength: 8 \u279e 10"
+    ]
+  },
+  {
+    "id": 278394,
+    "name": "Drake Root Pauldrons",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 45148 \u279e 63528",
+      "Agility: 15 \u279e 16",
+      "Strength: 18 \u279e 19",
+      "Stamina: 15 \u279e 16",
+      "Parryrating: 12 \u279e 0",
+      "Armor: 553 \u279e 610"
+    ]
+  },
+  {
+    "id": 278475,
+    "name": "Gorget of Remorse",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 35470 \u279e 49910",
+      "Strength: 16 \u279e 17",
+      "Spirit: 5 \u279e 0",
+      "Stamina: 13 \u279e 14",
+      "Expertiserating: 5 \u279e 11"
+    ]
+  },
+  {
+    "id": 278473,
+    "name": "Sky-Shorn Bracers",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 26414 \u279e 37168",
+      "Agility: 14 \u279e 15",
+      "Intellect: 12 \u279e 13",
+      "Stamina: 13 \u279e 5",
+      "Armor: 182 \u279e 201"
+    ]
+  },
+  {
+    "id": 278464,
+    "name": "Gloves of Bitter Service",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 21484 \u279e 3230",
+      "Strength: 18 \u279e 19",
+      "Spirit: 8 \u279e 0",
+      "Stamina: 14 \u279e 15",
+      "Defenserating: 9 \u279e 10",
+      "Hitrating: 10 \u279e 11",
+      "Expertiserating: 0 \u279e 8",
+      "Armor: 123 \u279e 134"
+    ]
+  },
+  {
+    "id": 278429,
+    "name": "Dreambound Husk",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 43414 \u279e 61089",
+      "Agility: 0 \u279e 13",
+      "Strength: 31 \u279e 33",
+      "Stamina: 25 \u279e 21",
+      "Defenserating: 11 \u279e 12",
+      "Armor: 197 \u279e 215"
+    ]
+  },
+  {
+    "id": 278405,
+    "name": "Despair's End",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 33343 \u279e 42556",
+      "Stamina: 14 \u279e 15"
+    ]
+  },
+  {
+    "id": 278441,
+    "name": "Dreamless Sky Epaulets",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 24626 \u279e 34652",
+      "Intellect: 18 \u279e 19",
+      "Stamina: 13 \u279e 11",
+      "Hitrating: 10 \u279e 14",
+      "Spellpower: 20 \u279e 21",
+      "Armor: 75 \u279e 83"
+    ]
+  },
+  {
+    "id": 278487,
+    "name": "Wild God's Favor",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 34471 \u279e 4854",
+      "Attack Power: 81 \u279e 90"
+    ]
+  },
+  {
+    "id": 280213,
+    "name": "Darkened Apotheosis Signet",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 34237 \u279e 48175",
+      "Intellect: 8 \u279e 9",
+      "Stamina: 9 \u279e 10",
+      "Spellpower: 12 \u279e 13",
+      "Healingspell: 25 \u279e 27"
+    ]
+  },
+  {
+    "id": 278481,
+    "name": "Final Bloom Spaulders",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 3816 \u279e 53620",
+      "Intellect: 0 \u279e 20",
+      "Stamina: 19 \u279e 0",
+      "Healingspell: 35 \u279e 37",
+      "Armor: 312 \u279e 344"
+    ]
+  },
+  {
+    "id": 279482,
+    "name": "Mantle of Malignant Ascension",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 32173 \u279e 45272",
+      "Intellect: 11 \u279e 16",
+      "Stamina: 15 \u279e 12",
+      "Spellpower: 25 \u279e 27",
+      "Armor: 148 \u279e 161"
+    ]
+  },
+  {
+    "id": 278477,
+    "name": "Sorlandris, Branch of a Thousand Shapes",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 132 - 199 \u279e 145 - 218",
+      "DPS: 61.2963 \u279e 67.2222",
+      "Sell Price: 103829 \u279e 132515",
+      "Agility: 24 \u279e 25",
+      "Strength: 15 \u279e 17",
+      "Intellect: 15 \u279e 16",
+      "Stamina: 18 \u279e 19"
+    ]
+  },
+  {
+    "id": 278427,
+    "name": "Worldspine Maul",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 172 - 258 \u279e 187 - 282",
+      "DPS: 61.4286 \u279e 67",
+      "Sell Price: 104961 \u279e 133960",
+      "Strength: 21 \u279e 22",
+      "Stamina: 31 \u279e 32",
+      "Spellpower: 17 \u279e 20"
+    ]
+  },
+  {
+    "id": 279024,
+    "name": "Corrupted Chestguard of the Warden",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72"
+    ]
+  },
+  {
+    "id": 291869,
+    "name": "Wild God's Blessing",
+    "section": "Hyjal Summit",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 33160 \u279e 46660",
+      "Damage Done: 47 \u279e 53"
+    ]
+  },
+  {
+    "id": 18348,
+    "name": "Quel'Serrar",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 75 - 114 \u279e 82 - 124",
+      "DPS: 47.25 \u279e 51.5",
+      "Sell Price: 84646 \u279e 108032",
+      "Stamina: 11 \u279e 13"
+    ]
+  },
+  {
+    "id": 273932,
+    "name": "Spiritcaller Leggings",
+    "section": "Other Items",
+    "changes": [
+      "Agility: 12 \u279e 0",
+      "Intellect: 14 \u279e 12",
+      "Criticalstrikerating: 0 \u279e 14"
+    ]
+  },
+  {
+    "id": 273933,
+    "name": "Spiritcaller Grips",
+    "section": "Other Items",
+    "changes": [
+      "Intellect: 13 \u279e 10",
+      "Stamina: 15 \u279e 13",
+      "Hitrating: 0 \u279e 9"
+    ]
+  },
+  {
+    "id": 273934,
+    "name": "Spiritcaller Spaulders",
+    "section": "Other Items",
+    "changes": [
+      "Stamina: 19 \u279e 15",
+      "Expertiserating: 0 \u279e 10",
+      "Spellpower: 11 \u279e 12"
+    ]
+  },
+  {
+    "id": 273935,
+    "name": "Spiritcaller Treads",
+    "section": "Other Items",
+    "changes": [
+      "Strength: 14 \u279e 13",
+      "Intellect: 12 \u279e 9",
+      "Stamina: 15 \u279e 10",
+      "Criticalstrikerating: 0 \u279e 14"
+    ]
+  },
+  {
+    "id": 278223,
+    "name": "Fang of the Forlorn",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 37 - 70 \u279e 40 - 76",
+      "DPS: 31.4706 \u279e 34.1176",
+      "Sell Price: 86821 \u279e 1189",
+      "Spirit: 12 \u279e 13",
+      "Stamina: 13 \u279e 14",
+      "Healingspell: 176 \u279e 184",
+      "Damagespell: 58 \u279e 61"
+    ]
+  },
+  {
+    "id": 278224,
+    "name": "Yjn'raathma, Sword of the Still Wind",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 86 - 160 \u279e 93 - 175",
+      "DPS: 47.3077 \u279e 51.5385",
+      "Sell Price: 87135 \u279e 11128",
+      "Agility: 10 \u279e 7",
+      "Stamina: 8 \u279e 6",
+      "Hitrating: 0 \u279e 11"
+    ]
+  },
+  {
+    "id": 278308,
+    "name": "Moonsplitter Cord",
+    "section": "Other Items",
+    "changes": [
+      "Intellect: 0 \u279e 13",
+      "Hitrating: 0 \u279e 10",
+      "Spellpenetration: 6 \u279e 0"
+    ]
+  },
+  {
+    "id": 278316,
+    "name": "Froststride Sabatons",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 45498 \u279e 52670",
+      "Intellect: 15 \u279e 22",
+      "Stamina: 21 \u279e 15",
+      "Armor: 507 \u279e 530"
+    ]
+  },
+  {
+    "id": 278323,
+    "name": "Great Bear's Mark",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 32212 \u279e 37290",
+      "Stamina: 15 \u279e 16"
+    ]
+  },
+  {
+    "id": 278392,
+    "name": "Grovemender's Cinch",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 25662 \u279e 32753",
+      "Intellect: 18 \u279e 19",
+      "Stamina: 10 \u279e 11",
+      "Spellpower: 13 \u279e 15",
+      "Healingspell: 27 \u279e 29",
+      "Armor: 234 \u279e 251"
+    ]
+  },
+  {
+    "id": 278393,
+    "name": "Primeval Beast Girdle",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 3221 \u279e 38571",
+      "Intellect: 10 \u279e 11",
+      "Stamina: 17 \u279e 18",
+      "Defenserating: 7 \u279e 8",
+      "Holyspell: 34 \u279e 36",
+      "Armor: 415 \u279e 445"
+    ]
+  },
+  {
+    "id": 278395,
+    "name": "Band of the Bound Wyrm",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 34589 \u279e 48671",
+      "Stamina: 15 \u279e 8",
+      "Hitrating: 12 \u279e 13",
+      "Spellpower: 14 \u279e 15"
+    ]
+  },
+  {
+    "id": 278411,
+    "name": "Legplates of Predatory Instinct",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 59655 \u279e 76137",
+      "Strength: 23 \u279e 24",
+      "Intellect: 15 \u279e 16",
+      "Stamina: 21 \u279e 22",
+      "Hitrating: 14 \u279e 15",
+      "Armor: 646 \u279e 693"
+    ]
+  },
+  {
+    "id": 278444,
+    "name": "Boots of Emerald Lightning",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 38539 \u279e 54228",
+      "Agility: 21 \u279e 22",
+      "Intellect: 15 \u279e 19",
+      "Stamina: 15 \u279e 11",
+      "Hitrating: 10 \u279e 12",
+      "Armor: 286 \u279e 315"
+    ]
+  },
+  {
+    "id": 278446,
+    "name": "Cloak of the Verdant Conclave",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 25767 \u279e 32886",
+      "Stamina: 15 \u279e 10",
+      "Expertiserating: 10 \u279e 16",
+      "Armor: 50 \u279e 54"
+    ]
+  },
+  {
+    "id": 278448,
+    "name": "Lucid Slumber Leggings",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 3463 \u279e 48690",
+      "Intellect: 17 \u279e 18",
+      "Spirit: 27 \u279e 19",
+      "Stamina: 19 \u279e 17",
+      "Spellpower: 12 \u279e 21",
+      "Healingspell: 23 \u279e 43",
+      "Armor: 88 \u279e 97"
+    ]
+  },
+  {
+    "id": 278451,
+    "name": "Crown of Vigilance",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 45818 \u279e 58477",
+      "Intellect: 27 \u279e 30",
+      "Spirit: 17 \u279e 0",
+      "Stamina: 19 \u279e 20",
+      "Criticalstrikerating: 0 \u279e 14",
+      "Spellpower: 12 \u279e 13",
+      "Healingspell: 23 \u279e 27",
+      "Armor: 599 \u279e 643"
+    ]
+  },
+  {
+    "id": 278452,
+    "name": "Warplate of Burden",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 61426 \u279e 86434",
+      "Agility: 20 \u279e 22",
+      "Strength: 30 \u279e 39",
+      "Spirit: 15 \u279e 0",
+      "Armor: 738 \u279e 814"
+    ]
+  },
+  {
+    "id": 278455,
+    "name": "Footwraps of Serenity",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 2665 \u279e 33955",
+      "Intellect: 0 \u279e 11",
+      "Spirit: 17 \u279e 18",
+      "Stamina: 21 \u279e 18",
+      "Spellpower: 7 \u279e 10",
+      "Healingspell: 13 \u279e 19",
+      "Armor: 69 \u279e 74"
+    ]
+  },
+  {
+    "id": 278458,
+    "name": "Bracers of Natural Order",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 24342 \u279e 31068",
+      "Agility: 8 \u279e 0",
+      "Strength: 15 \u279e 16",
+      "Spellpower: 0 \u279e 9",
+      "Armor: 182 \u279e 195"
+    ]
+  },
+  {
+    "id": 278459,
+    "name": "Direclaw Greaves",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 42682 \u279e 54475",
+      "Strength: 24 \u279e 25",
+      "Holyspell: 20 \u279e 23",
+      "Armor: 507 \u279e 544"
+    ]
+  },
+  {
+    "id": 278460,
+    "name": "Idol of the Wild Court",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 2523 \u279e 32166"
+    ]
+  },
+  {
+    "id": 278461,
+    "name": "Secare'alas, Edge of Shattering Skies",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 53 - 98 \u279e 57 - 107",
+      "DPS: 47.1875 \u279e 51.25",
+      "Sell Price: 84324 \u279e 107622",
+      "Hitrating: 10 \u279e 13"
+    ]
+  },
+  {
+    "id": 278463,
+    "name": "Shriekstep Slippers",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 25482 \u279e 32523",
+      "Intellect: 0 \u279e 19",
+      "Spirit: 18 \u279e 0",
+      "Hitrating: 12 \u279e 13",
+      "Shadowspell: 34 \u279e 36",
+      "Armor: 69 \u279e 74"
+    ]
+  },
+  {
+    "id": 278476,
+    "name": "Bark of the Scale",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 3313 \u279e 46579",
+      "Healthregeneration: 15 \u279e 0",
+      "Natureresistance: 20 \u279e 15"
+    ]
+  },
+  {
+    "id": 278478,
+    "name": "Temerabor, Greatsword of Reckoning",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 162 - 244 \u279e 187 - 282",
+      "Weapon Speed: 3.3 \u279e 3.5",
+      "DPS: 61.5152 \u279e 67",
+      "Sell Price: 104220 \u279e 133015",
+      "Agility: 19 \u279e 9",
+      "Strength: 30 \u279e 31",
+      "Stamina: 19 \u279e 20"
+    ]
+  },
+  {
+    "id": 278486,
+    "name": "Mortal King Legguards",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 615 \u279e 84574",
+      "Agility: 14 \u279e 16",
+      "Strength: 25 \u279e 26",
+      "Stamina: 24 \u279e 19",
+      "Expertiserating: 0 \u279e 13",
+      "Armor: 646 \u279e 712"
+    ]
+  },
+  {
+    "id": 278488,
+    "name": "Thaloruun, Crown of the Wild King",
+    "section": "Other Items",
+    "changes": [
+      "Agility: 15 \u279e 20",
+      "Stamina: 20 \u279e 15"
+    ]
+  },
+  {
+    "id": 278495,
+    "name": "King's Covenant",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 32974 \u279e 46398",
+      "Intellect: 10 \u279e 6",
+      "Hitrating: 6 \u279e 11",
+      "Spellpower: 25 \u279e 27"
+    ]
+  },
+  {
+    "id": 278498,
+    "name": "Astraea's Promise",
+    "section": "Other Items",
+    "changes": [
+      "Intellect: 0 \u279e 11",
+      "Spirit: 19 \u279e 14"
+    ]
+  },
+  {
+    "id": 278499,
+    "name": "Kindred Bands",
+    "section": "Other Items",
+    "changes": [
+      "Intellect: 16 \u279e 11",
+      "Hitrating: 0 \u279e 10"
+    ]
+  },
+  {
+    "id": 278500,
+    "name": "Convergence Plate",
+    "section": "Other Items",
+    "changes": [
+      "Agility: 12 \u279e 0",
+      "Expertiserating: 0 \u279e 12"
+    ]
+  },
+  {
+    "id": 278502,
+    "name": "Stillwind's Bindings",
+    "section": "Other Items",
+    "changes": [
+      "Agility: 13 \u279e 15",
+      "Stamina: 14 \u279e 11"
+    ]
+  },
+  {
+    "id": 278506,
+    "name": "Ring of Root and Star",
+    "section": "Other Items",
+    "changes": [
+      "Agility: 7 \u279e 0",
+      "Strength: 11 \u279e 7",
+      "Expertiserating: 0 \u279e 11"
+    ]
+  },
+  {
+    "id": 278522,
+    "name": "Footpads of the Sisterhood",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 3187 \u279e 4596",
+      "Intellect: 11 \u279e 12",
+      "Spirit: 21 \u279e 16",
+      "Stamina: 15 \u279e 16",
+      "Spellpower: 11 \u279e 16",
+      "Healingspell: 22 \u279e 32",
+      "Armor: 136 \u279e 144"
+    ]
+  },
+  {
+    "id": 278540,
+    "name": "Starlight Throwing Knives",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Damages: 47 - 89 \u279e 52 - 97",
+      "DPS: 42.5 \u279e 46.5625",
+      "Strength: 9 \u279e 10"
+    ]
+  },
+  {
+    "id": 279025,
+    "name": "Corrupted Chestguard of the Sentinel",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72"
+    ]
+  },
+  {
+    "id": 279026,
+    "name": "Corrupted Chestguard of the Harbinger",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72"
+    ]
+  },
+  {
+    "id": 279034,
+    "name": "Corrupted Gloves of the Warden",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70"
+    ]
+  },
+  {
+    "id": 279035,
+    "name": "Corrupted Gloves of the Sentinel",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70"
+    ]
+  },
+  {
+    "id": 279036,
+    "name": "Corrupted Gloves of the Harbinger",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70"
+    ]
+  },
+  {
+    "id": 279037,
+    "name": "Corrupted Leggings of the Warden",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72"
+    ]
+  },
+  {
+    "id": 279038,
+    "name": "Corrupted Leggings of the Sentinel",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72"
+    ]
+  },
+  {
+    "id": 279039,
+    "name": "Corrupted Leggings of the Harbinger",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72"
+    ]
+  },
+  {
+    "id": 279490,
+    "name": "Vanguard Greathelm",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 42873 \u279e 54718",
+      "Stamina: 32 \u279e 33",
+      "Spellpower: 28 \u279e 30",
+      "Armor: 599 \u279e 643"
+    ]
+  },
+  {
+    "id": 279517,
+    "name": "Frost Giant Belt",
+    "section": "Other Items",
+    "changes": [
+      "Stamina: 10 \u279e 11",
+      "Criticalstrikerating: 0 \u279e 14",
+      "Frostresistance: 20 \u279e 10"
+    ]
+  },
+  {
+    "id": 280205,
+    "name": "Cloak of Wild Majesty",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 24258 \u279e 34134",
+      "Intellect: 0 \u279e 11",
+      "Spirit: 10 \u279e 6",
+      "Stamina: 12 \u279e 11",
+      "Spellpower: 10 \u279e 11",
+      "Healingspell: 21 \u279e 22",
+      "Armor: 50 \u279e 55"
+    ]
+  },
+  {
+    "id": 280209,
+    "name": "Gloves of Stolen Divinity",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 2690 \u279e 29114",
+      "Agility: 21 \u279e 22",
+      "Strength: 11 \u279e 13",
+      "Stamina: 11 \u279e 12",
+      "Armor: 123 \u279e 134"
+    ]
+  },
+  {
+    "id": 280210,
+    "name": "Ritualforged Breastplate",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 49451 \u279e 69584",
+      "Agility: 19 \u279e 0",
+      "Strength: 20 \u279e 21",
+      "Intellect: 0 \u279e 15",
+      "Stamina: 20 \u279e 21",
+      "Hitrating: 0 \u279e 10",
+      "Spellpower: 22 \u279e 23",
+      "Armor: 416 \u279e 458"
+    ]
+  },
+  {
+    "id": 280211,
+    "name": "Bracers of Borrowed Power",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 29122 \u279e 4977",
+      "Agility: 8 \u279e 9",
+      "Strength: 15 \u279e 16",
+      "Intellect: 8 \u279e 9",
+      "Stamina: 11 \u279e 12",
+      "Holyspell: 11 \u279e 13",
+      "Armor: 323 \u279e 356"
+    ]
+  },
+  {
+    "id": 280451,
+    "name": "Manaflare Gloves",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 16170 \u279e 2638",
+      "Spirit: 11 \u279e 12",
+      "Stamina: 13 \u279e 14",
+      "Hitrating: 10 \u279e 11",
+      "Spellpower: 14 \u279e 15",
+      "Armor: 63 \u279e 67",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280452,
+    "name": "Manaflare Boots",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 24350 \u279e 31077",
+      "Intellect: 12 \u279e 13",
+      "Spellpower: 27 \u279e 28",
+      "Armor: 69 \u279e 74",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280453,
+    "name": "Manaflare Pants",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 33489 \u279e 47123",
+      "Intellect: 20 \u279e 22",
+      "Spirit: 10 \u279e 11",
+      "Stamina: 17 \u279e 18",
+      "Spellpower: 21 \u279e 23",
+      "Armor: 88 \u279e 97"
+    ]
+  },
+  {
+    "id": 280454,
+    "name": "Manaflare Mantle",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 2528 \u279e 32173",
+      "Intellect: 13 \u279e 14",
+      "Spellpower: 14 \u279e 16",
+      "Armor: 75 \u279e 80",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280455,
+    "name": "Manaflare Crown",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 2532 \u279e 29290",
+      "Armor: 81 \u279e 85"
+    ]
+  },
+  {
+    "id": 280872,
+    "name": "Grimstitch Pants",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 42957 \u279e 6446",
+      "Agility: 20 \u279e 22",
+      "Strength: 17 \u279e 19",
+      "Stamina: 21 \u279e 23",
+      "Hitrating: 16 \u279e 17",
+      "Armor: 173 \u279e 188"
+    ]
+  },
+  {
+    "id": 280875,
+    "name": "Grimstitch Gloves",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 21887 \u279e 27934",
+      "Strength: 11 \u279e 14",
+      "Stamina: 16 \u279e 17",
+      "Armor: 123 \u279e 131",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280876,
+    "name": "Grimstitch Spaulders",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 32772 \u279e 41826",
+      "Agility: 18 \u279e 19",
+      "Strength: 10 \u279e 13",
+      "Stamina: 17 \u279e 18",
+      "Armor: 148 \u279e 157",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280877,
+    "name": "Grimstitch Mask",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 32889 \u279e 38074",
+      "Agility: 20 \u279e 21",
+      "Strength: 17 \u279e 18",
+      "Stamina: 21 \u279e 22",
+      "Armor: 160 \u279e 167"
+    ]
+  },
+  {
+    "id": 280878,
+    "name": "Grimstitch Boots",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 3307 \u279e 42127",
+      "Agility: 23 \u279e 24",
+      "Hitrating: 12 \u279e 13",
+      "Armor: 136 \u279e 144",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280879,
+    "name": "Grimstitch Chestpiece",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 44045 \u279e 61976",
+      "Agility: 27 \u279e 29",
+      "Stamina: 20 \u279e 22",
+      "Hitrating: 15 \u279e 16",
+      "Armor: 197 \u279e 215"
+    ]
+  },
+  {
+    "id": 280882,
+    "name": "Demonheart Spaulders",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 24167 \u279e 3844",
+      "Intellect: 13 \u279e 14",
+      "Stamina: 14 \u279e 15",
+      "Spellpower: 14 \u279e 16",
+      "Armor: 75 \u279e 80",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280886,
+    "name": "Demonheart Leggings",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 32720 \u279e 46041",
+      "Intellect: 20 \u279e 21",
+      "Spirit: 11 \u279e 12",
+      "Stamina: 17 \u279e 18",
+      "Hitrating: 12 \u279e 13",
+      "Spellpower: 21 \u279e 22",
+      "Armor: 88 \u279e 97"
+    ]
+  },
+  {
+    "id": 280887,
+    "name": "Demonheart Skullcap",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 2534 \u279e 29293",
+      "Intellect: 17 \u279e 18",
+      "Stamina: 20 \u279e 21",
+      "Armor: 81 \u279e 85"
+    ]
+  },
+  {
+    "id": 280888,
+    "name": "Demonheart Gloves",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 16932 \u279e 21610",
+      "Intellect: 15 \u279e 16",
+      "Stamina: 16 \u279e 17",
+      "Spellpower: 14 \u279e 16",
+      "Armor: 63 \u279e 67",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280889,
+    "name": "Demonheart Boots",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 25492 \u279e 32536",
+      "Intellect: 16 \u279e 17",
+      "Stamina: 21 \u279e 22",
+      "Spellpower: 18 \u279e 19",
+      "Armor: 69 \u279e 74",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280893,
+    "name": "Wildstalker's Gauntlets",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 25866 \u279e 33012",
+      "Intellect: 13 \u279e 15",
+      "Armor: 260 \u279e 279",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280894,
+    "name": "Wildstalker's Greaves",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 39113 \u279e 49919",
+      "Agility: 16 \u279e 17",
+      "Intellect: 11 \u279e 12",
+      "Spirit: 13 \u279e 0",
+      "Stamina: 12 \u279e 13",
+      "Hitrating: 10 \u279e 11",
+      "Criticalstrikerating: 0 \u279e 14",
+      "Armor: 286 \u279e 307",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280895,
+    "name": "Wildstalker's Legguards",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 5213 \u279e 73314",
+      "Agility: 21 \u279e 23",
+      "Intellect: 20 \u279e 22",
+      "Stamina: 19 \u279e 21",
+      "Armor: 364 \u279e 401"
+    ]
+  },
+  {
+    "id": 280896,
+    "name": "Wildstalker's Breastplate",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 52290 \u279e 73578",
+      "Agility: 27 \u279e 29",
+      "Intellect: 15 \u279e 17",
+      "Stamina: 20 \u279e 21",
+      "Armor: 416 \u279e 458"
+    ]
+  },
+  {
+    "id": 280897,
+    "name": "Wildstalker's Spaulders",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 39534 \u279e 5456",
+      "Agility: 24 \u279e 25",
+      "Intellect: 8 \u279e 11",
+      "Stamina: 11 \u279e 12",
+      "Armor: 312 \u279e 335",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280898,
+    "name": "Wildstalker's Helm",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 39671 \u279e 45925",
+      "Armor: 338 \u279e 353"
+    ]
+  },
+  {
+    "id": 280899,
+    "name": "Gauntlets of Glory",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 3105 \u279e 39571",
+      "Agility: 13 \u279e 14",
+      "Strength: 16 \u279e 17",
+      "Armor: 461 \u279e 495",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280900,
+    "name": "Greaves of Glory",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 46319 \u279e 59117",
+      "Strength: 23 \u279e 24",
+      "Stamina: 15 \u279e 17",
+      "Armor: 507 \u279e 544",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280901,
+    "name": "Legplates of Glory",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 62096 \u279e 87376",
+      "Agility: 16 \u279e 17",
+      "Strength: 24 \u279e 26",
+      "Stamina: 25 \u279e 27",
+      "Hitrating: 10 \u279e 11",
+      "Armor: 646 \u279e 712"
+    ]
+  },
+  {
+    "id": 280902,
+    "name": "Breastplate of Glory",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 56378 \u279e 79330",
+      "Strength: 20 \u279e 22",
+      "Stamina: 21 \u279e 23",
+      "Hitrating: 17 \u279e 19",
+      "Expertiserating: 16 \u279e 17",
+      "Armor: 738 \u279e 814"
+    ]
+  },
+  {
+    "id": 280903,
+    "name": "Shoulders of Glory",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 43542 \u279e 55573",
+      "Agility: 12 \u279e 13",
+      "Strength: 18 \u279e 19",
+      "Stamina: 18 \u279e 19",
+      "Armor: 553 \u279e 594",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280904,
+    "name": "Helm of Glory",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 4376 \u279e 5596",
+      "Strength: 29 \u279e 30",
+      "Armor: 599 \u279e 626"
+    ]
+  },
+  {
+    "id": 280905,
+    "name": "Handguards of Glory",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 29470 \u279e 37613",
+      "Stamina: 22 \u279e 23",
+      "Defenserating: 9 \u279e 10",
+      "Armor: 461 \u279e 495",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280906,
+    "name": "Sabatons of Glory",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 44030 \u279e 56196",
+      "Strength: 14 \u279e 15",
+      "Stamina: 22 \u279e 23",
+      "Defenserating: 9 \u279e 10",
+      "Armor: 507 \u279e 544",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280907,
+    "name": "Legguards of Glory",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 59038 \u279e 83074",
+      "Strength: 20 \u279e 23",
+      "Stamina: 21 \u279e 24",
+      "Parryrating: 15 \u279e 16",
+      "Armor: 646 \u279e 712"
+    ]
+  },
+  {
+    "id": 280908,
+    "name": "Chestguard of Glory",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 59258 \u279e 83382",
+      "Strength: 19 \u279e 20",
+      "Stamina: 29 \u279e 31",
+      "Defenserating: 9 \u279e 10",
+      "Hitrating: 10 \u279e 11",
+      "Armor: 738 \u279e 814"
+    ]
+  },
+  {
+    "id": 280909,
+    "name": "Pauldrons of Glory",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 44523 \u279e 56824",
+      "Strength: 14 \u279e 15",
+      "Stamina: 23 \u279e 24",
+      "Expertiserating: 10 \u279e 12",
+      "Armor: 553 \u279e 594",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280910,
+    "name": "Greathelm of Glory",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 44682 \u279e 51726",
+      "Stamina: 31 \u279e 32",
+      "Armor: 599 \u279e 626"
+    ]
+  },
+  {
+    "id": 280913,
+    "name": "Handguards of Conviction",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 17240 \u279e 2204",
+      "Intellect: 13 \u279e 14",
+      "Spirit: 12 \u279e 13",
+      "Spellpower: 7 \u279e 9",
+      "Healingspell: 15 \u279e 17",
+      "Armor: 63 \u279e 67",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280914,
+    "name": "Boots of Conviction",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 25955 \u279e 33126",
+      "Intellect: 23 \u279e 24",
+      "Spellpower: 9 \u279e 10",
+      "Healingspell: 17 \u279e 19",
+      "Armor: 69 \u279e 74",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280915,
+    "name": "Leggings of Conviction",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 34731 \u279e 48871",
+      "Intellect: 17 \u279e 18",
+      "Spirit: 21 \u279e 22",
+      "Stamina: 20 \u279e 21",
+      "Healingspell: 23 \u279e 25",
+      "Armor: 88 \u279e 97"
+    ]
+  },
+  {
+    "id": 280917,
+    "name": "Pauldrons of Conviction",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 26234 \u279e 33482",
+      "Intellect: 12 \u279e 13",
+      "Spirit: 14 \u279e 15",
+      "Stamina: 16 \u279e 17",
+      "Healingspell: 23 \u279e 25",
+      "Armor: 75 \u279e 80",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280918,
+    "name": "Halo of Conviction",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 26328 \u279e 3478",
+      "Intellect: 20 \u279e 21",
+      "Stamina: 21 \u279e 22",
+      "Armor: 81 \u279e 85"
+    ]
+  },
+  {
+    "id": 280920,
+    "name": "Gloves of Conviction",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 16431 \u279e 2971",
+      "Intellect: 12 \u279e 13",
+      "Stamina: 16 \u279e 17",
+      "Spellpower: 12 \u279e 15",
+      "Armor: 63 \u279e 67",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280921,
+    "name": "Treads of Conviction",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 24738 \u279e 31573",
+      "Intellect: 13 \u279e 14",
+      "Spirit: 12 \u279e 13",
+      "Spellpower: 14 \u279e 15",
+      "Armor: 69 \u279e 74",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280922,
+    "name": "Pants of Conviction",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 33110 \u279e 46589",
+      "Intellect: 20 \u279e 22",
+      "Spirit: 11 \u279e 12",
+      "Stamina: 21 \u279e 23",
+      "Spellpower: 16 \u279e 19",
+      "Armor: 88 \u279e 97"
+    ]
+  },
+  {
+    "id": 280923,
+    "name": "Mantle of Conviction",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 24926 \u279e 31813",
+      "Intellect: 18 \u279e 19",
+      "Hitrating: 10 \u279e 11",
+      "Spellpower: 14 \u279e 15",
+      "Armor: 75 \u279e 80",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280924,
+    "name": "Crown of Conviction",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 25020 \u279e 28964",
+      "Stamina: 20 \u279e 21",
+      "Armor: 81 \u279e 85"
+    ]
+  },
+  {
+    "id": 280925,
+    "name": "Justice Gauntlets",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 29464 \u279e 3765",
+      "Strength: 13 \u279e 14",
+      "Intellect: 12 \u279e 13",
+      "Hitrating: 10 \u279e 11",
+      "Spellpower: 14 \u279e 15",
+      "Armor: 461 \u279e 495",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280926,
+    "name": "Justice Greaves",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 44026 \u279e 56190",
+      "Intellect: 10 \u279e 11",
+      "Stamina: 11 \u279e 12",
+      "Spellpower: 13 \u279e 16",
+      "Armor: 507 \u279e 544",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280927,
+    "name": "Justice Leggings",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 59032 \u279e 83065",
+      "Strength: 19 \u279e 20",
+      "Intellect: 19 \u279e 20",
+      "Stamina: 20 \u279e 21",
+      "Spellpower: 9 \u279e 13",
+      "Armor: 646 \u279e 712"
+    ]
+  },
+  {
+    "id": 280928,
+    "name": "Justice Breastplate",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 59246 \u279e 83365",
+      "Strength: 17 \u279e 19",
+      "Intellect: 16 \u279e 17",
+      "Stamina: 20 \u279e 22",
+      "Expertiserating: 15 \u279e 16",
+      "Spellpower: 14 \u279e 15",
+      "Armor: 738 \u279e 814"
+    ]
+  },
+  {
+    "id": 280929,
+    "name": "Justice Spaulders",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 44514 \u279e 56813",
+      "Strength: 16 \u279e 17",
+      "Intellect: 12 \u279e 13",
+      "Stamina: 12 \u279e 13",
+      "Hitrating: 10 \u279e 11",
+      "Spellpower: 11 \u279e 12",
+      "Armor: 553 \u279e 594",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280930,
+    "name": "Justice Crown",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 44678 \u279e 51721",
+      "Armor: 599 \u279e 626"
+    ]
+  },
+  {
+    "id": 280931,
+    "name": "Justice Gloves",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 3123 \u279e 38445",
+      "Intellect: 23 \u279e 24",
+      "Spellpower: 9 \u279e 10",
+      "Healingspell: 17 \u279e 19",
+      "Armor: 461 \u279e 495",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280932,
+    "name": "Justice Treads",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 4502 \u279e 57435",
+      "Intellect: 12 \u279e 13",
+      "Spellpower: 7 \u279e 10",
+      "Healingspell: 13 \u279e 19",
+      "Armor: 507 \u279e 544",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280933,
+    "name": "Justice Legplates",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 6336 \u279e 84899",
+      "Intellect: 17 \u279e 19",
+      "Spirit: 15 \u279e 16",
+      "Stamina: 20 \u279e 22",
+      "Spellpower: 11 \u279e 12",
+      "Healingspell: 22 \u279e 25",
+      "Armor: 646 \u279e 712"
+    ]
+  },
+  {
+    "id": 280934,
+    "name": "Justice Tunic",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 6555 \u279e 8528",
+      "Intellect: 21 \u279e 22",
+      "Stamina: 20 \u279e 21",
+      "Criticalstrikerating: 14 \u279e 15",
+      "Healingspell: 23 \u279e 25",
+      "Armor: 738 \u279e 814"
+    ]
+  },
+  {
+    "id": 280935,
+    "name": "Justice Epaulets",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 42229 \u279e 53897",
+      "Intellect: 11 \u279e 12",
+      "Spirit: 10 \u279e 11",
+      "Stamina: 16 \u279e 17",
+      "Spellpower: 7 \u279e 10",
+      "Healingspell: 15 \u279e 19",
+      "Armor: 553 \u279e 594",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280936,
+    "name": "Justice Headpiece",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 42389 \u279e 49071",
+      "Intellect: 20 \u279e 21",
+      "Armor: 599 \u279e 626"
+    ]
+  },
+  {
+    "id": 280937,
+    "name": "Justice Greathelm",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 42553 \u279e 49261",
+      "Stamina: 27 \u279e 28",
+      "Armor: 599 \u279e 626"
+    ]
+  },
+  {
+    "id": 280938,
+    "name": "Justice Handguards",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 28695 \u279e 36624",
+      "Intellect: 14 \u279e 15",
+      "Stamina: 19 \u279e 20",
+      "Defenserating: 5 \u279e 6",
+      "Spellpower: 20 \u279e 21",
+      "Armor: 461 \u279e 495",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280939,
+    "name": "Justice Sabatons",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 42881 \u279e 54729",
+      "Stamina: 21 \u279e 22",
+      "Spellpower: 11 \u279e 12",
+      "Armor: 507 \u279e 544",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280940,
+    "name": "Justice Legguards",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 57498 \u279e 896",
+      "Intellect: 22 \u279e 23",
+      "Stamina: 25 \u279e 27",
+      "Defenserating: 7 \u279e 8",
+      "Hitrating: 13 \u279e 14",
+      "Spellpower: 12 \u279e 13",
+      "Armor: 646 \u279e 712"
+    ]
+  },
+  {
+    "id": 280941,
+    "name": "Justice Chestguard",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 57717 \u279e 81214",
+      "Intellect: 19 \u279e 20",
+      "Stamina: 27 \u279e 29",
+      "Defenserating: 7 \u279e 8",
+      "Shieldblockrating: 10 \u279e 11",
+      "Spellpower: 15 \u279e 16",
+      "Armor: 738 \u279e 814"
+    ]
+  },
+  {
+    "id": 280942,
+    "name": "Justice Pauldrons",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 43369 \u279e 55352",
+      "Stamina: 21 \u279e 22",
+      "Defenserating: 5 \u279e 6",
+      "Spellpower: 11 \u279e 12",
+      "Armor: 553 \u279e 594",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280944,
+    "name": "Spiritcaller Epaulets",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 37689 \u279e 4813",
+      "Spirit: 13 \u279e 14",
+      "Stamina: 16 \u279e 17",
+      "Spellpower: 9 \u279e 10",
+      "Healingspell: 17 \u279e 19",
+      "Armor: 312 \u279e 335",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280945,
+    "name": "Spiritcaller Greaves",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 37831 \u279e 48284",
+      "Intellect: 13 \u279e 14",
+      "Spirit: 12 \u279e 13",
+      "Spellpower: 12 \u279e 13",
+      "Healingspell: 25 \u279e 27",
+      "Armor: 286 \u279e 307",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280947,
+    "name": "Spiritcaller Pants",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 5589 \u279e 71184",
+      "Intellect: 20 \u279e 22",
+      "Spirit: 14 \u279e 15",
+      "Stamina: 21 \u279e 23",
+      "Spellpower: 8 \u279e 10",
+      "Healingspell: 16 \u279e 19",
+      "Armor: 364 \u279e 401"
+    ]
+  },
+  {
+    "id": 280949,
+    "name": "Spiritcaller Gauntlets",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 25482 \u279e 32523",
+      "Intellect: 23 \u279e 24",
+      "Spellpower: 9 \u279e 10",
+      "Healingspell: 17 \u279e 19",
+      "Armor: 260 \u279e 279",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280950,
+    "name": "Spiritcaller Breastplate",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 51153 \u279e 71978",
+      "Intellect: 20 \u279e 22",
+      "Spirit: 17 \u279e 19",
+      "Stamina: 21 \u279e 23",
+      "Healingspell: 23 \u279e 25",
+      "Armor: 416 \u279e 458"
+    ]
+  },
+  {
+    "id": 280951,
+    "name": "Spiritcaller Helmet",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 38673 \u279e 44769",
+      "Intellect: 17 \u279e 18",
+      "Stamina: 20 \u279e 21",
+      "Spellpower: 33 \u279e 11",
+      "Healingspell: 0 \u279e 22",
+      "Damagespell: 11 \u279e 0",
+      "Armor: 338 \u279e 353"
+    ]
+  },
+  {
+    "id": 280952,
+    "name": "Spiritcaller Grips",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 26434 \u279e 33738",
+      "Intellect: 14 \u279e 12",
+      "Stamina: 16 \u279e 15",
+      "Hitrating: 0 \u279e 10",
+      "Spellpower: 13 \u279e 14",
+      "Armor: 260 \u279e 279",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280953,
+    "name": "Spiritcaller Treads",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 39970 \u279e 51013",
+      "Strength: 16 \u279e 17",
+      "Intellect: 13 \u279e 10",
+      "Stamina: 16 \u279e 11",
+      "Criticalstrikerating: 0 \u279e 14",
+      "Spellpower: 14 \u279e 15",
+      "Armor: 286 \u279e 307",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280954,
+    "name": "Spiritcaller Leggings",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 53245 \u279e 74922",
+      "Agility: 13 \u279e 0",
+      "Strength: 19 \u279e 20",
+      "Intellect: 16 \u279e 17",
+      "Stamina: 20 \u279e 21",
+      "Criticalstrikerating: 0 \u279e 14",
+      "Spellpower: 12 \u279e 13",
+      "Armor: 364 \u279e 401"
+    ]
+  },
+  {
+    "id": 280955,
+    "name": "Spiritcaller Armor",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 48344 \u279e 68026",
+      "Strength: 20 \u279e 22",
+      "Intellect: 19 \u279e 20",
+      "Stamina: 25 \u279e 21",
+      "Criticalstrikerating: 0 \u279e 14",
+      "Spellpower: 12 \u279e 13",
+      "Armor: 416 \u279e 458"
+    ]
+  },
+  {
+    "id": 280956,
+    "name": "Spiritcaller Spaulders",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 36561 \u279e 46662",
+      "Strength: 15 \u279e 16",
+      "Intellect: 11 \u279e 12",
+      "Stamina: 21 \u279e 17",
+      "Expertiserating: 0 \u279e 11",
+      "Spellpower: 13 \u279e 14",
+      "Armor: 312 \u279e 335",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280957,
+    "name": "Spiritcaller Crown",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 3672 \u279e 42488",
+      "Agility: 8 \u279e 0",
+      "Strength: 20 \u279e 21",
+      "Stamina: 21 \u279e 22",
+      "Expertiserating: 0 \u279e 8",
+      "Armor: 338 \u279e 353"
+    ]
+  },
+  {
+    "id": 280958,
+    "name": "Spiritcaller Gloves",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 24454 \u279e 31210",
+      "Intellect: 13 \u279e 14",
+      "Spirit: 12 \u279e 13",
+      "Spellpower: 14 \u279e 15",
+      "Armor: 260 \u279e 279",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280959,
+    "name": "Spiritcaller Boots",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 36982 \u279e 47199",
+      "Intellect: 12 \u279e 13",
+      "Spellpower: 27 \u279e 28",
+      "Armor: 286 \u279e 307",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280960,
+    "name": "Spiritcaller Kilt",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 49279 \u279e 69341",
+      "Intellect: 20 \u279e 22",
+      "Stamina: 21 \u279e 23",
+      "Spellpower: 29 \u279e 32",
+      "Armor: 364 \u279e 401"
+    ]
+  },
+  {
+    "id": 280961,
+    "name": "Spiritcaller Embrace",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 49467 \u279e 6965",
+      "Intellect: 17 \u279e 19",
+      "Spirit: 12 \u279e 10",
+      "Stamina: 20 \u279e 22",
+      "Spellpower: 0 \u279e 23",
+      "Naturespell: 23 \u279e 0",
+      "Armor: 416 \u279e 458"
+    ]
+  },
+  {
+    "id": 280962,
+    "name": "Spiritcaller Mantle",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 3742 \u279e 47737",
+      "Stamina: 16 \u279e 17",
+      "Spellpower: 13 \u279e 16",
+      "Armor: 312 \u279e 335",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280963,
+    "name": "Spiritcaller Headdress",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 37544 \u279e 43462",
+      "Stamina: 21 \u279e 22",
+      "Armor: 338 \u279e 353"
+    ]
+  },
+  {
+    "id": 280965,
+    "name": "Grovekeeper Handguards",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 21089 \u279e 26916",
+      "Stamina: 16 \u279e 17",
+      "Spellpower: 5 \u279e 7",
+      "Healingspell: 10 \u279e 13",
+      "Armor: 123 \u279e 131",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280967,
+    "name": "Grovekeeper Boots",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 31699 \u279e 4457",
+      "Intellect: 23 \u279e 24",
+      "Spellpower: 9 \u279e 10",
+      "Healingspell: 17 \u279e 19",
+      "Armor: 136 \u279e 144",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280971,
+    "name": "Grovekeeper Legguards",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 43897 \u279e 61768",
+      "Intellect: 20 \u279e 22",
+      "Spirit: 17 \u279e 19",
+      "Stamina: 21 \u279e 23",
+      "Spellpower: 12 \u279e 13",
+      "Healingspell: 23 \u279e 24",
+      "Armor: 173 \u279e 188"
+    ]
+  },
+  {
+    "id": 280974,
+    "name": "Grovekeeper Chestguard",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 44362 \u279e 62423",
+      "Intellect: 20 \u279e 22",
+      "Spirit: 17 \u279e 19",
+      "Stamina: 21 \u279e 23",
+      "Healingspell: 23 \u279e 25",
+      "Armor: 197 \u279e 215"
+    ]
+  },
+  {
+    "id": 280976,
+    "name": "Grovekeeper Pauldrons",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 3410 \u279e 38812",
+      "Intellect: 13 \u279e 14",
+      "Spirit: 12 \u279e 13",
+      "Spellpower: 9 \u279e 10",
+      "Healingspell: 17 \u279e 19",
+      "Armor: 148 \u279e 157",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280977,
+    "name": "Grovekeeper Cover",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 3525 \u279e 35336",
+      "Intellect: 17 \u279e 18",
+      "Stamina: 20 \u279e 21",
+      "Armor: 160 \u279e 167"
+    ]
+  },
+  {
+    "id": 280986,
+    "name": "Grovekeeper Headdress",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 32422 \u279e 37532",
+      "Stamina: 24 \u279e 25",
+      "Armor: 160 \u279e 167"
+    ]
+  },
+  {
+    "id": 280987,
+    "name": "Grovekeeper Spaulders",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 32539 \u279e 41530",
+      "Agility: 9 \u279e 11",
+      "Strength: 14 \u279e 15",
+      "Stamina: 24 \u279e 25",
+      "Armor: 148 \u279e 157",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280988,
+    "name": "Grovekeeper Armor",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 43427 \u279e 6117",
+      "Agility: 11 \u279e 13",
+      "Strength: 17 \u279e 18",
+      "Stamina: 27 \u279e 29",
+      "Armor: 197 \u279e 215"
+    ]
+  },
+  {
+    "id": 280989,
+    "name": "Grovekeeper Leggings",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 43579 \u279e 61321",
+      "Agility: 16 \u279e 18",
+      "Strength: 20 \u279e 22",
+      "Stamina: 24 \u279e 26",
+      "Armor: 173 \u279e 188"
+    ]
+  },
+  {
+    "id": 280990,
+    "name": "Grovekeeper Treads",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 32889 \u279e 41977",
+      "Strength: 16 \u279e 17",
+      "Stamina: 20 \u279e 21",
+      "Armor: 136 \u279e 144",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280991,
+    "name": "Grovekeeper Gauntlets",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 22122 \u279e 28234",
+      "Strength: 16 \u279e 17",
+      "Stamina: 20 \u279e 21",
+      "Defenserating: 8 \u279e 9",
+      "Expertiserating: 10 \u279e 11",
+      "Armor: 123 \u279e 131",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280992,
+    "name": "Grovekeeper Antlers",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 33122 \u279e 38343",
+      "Armor: 160 \u279e 167"
+    ]
+  },
+  {
+    "id": 280993,
+    "name": "Grovekeeper Mantle",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 33240 \u279e 42423",
+      "Agility: 9 \u279e 10",
+      "Strength: 16 \u279e 17",
+      "Intellect: 13 \u279e 14",
+      "Stamina: 20 \u279e 21",
+      "Armor: 148 \u279e 157",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280994,
+    "name": "Grovekeeper Leathers",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 44358 \u279e 62417",
+      "Agility: 20 \u279e 22",
+      "Strength: 19 \u279e 20",
+      "Intellect: 14 \u279e 15",
+      "Stamina: 21 \u279e 23",
+      "Armor: 197 \u279e 215"
+    ]
+  },
+  {
+    "id": 280995,
+    "name": "Grovekeeper Kilt",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 4278 \u279e 56676",
+      "Agility: 15 \u279e 16",
+      "Strength: 20 \u279e 21",
+      "Intellect: 17 \u279e 18",
+      "Stamina: 22 \u279e 23",
+      "Armor: 173 \u279e 188"
+    ]
+  },
+  {
+    "id": 280996,
+    "name": "Grovekeeper Sandals",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 344 \u279e 3884",
+      "Agility: 20 \u279e 21",
+      "Strength: 12 \u279e 13",
+      "Armor: 136 \u279e 144",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280997,
+    "name": "Grovekeeper Mitts",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 2456 \u279e 2618",
+      "Strength: 13 \u279e 14",
+      "Intellect: 12 \u279e 13",
+      "Stamina: 16 \u279e 17",
+      "Armor: 123 \u279e 131",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 280998,
+    "name": "Grovekeeper Cowl",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 68",
+      "Sell Price: 3639 \u279e 35469",
+      "Intellect: 20 \u279e 21",
+      "Armor: 160 \u279e 167"
+    ]
+  },
+  {
+    "id": 280999,
+    "name": "Grovekeeper Shoulderpads",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 3757 \u279e 39255",
+      "Intellect: 17 \u279e 18",
+      "Spellpower: 14 \u279e 16",
+      "Armor: 148 \u279e 157",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 281000,
+    "name": "Grovekeeper Vest",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 42174 \u279e 59344",
+      "Intellect: 17 \u279e 19",
+      "Spirit: 16 \u279e 17",
+      "Stamina: 20 \u279e 22",
+      "Hitrating: 12 \u279e 13",
+      "Spellpower: 18 \u279e 19",
+      "Armor: 197 \u279e 215"
+    ]
+  },
+  {
+    "id": 281001,
+    "name": "Grovekeeper Trousers",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 72",
+      "Sell Price: 42331 \u279e 59564",
+      "Intellect: 20 \u279e 22",
+      "Spirit: 14 \u279e 15",
+      "Stamina: 21 \u279e 23",
+      "Spellpower: 22 \u279e 23",
+      "Armor: 173 \u279e 188"
+    ]
+  },
+  {
+    "id": 281002,
+    "name": "Grovekeeper Stompers",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 31951 \u279e 4778",
+      "Intellect: 13 \u279e 14",
+      "Spirit: 12 \u279e 13",
+      "Spellpower: 14 \u279e 15",
+      "Armor: 136 \u279e 144",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  },
+  {
+    "id": 281003,
+    "name": "Grovekeeper Grips",
+    "section": "Other Items",
+    "changes": [
+      "Item Level: 65 \u279e 70",
+      "Sell Price: 21492 \u279e 27431",
+      "Stamina: 16 \u279e 17",
+      "Spellpower: 22 \u279e 23",
+      "Armor: 123 \u279e 131",
+      "Natureresistance: 7 \u279e 8"
+    ]
+  }
+]

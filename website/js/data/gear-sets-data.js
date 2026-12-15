@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Complete Armor & Gear Sets Dataset (228 Sets)
- * Enriched with live ForeverDB itemsets.json set bonuses & Classic Era diffs (Build 1.60.1.71346 + Dec 10 hotfixes, GPL-3.0)
+ * Enriched with live ForeverDB itemsets.json set bonuses & Dec 14, 2026 Tier 1 Raid Loot Overhaul (iLvl 68–72)
  */
 window.WOW_GEAR_SETS = [
   {
@@ -18495,11 +18495,13 @@ window.WOW_GEAR_SETS = [
         "itemId": 280455,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Manaflare Cowl",
+        "name": "Manaflare Crown",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_cloth_raidmagehyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+18 Sta · +21 Int · +10 Nature Res · +1.0% Crit · +27 SP"
       },
       {
         "itemId": 280454,
@@ -18507,19 +18509,23 @@ window.WOW_GEAR_SETS = [
         "slotName": "Shoulder",
         "name": "Manaflare Mantle",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_cloth_raidmagehyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +14 Int · +8 Nature Res · +1.0% Hit · +16 SP · 4 Spell Pen"
       },
       {
         "itemId": 280450,
         "slotId": 20,
         "slotName": "Chest",
-        "name": "Manaflare Vestments",
+        "name": "Manaflare Robes",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_chest_cloth_raidmagehyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 65,
+        "stats": "+21 Sta · +15 Int · +10 Nature Res · +1.1% Hit · +1.0% Crit · +20 SP"
       },
       {
         "itemId": 280451,
@@ -18527,9 +18533,11 @@ window.WOW_GEAR_SETS = [
         "slotName": "Hands",
         "name": "Manaflare Gloves",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_cloth_raidmagehyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+14 Sta · +16 Int · +12 Spi · +8 Nature Res · +1.1% Hit · +15 SP"
       },
       {
         "itemId": 280453,
@@ -18537,9 +18545,11 @@ window.WOW_GEAR_SETS = [
         "slotName": "Legs",
         "name": "Manaflare Pants",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_cloth_raidmagehyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+18 Sta · +22 Int · +11 Spi · +10 Nature Res · +23 SP · 5 Spell Pen"
       },
       {
         "itemId": 280452,
@@ -18547,9 +18557,11 @@ window.WOW_GEAR_SETS = [
         "slotName": "Feet",
         "name": "Manaflare Boots",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_cloth_raidmagehyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +13 Int · +8 Nature Res · +28 SP"
       }
     ],
     "bonuses": [
@@ -18579,7 +18591,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Arcane Power ability by 60 sec, causes your Combustion spell to last until you have dealt 4 critical strikes, and increases your chance to trigger Fingers of Frost by 5%."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2099,
@@ -18595,61 +18608,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280877,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Grimstitch Helm",
+        "name": "Grimstitch Mask",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_leather_raidroguehyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+18 Str · +21 Agi · +22 Sta · +10 Nature Res · +1.6% Hit"
       },
       {
         "itemId": 280876,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Grimstitch Pauldrons",
+        "name": "Grimstitch Spaulders",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_leather_raidroguehyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+13 Str · +19 Agi · +18 Sta · +8 Nature Res · +1.0% Crit"
       },
       {
         "itemId": 280879,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "Grimstitch Breastplate",
+        "name": "Grimstitch Chestpiece",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_robe_leather_raidroguehyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+29 Agi · +22 Sta · +10 Nature Res · +1.6% Hit · +1.0% Crit"
       },
       {
         "itemId": 280875,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "Grimstitch Gauntlets",
+        "name": "Grimstitch Gloves",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_leather_raidroguehyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+14 Str · +16 Agi · +17 Sta · +8 Nature Res · +1.0% Crit"
       },
       {
         "itemId": 280872,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Grimstitch Legguards",
+        "name": "Grimstitch Pants",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_leather_raidroguehyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+19 Str · +22 Agi · +23 Sta · +10 Nature Res · +1.7% Hit"
       },
       {
         "itemId": 280878,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "Grimstitch Sabatons",
+        "name": "Grimstitch Boots",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_leather_raidroguehyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+24 Agi · +16 Sta · +8 Nature Res · +1.3% Hit"
       }
     ],
     "bonuses": [
@@ -18679,7 +18704,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cost of your Eviscerate and Death Mark abilities by 5 Energy."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2100,
@@ -18695,31 +18721,37 @@ window.WOW_GEAR_SETS = [
         "itemId": 280887,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Demonheart Cowl",
+        "name": "Demonheart Skullcap",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_cloth_raidwarlockhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+21 Sta · +18 Int · +10 Nature Res · +1.1% Hit · +21 SP · 4 Spell Pen"
       },
       {
         "itemId": 280882,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Demonheart Mantle",
+        "name": "Demonheart Spaulders",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_cloth_raidwarlockhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+15 Sta · +14 Int · +8 Nature Res · +1.0% Hit · +1.0% Crit · +16 SP"
       },
       {
         "itemId": 280883,
         "slotId": 20,
         "slotName": "Chest",
-        "name": "Demonheart Vestments",
+        "name": "Demonheart Robes",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_chest_cloth_raidwarlockhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 65,
+        "stats": "+21 Sta · +16 Int · +10 Nature Res · +2.0% Hit · +20 SP"
       },
       {
         "itemId": 280888,
@@ -18727,19 +18759,23 @@ window.WOW_GEAR_SETS = [
         "slotName": "Hands",
         "name": "Demonheart Gloves",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_cloth_raidwarlockhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Sta · +16 Int · +8 Nature Res · +1.0% Crit · +16 SP"
       },
       {
         "itemId": 280886,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Demonheart Pants",
+        "name": "Demonheart Leggings",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_cloth_raidwarlockhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+18 Sta · +21 Int · +12 Spi · +10 Nature Res · +1.3% Hit · +22 SP"
       },
       {
         "itemId": 280889,
@@ -18747,9 +18783,11 @@ window.WOW_GEAR_SETS = [
         "slotName": "Feet",
         "name": "Demonheart Boots",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_cloth_raidwarlockhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+22 Sta · +17 Int · +8 Nature Res · +19 SP"
       }
     ],
     "bonuses": [
@@ -18779,7 +18817,8 @@ window.WOW_GEAR_SETS = [
         "text": "Your Life Tap generates 20% more Mana at no additional Health cost."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2101,
@@ -18795,61 +18834,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280898,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Wildstalker Helm",
+        "name": "Wildstalker's Helm",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_mail_raidhunterhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+21 Agi · +20 Sta · +19 Int · +10 Nature Res · +1.0% Crit"
       },
       {
         "itemId": 280897,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Wildstalker Pauldrons",
+        "name": "Wildstalker's Spaulders",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_l_mail_raidhunterhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+25 Agi · +12 Sta · +11 Int · +8 Nature Res · +1.0% Crit"
       },
       {
         "itemId": 280896,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "Wildstalker Breastplate",
+        "name": "Wildstalker's Breastplate",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_chest_mail_raidhunterhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+29 Agi · +21 Sta · +17 Int · +10 Nature Res · +1.0% Crit"
       },
       {
         "itemId": 280893,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "Wildstalker Gauntlets",
+        "name": "Wildstalker's Gauntlets",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_mail_raidhunterhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Agi · +12 Sta · +15 Int · +8 Spi · +8 Nature Res · +1.0% Crit"
       },
       {
         "itemId": 280895,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Wildstalker Legguards",
+        "name": "Wildstalker's Legguards",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_mail_raidhunterhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+23 Agi · +21 Sta · +22 Int · +10 Nature Res · +1.0% Crit"
       },
       {
         "itemId": 280894,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "Wildstalker Sabatons",
+        "name": "Wildstalker's Greaves",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_mail_raidhunterhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Agi · +13 Sta · +12 Int · +8 Nature Res · +1.1% Hit · +1.0% Crit"
       }
     ],
     "bonuses": [
@@ -18879,7 +18930,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Aimed Shot, Multi-Shot, and Strider Kick abilities by 1 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2102,
@@ -18895,61 +18947,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280904,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Battlegear of Glory Helm",
+        "name": "Helm of Glory",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_plate_raidwarriorhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+30 Str · +20 Sta · +10 Nature Res · +1.0% Crit"
       },
       {
         "itemId": 280903,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Battlegear of Glory Pauldrons",
+        "name": "Shoulders of Glory",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_plate_raidwarriorhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+19 Str · +13 Agi · +19 Sta · +8 Nature Res · +1.0% Exp"
       },
       {
         "itemId": 280902,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "Battlegear of Glory Breastplate",
+        "name": "Breastplate of Glory",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_chest_plate_raidwarriorhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+22 Str · +23 Sta · +10 Nature Res · +1.9% Hit · +1.7% Exp"
       },
       {
         "itemId": 280899,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "Battlegear of Glory Gauntlets",
+        "name": "Gauntlets of Glory",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_plate_raidwarriorhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Str · +14 Agi · +16 Sta · +8 Nature Res · +1.2% Exp"
       },
       {
         "itemId": 280901,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Battlegear of Glory Legguards",
+        "name": "Legplates of Glory",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_plate_raidwarriorhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+26 Str · +17 Agi · +27 Sta · +10 Nature Res · +1.1% Hit"
       },
       {
         "itemId": 280900,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "Battlegear of Glory Sabatons",
+        "name": "Greaves of Glory",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_plate_raidwarriorhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+24 Str · +17 Sta · +8 Nature Res · +1.0% Crit"
       }
     ],
     "bonuses": [
@@ -18979,7 +19043,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Bloodrage ability by 30 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2103,
@@ -18995,61 +19060,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280910,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Battleplate of Glory Helm",
+        "name": "Greathelm of Glory",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_plate_raidwarriorhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+16 Str · +32 Sta · +10 Nature Res · +11 Def · +1.2% Exp"
       },
       {
         "itemId": 280909,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Battleplate of Glory Pauldrons",
+        "name": "Pauldrons of Glory",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_plate_raidwarriorhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+15 Str · +24 Sta · +8 Nature Res · +8 Def · +1.2% Exp"
       },
       {
         "itemId": 280908,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "Battleplate of Glory Breastplate",
+        "name": "Chestguard of Glory",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_chest_plate_raidwarriorhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+20 Str · +7 Agi · +31 Sta · +10 Nature Res · +10 Def · +1.1% Hit"
       },
       {
         "itemId": 280905,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "Battleplate of Glory Gauntlets",
+        "name": "Handguards of Glory",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_plate_raidwarriorhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Str · +7 Agi · +23 Sta · +8 Nature Res · +10 Def"
       },
       {
         "itemId": 280907,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Battleplate of Glory Legguards",
+        "name": "Legguards of Glory",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_plate_raidwarriorhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+23 Str · +24 Sta · +10 Nature Res · +12 Def · +1.1% Parry"
       },
       {
         "itemId": 280906,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "Battleplate of Glory Sabatons",
+        "name": "Sabatons of Glory",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_plate_raidwarriorhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+15 Str · +23 Sta · +8 Nature Res · +10 Def · +0.8% Exp"
       }
     ],
     "bonuses": [
@@ -19074,7 +19151,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Last Stand ability by 60 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2104,
@@ -19090,61 +19168,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280918,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Vestments of Conviction Cowl",
+        "name": "Halo of Conviction",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_cloth_raidpriesthyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+22 Sta · +21 Int · +14 Spi · +10 Nature Res · +40 Heal / +13 SP"
       },
       {
         "itemId": 280917,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Vestments of Conviction Mantle",
+        "name": "Pauldrons of Conviction",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_r_cloth_raidpriesthyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Sta · +13 Int · +15 Spi · +8 Nature Res · +25 Heal / +12 SP"
       },
       {
         "itemId": 280912,
         "slotId": 20,
         "slotName": "Chest",
-        "name": "Vestments of Conviction Vestments",
+        "name": "Robes of Conviction",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_robe_cloth_raidpriesthyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 65,
+        "stats": "+20 Sta · +15 Int · +15 Spi · +10 Nature Res · +1.0% Crit · +37 Heal / +12 SP"
       },
       {
         "itemId": 280913,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "Vestments of Conviction Gloves",
+        "name": "Handguards of Conviction",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_cloth_raidpriesthyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +14 Int · +13 Spi · 5 MP5 · +8 Nature Res · +17 Heal / +9 SP"
       },
       {
         "itemId": 280915,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Vestments of Conviction Pants",
+        "name": "Leggings of Conviction",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_cloth_raidpriesthyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+21 Sta · +18 Int · +22 Spi · +10 Nature Res · +25 Heal / +12 SP"
       },
       {
         "itemId": 280914,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "Vestments of Conviction Boots",
+        "name": "Boots of Conviction",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_cloth_raidpriesthyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +24 Int · +8 Nature Res · +19 Heal / +10 SP"
       }
     ],
     "bonuses": [
@@ -19169,7 +19259,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Penance and Prayer of Mending spells by 1 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2105,
@@ -19185,61 +19276,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280924,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Raiments of Conviction Cowl",
+        "name": "Crown of Conviction",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_cloth_raidpriesthyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+21 Sta · +17 Int · +10 Nature Res · +1.2% Hit · +27 SP"
       },
       {
         "itemId": 280923,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Raiments of Conviction Mantle",
+        "name": "Mantle of Conviction",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_r_cloth_raidpriesthyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +19 Int · +8 Nature Res · +1.1% Hit · +15 SP"
       },
       {
         "itemId": 280919,
         "slotId": 20,
         "slotName": "Chest",
-        "name": "Raiments of Conviction Vestments",
+        "name": "Garb of Conviction",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_robe_cloth_raidpriesthyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 65,
+        "stats": "+21 Sta · +16 Int · +10 Nature Res · +1.7% Hit · +23 SP"
       },
       {
         "itemId": 280920,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "Raiments of Conviction Gloves",
+        "name": "Gloves of Conviction",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_cloth_raidpriesthyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Sta · +13 Int · +8 Nature Res · +15 SP · 6 Spell Pen"
       },
       {
         "itemId": 280922,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Raiments of Conviction Pants",
+        "name": "Pants of Conviction",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_cloth_raidpriesthyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+23 Sta · +22 Int · +12 Spi · +10 Nature Res · +1.0% Crit · +19 SP"
       },
       {
         "itemId": 280921,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "Raiments of Conviction Boots",
+        "name": "Treads of Conviction",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_cloth_raidpriesthyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +14 Int · +13 Spi · +8 Nature Res · +1.0% Hit · +15 SP"
       }
     ],
     "bonuses": [
@@ -19269,7 +19372,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Shadow Word: Death spell by 3 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2106,
@@ -19285,21 +19389,25 @@ window.WOW_GEAR_SETS = [
         "itemId": 280930,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Justice Helm",
+        "name": "Justice Crown",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+21 Str · +17 Sta · +20 Int · +10 Nature Res · +19 SP"
       },
       {
         "itemId": 280929,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Justice Pauldrons",
+        "name": "Justice Spaulders",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Str · +13 Sta · +13 Int · +8 Nature Res · +1.1% Hit · +12 SP"
       },
       {
         "itemId": 280928,
@@ -19307,9 +19415,11 @@ window.WOW_GEAR_SETS = [
         "slotName": "Chest",
         "name": "Justice Breastplate",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_chest_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+19 Str · +22 Sta · +17 Int · +10 Nature Res · +1.6% Exp · +15 SP"
       },
       {
         "itemId": 280925,
@@ -19317,29 +19427,35 @@ window.WOW_GEAR_SETS = [
         "slotName": "Hands",
         "name": "Justice Gauntlets",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+14 Str · +16 Sta · +13 Int · +8 Nature Res · +1.1% Hit · +15 SP"
       },
       {
         "itemId": 280927,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Justice Legguards",
+        "name": "Justice Leggings",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+20 Str · +21 Sta · +20 Int · +10 Nature Res · +1.0% Crit · +13 SP"
       },
       {
         "itemId": 280926,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "Justice Sabatons",
+        "name": "Justice Greaves",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Str · +12 Sta · +11 Int · +8 Nature Res · +1.0% Crit · +16 SP"
       }
     ],
     "bonuses": [
@@ -19369,7 +19485,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Judgement spell by 0.5 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2107,
@@ -19385,61 +19502,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280936,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Justice Helm",
+        "name": "Justice Headpiece",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+21 Sta · +21 Int · +14 Spi · +10 Nature Res · +40 Heal / +13 SP"
       },
       {
         "itemId": 280935,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Justice Pauldrons",
+        "name": "Justice Epaulets",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Sta · +12 Int · +11 Spi · +8 Nature Res · +1.0% Crit · +19 Heal / +10 SP"
       },
       {
         "itemId": 280934,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "Justice Breastplate",
+        "name": "Justice Tunic",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_chest_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+21 Sta · +22 Int · +10 Nature Res · +1.1% Crit · +25 Heal / +12 SP"
       },
       {
         "itemId": 280931,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "Justice Gauntlets",
+        "name": "Justice Gloves",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +24 Int · +8 Nature Res · +19 Heal / +10 SP"
       },
       {
         "itemId": 280933,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Justice Legguards",
+        "name": "Justice Legplates",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+22 Sta · +19 Int · +16 Spi · +10 Nature Res · +1.0% Crit · +25 Heal / +12 SP"
       },
       {
         "itemId": 280932,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "Justice Sabatons",
+        "name": "Justice Treads",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +13 Int · 5 MP5 · +8 Nature Res · +1.0% Crit · +19 Heal / +10 SP"
       }
     ],
     "bonuses": [
@@ -19464,7 +19593,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Holy Shock spell by 1 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2108,
@@ -19480,11 +19610,13 @@ window.WOW_GEAR_SETS = [
         "itemId": 280937,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Justice Helm",
+        "name": "Justice Greathelm",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+28 Sta · +20 Int · +10 Nature Res · +7 Def · +2.0% Block · +20 SP"
       },
       {
         "itemId": 280942,
@@ -19492,29 +19624,35 @@ window.WOW_GEAR_SETS = [
         "slotName": "Shoulder",
         "name": "Justice Pauldrons",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+22 Sta · +15 Int · +8 Nature Res · +6 Def · +12 SP"
       },
       {
         "itemId": 280941,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "Justice Breastplate",
+        "name": "Justice Chestguard",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_chest_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+29 Sta · +20 Int · +10 Nature Res · +8 Def · +2.2% Block · +16 SP"
       },
       {
         "itemId": 280938,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "Justice Gauntlets",
+        "name": "Justice Handguards",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+20 Sta · +15 Int · +8 Nature Res · +6 Def · +21 SP"
       },
       {
         "itemId": 280940,
@@ -19522,9 +19660,11 @@ window.WOW_GEAR_SETS = [
         "slotName": "Legs",
         "name": "Justice Legguards",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+27 Sta · +23 Int · +10 Nature Res · +8 Def · +1.4% Hit · +13 SP"
       },
       {
         "itemId": 280939,
@@ -19532,9 +19672,11 @@ window.WOW_GEAR_SETS = [
         "slotName": "Feet",
         "name": "Justice Sabatons",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_plate_raidpaladinhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+22 Sta · +15 Int · +8 Nature Res · +5 Def · +0.8% Exp · +12 SP"
       }
     ],
     "bonuses": [
@@ -19559,7 +19701,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the duration of Forbearance any time you gain it by 10.0 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2109,
@@ -19575,61 +19718,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280951,
         "slotId": 1,
         "slotName": "Head",
-        "name": "The Spiritcaller Headpiece",
+        "name": "Spiritcaller Helmet",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+21 Sta · +18 Int · +16 Spi · 5 MP5 · +10 Nature Res · +22 Heal / +0 SP"
       },
       {
         "itemId": 280944,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "The Spiritcaller Spaulders",
+        "name": "Spiritcaller Epaulets",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Sta · +16 Int · +14 Spi · +8 Nature Res · +19 Heal / +10 SP"
       },
       {
         "itemId": 280950,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "The Spiritcaller Tunic",
+        "name": "Spiritcaller Breastplate",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_chest_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+23 Sta · +22 Int · +19 Spi · +10 Nature Res · +25 Heal / +12 SP"
       },
       {
         "itemId": 280949,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "The Spiritcaller Grips",
+        "name": "Spiritcaller Gauntlets",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +24 Int · +8 Nature Res · +19 Heal / +10 SP"
       },
       {
         "itemId": 280947,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "The Spiritcaller Leggings",
+        "name": "Spiritcaller Pants",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+23 Sta · +22 Int · +15 Spi · +10 Nature Res · +1.0% Crit · +19 Heal / +10 SP"
       },
       {
         "itemId": 280945,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "The Spiritcaller Greaves",
+        "name": "Spiritcaller Greaves",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +14 Int · +13 Spi · +8 Nature Res · +27 Heal / +13 SP"
       }
     ],
     "bonuses": [
@@ -19654,7 +19809,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Riptide spell by 1 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2110,
@@ -19670,61 +19826,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280957,
         "slotId": 1,
         "slotName": "Head",
-        "name": "The Spiritcaller's Rage Headpiece",
+        "name": "Spiritcaller Crown",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+21 Str · +22 Sta · +12 Int · +10 Nature Res · +20 SP · +0.8% Exp"
       },
       {
         "itemId": 280956,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "The Spiritcaller's Rage Spaulders",
+        "name": "Spiritcaller Spaulders",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Str · +17 Sta · +12 Int · +8 Nature Res · +14 SP · +1.1% Exp"
       },
       {
         "itemId": 280955,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "The Spiritcaller's Rage Tunic",
+        "name": "Spiritcaller Armor",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_chest_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+22 Str · +21 Sta · +20 Int · +10 Nature Res · +13 SP · +1.0% Crit"
       },
       {
         "itemId": 280952,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "The Spiritcaller's Rage Grips",
+        "name": "Spiritcaller Grips",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Str · +15 Sta · +12 Int · +8 Nature Res · +14 SP · +1.0% Hit"
       },
       {
         "itemId": 280954,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "The Spiritcaller's Rage Leggings",
+        "name": "Spiritcaller Leggings",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+20 Str · +21 Sta · +17 Int · +10 Nature Res · +13 SP · +1.0% Crit"
       },
       {
         "itemId": 280953,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "The Spiritcaller's Rage Greaves",
+        "name": "Spiritcaller Treads",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Str · +11 Sta · +10 Int · +8 Nature Res · +15 SP · +1.0% Crit"
       }
     ],
     "bonuses": [
@@ -19754,7 +19922,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Stormstrike ability by 0.5 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2111,
@@ -19770,61 +19939,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280963,
         "slotId": 1,
         "slotName": "Head",
-        "name": "The Spiritcaller's Storm Headpiece",
+        "name": "Spiritcaller Headdress",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+22 Sta · +12 Int · +10 Nature Res · +1.0% Hit · +23 SP · 5 Spell Pen"
       },
       {
         "itemId": 280962,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "The Spiritcaller's Storm Spaulders",
+        "name": "Spiritcaller Mantle",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Sta · +16 Int · +8 Nature Res · +1.0% Crit · +16 SP"
       },
       {
         "itemId": 280961,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "The Spiritcaller's Storm Tunic",
+        "name": "Spiritcaller Embrace",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_chest_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+22 Sta · +19 Int · +10 Spi · +10 Nature Res · +1.0% Crit · +23 SP"
       },
       {
         "itemId": 280958,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "The Spiritcaller's Storm Grips",
+        "name": "Spiritcaller Gloves",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +14 Int · +13 Spi · +8 Nature Res · +1.0% Hit · +15 SP"
       },
       {
         "itemId": 280960,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "The Spiritcaller's Storm Leggings",
+        "name": "Spiritcaller Kilt",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+23 Sta · +22 Int · +10 Nature Res · +32 SP"
       },
       {
         "itemId": 280959,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "The Spiritcaller's Storm Greaves",
+        "name": "Spiritcaller Boots",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_mail_raidshamanhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +13 Int · +8 Nature Res · +28 SP"
       }
     ],
     "bonuses": [
@@ -19854,7 +20035,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Lightning Mastery ability by 30 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2112,
@@ -19870,51 +20052,61 @@ window.WOW_GEAR_SETS = [
         "itemId": 280977,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Grovekeeper Cowl",
+        "name": "Grovekeeper Cover",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+21 Sta · +18 Int · +16 Spi · 5 MP5 · +10 Nature Res · +33 Heal / +11 SP"
       },
       {
         "itemId": 280976,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Grovekeeper Mantle",
+        "name": "Grovekeeper Pauldrons",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +14 Int · +13 Spi · 4 MP5 · +8 Nature Res · +19 Heal / +10 SP"
       },
       {
         "itemId": 280974,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "Grovekeeper Robes",
+        "name": "Grovekeeper Chestguard",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_robe_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+23 Sta · +22 Int · +19 Spi · +10 Nature Res · +25 Heal / +12 SP"
       },
       {
         "itemId": 280965,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "Grovekeeper Gloves",
+        "name": "Grovekeeper Handguards",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Sta · +16 Int · +8 Spi · +8 Nature Res · +1.0% Crit · +13 Heal / +7 SP"
       },
       {
         "itemId": 280971,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Grovekeeper Pants",
+        "name": "Grovekeeper Legguards",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+23 Sta · +22 Int · +19 Spi · +10 Nature Res · +24 Heal / +13 SP"
       },
       {
         "itemId": 280967,
@@ -19922,9 +20114,11 @@ window.WOW_GEAR_SETS = [
         "slotName": "Feet",
         "name": "Grovekeeper Boots",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +24 Int · +8 Nature Res · +19 Heal / +10 SP"
       }
     ],
     "bonuses": [
@@ -19949,7 +20143,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Swiftmend spell by 3.0 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2113,
@@ -19965,61 +20160,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280986,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Grovekeeper Rage Headpiece",
+        "name": "Grovekeeper Headdress",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+18 Str · +25 Sta · +10 Nature Res · +11 Def · +1.0% Dodge"
       },
       {
         "itemId": 280987,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Grovekeeper Rage Spaulders",
+        "name": "Grovekeeper Spaulders",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+15 Str · +11 Agi · +25 Sta · +8 Nature Res · +8 Def"
       },
       {
         "itemId": 280988,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "Grovekeeper Rage Tunic",
+        "name": "Grovekeeper Armor",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_robe_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+18 Str · +13 Agi · +29 Sta · +10 Nature Res · +8 Def"
       },
       {
         "itemId": 280991,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "Grovekeeper Rage Grips",
+        "name": "Grovekeeper Gauntlets",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Str · +21 Sta · +8 Nature Res · +9 Def · +1.1% Exp"
       },
       {
         "itemId": 280989,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Grovekeeper Rage Leggings",
+        "name": "Grovekeeper Leggings",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+22 Str · +18 Agi · +26 Sta · +10 Nature Res · +8 Def"
       },
       {
         "itemId": 280990,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "Grovekeeper Rage Greaves",
+        "name": "Grovekeeper Treads",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Str · +21 Sta · +8 Nature Res · +8 Def · +0.8% Hit"
       }
     ],
     "bonuses": [
@@ -20044,7 +20251,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Barkskin ability by 20 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2114,
@@ -20060,61 +20268,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280998,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Grovekeeper Eclipse Headpiece",
+        "name": "Grovekeeper Cowl",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+23 Sta · +21 Int · +13 Spi · +10 Nature Res · +1.0% Hit · +18 SP"
       },
       {
         "itemId": 280999,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Grovekeeper Eclipse Spaulders",
+        "name": "Grovekeeper Shoulderpads",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +18 Int · +8 Nature Res · +16 SP · 5 Spell Pen"
       },
       {
         "itemId": 281000,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "Grovekeeper Eclipse Tunic",
+        "name": "Grovekeeper Vest",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_robe_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+22 Sta · +19 Int · +17 Spi · +10 Nature Res · +1.3% Hit · +19 SP"
       },
       {
         "itemId": 281003,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "Grovekeeper Eclipse Grips",
+        "name": "Grovekeeper Grips",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Sta · +16 Int · +8 Nature Res · +23 SP"
       },
       {
         "itemId": 281001,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Grovekeeper Eclipse Leggings",
+        "name": "Grovekeeper Trousers",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+23 Sta · +22 Int · +15 Spi · +10 Nature Res · +23 SP"
       },
       {
         "itemId": 281002,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "Grovekeeper Eclipse Greaves",
+        "name": "Grovekeeper Stompers",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+16 Sta · +14 Int · +13 Spi · +8 Nature Res · +1.0% Hit · +15 SP"
       }
     ],
     "bonuses": [
@@ -20144,7 +20364,8 @@ window.WOW_GEAR_SETS = [
         "text": "Increases the duration of your Insect Swarm spell by 4 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2115,
@@ -20160,61 +20381,73 @@ window.WOW_GEAR_SETS = [
         "itemId": 280992,
         "slotId": 1,
         "slotName": "Head",
-        "name": "Grovekeeper Ferocity Headpiece",
+        "name": "Grovekeeper Antlers",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_helm_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 68,
+        "stats": "+21 Str · +14 Agi · +20 Sta · +19 Int · +10 Nature Res"
       },
       {
         "itemId": 280993,
         "slotId": 3,
         "slotName": "Shoulder",
-        "name": "Grovekeeper Ferocity Spaulders",
+        "name": "Grovekeeper Mantle",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_shoulder_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+17 Str · +10 Agi · +21 Sta · +14 Int · +8 Nature Res"
       },
       {
         "itemId": 280994,
         "slotId": 5,
         "slotName": "Chest",
-        "name": "Grovekeeper Ferocity Tunic",
+        "name": "Grovekeeper Leathers",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_robe_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+20 Str · +22 Agi · +23 Sta · +15 Int · +10 Nature Res"
       },
       {
         "itemId": 280997,
         "slotId": 10,
         "slotName": "Hands",
-        "name": "Grovekeeper Ferocity Grips",
+        "name": "Grovekeeper Mitts",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_glove_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+14 Str · +16 Agi · +17 Sta · +13 Int · +8 Nature Res"
       },
       {
         "itemId": 280995,
         "slotId": 7,
         "slotName": "Legs",
-        "name": "Grovekeeper Ferocity Leggings",
+        "name": "Grovekeeper Kilt",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_pant_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 72,
+        "stats": "+21 Str · +16 Agi · +23 Sta · +18 Int · +10 Nature Res"
       },
       {
         "itemId": 280996,
         "slotId": 8,
         "slotName": "Feet",
-        "name": "Grovekeeper Ferocity Greaves",
+        "name": "Grovekeeper Sandals",
         "quality": 4,
-        "icon": "inv_misc_questionmark",
+        "icon": "inv_boot_leather_raiddruidhyjalc60_d_01",
         "isNew": true,
-        "source": "Drop"
+        "source": "Drop",
+        "ilvl": 70,
+        "stats": "+13 Str · +21 Agi · +16 Sta · +8 Int · +8 Nature Res"
       }
     ],
     "bonuses": [
@@ -20244,7 +20477,8 @@ window.WOW_GEAR_SETS = [
         "text": "Reduces the cooldown of your Shifting Power ability by 1.0 sec."
       }
     ],
-    "changedVsEra": false
+    "changedVsEra": false,
+    "hotfixNote": "Dec 14 loot overhaul: pieces upgraded to iLvl 68–72 with rebalanced stats."
   },
   {
     "id": 2130,

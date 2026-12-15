@@ -52,7 +52,7 @@
         </div>
         <div style="text-align:right;flex-shrink:0;">
           <div style="font-size:0.74rem;color:#cbd5e1;font-weight:600;">${esc(item.slot || 'Loot')}</div>
-          <div style="font-size:0.68rem;color:#64748b;">iLvl ${item.ilvl || 65}</div>
+          <div style="font-size:0.68rem;color:${(item.ilvl || 65) >= 72 ? '#fbbf24' : ((item.ilvl || 65) >= 68 ? '#34d399' : '#64748b')};font-weight:${(item.ilvl || 65) >= 68 ? '700' : '500'};">iLvl ${item.ilvl || 65}${item.buffedDec14 ? ' ▲' : ''}</div>
         </div>
       </div>
     `;
@@ -253,9 +253,9 @@
 
     return `
       <div style="background:#0f172a;border:1px solid rgba(56,189,248,0.3);border-radius:10px;padding:0.9rem 1.1rem;margin-bottom:1rem;font-size:0.83rem;color:#cbd5e1;line-height:1.5;">
-        <strong style="color:#7dd3fc;">💡 Forever Tier 1 5-of-6 Flex Slot Rule (Dec 10 Update):</strong>
+        <strong style="color:#7dd3fc;">💡 Forever Tier 1 5-of-6 Flex Slot Rule (Dec 10 + Dec 14 Overhaul):</strong>
         Every Tier 1 set has <strong>6 pieces</strong> (Head, Shoulder, Chest, Hands, Legs, Feet) with bonuses at <strong>2pc, 3pc, 4pc, and 5pc</strong>.
-        On <strong>December 10, 2026</strong>, 11 DPS sets gained a <strong>second 4-piece bonus</strong> (+24 AP or +14 Spell Power). Pick 5 pieces to unlock the full 5pc capstone while keeping your strongest off-piece (e.g., <em>Lionheart Helm</em> for Warriors/Ret Paladins) in your 6th slot.
+        On <strong>December 10</strong>, 11 DPS sets gained a <strong>second 4-piece bonus</strong> (+24 AP or +14 Spell Power); on <strong>December 14</strong>, Tier 1 pieces were upgraded to <strong>iLvl 68 (Head), iLvl 70 (Shoulders/Hands/Boots), and iLvl 72 (Chest/Legs)</strong> with rebalanced stats. Pick 5 pieces for the 5pc capstone while keeping your strongest off-piece in your 6th slot.
       </div>
 
       <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem;">
@@ -280,11 +280,15 @@
               ${s.hasDouble4pc ? '<span style="background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);padding:0.12rem 0.4rem;border-radius:4px;font-size:0.66rem;font-weight:800;white-space:nowrap;">2× 4PC BONUS</span>' : ''}
             </div>
 
-            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+            <div style="display:flex;flex-direction:column;gap:0.3rem;">
               ${s.pieces.map(p => `
                 <a href="https://www.wowhead.com/forever/item=${p.itemId}" target="_blank" rel="noopener noreferrer"
-                   style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.2rem 0.45rem;border-radius:5px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);text-decoration:none;font-size:0.73rem;color:#c084fc;">
-                  <span style="color:#94a3b8;font-size:0.67rem;">${esc(p.slotName)}</span> ${esc(p.name)}
+                   style="display:flex;align-items:center;justify-content:space-between;gap:0.45rem;padding:0.25rem 0.45rem;border-radius:5px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);text-decoration:none;">
+                  <div style="min-width:0;">
+                    <div style="font-size:0.74rem;color:#c084fc;font-weight:700;"><span style="color:#94a3b8;font-weight:500;font-size:0.68rem;">${esc(p.slotName)}</span> ${esc(p.name)}</div>
+                    ${p.stats ? `<div style="font-size:0.68rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px;">${esc(p.stats)}</div>` : ''}
+                  </div>
+                  <span style="font-size:0.67rem;font-weight:700;color:${(p.ilvl || 65) >= 72 ? '#fbbf24' : ((p.ilvl || 65) >= 68 ? '#34d399' : '#64748b')};white-space:nowrap;">iLvl ${p.ilvl || 65}</span>
                 </a>
               `).join('')}
             </div>

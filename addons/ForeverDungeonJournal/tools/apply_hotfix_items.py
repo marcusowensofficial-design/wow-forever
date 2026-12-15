@@ -76,3 +76,4 @@ def loot_rows(src):
 
 rewrite("Data/ItemReqLevels.lua", req_levels)
 rewrite("Data/Dungeons.lua", loot_rows)
+rewrite("Data/Raids.lua", loot_rows)

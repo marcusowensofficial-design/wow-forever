@@ -15,7 +15,7 @@
   const DATA = {
     key: 'barrow-deeps',
     title: 'The Barrow Deeps (10-Player) — Complete Boss & Role Guide',
-    asOf: 'December 12, 2026 · Patch 1.60.1 (Post-Dec 10–11 Hotfixes)',
+    asOf: 'December 14, 2026 · Patch 1.60.1 (Post-Dec 10–11 Tuning + Dec 14 Raid Loot Overhaul)',
     statusNote: '5 of 8 bosses are currently open and can be killed in any order. The final 3 bosses inside Vord\'anaar Prison remain sealed behind The Watchers reputation gate (Brooch of the Wardens).',
     quickFacts: [
       { label: 'Raid Size', value: '10 Players · Level 60', tone: 'gold' },
@@ -45,9 +45,9 @@
         text: '**World Buffs fall off** on zone-in—bring standard consumables (all stat elixirs now last **1 hr** as of Dec 11) & Hyjal flasks instead. Frost Resistance Aura/Totem + optional Tank FR pieces soften Well of Sorrow\'s *Hydraulic Press* & *Merciless Flood*.'
       },
       {
-        title: 'Dec 10–11 Hotfixes & Dec 14 Loot Buff',
+        title: 'Dec 10–11 Tuning & Dec 14 Loot Overhaul (LIVE)',
         tone: 'violet',
-        text: 'All enemy melee damage **-25%**, boss nerfs across Chillhowl, Khalith, Amethrax, Tangleclaw & Well of Sorrow, plus the two portal-camp mobs outside Winterspring were removed Dec 11. **Hold all raid drops** — Blizzard is upgrading a majority of Tier 1 raid items on **Mon, Dec 14**!'
+        text: 'All enemy melee damage **-25%**, boss nerfs across Chillhowl, Khalith, Amethrax, Tangleclaw & Well of Sorrow, plus the two portal-camp mobs outside Winterspring removed Dec 11. **Dec 14 Loot Overhaul NOW LIVE:** 42 Barrow Deeps drops upgraded — armor up to **iLvl 68**, weapons & shields to **iLvl 70** (e.g. *Hexcalibur* 67.1 DPS / 3.40s +13 Holy SP, *Strataspike* 67.1 DPS, *Blackmaw Chopper* 67.1 DPS, *Gallowsbough* +184 Heal / +61 SP / +1.5% Crit) with broad Hit/Crit/Expertise/SP stat buffs!'
       }
     ],
     recommendedOrder: [

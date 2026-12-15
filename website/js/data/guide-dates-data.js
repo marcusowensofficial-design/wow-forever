@@ -11,10 +11,12 @@
   const DATES = {
     '2026-12-14': [
       'guide-t1-raid-dps-meta-analysis',
+      'guide-tier1-barrow-deeps-hyjal-prep',
+      'guide-hyjal-summit-boss-guide',
+      'guide-barrow-deeps-boss-guide',
       'guide-dawn-waker-secret'
     ],
     '2026-12-13': [
-      'guide-hyjal-summit-boss-guide',
       'guide-zephras-isle-zone',
       'guide-pvp-battlegrounds-hub',
       'guide-world-buffs-stacking-rules',
@@ -23,8 +25,6 @@
       'guide-world-bosses-resistance-prep'
     ],
     '2026-12-12': [
-      'guide-barrow-deeps-boss-guide',
-      'guide-tier1-barrow-deeps-hyjal-prep',
       'guide-tier1-raid-consumables',
       'guide-undermine-reals-rep-priority',
       'guide-class-mage-60',

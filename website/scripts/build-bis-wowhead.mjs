@@ -29,6 +29,8 @@ function loadWindow(relPath) {
 const WH = JSON.parse(fs.readFileSync(WH_FILE, 'utf8'));
 const WH_ALTS = fs.existsSync(WH_ALTS_FILE) ? JSON.parse(fs.readFileSync(WH_ALTS_FILE, 'utf8')) : { specs: {} };
 const OLD_SRC = fs.existsSync(OLD_SRC_FILE) ? JSON.parse(fs.readFileSync(OLD_SRC_FILE, 'utf8')) : { items: {} };
+const DEC14_FILE = path.join(ROOT, 'data', 'scraped', 'raid-items-dec14.json');
+const DEC14_ITEMS = fs.existsSync(DEC14_FILE) ? (JSON.parse(fs.readFileSync(DEC14_FILE, 'utf8')).items || {}) : {};
 
 // Global icon index across all Wowhead verbatim planner slots + local raids/reals/reps/old tooltips
 const extraIconById = new Map();
@@ -427,18 +429,22 @@ function buildItem(slotEntry, rank, opts = {}) {
   const srcInfo = classifySource(id, name, opts.whSource || '');
   const db = dbById.get(id);
   const old = OLD_SRC.items[id];
+  const live14 = DEC14_ITEMS[String(id)];
   const oldLines = old?.tt?.html ? tooltipLines(old.tt.html) : [];
-  const icon = resolveIcon(id, iconSlug, opts.slotGroup);
+  const icon = resolveIcon(id, live14?.icon || iconSlug, opts.slotGroup);
   const enchantText = (enchants || []).map(e => (e.name || '').replace(/^Enchant\s+/i, '').replace(/\s*-\s*/, ' ')).filter(Boolean).join(', ');
-  const ilvl = db?.ilvl || (srcInfo.avail === 'raid' ? 65 : (quality === 4 ? 60 : 58));
-  const lines = oldLines.length ? oldLines : [name, `Item Level ${ilvl}`, db?.stats || srcInfo.source].filter(Boolean);
+  const ilvl = live14?.ilvl || db?.ilvl || (srcInfo.avail === 'raid' ? 65 : (quality === 4 ? 60 : 58));
+  const stats = live14?.stats || db?.stats || (srcInfo.avail === 'raid' ? `iLvl ${ilvl} Tier 1 Raid` : '');
+  const lines = (live14?.lines && live14.lines.length)
+    ? live14.lines
+    : (oldLines.length ? oldLines : [live14?.name || name, `Item Level ${ilvl}`, stats || srcInfo.source].filter(Boolean));
 
   return {
     rank,
     quality: `q${Math.max(1, Math.min(5, quality || 3))}`,
     itemId: String(id),
     tipId: String(id),
-    name,
+    name: live14?.name || name,
     icon,
     side: 'both',
     source: srcInfo.source,
@@ -446,9 +452,9 @@ function buildItem(slotEntry, rank, opts = {}) {
     cat: srcInfo.cat,
     avail: srcInfo.avail,
     altLabel: cleanAltLabel(opts.altLabel || ''),
-    stats: db?.stats || (srcInfo.avail === 'raid' ? `iLvl ${ilvl} Tier 1 Raid` : ''),
+    stats,
     ilvl,
-    reqLevel: db?.reqLevel || 60,
+    reqLevel: live14?.reqLevel || db?.reqLevel || 60,
     lines,
     enchant: enchantText,
     mats: ''

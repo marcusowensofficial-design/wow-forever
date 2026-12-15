@@ -350,7 +350,7 @@ Approximate normalized score readings from the December 14 Warcraft Logs whisker
 | **5** | **Shadow Priest** | ~58.5 | ~50.0 – 67.5 | ~85.8 | 🌑 **10-Man MVP** — top-5 median plus massive raid utility |
 | **6** | **Demonology Warlock** | ~57.5 | ~48.5 – 66.5 | ~86.4 | 😈 **Strong A-Tier** — benefits from Dec 10 pet auto-attack easing (-17%) |
 | **7** | **Enhancement Shaman** | ~56.0 | ~47.3 – 65.5 | ~91.8 | ⚡ **High-Ceiling Hybrid** — top-end dot rivals Combat & Fury |
-| **8** | **Fury Warrior** | ~55.8 | ~46.2 – 65.5 | ~91.0 | 🪓 **Scaling Monster** — Dec 14 raid weapons + Dec 15 *Enrage* rework inbound |
+| **8** | **Fury Warrior** | ~55.8 | ~46.2 – 65.5 | ~91.0 | 🪓 **Scaling Monster** — Dec 14 iLvl 70 raid weapons LIVE + Dec 15 *Enrage* rework inbound |
 | **9** | **Elemental Shaman** | ~54.3 | ~44.7 – 64.1 | ~88.6 | 🌩️ **Healthy Mid-Pack** — strong burst ceiling with solid caster synergy |
 | **10** | **Survival Hunter** | ~55.2 | ~47.0 – 63.7 | ~84.5 | 🏹 **Balanced** — trailed pre-launch sim hype, still rock-solid |
 | **11** | **Balance Druid** | ~53.5 | ~43.5 – 63.4 | ~85.0 | 🦉 **Viable Caster** — Moonkin Aura + competitive throughput |
@@ -359,7 +359,7 @@ Approximate normalized score readings from the December 14 Warcraft Logs whisker
 | **14** | **Feral Druid** | ~50.8 | ~40.4 – 62.5 | ~89.0 | 🐆 **Highest Skill Spread** — mediocre median, massive ~89 ceiling dot |
 | **15** | **Destruction Warlock** | ~51.2 | ~41.7 – 61.7 | ~81.0 | 🔥 **Needs Direct-Cast Love** — overshadowed by Affliction & Demo |
 | **16** | **Arcane Mage** | ~52.5 | ~43.7 – 61.6 | ~82.4 | ✨ **Best Mage, Still Lagging** — burst windows pay a steep mana/movement tax |
-| **17** | **Retribution Paladin** | ~52.3 | ~43.6 – 61.5 | ~85.6 | 🛡️ **Watch Dec 14 Weapons** — strong ~85.6 peak dot + mandatory dual-faction Blessings |
+| **17** | **Retribution Paladin** | ~52.3 | ~43.6 – 61.5 | ~85.6 | 🛡️ **Dec 14 Hexcalibur Buff LIVE** — strong ~85.6 peak dot + mandatory dual-faction Blessings |
 | **18** | **Fire Mage** | ~51.2 | ~41.3 – 61.0 | ~83.3 | 🔥 **Needs Scaling** — lacks crit mass & Ignite snowball in pre-raid gear |
 | **19** | **Arms Warrior** | ~46.4 | ~37.7 – 55.2 | ~79.9 | 🔧 **Buffs Landing Dec 15** — Mortal Strike 150% + Spearing Strike +15 Rage! |
 | **20** | **Frost Mage** | ~42.0 | ~34.7 – 49.3 | ~68.8 | 🚨 **Emergency Buff Needed** — dead last by a mile; collateral from PvP nerf |
@@ -374,7 +374,7 @@ Approximate normalized score readings from the December 14 Warcraft Logs whisker
 2. **Normalized Scores Magnify One Outlier Spec:** Warcraft Logs normalizes every boss around the top parse on that boss. Because Subtlety and Assassination Rogues are firing ~103–107 normalized rockets, every other spec gets visually squashed downward into the 50s—even though spots **#6 through #18 are actually clustered within just ~6 normalized points of each other**! That middle band is surprisingly tight.
 3. **Read the Dots, Not Just the Boxes (Ceiling vs. Floor):** Look at **Feral Druid (#14)**. Its median (~50.8) looks sleepy, yet its **max dot (~89.0)** beats Shadow Priest, Demonology, all three Hunters, and all three Mages! Same story for **Enhancement Shaman (~91.8)**, **Fury Warrior (~91.0)**, and **Retribution Paladin (~85.6)**. Wide boxes mean high execution/gear/comp variance—not a broken spec.
 4. **10-Man Synergy Tax vs. Self-Sufficient Specs:** In a 10-player Barrow Deeps roster, you rarely have every single raid debuff (5x Sunder, Faerie Fire, Curse of Recklessness, Windfury, Curse of the Elements, Improved Scorch, Judgement of Wisdom) unless your raid leader plugs missing buffs with **Camping Objects** (${g('guide-world-buffs-stacking-rules', 'Camping Buff Matrix')}). Synergy-hungry specs (Warriors, Fire Mages, Ret Paladins) always look noticeably stronger in **20-player Hyjal Summit** than in 10-player Barrow Deeps.
-5. **Mixed Pre-Nerf / Post-Nerf Data + Two Massive Patches Inbound:** This 2-week window mixes brutal December 9 launch-night pulls with post-December 10 nerfs (-25% melee damage, -20% boss HP). Even more importantly, **Monday Dec 14's Raid Loot Overhaul** and **Tuesday Dec 15's Class Tuning** will reshuffle weapon-scaling classes and healer mana endurance within 48 hours!
+5. **Mixed Pre-Nerf / Post-Nerf Data + Two Massive Patches:** This 2-week window mixes brutal December 9 launch-night pulls with post-December 10 nerfs (-25% melee damage, -20% boss HP). Even more importantly, **Monday Dec 14's 375-item Raid Loot Overhaul (NOW LIVE — iLvl 68–72)** and **Tuesday Dec 15's Class Tuning** will reshuffle weapon-scaling classes and healer mana endurance within 48 hours!
 
 ---
 
@@ -401,8 +401,8 @@ Blizzard already nailed the first priority with tomorrow's **December 15 Healer 
 - **Our Fix:** Modest **+6–10% direct-spell scaling** on *Fireball / Pyroblast*, *Arcane* sustain tuning, and a small **Destruction** *Immolate / Conflagrate / Shadowburn* boss bump so Warlocks have three genuinely distinct raid specs instead of "play Affliction or Demo."
 
 #### 🛡️ Tier 3 Watchlist: **Retribution Paladin & Arms/Fury Warrior** (Wait for Dec 14–15 Data First!)
-- **Warriors:** Arms (#19, ~46.4) looks grim *today*, but tomorrow's **December 15** buff to **Mortal Strike (150% weapon damage)** and **Spearing Strike (+15 Rage generator)**—paired with Fury's crit-guaranteed **Enrage** and today's **Dec 14 raid weapon buffs**—could easily vault both specs 5–8 spots up the chart overnight. Hold off on further Warrior changes until Week 2 logs settle.
-- **Retribution Paladin (#17, ~52.3, ~85.6 ceiling):** Dual-faction Paladins (Alliance + Horde Undead!) already earn a raid slot on utility alone, and Ret's ~85.6 peak dot proves it scales with strong two-handers. Let today's **Dec 14 raid loot upgrades** hit live weapons first; if Ret's median still trails ~55 next week, give Seal/Crusader Strike a light **+5–7% nudge**.
+- **Warriors:** Arms (#19, ~46.4) looks grim in Week 1 logs, but tomorrow's **December 15** buff to **Mortal Strike (150% weapon damage)** and **Spearing Strike (+15 Rage generator)**—paired with Fury's crit-guaranteed **Enrage** and the **now-live Dec 14 iLvl 70 raid weapons** (*Wyr'raendor* 67.0 DPS, *Vis'kag* / *Deathbringer* 51.5 DPS)—could easily vault both specs 5–8 spots up the chart overnight. Hold off on further Warrior changes until Week 2 logs settle.
+- **Retribution Paladin (#17, ~52.3, ~85.6 ceiling):** Dual-faction Paladins (Alliance + Horde Undead!) already earn a raid slot on utility alone, and Ret's ~85.6 peak dot proves it scales with strong two-handers. Let the **now-live Dec 14 raid loot upgrades** (*Hexcalibur* buffed to iLvl 70, 3.40s, 67.1 DPS, +13 Holy SP) hit Week 2 logs first; if Ret's median still trails ~55 next week, give Seal/Crusader Strike a light **+5–7% nudge**.
 
 #### ⚖️ The Rogue Question: **Buff Up First, Tap Gently Second**
 - Classic+ feels best when Blizzard lifts struggling specs into the fun zone rather than swinging a sledgehammer at the #1 class. Bring **Mages** and **Destruction** up first, let **Dec 14 raid loot** and **Dec 15 Warrior buffs** roll into 20-man **Hyjal Summit** logs, and *then*—if **Subtlety Rogue** is still sitting 10+ normalized points above the entire field—apply a surgical **6–8% ceiling trim** rather than gutting a genuinely fun spec.

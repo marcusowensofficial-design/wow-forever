@@ -16,7 +16,7 @@
     eyebrow: '🏔️ 20-PLAYER ENDGAME RAID',
     entrancesTitle: '🗺️ Hyjal Summit Access & Quartermaster',
     title: 'Hyjal Summit (20-Player) — Complete 13-Boss & Role Guide',
-    asOf: 'December 13, 2026 · Patch 1.60.1 (Post-Dec 10–11 Hotfixes)',
+    asOf: 'December 14, 2026 · Patch 1.60.1 (Post-Dec 10–11 Tuning + Dec 14 Raid Loot Overhaul)',
     statusNote: 'All 13 bosses are LIVE with no attunement required (Level 60). Defeat Bandalar first to unlock the Verdant Labyrinth, Southern Peaks, The Undergrove, Frozen Summit, and Inner Summit wings leading to The Wild King.',
     quickFacts: [
       { label: 'Raid Size', value: '20 Players · Level 60', tone: 'gold' },
@@ -46,9 +46,9 @@
         text: '**World Buffs are stripped on zone-in.** Bring **1-hr Stat Elixirs** (Dec 11 buff) and **Hyjal Flasks**. **Nature Resistance** aura/totem + Greater Nature Protection Potions carry *Bandalar*, *Ancient of Decay*, *Nythus*, and *The Wild King*; **Frost/Arcane Res** helps *Anara Chillwind*.'
       },
       {
-        title: 'Dec 10–11 Tuning & Dec 14 Loot Buff',
+        title: 'Dec 10–11 Tuning & Dec 14 Loot Overhaul (LIVE)',
         tone: 'violet',
-        text: 'Raid-wide **-25% melee damage** plus targeted nerfs to *Bandalar*, *Ancient of Decay*, *Old Gloomlurker*, *Gharalis*, *Anara Chillwind* (Dec 11 Round 2: -35% Singularity/Starfall), *Elder Minderel*, and *The Wild King*. **Keep all raid drops** for the Dec 14 item upgrade pass!'
+        text: 'Raid-wide **-25% melee damage** plus targeted nerfs to *Bandalar*, *Ancient of Decay*, *Old Gloomlurker*, *Gharalis*, *Anara Chillwind* (Dec 11 Round 2: -35% Singularity/Starfall), *Elder Minderel*, and *The Wild King*. **Dec 14 Loot Overhaul NOW LIVE:** 159 Hyjal Summit drops + all 18 Tier 1 sets upgraded — early/mid armor to **iLvl 68**, weapons/shields/mid-late gear to **iLvl 70**, and end-boss drops (*Council of Thorns*, *Nythus*, *The Wild King*) up to **iLvl 72**!'
       }
     ],
     recommendedOrder: [

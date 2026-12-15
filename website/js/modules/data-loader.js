@@ -13,16 +13,16 @@
   const FILE_VERSIONS = {
     "js/data/bis-data.js": "949bb94bf8",
     "js/data/bis-enhancements-data.js": "613652f4d5",
-    "js/data/bis-t1-data.js": "a32edd0b2c",
+    "js/data/bis-t1-data.js": "5e5f07ce89",
     "js/data/changes-data.js": "a0abcef45f",
     "js/data/class-progression-data.js": "4ae001c8c9",
     "js/data/forever-instances-data.js": "49bfc9a573",
-    "js/data/gear-sets-data.js": "2bde4989ae",
-    "js/data/item-database-data.js": "af0ce77ccf",
+    "js/data/gear-sets-data.js": "5ab90a179e",
+    "js/data/item-database-data.js": "c68a3aefd2",
     "js/data/market-data.js": "b9136d1ff1",
     "js/data/professions-data.js": "98d89bf242",
     "js/data/spec-coach-data.js": "cf4ca6769b",
-    "js/data/tier1-raids-data.js": "8eb464ca8f",
+    "js/data/tier1-raids-data.js": "3af0832e08",
     "js/data/undermine-reals-data.js": "0b76bb093d"
   };
   // FILE_VERSIONS:END

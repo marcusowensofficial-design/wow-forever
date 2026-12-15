@@ -240,14 +240,14 @@ See the ${g('guide-legacy-talents', 'Legacy System guide')} for the perk trees.
     pinned: 3, pinLabel: 'Raid Prep', raid: true,
     title: 'Barrow Deeps & Hyjal Summit: Boss Rosters, Dec 10–11 Tuning & Raid Prep',
     category: 'Dungeons & Raids',
-    source: 'Blizzard raid overview & Dec 10–12 hotfixes · ForeverDungeonJournal · Wowhead Forever item data (checked Dec 12, 2026)',
+    source: 'Blizzard raid overview & Dec 10–14 hotfixes · ForeverDungeonJournal · Wowhead Forever Dec 14 Raid Loot Overhaul (#384226)',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_misc_herb_heartblossom.jpg',
-    summary: 'Confirmed sizes, entrances, live boss rosters, the Dec 10–11 raid tuning nerfs (-25% melee & Anara Chillwind Round 2), incoming Dec 14 Raid Items Update, Hyjal flasks with live prices, and a prep checklist.',
-    content: `### Overview: Live Tier 1 Raids & Dec 10–12 Updates
+    summary: 'Confirmed sizes, entrances, live boss rosters, the Dec 10–11 raid tuning nerfs (-25% melee & Anara Chillwind Round 2), the LIVE Dec 14 Raid Loot Overhaul (375+ items buffed to iLvl 68–72), Hyjal flasks with live prices, and a prep checklist.',
+    content: `### Overview: Live Tier 1 Raids & Dec 10–14 Updates
 
 The two brand-new Tier 1 raids, **The Barrow Deeps** (10-player) and **Hyjal Summit** (20-player), are **live now** (opened **December 9, 2026**) alongside ${g('guide-onyxia-encounter', 'Onyxia\'s Lair')}. On **December 10–11, 2026**, Blizzard deployed major tuning passes across both raids — reducing **all enemies' melee damage by 25%**, hitting *Anara Chillwind* with a second wave of -35% damage nerfs, and removing two enemies spawning outside the Winterspring Barrow Deeps portal.
 
-📦 **Incoming Monday, December 14 — Raid Items Update:** Blizzard announced on December 12 that a **majority of Tier 1 raid drops** will be upgraded via hotfix on Monday, Dec 14 (improved utility/usefulness on first-half bosses and modest item-level increases on latter-half bosses). **Hold onto all raid drops** — existing items will update automatically!
+📦 **LIVE December 14 — Raid Items Overhaul (375+ Items Buffed!):** Blizzard deployed massive stat and item-level upgrades across **Onyxia's Lair (19 items)**, **The Barrow Deeps (42 items)**, **Hyjal Summit (159 items)**, **all 18 Tier 1 Class Sets (104+ pieces & tokens)**, and **Quel'Serrar**: early/mid armor upgraded to **iLvl 68**, raid weapons/shields & mid-late gear upgraded to **iLvl 70** (2H weapons now **~67.0 DPS**, 1H weapons **~51.5 DPS**), and late-boss drops (*Council of Thorns*, *Nythus*, *The Wild King*) plus Tier 1 Chest/Legs upgraded up to **iLvl 72** — alongside sweeping Hit, Crit, Expertise, Spell Power, and Healing buffs. All site loot tables, Tier 1 BiS lists, and Codex stats are updated!
 
 This guide labels every fact by verification status:
 

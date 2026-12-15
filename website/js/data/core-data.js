@@ -198,6 +198,29 @@ const WOW_FOREVER_DATA = {
   ],
   "newsFeed": [
     {
+      "id": "news-112",
+      "title": "Over 350 Raid & Tier 1 Items Buffed — NOW LIVE! Onyxia, Barrow Deeps, Hyjal Summit & All 18 Tier 1 Sets Upgraded to iLvl 68–72",
+      "source": "Wowhead Forever Datamining (#384226) · Blizzard Live Hotfixes",
+      "sourceType": "community",
+      "author": "WoW Forever Itemization Team",
+      "date": "December 14, 2026",
+      "tag": "Raid Update",
+      "url": "https://www.wowhead.com/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
+      "guideId": "guide-tier1-barrow-deeps-hyjal-prep",
+      "summary": "NOW LIVE Dec 14: 375 items buffed across Onyxia's Lair (19), The Barrow Deeps (42), Hyjal Summit (159), all 18 Tier 1 Class Sets & tokens (110+), and Quel'Serrar. Early armor bumped to iLvl 68, raid weapons & shields to iLvl 70 (~67 DPS 2H / ~51.5 DPS 1H), and late-boss drops + T1 Chest/Legs up to iLvl 72 — fully synced across our Raid Hub, BiS Planner, Codex Item DB, and ForeverDungeonJournal.",
+      "content": `Blizzard's **December 14 Tier 1 Raid Items Overhaul** is **NOW LIVE**, upgrading **375 items** across *Onyxia's Lair*, *The Barrow Deeps*, *Hyjal Summit*, all 18 *Tier 1 Class Sets*, and *Quel'Serrar*:
+
+• **New Tier 1 Item-Level Ladder (Up From Flat iLvl 65):**
+  - **iLvl 68:** Early & mid-wing raid armor, rings, necks, cloaks, Tier 1 Helms, and *Onyxia's Lair* armor/trinkets (*Shard of the Scale*, *Sapphiron Drape*, *Ring of Binding* +6 Def / +0.5% Expertise).
+  - **iLvl 70:** All raid weapons, wands, bows, shields, off-hands, mid-to-late Hyjal drops, Tier 1 Shoulders/Hands/Boots, and **Quel'Serrar** (82–124 dmg, **51.5 DPS**).
+  - **iLvl 72:** Late-wing & end-boss Hyjal Summit drops (*Council of Thorns*, *Nythus the Dreambound*, *The Wild King*) plus Tier 1 Chests & Leggings.
+• **Headline Weapon & Stat Buffs:**
+  - **2H Raid Weapons (~67.0 DPS):** *Hexcalibur* (iLvl 70, Speed 3.2 → 3.4, **67.1 DPS**, +28 Str / +20 Sta / +16 Int / **+13 Holy SP**), *Wyr'raendor, the Rotcleaver* (iLvl 70, Speed 3.4 → 3.7, **67.0 DPS**, +29 Str / +24 Sta), *Blackmaw Chopper* (**67.1 DPS**, +32 Agi / +1.5% Hit), *Strataspike* (**67.1 DPS**), *Sorlandris* (**67.2 DPS**).
+  - **1H Melee & Caster Weapons:** *Vis'kag*, *Deathbringer*, *Rumination* (+24 AP), *Deepscar Knucklebreaker*, *Yjn'raathma* (+1.1% Hit), and *Secare'alas* (+1.3% Hit) all jumped to **iLvl 70 (~51.3–51.6 DPS)**; *Key to the Kingdom* gained **+1.0% Crit & +98 SP**; *Gallowsbough* jumped to **+184 Heal / +61 SP & +1.5% Crit**; *Matron's Call* hit **+184 Heal / +61 SP & +5 Int**.
+  - **Broad Stat Reallocation:** Sweeping upgrades replacing raw Stamina/Spirit/Resistance bloat with **Hit, Crit, Expertise, Haste, Spell Power, Healing, and Attack Power** (notably *Eskhandar's Collar* shifted from Dodge to **+22 AP**, and *Ring of Binding* gained **+0.5% Expertise**).
+• **100% Synced Across Site & Addon:** Every updated item is live now in our [Tier 1 Raid Hub](#codex/raids), [Level 60 Tier 1 BiS Planner](#bis) (with role-shifted slots re-audited across all 28 specs), [Codex Item Database](#codex/database), and **ForeverDungeonJournal**!`
+    },
+    {
       "id": "news-111",
       "title": "Editorial: The Rogue Monopoly & The Frost Abyss — Dissecting Week 1 Barrow Deeps Raid Logs, Sims vs. Reality & Who Needs Buffs Next",
       "source": "WoW Forever Compendium Editorial",
@@ -223,7 +246,7 @@ const WOW_FOREVER_DATA = {
   - **Vord'anaar Prison Blindspot:** Only Bosses 1–5 meet the 50-public-kill threshold; Bosses 6–8 are still gated behind *The Watchers* Honored (*Brooch of the Wardens*).
   - **Outlier Compression:** Subtlety/Assassination pushing ~103–107 normalized scores visually flattens spots #6–#18, which are actually within ~6 points of each other.
   - **Dots Beat Boxes:** **Feral Druid (#14 median ~50.8)** has an **~89.0 peak dot**—out-peaking Shadow Priest, Demo Warlock, and every Hunter and Mage when played at the ceiling.
-  - **Incoming Whiplash:** Today's **Dec 14 Raid Loot Overhaul** and tomorrow's **Dec 15 Warrior & Healer Class Tuning** will immediately reshape weapon-scaling specs.
+  - **Incoming Whiplash:** The **now-live Dec 14 Raid Loot Overhaul (375+ items buffed)** and tomorrow's **Dec 15 Warrior & Healer Class Tuning** will immediately reshape weapon-scaling specs.
 • **Our Buff Wishlist (After Dec 15 Maintenance):**
   - **🚨 Urgent — Frost Mage (#20, ~42.0 median / ~68.8 ceiling):** Needs a PvE-only boss damage bump (+15–20% on max-rank Frostbolt / Freeze-immune Shatter value) after catching collateral damage from Dec 11's PvP *Winter's Chill* nerf.
   - **🔥 High Priority — Fire/Arcane Mage & Destruction Warlock:** Direct-cast casters (#15–#18) need stronger turret payoff and cleaner mana sustain to offset Forever's modern movement mechanics.
@@ -302,7 +325,7 @@ const WOW_FOREVER_DATA = {
     },
     {
       "id": "news-106",
-      "title": "WoW: Forever Raid Items Update Incoming — Monday, December 14: Majority of Tier 1 Raid Drops Being Upgraded (Hold Your Loot!)",
+      "title": "WoW: Forever Raid Items Update — Dec 14 Overhaul Announced Dec 12 (NOW LIVE — See 375-Item Patch Above!)",
       "source": "Blizzard Official Blue Post (Kaivax)",
       "sourceType": "blizzard",
       "author": "Kaivax (Blizzard Entertainment)",
