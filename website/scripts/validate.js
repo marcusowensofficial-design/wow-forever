@@ -1552,7 +1552,7 @@ check('New dungeon and topic guides: ids, item links, guide links and secret cha
     }
   }
   const chains = ctx.window.WOW_SPECIAL_QUESTS_DATA;
-  if (chains.length !== 19) throw new Error(`Expected 19 secret chains after the extra data, found ${chains.length}`);
+  if (chains.length !== 20) throw new Error(`Expected 20 secret chains after the extra data, found ${chains.length}`);
   if (new Set(chains.map(c => c.key)).size !== chains.length) throw new Error('Duplicate secret chain key');
 });
 

@@ -427,7 +427,156 @@ Blizzard already nailed the first priority with tomorrow's **December 15 Healer 
 💡 **Explore More:** Pair this meta snapshot with our ${g('guide-barrow-deeps-boss-guide', 'Barrow Deeps 10-Man Boss Guide')}, ${g('guide-hyjal-summit-boss-guide', 'Hyjal Summit 13-Boss Guide')}, ${g('guide-class-mage-60', 'Level 60 Mage Guide')}, ${g('guide-class-warrior-60', 'Level 60 Warrior Guide')}, and the live [Pre-Raid & Tier 1 BiS Planner](#bis).`
   };
 
-  const GUIDES = [DPS_META_EDITORIAL, PVP_PLAYBOOK, BUFF_STACKING, CLASS_MOUNTS_QUESTS, FOREVER_REPS];
+  // =========================================================================
+  // 6. Crafted Tier 1 ("Artisan's Tier") & Rousing Seed Pod Master Guide
+  // =========================================================================
+  const ARTISANS_TIER_GUIDE = {
+    id: 'guide-crafted-tier1-artisans-tier',
+    pinned: 2,
+    pinLabel: 'Crafted T1',
+    raid: true,
+    category: 'Economy & Professions',
+    title: 'Crafted Tier 1 ("Artisan\'s Tier") & Rousing Seed Pod: Complete 300-Skill Crafting Matrix',
+    source: 'WoW Forever Professions & Guardians of Hyjal Data · Build 1.60.1.71619 (Dec 26, 2026)',
+    icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_misc_herb_09.jpg',
+    summary: 'Complete guide to WoW Forever\'s Bind-on-Equip Crafted Tier 1 ("Artisan\'s Tier") sets across Tailoring, Leatherworking & Blacksmithing: Aisarra Nightmeadow recipes, Malleable Essence of Nature disenchanting costs, upgrading equip cap 1 -> 2 via Rousing Seed Pod, plus all 25 extra raid-material crafts.',
+    content: `### Overview: How Crafted Tier 1 ("Artisan's Tier") Works
+
+WoW Forever lets **300-skill Blacksmiths, Leatherworkers, and Tailors** craft **Bind-on-Equip (BoE) Tier 1 set pieces** that count directly toward your class's **Tier 1 set bonuses**!
+
+| Core Rule | Confirmed Mechanics (Build 1.60.1.71619) |
+|---|---|
+| **Craftable Slots (4 of 6)** | **Shoulders, Hands, Legs, and Feet** *(Head & Chest remain raid-drop tokens only)* |
+| **Recipe Vendor** | **Aisarra Nightmeadow** in Mount Hyjal (requires **Guardians of Hyjal** reputation) |
+| **Core Raid Reagent** | **Malleable Essence of Nature** — obtained by **disenchanting raid epic drops** from *Hyjal Summit* and *The Barrow Deeps* |
+| **Default Equip Cap** | **Unique-Equipped: Artisan's Tier (1)** — wear **1** crafted Tier 1 piece by default |
+| **Upgrade Cap to 2 Pieces** | Purchase ${it(274379, 'Rousing Seed Pod')} (**10g**, **Guardians of Hyjal — Revered** from *Rhylin Stonethorn*) to permanently raise your equip limit from **1 → 2** (unlocks instant 2-piece Tier 1 bonus!) |
+| **Malleable Essence Costs** | **Legs:** 8× Essence for pattern + **5×** to craft (**13 total**) · **Shoulders / Hands / Feet:** 6× Essence for pattern + **3×** to craft (**9 total** each) |
+
+💡 **Smart Gearing Strategy:** Because **Shoulders** (*Kathris*) and **Feet** (*Tracker Stillwind*) drop in Hyjal Summit while **Hands & Legs** tokens are much scarcer early on, crafting **Legs + Hands** (once you use ${it(274379, 'Rousing Seed Pod')} at Revered!) is often the fastest path to completing your 4-piece / 5-piece Tier 1 bonus!
+
+---
+
+### 1. Blacksmithing 300 — Plate Artisan's Tier (Warrior & Paladin · 20 Pieces)
+
+Standard base materials alongside **Malleable Essence of Nature**: **Shoulders/Hands/Feet** need \`3× Malleable Essence, 2× Arcanite Bar, 12× Heavy Thorium Bar, 1× Elemental Flux\`; **Legs** need \`5× Malleable Essence, 4× Arcanite Bar, 18× Heavy Thorium Bar, 1× Elemental Flux\`.
+
+| Class & Set | Shoulders (3×) | Hands (3×) | Legs (5×) | Feet (3×) |
+|---|---|---|---|---|
+| **Warrior — Battlegear of Glory (DPS)** | ${it(273946, 'Shoulders of Glory')} | ${it(273945, 'Gauntlets of Glory')} | ${it(273944, 'Legplates of Glory')} | ${it(273947, 'Greaves of Glory')} |
+| **Warrior — Battleplate of Glory (Prot)** | ${it(273950, 'Pauldrons of Glory')} | ${it(273949, 'Handguards of Glory')} | ${it(273948, 'Legguards of Glory')} | ${it(273951, 'Sabatons of Glory')} |
+| **Paladin — Justice (Ret / Holy / Prot)** | ${it(273910, 'Spaulders')} / ${it(273914, 'Epaulets')} / ${it(273918, 'Pauldrons')} | ${it(273909, 'Gauntlets')} / ${it(273913, 'Gloves')} / ${it(273917, 'Handguards')} | ${it(273908, 'Leggings')} / ${it(273912, 'Legplates')} / ${it(273916, 'Legguards')} | ${it(273911, 'Greaves')} / ${it(273915, 'Treads')} / ${it(273919, 'Sabatons')} |
+
+*(All Paladin sets are fully craftable and equippable on both Alliance and **Horde Undead Paladins**!)*
+
+---
+
+### 2. Leatherworking 300 — Leather & Mail Artisan's Tier (Druid, Shaman, Hunter, Rogue · 36 Pieces)
+
+| Class & Set | Shoulders (3×) | Hands (3×) | Legs (5×) | Feet (3×) |
+|---|---|---|---|---|
+| **Rogue — Grimstitch Armor** | ${it(273930, 'Grimstitch Spaulders')} | ${it(273929, 'Grimstitch Gloves')} | ${it(273928, 'Grimstitch Pants')} | ${it(273931, 'Grimstitch Boots')} |
+| **Hunter — Wildstalker Armor** | ${it(273902, "Wildstalker's Spaulders")} | ${it(273901, "Wildstalker's Gauntlets")} | ${it(273900, "Wildstalker's Legguards")} | ${it(273903, "Wildstalker's Greaves")} |
+| **Shaman — Spiritcaller (3 Specs)** | ${it(273934, 'Spaulders')} / ${it(273938, 'Epaulets')} / ${it(276540, 'Mantle')} | ${it(273933, 'Grips')} / ${it(273937, 'Gauntlets')} / ${it(276539, 'Gloves')} | ${it(273932, 'Leggings')} / ${it(273936, 'Pants')} / ${it(276538, 'Kilt')} | ${it(273935, 'Treads')} / ${it(273939, 'Greaves')} / ${it(276541, 'Boots')} |
+| **Druid — Grovekeeper (4 Specs)** | ${it(273886, 'Shoulderpads')} / ${it(273890, 'Mantle')} / ${it(273894, 'Pauldrons')} / ${it(273898, 'Spaulders')} | ${it(273885, 'Grips')} / ${it(273889, 'Mitts')} / ${it(273893, 'Handguards')} / ${it(273897, 'Gauntlets')} | ${it(273884, 'Trousers')} / ${it(273888, 'Kilt')} / ${it(273892, 'Legguards')} / ${it(273896, 'Leggings')} | ${it(273887, 'Stompers')} / ${it(273891, 'Sandals')} / ${it(273895, 'Boots')} / ${it(273899, 'Treads')} |
+
+---
+
+### 3. Tailoring 300 — Cloth Artisan's Tier (Mage, Warlock, Priest · 16 Pieces)
+
+| Class & Set | Shoulders (3×) | Hands (3×) | Legs (5×) | Feet (3×) |
+|---|---|---|---|---|
+| **Mage — Manaflare Regalia** | ${it(273906, 'Manaflare Mantle')} | ${it(273905, 'Manaflare Gloves')} | ${it(273904, 'Manaflare Pants')} | ${it(273907, 'Manaflare Boots')} |
+| **Warlock — Demonheart Raiment** | ${it(273942, 'Demonheart Spaulders')} | ${it(273941, 'Demonheart Gloves')} | ${it(273940, 'Demonheart Leggings')} | ${it(273943, 'Demonheart Boots')} |
+| **Priest — Conviction (Holy/Disc & Shadow)** | ${it(273922, 'Mantle')} / ${it(273926, 'Pauldrons')} | ${it(273921, 'Gloves')} / ${it(273925, 'Handguards')} | ${it(273920, 'Pants')} / ${it(273924, 'Leggings')} | ${it(273923, 'Treads')} / ${it(273927, 'Boots')} |
+
+---
+
+### 4. Bonus: 25 Non-Set Raid-Drop Crafts Using Malleable Essence of Nature
+
+Don't forget the **25 standalone BoE raid recipes** (dropped from Hyjal & Barrow Deeps trash/bosses) that also consume *Malleable Essence of Nature* — these do **NOT** count against your Artisan's Tier cap:
+
+- **Blacksmithing (7):** ${it(279265, 'Azerothium Legplates')} (3×), ${it(279260, "Forest Defender's Axe")} (4×), ${it(279261, 'Greenhammer')} (2×), ${it(279259, 'Ironwood Blade')} (2×), ${it(279262, 'Evergreen Shield')} (2×), ${it(279264, 'Heavy Thorium Gauntlets')} (2×), ${it(279263, 'Depleted Thorium Sabatons')} (2×).
+- **Leatherworking (6):** ${it(279253, "Outlaw's Collar")} (3×), ${it(279254, 'Elderwild Pants')} (3×), ${it(279255, 'Eternity Pauldrons')} (2×), ${it(279257, 'Mourning Handguards')} (2×), ${it(279252, 'Elderwild Waistcord')} (2×), ${it(279256, 'Tranquil Wristguards')} (1×).
+- **Tailoring (5):** ${it(279266, 'Robes of Fiery Devastation')} (3×), ${it(279267, 'Mana-infused Cord')} (2×), ${it(279268, 'Rime-encrusted Boots')} (2×), ${it(279270, 'Cloak of Earth and Sky')} (1×), ${it(279269, 'Fel Cape')} (1×).
+- **Enchanting Relics & Off-Hand (6):** ${it(279246, 'Torch of Light')} (2×), ${it(279250, 'Idol of Swiftness')} (1×), ${it(279251, 'Idol of the Ursine Twins')} (1×), ${it(279248, 'Libram of Infusion')} (1×), ${it(279247, 'Steadfast Libram')} (1×), ${it(279249, 'Totem of Urgency')} (1×).
+- **Engineering (1):** ${it(279273, 'Hyper Deluxe Sniper Rifle Mk XVII')} (4×).
+
+💡 **Live Material Prices:** Look up current Dec 25 Auction House prices for *Arcanite Bars*, *Mooncloth*, *Fel Hide*, and *Nexus Crystals* in the [Professions Hub](#professions) and [Item DB & Market](#database).`
+  };
+
+  // =========================================================================
+  // 7. Quel'Shalla, the Perfect Darkness & Secret Boss Umbrinoth Walkthrough
+  // =========================================================================
+  const QUELSHALLA_GUIDE = {
+    id: 'guide-quelshalla-umbrinoth-secret',
+    pinned: 1,
+    pinLabel: 'Secret Weapon',
+    raid: true,
+    category: 'Exploration & Secrets',
+    title: 'Quel\'Shalla, the Perfect Darkness & Secret Boss Umbrinoth: Complete Walkthrough & Loot',
+    source: 'WoW Secret Finding Community · Method.gg · Zockify · Build 1.60.1.71619 (Dec 26, 2026)',
+    icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_sword_39.jpg',
+    summary: 'Complete step-by-step walkthrough for WoW Forever\'s hidden warglaive-model epic sword Quel\'Shalla, the Perfect Darkness (iLvl 70, 51.6 DPS, +60/+120 AP vs Demons proc) — from Sonya\'s Darkened Glaive through summoning and defeating unnerfed Secret Boss #9 Umbrinoth.',
+    content: `### Overview: Forever's Hidden Warglaive-Style Epic Sword
+
+**Quel'Shalla, the Perfect Darkness** is an **Item Level 70** secret one-handed sword (with a unique warglaive visual) uncovered in **The Barrow Deeps** during Week 2. Its questline doubles as the lore gateway to **Umbrinoth**, the unnerfed secret 9th boss of The Barrow Deeps!
+
+| Stat / Property | Sonya's Darkened Glaive (Start) | Quel'Shalla, the Perfect Darkness (Final) |
+|---|---|---|
+| **Item Level** | 70 | **70** |
+| **Slot / Weapon Type** | One-Hand Sword *(Warglaive look)* | One-Hand Sword *(Warglaive look)* |
+| **Damage / Speed** | ~51.6 DPS | **90 – 168 Damage · 2.50 Speed (51.6 DPS)** |
+| **Stamina** | -11 Stamina *(cursed gag look — DO NOT VENDOR!)* | **-10 Stamina** |
+| **Offensive Stats** | None | **+20 Attack Power · +1% Critical Strike** |
+| **Equip / Proc** | Starts hidden chain when equipped | **Chance on hit:** **+60 Attack Power for 10 sec** (**DOUBLED to +120 AP against Demons!**) |
+
+⚠️ **DO NOT VENDOR OR DISENCHANT \`Sonya's Darkened Glaive\`!** Its negative Stamina makes it look like a cursed joke drop, but equipping it starts the entire **Quel'Shalla** secret questline.
+
+---
+
+### Complete 4-Stage Walkthrough
+
+#### Stage 1: Loot *Sonya's Darkened Glaive* in Barrow Deeps (10-Player)
+1. Unlock **Vord'anaar Prison** (Bosses 6–8) with **Brooch of the Wardens** (Honored with *The Watchers* + 5 Corrupted Shards + *Intricate Filigree* from Nelanna Keeneye).
+2. Defeat **Sonya Darkhallow** (8th boss — see our ${g('guide-barrow-deeps-boss-guide', 'Barrow Deeps 9-Boss Guide')}).
+3. Open the **Cache of the Warden** *(fixed Dec 18 to spawn unlocked and lootable by all participants)*. **Sonya's Darkened Glaive** has roughly a **9% – 14% drop chance**.
+
+#### Stage 2: Speak to Maerion Thaelemaches (Mount Hyjal)
+1. At Level 60, **equip *Sonya's Darkened Glaive*** so the blade is visible in your hand.
+2. Travel to **Mount Hyjal** and locate **Maerion Thaelemaches** (near *Dae'gun*).
+3. Wielding the glaive triggers unique secret dialogue instructing you to consult a Kaldorei artifact scholar.
+
+#### Stage 3: Visit Lorekeeper Lydros (Dire Maul North)
+1. Enter **Dire Maul North** (bring the *Crescent Key* or a Rogue/Blacksmith/Engineer to open the library doors) and head up the ramp to the **Athenaeum Library**.
+2. Speak to **Lorekeeper Lydros** while carrying the glaive to begin **"The Darkened Glaive"**. He identifies the blade as **Quel'Shalla** and sends you back to **Maerion Thaelemaches** in Mount Hyjal.
+3. Return to Maerion to receive your final cleansing instructions.
+
+#### Stage 4: Summon & Defeat Secret Boss #9 — Umbrinoth!
+1. Return to **The Barrow Deeps (10-Player)** and defeat **Sonya Darkhallow** normally.
+2. **Cast any standard Resurrection spell** (Priest, Paladin, Shaman, or Druid *Rebirth*) on **Sonya Darkhallow's corpse** and speak to her resurrected form — she opens a **green-lit hidden passage** leading down to **Umbrinoth**!
+3. **Empower the Blade During the Fight:** Keep **Sonya's Darkened Glaive equipped** during the Umbrinoth encounter to soak power from his spawned demon minions (**80% Fel Imps, 60% Enraged Felguard, 40% Felhunters**) and finish off **Umbrinoth** himself.
+4. Cleansing the corruption transforms the blade into **Quel'Shalla, the Perfect Darkness**!
+
+---
+
+### Umbrinoth (Secret 9th Boss) Quick Tactics & iLvl 72–75 Loot Table
+
+Blizzard **explicitly excluded Umbrinoth from the December 16 raid nerfs** (World First: US guild *ice bear / POLAR* on Dec 15 in 16 pulls):
+
+- **Recommended Comp:** **1 Tank · 3 Healers · 6 DPS** (strict **8:30 hard berserk**, ~5,500 raid DPS check; stack **Fire Resistance** for *Rain of Chaos*).
+- **Dispels:** **Druids/Mages** decurse *Mark of Doom*; **Priests/Paladins** dispel *Mark of Chaos* **only after the target moves to the wall**.
+- **20% Burn Phase:** Ignore remaining mechanics/adds and burn Umbrinoth with every cooldown before 8:30.
+- **Confirmed Drops (iLvl 72–75):**
+  - **🏆 Armplates of Dominion** *(Plate Wrist · **iLvl 75** · ~3% rare chase drop)*
+  - **Umbrinoth's Heart** *(Healer/Caster Neck · iLvl 72)*
+  - **Deepburn Mantle** *(Cloth Shoulders · iLvl 72)* · **Legionmaster's Handgrips** *(Mail Hands, SP · iLvl 72)*
+  - **Defiance Waistcord** *(Cloth Waist)* · **Legwraps of Gathering Flame** *(Cloth Legs)* · **Darklash Girdle** *(Mail Waist)* · **Warhide Vest** *(Mail Chest)* · **Fallen World Girdle** *(Plate Waist)*
+
+💡 **Bonus Cross-Secret Synergy:** **Quel'Shalla** also works as a valid dual-channel blade alongside *Eluvi'ana* during the 40-player **Altairus** finale of the ${g('guide-dawn-waker-secret', 'Dawn Waker Secret (Eluvi\'tor)')}!`
+  };
+
+  const GUIDES = [QUELSHALLA_GUIDE, ARTISANS_TIER_GUIDE, DPS_META_EDITORIAL, PVP_PLAYBOOK, BUFF_STACKING, CLASS_MOUNTS_QUESTS, FOREVER_REPS];
   const ids = new Set(GUIDES.map(x => x.id));
   window.WOW_COMPENDIUM_GUIDES = GUIDES;
   if (window.WOW_TOOLS_DATA) {

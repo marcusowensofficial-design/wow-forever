@@ -9,6 +9,10 @@
   'use strict';
   if (typeof window === 'undefined') return;
   const DATES = {
+    '2026-12-26': [
+      'guide-quelshalla-umbrinoth-secret',
+      'guide-crafted-tier1-artisans-tier'
+    ],
     '2026-12-25': [
       'guide-barrow-deeps-boss-guide',
       'guide-hyjal-summit-boss-guide',

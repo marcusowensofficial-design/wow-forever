@@ -21,6 +21,7 @@
   const STORAGE_KEY_PROFILES = 'wow_forever_legacy_profiles';
   const STORAGE_KEY_ACTIVE_PROFILE = 'wow_forever_legacy_active_profile';
   const STORAGE_KEY_CHALLENGES = 'wow_forever_legacy_challenges_completed';
+  const STORAGE_KEY_HC_CHALLENGES = 'wow_forever_legacy_hc_challenges';
   const STORAGE_KEY_MODE = 'wow_forever_legacy_mode'; // 'sandbox' or 'earned'
 
   // Default Presets
@@ -199,10 +200,55 @@
     }
   ];
 
+  // Hardcore Ruleset Challenges (12 Hardcore-Only Legacy Points · Patch 1.60.2, Launching Feb 4, 2027)
+  // Isolated from the standard 65-point Season 1 account pool.
+  const HARDCORE_CHALLENGES = [
+    {
+      id: 'hc_levels',
+      category: 'Hardcore Level Milestones (5 Pts)',
+      icon: '💀',
+      totalPoints: 5,
+      desc: 'Survive without dying on a Hardcore realm. Reaching Level 60 also awards the title "the Undying".',
+      items: [
+        { id: 'hc_lvl_10', label: 'Just a Taste (Reach Level 10 on Hardcore)', pts: 1 },
+        { id: 'hc_lvl_20', label: 'Still Standing (Reach Level 20 on Hardcore)', pts: 1 },
+        { id: 'hc_lvl_30', label: 'Against the Odds (Reach Level 30 on Hardcore)', pts: 1 },
+        { id: 'hc_lvl_40', label: 'Too Stubborn to Die (Reach Level 40 on Hardcore)', pts: 1 },
+        { id: 'hc_lvl_50', label: 'Defying Death (Reach Level 50 on Hardcore)', pts: 1 }
+      ]
+    },
+    {
+      id: 'hc_self_found',
+      category: 'Self-Found Milestones (2 Pts)',
+      icon: '🛡️',
+      totalPoints: 2,
+      desc: 'No Auction House, player trading, or mail. Reaching Level 60 Self-Found also awards "the Lone Survivor".',
+      items: [
+        { id: 'hc_sf_30', label: 'No One to Rely On (Reach Level 30 Self-Found)', pts: 1 },
+        { id: 'hc_sf_60', label: 'Alone Against Death (Reach Level 60 Self-Found)', pts: 1 }
+      ]
+    },
+    {
+      id: 'hc_solo_elites',
+      category: 'Solo Elite & Boss Trials (5 Pts)',
+      icon: '⚔️',
+      totalPoints: 5,
+      desc: 'Ungrouped solo kills of dangerous elite targets before outleveling each bracket.',
+      items: [
+        { id: 'hc_elite_1', label: 'Solo Elite Trial I — Low-Level Bracket', pts: 1 },
+        { id: 'hc_elite_2', label: 'Solo Elite Trial II — Mid-Tier Bracket', pts: 1 },
+        { id: 'hc_elite_3', label: 'Solo Elite Trial III — Upper-Mid Bracket', pts: 1 },
+        { id: 'hc_elite_4', label: 'Solo Elite Trial IV — High-Tier Bracket', pts: 1 },
+        { id: 'hc_elite_5', label: 'Solo Elite Trial V — Endgame Threshold', pts: 1 }
+      ]
+    }
+  ];
+
   // Module State
   let activeProfileId = 'main';
   let profiles = {};
   let completedChallenges = {};
+  let completedHcChallenges = {};
   let simCapActive = false; // false = 16 launch, true = 65 season
   let progressionMode = 'sandbox'; // 'sandbox' vs 'earned'
 
@@ -223,11 +269,13 @@
       }
 
       completedChallenges = JSON.parse(localStorage.getItem(STORAGE_KEY_CHALLENGES) || '{}');
+      completedHcChallenges = JSON.parse(localStorage.getItem(STORAGE_KEY_HC_CHALLENGES) || '{}');
       progressionMode = localStorage.getItem(STORAGE_KEY_MODE) || 'sandbox';
     } catch (e) {
       console.warn('Error loading Legacy state:', e);
       profiles = { main: { name: 'Main Character', allocations: {} } };
       completedChallenges = {};
+      completedHcChallenges = {};
     }
   }
 
@@ -236,6 +284,7 @@
       localStorage.setItem(STORAGE_KEY_ACTIVE_PROFILE, activeProfileId);
       localStorage.setItem(STORAGE_KEY_PROFILES, JSON.stringify(profiles));
       localStorage.setItem(STORAGE_KEY_CHALLENGES, JSON.stringify(completedChallenges));
+      localStorage.setItem(STORAGE_KEY_HC_CHALLENGES, JSON.stringify(completedHcChallenges));
       localStorage.setItem(STORAGE_KEY_MODE, progressionMode);
 
       // Keep legacy key synced for main profile
@@ -546,8 +595,9 @@
       `;
     }).join('');
 
-    // 7. Render Interactive Challenge Checklist
+    // 7. Render Interactive Challenge Checklist (Season 1 + Hardcore 12-Pt Track)
     renderChallengeChecklist(earnedPoints);
+    renderHardcoreChecklist();
   }
 
   function renderPresetsBar() {
@@ -735,6 +785,68 @@
     showToast(`Loaded Preset: "${preset.name}"!`);
   }
 
+  function renderHardcoreChecklist() {
+    const checklistContainer = document.getElementById('legacy-hardcore-checklist');
+    if (!checklistContainer) return;
+
+    const totalHcEarned = HARDCORE_CHALLENGES.reduce(
+      (sum, cat) => sum + cat.items.reduce((s, item) => s + (completedHcChallenges[item.id] ? item.pts : 0), 0),
+      0
+    );
+
+    const tallyBadge = document.getElementById('legacy-hardcore-tally');
+    if (tallyBadge) {
+      tallyBadge.textContent = `${totalHcEarned} / 12 HC Pts`;
+      tallyBadge.classList.toggle('tally-complete', totalHcEarned >= 12);
+    }
+
+    const undyingReady = !!completedHcChallenges['hc_lvl_50'];
+    const loneSurvivorReady = !!completedHcChallenges['hc_sf_60'];
+
+    checklistContainer.innerHTML = `
+      <div class="hc-titles-strip">
+        <span class="hc-title-pill ${undyingReady ? 'is-earned' : ''}" title="Awarded for reaching Level 60 on a Hardcore realm">
+          👑 Lv 60 Title: <strong>the Undying</strong>
+        </span>
+        <span class="hc-title-pill ${loneSurvivorReady ? 'is-earned' : ''}" title="Awarded for reaching Level 60 Self-Found on a Hardcore realm">
+          🛡️ Lv 60 Self-Found: <strong>the Lone Survivor</strong>
+        </span>
+      </div>
+      ${HARDCORE_CHALLENGES.map(cat => {
+        const catEarned = cat.items.reduce((sum, item) => sum + (completedHcChallenges[item.id] ? item.pts : 0), 0);
+        const isCatComplete = catEarned >= cat.totalPoints;
+
+        return `
+          <div class="challenge-category-card is-hardcore ${isCatComplete ? 'category-complete' : ''}">
+            <div class="challenge-category-header">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 1.25rem;">${cat.icon}</span>
+                <h5 style="color: #fff; font-size: 0.96rem; margin: 0;">${escapeHtml(cat.category)}</h5>
+              </div>
+              <span class="challenge-cat-tally is-hardcore ${isCatComplete ? 'tally-complete' : ''}">
+                ${catEarned} / ${cat.totalPoints} Pts
+              </span>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.65rem;">${escapeHtml(cat.desc)}</p>
+
+            <div class="challenge-items-list">
+              ${cat.items.map(item => {
+                const checked = !!completedHcChallenges[item.id];
+                return `
+                  <label class="challenge-check-item is-hardcore ${checked ? 'item-checked' : ''}">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="LegacyModule.toggleHardcoreChallenge('${item.id}')">
+                    <span class="challenge-item-label">${escapeHtml(item.label)}</span>
+                    <span class="challenge-item-pts">+${item.pts} pt</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    `;
+  }
+
   // Toggle Challenge completed
   function toggleChallenge(challengeId) {
     if (completedChallenges[challengeId]) {
@@ -744,6 +856,17 @@
     }
     saveState();
     renderLegacyCalculator();
+  }
+
+  // Toggle Hardcore Ruleset Challenge completed (isolated from Season 1 65-pt cap)
+  function toggleHardcoreChallenge(challengeId) {
+    if (completedHcChallenges[challengeId]) {
+      delete completedHcChallenges[challengeId];
+    } else {
+      completedHcChallenges[challengeId] = true;
+    }
+    saveState();
+    renderHardcoreChecklist();
   }
 
   // Encode build into URL string
@@ -853,6 +976,7 @@
     adjustPerk: adjustPerk,
     loadPreset: loadPreset,
     toggleChallenge: toggleChallenge,
+    toggleHardcoreChallenge: toggleHardcoreChallenge,
     switchProfile: switchLegacyProfile,
     copyShareUrl: copyShareUrl,
     copyDiscordSummary: copyDiscordSummary

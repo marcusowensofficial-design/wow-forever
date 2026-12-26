@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-10T17:26:19.286Z",
+  "generatedAt": "2026-12-26T15:10:55.888Z",
   "targetInterface": 16001,
   "engine": "Camelot 12.0",
   "masterSuite": {
     "filename": "Marcus-WoWForever-Addon-Suite.zip",
-    "sizeKb": 80661,
-    "sha256": "669afb31d978a33ca6566f1ebceff7566b6f155a304258082f0b04cc73a97889",
+    "sizeKb": 80663,
+    "sha256": "3b793c41d98ca4af8c30d6891e4aa5c058c1c99c0355f58dfa700b76907333ed",
     "downloadPath": "downloads/Marcus-WoWForever-Addon-Suite.zip"
   },
   "addons": [
@@ -35,11 +35,11 @@
     },
     {
       "name": "ForeverDungeonJournal",
-      "version": "1.9.0",
-      "filename": "ForeverDungeonJournal-v1.9.0.zip",
-      "sizeKb": 79419,
-      "sha256": "ee8d5e395a267cb76da64d8d4b5137075611b93c1cccf1b6434dc898617bdff8",
-      "downloadPath": "downloads/ForeverDungeonJournal-v1.9.0.zip"
+      "version": "1.9.1",
+      "filename": "ForeverDungeonJournal-v1.9.1.zip",
+      "sizeKb": 79422,
+      "sha256": "1b55c1327b0ea44c3e9c1e75805d7d100bde211cec43316a37cbd4d73b5dfae8",
+      "downloadPath": "downloads/ForeverDungeonJournal-v1.9.1.zip"
     },
     {
       "name": "ForeverBlessings",

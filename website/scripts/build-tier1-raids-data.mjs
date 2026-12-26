@@ -150,31 +150,55 @@ for (const nm of npcBlock.matchAll(/\["([^"]+)"\]\s*=\s*(\d+)/g)) {
   npcMap[nm[1]] = Number(nm[2]);
 }
 
-// Verified Dec 10-11, 2026 boss tuning, wing/unlock metadata & legendary notes
+// Verified Dec 10-18, 2026 boss tuning, wing/unlock metadata & secret/legendary notes
 const BOSS_NOTES = {
-  'Chillhowl': { wing: 'Open Wing (Shard 1/5)', locked: false, hotfixDec10: 'Health -20%, Blizzard -10%, fixed Stalagmite Upheaval double-hit. All raid melee damage -25%.', dropHighlight: 'Corrupted Chillhowl Shard (Brooch 1/5), Eskhandar\'s Pelt' },
-  'Khalith the Dreadspinner': { wing: 'Open Wing (Shard 2/5)', locked: false, hotfixDec10: 'Khalith & Broodweaver Arrax health -10%; Ruinous Blight initial hit -10%.', dropHighlight: 'Corrupted Dreadspinner Shard (Brooch 2/5), Gallowsbough, The Hanging Thread' },
-  'Amethrax': { wing: 'Open Wing (Shard 3/5)', locked: false, hotfixDec10: 'Geode Pulse damage -10%.', dropHighlight: 'Corrupted Amethrax Shard (Brooch 3/5), Strataspike, Crystalline Rampart' },
-  'Ravus and Darlissa': { wing: 'Open Wing (Shard 4/5)', locked: false, hotfixDec10: 'Two-boss encounter; raid-wide -25% melee damage nerf applied Dec 10.', dropHighlight: 'Drops 4th Brooch of the Wardens shard (loot table updating via live kills)' },
-  'Elder Tangleclaw': { wing: 'Open Wing (Shard 5/5)', locked: false, hotfixDec10: 'Boss, Crushing Waters, and all 4 totems health -20%.', dropHighlight: 'Corrupted Tangleclaw Shard (Brooch 5/5), Blackmaw Chopper, The Tangleclaw' },
-  'Well of Sorrow': { wing: 'Vord\'anaar Prison (Brooch Locked)', locked: true, hotfixDec10: 'Boss & Corrupted Tears health -20%; Power Overwhelming -20% per stack.', dropHighlight: 'Hexcalibur (2H Sword), Riptide Pendant, Corrupted Sorrowful Shard' },
-  'Del\'lynar Songwood': { wing: 'Vord\'anaar Prison (Brooch Locked)', locked: true, hotfixDec10: 'Unlocked with Brooch of the Wardens (Honored Watchers + 5 shards). Raid-wide -25% melee nerf.', dropHighlight: 'Vord\'anaar Prison encounter (loot table updating via live clears)' },
-  'Sonya Darkhallow': { wing: 'Vord\'anaar Prison (Brooch Locked)', locked: true, hotfixDec10: 'Final Vord\'anaar Prison boss; requires Brooch of the Wardens.', dropHighlight: 'Final Barrow Deeps encounter (loot table updating via live clears)' },
-  'Bandalar': { wing: 'Gateway Boss (Required 1st)', locked: false, hotfixDec10: 'Boss & Treants health -20%; Thorns aura -15%. Raid-wide -25% melee nerf.', dropHighlight: 'Eskhandar\'s Left Claw, Dreampiercer, Seed of Eternity (19 drops)' },
-  'Ancient of Decay': { wing: 'Verdant Labyrinth / Overworld', locked: false, hotfixDec10: 'Health -20%; Mycosis damage -20%.', dropHighlight: 'Wyr\'raendor the Rotcleaver, Bulwark of Lost Seasons (18 drops)' },
-  'Time-Lost Battalion': { wing: 'Southern Peaks', locked: false, hotfixDec10: 'Chaotic Attack & Phasic Rend damage -10%.', dropHighlight: 'Rumination, Phantom Commander Cloak, Astral Veil (14 drops)' },
-  'Sylvestris Dusksong': { wing: 'Southern Peaks', locked: false, hotfixDec10: 'Raid-wide -25% melee nerf applied Dec 10.', dropHighlight: 'Eskhandar\'s Right Claw, Featherstorm Longbow, Libram of the Wild Sky' },
-  'Old Gloomlurker': { wing: 'The Undergrove', locked: false, hotfixDec10: 'Mist-Forgotten Horrors health -25%; Gruesome Wail -10%.', dropHighlight: 'Old Gloomlurker Eye, Dreadmire Hatchet, Wand of Forgotten Wails (18 drops)' },
-  'Gharalis the Abyssal': { wing: 'The Undergrove', locked: false, hotfixDec10: 'Boiling Scream initial -10%, periodic -20%.', dropHighlight: 'Halberd of Regret, Abysswalker Greathammer, Totem of The Undergrove (15 drops)' },
-  'Kathris the Haunted': { wing: 'The Undergrove · T1 Shoulders', locked: false, hotfixDec10: 'Drops Tier 1 Shoulder tokens (Harbinger / Sentinel / Warden).', dropHighlight: 'Tier 1 Shoulder Tokens + Soulrip Staff + Whisperchain Amulet' },
-  'Anara Chillwind': { wing: 'Frozen Summit', locked: false, hotfixDec10: 'Health -20%, Lunar Cascade -20%, Singularity -20%; Starfall +0.5s delay & target lock.', dropHighlight: 'Eventide Blade, Prism of Duality, Wand of Pale Light (16 drops)' },
-  'Elder Minderel': { wing: 'Frozen Summit', locked: false, hotfixDec10: 'Elder Minderel & Ala\'ro health -10%; Moonfire direct & DoT -10%.', dropHighlight: 'Shroud of Vitality, Cowl of Winter\'s Grace, Waistband of Ala\'ro' },
+  'Chillhowl': { wing: 'Open Wing (Shard 1/5)', locked: false, hotfixDec10: 'Dec 10 HP -20% / Blizzard -10% + Dec 16 further HP & melee cuts; trash -15% HP / -10% melee.', dropHighlight: 'Corrupted Chillhowl Shard (Brooch 1/5), Eskhandar\'s Pelt' },
+  'Khalith the Dreadspinner': { wing: 'Open Wing (Shard 2/5)', locked: false, hotfixDec10: 'Dec 10 HP -10% / Ruinous Blight initial -10% + Dec 16 further boss & melee cuts.', dropHighlight: 'Corrupted Dreadspinner Shard (Brooch 2/5), Gallowsbough, The Hanging Thread' },
+  'Amethrax': { wing: 'Open Wing (Shard 3/5)', locked: false, hotfixDec10: 'Dec 10 Geode Pulse -10% + Dec 16 further HP & melee cuts.', dropHighlight: 'Corrupted Amethrax Shard (Brooch 3/5), Strataspike, Crystalline Rampart' },
+  'Ravus and Darlissa': { wing: 'Vord\'anaar Prison (Unlocked · Brooch)', locked: false, hotfixDec10: 'Shared-HP dual encounter (Eternal Bondage); raid-wide Dec 10–16 tuning active.', dropHighlight: 'Unlocked via Brooch of the Wardens (Honored Watchers + 5 shards)' },
+  'Elder Tangleclaw': { wing: 'Open Wing (Shard 4/5)', locked: false, hotfixDec10: 'Dec 10 Boss & Totems HP -20% + Dec 16 further HP & melee cuts.', dropHighlight: 'Corrupted Tangleclaw Shard (Brooch), Blackmaw Chopper, The Tangleclaw' },
+  'Well of Sorrow': { wing: 'Open Wing (Shard 5/5)', locked: false, hotfixDec10: 'Dec 10 HP & Power Overwhelming -20%; Dec 16 enrage timer extended.', dropHighlight: 'Hexcalibur (iLvl 70 2H Sword), Riptide Pendant, Corrupted Sorrowful Shard' },
+  'Del\'lynar Songwood': { wing: 'Vord\'anaar Prison (Unlocked · Brooch)', locked: false, hotfixDec10: 'Unlocked with Brooch of the Wardens; Dec 17 fixed Conqueror of the Deeps achievement credit.', dropHighlight: 'Vord\'anaar Prison encounter (alternating 4-player Arcane Orb soaks)' },
+  'Sonya Darkhallow': { wing: 'Vord\'anaar Final Boss (Gateway to #9)', locked: false, hotfixDec10: 'Dec 17 Conqueror credit fixed; Dec 18 Cache of the Wardens spawns unlocked. Resurrect her corpse post-kill to open Umbrinoth!', dropHighlight: 'Sonya\'s Darkened Glaive (9–14% — starts Quel\'Shalla secret!), Signet of Darkhallow' },
+  'Umbrinoth': { wing: 'Secret 9th Boss · UNNERFED Dec 16', locked: true, hotfixDec10: 'EXPLICITLY EXCLUDED from Dec 16 raid nerfs! Strict 8:30 hard berserk (~5,500 raid DPS). Summon by resurrecting Sonya Darkhallow\'s corpse.', dropHighlight: 'Armplates of Dominion (iLvl 75 chase), Umbrinoth\'s Heart, Deepburn Mantle, Quel\'Shalla quest finale' },
+  'Bandalar': { wing: 'Gateway Boss (Required 1st)', locked: false, hotfixDec10: 'Dec 10 HP -20% / Thorns -15%; Dec 16 melee damage -30% & Thorns Aura -40%. Trash -15% HP / -10% melee.', dropHighlight: 'Eskhandar\'s Left Claw, Dreampiercer, Seed of Eternity (19 drops)' },
+  'Ancient of Decay': { wing: 'Verdant Labyrinth / Overworld', locked: false, hotfixDec10: 'Dec 10 HP -20% / Mycosis -20%; Dec 16 trash -15% HP / -10% melee.', dropHighlight: 'Wyr\'raendor the Rotcleaver (iLvl 70), Bulwark of Lost Seasons (18 drops)' },
+  'Time-Lost Battalion': { wing: 'Southern Peaks', locked: false, hotfixDec10: 'Dec 10 Chaotic Attack/Phasic Rend -10%; Dec 16 Vaelorian HP -40% & melee -20%.', dropHighlight: 'Rumination (iLvl 70), Phantom Commander Cloak, Astral Veil (14 drops)' },
+  'Sylvestris Dusksong': { wing: 'Southern Peaks', locked: false, hotfixDec10: 'Shared-HP duo; Dec 10 -25% melee & Dec 16 trash -15% HP / -10% melee.', dropHighlight: 'Eskhandar\'s Right Claw, Featherstorm Longbow, Libram of the Wild Sky' },
+  'Old Gloomlurker': { wing: 'The Undergrove', locked: false, hotfixDec10: 'Dec 10 Horrors HP -25% / Gruesome Wail -10%; Dec 16 melee damage -30%.', dropHighlight: 'Old Gloomlurker Eye, Dreadmire Hatchet, Wand of Forgotten Wails (18 drops)' },
+  'Gharalis the Abyssal': { wing: 'The Undergrove', locked: false, hotfixDec10: 'Dec 10 Boiling Scream initial -10%, periodic -20%; Dec 16 trash nerfs.', dropHighlight: 'Halberd of Regret, Abysswalker Greathammer, Totem of The Undergrove (15 drops)' },
+  'Kathris the Haunted': { wing: 'The Undergrove · T1 Shoulders', locked: false, hotfixDec10: 'Dec 16 HP -20%, Fragmented Soul HP -80%, Tortured Mind adjusted. Drops T1 Shoulder tokens.', dropHighlight: 'Tier 1 Shoulder Tokens + Soulrip Staff + Whisperchain Amulet' },
+  'Anara Chillwind': { wing: 'Frozen Summit', locked: false, hotfixDec10: 'Dec 10–11 HP -20%, Singularity/Starfall/Venting -35% (resistable); Dec 17 reset boundary fix.', dropHighlight: 'Eventide Blade, Prism of Duality, Wand of Pale Light (16 drops)' },
+  'Elder Minderel': { wing: 'Frozen Summit', locked: false, hotfixDec10: 'Dec 10 Elder Minderel & Ala\'ro HP & Moonfire -10%; Dec 17 reset & scripting fixes.', dropHighlight: 'Shroud of Vitality, Cowl of Winter\'s Grace, Waistband of Ala\'ro' },
   'Tracker Stillwind': { wing: 'Outer Summit · T1 Boots', locked: false, hotfixDec10: 'Drops Tier 1 Boots tokens (Harbinger / Sentinel / Warden) + Tome of Tranquilizing Shot.', dropHighlight: 'Tier 1 Boots Tokens + Cloak of the Unerring + Tome of Tranquilizing Shot' },
-  'Council of Thorns': { wing: 'Inner Summit', locked: false, hotfixDec10: 'Multi-boss council encounter; raid-wide -25% melee nerf.', dropHighlight: 'Rootbinder\'s Boots, Leggings of Ancient Council' },
-  'Nythus the Dreambound': { wing: 'Inner Summit · Legendary Start', locked: false, hotfixDec10: 'Drops Twisted Bough of the World Tree (Stage 1 of Healer Legendary Staff Taldramir).', dropHighlight: 'Twisted Bough of the World Tree (Legendary Start) + Despair\'s End' },
-  'The Wild King': { wing: 'Final Boss · T1 Chest & Legendary Finale', locked: false, hotfixDec10: 'Dreamfall -10%; fixed bug blocking Dreamfall / Convoke casts. Drops T1 Chest tokens & completes Taldramir.', dropHighlight: 'Tier 1 Chest Tokens + Sorlandris + Darkened Apotheosis Signet + Taldramir Awakening' },
-  'Onyxia': { wing: 'Wyrmbog Cavern · T1 Helm', locked: false, hotfixDec10: 'Retuned Dec 7 for Lv60 Forever; Enrage extended 10 -> 12 min on Dec 10 (+500 Phys dmg, +50% speed). Weekly lockout.', dropHighlight: 'Tier 1 Helm Tokens + Vis\'kag + Deathbringer + Key to the Kingdom + Matron\'s Call + Head of Onyxia' }
+  'Council of Thorns': { wing: 'Inner Summit', locked: false, hotfixDec10: '4-Druid council; Dec 17 encounter reset & scripting fixes.', dropHighlight: 'Rootbinder\'s Boots, Leggings of Ancient Council (iLvl 72)' },
+  'Nythus the Dreambound': { wing: 'Inner Summit · Legendary Start', locked: false, hotfixDec10: 'Drops Twisted Bough of the World Tree (Stage 1 of Healer Legendary Staff Taldramir).', dropHighlight: 'Twisted Bough of the World Tree (Legendary Start) + Despair\'s End (iLvl 72)' },
+  'The Wild King': { wing: 'Final Boss · T1 Chest & 22-Slot Bag', locked: false, hotfixDec10: 'Dec 16 (clarified Dec 17): HP -40%, melee -30%, Dreamfall -60%. "The Wild King Must Die" awards Big Bauble Bag (22-slot, retroactive via Rix Xizzix).', dropHighlight: 'Tier 1 Chest Tokens + Sorlandris + Big Bauble Bag (22-slot) + Taldramir Awakening' },
+  'Onyxia': { wing: 'Wyrmbog Cavern · T1 Helm', locked: false, hotfixDec10: 'Dec 16: Onyxia HP -33%, Lair Guards & Whelps HP -30%! Enrage 12 min (Dec 10). Weekly lockout.', dropHighlight: 'Tier 1 Helm Tokens + Vis\'kag + Deathbringer + Key to the Kingdom + Matron\'s Call + Head of Onyxia' }
 };
+
+// Confirmed Secret 9th Boss Umbrinoth loot table (iLvl 72-75 + Quel'Shalla secret sword quest finale)
+lootMap['Umbrinoth'] = [
+  { id: 0, name: 'Armplates of Dominion', slot: 'Wrist, Plate (Rare Chase ~3%)', quality: 4, ilvl: 75, icon: 'inv_bracer_07', stats: 'Chase iLvl 75 Physical DPS / Tank Plate Bracers (~3% drop rate from Umbrinoth)', isToken: false, isShard: false },
+  { id: 0, name: 'Quel\'Shalla, the Perfect Darkness', slot: 'One-Hand, Sword (Secret Quest Reward)', quality: 4, ilvl: 70, icon: 'inv_sword_39', stats: '90–168 Dmg (2.50 spd, 51.6 DPS) · -10 Sta · +20 AP · +1% Crit · Proc: +60 AP (+120 vs Demons) for 10s', isToken: false, isShard: false, isLegendary: true },
+  { id: 0, name: 'Umbrinoth\'s Heart', slot: 'Neck', quality: 4, ilvl: 72, icon: 'inv_jewelry_necklace_09', stats: 'Epic iLvl 72 Healer / Caster Necklace (Barrow Deeps Secret Boss)', isToken: false, isShard: false },
+  { id: 0, name: 'Deepburn Mantle', slot: 'Shoulder, Cloth', quality: 4, ilvl: 72, icon: 'inv_shoulder_02', stats: 'Epic iLvl 72 Caster DPS Cloth Shoulders', isToken: false, isShard: false },
+  { id: 0, name: 'Legionmaster\'s Handgrips', slot: 'Hands, Mail', quality: 4, ilvl: 72, icon: 'inv_gauntlets_04', stats: 'Epic iLvl 72 Spell Power Mail Gloves', isToken: false, isShard: false },
+  { id: 0, name: 'Defiance Waistcord', slot: 'Waist, Cloth', quality: 4, ilvl: 72, icon: 'inv_belt_13', stats: 'Epic iLvl 72 Cloth Waist', isToken: false, isShard: false },
+  { id: 0, name: 'Legwraps of Gathering Flame', slot: 'Legs, Cloth', quality: 4, ilvl: 72, icon: 'inv_pants_04', stats: 'Epic iLvl 72 Cloth Legs', isToken: false, isShard: false },
+  { id: 0, name: 'Darklash Girdle', slot: 'Waist, Mail', quality: 4, ilvl: 72, icon: 'inv_belt_13', stats: 'Epic iLvl 72 Mail Waist', isToken: false, isShard: false },
+  { id: 0, name: 'Warhide Vest', slot: 'Chest, Mail', quality: 4, ilvl: 72, icon: 'inv_chest_plate04', stats: 'Epic iLvl 72 Mail Chest', isToken: false, isShard: false },
+  { id: 0, name: 'Fallen World Girdle', slot: 'Waist, Plate', quality: 4, ilvl: 72, icon: 'inv_belt_13', stats: 'Epic iLvl 72 Plate Waist', isToken: false, isShard: false },
+  { id: 286298, name: 'Umbrinoth\'s Gold Coin', slot: 'Miscellaneous', quality: 3, ilvl: 60, icon: 'inv_misc_coin_02', stats: 'Secret boss keepsake from Umbrinoth', isToken: false, isShard: false }
+];
+
+// Ensure Sonya Darkhallow notes Sonya's Darkened Glaive drop
+if (!lootMap['Sonya Darkhallow'] || lootMap['Sonya Darkhallow'].length === 0) {
+  lootMap['Sonya Darkhallow'] = [
+    { id: 0, name: 'Sonya\'s Darkened Glaive', slot: 'One-Hand, Sword (Starts Secret Quest!)', quality: 4, ilvl: 70, icon: 'inv_sword_39', stats: '~9–14% from Cache of the Warden · -11 Sta · Equip & visit Maerion Thaelemaches (Hyjal) for Quel\'Shalla!', isToken: false, isShard: false, isLegendary: true },
+    { id: 0, name: 'Signet of Darkhallow', slot: 'Finger', quality: 4, ilvl: 70, icon: 'inv_jewelry_ring_35', stats: 'Epic Vord\'anaar Prison Ring from Sonya Darkhallow', isToken: false, isShard: false }
+  ];
+}
 
 // Also ensure Nythus includes the confirmed Legendary Stage 1 drop
 if (lootMap['Nythus the Dreambound'] && !lootMap['Nythus the Dreambound'].some(i => i.id === 266151)) {
@@ -199,16 +223,16 @@ const RAIDS = [
     size: 10,
     zone: 'Mount Hyjal / Winterspring (/way 52.8, 40.4)',
     lockout: 'Weekly',
-    attunement: 'None for first 5 bosses; Brooch of the Wardens (Honored Watchers + 5 shards + 200g Intricate Filigree) unlocks final 3 Vord\'anaar Prison bosses.',
+    attunement: 'None for Bosses 1–5; Brooch of the Wardens (Honored Watchers + 5 shards + Intricate Filigree) unlocks Vord\'anaar Prison (6–8); resurrect Sonya Darkhallow\'s corpse to summon Secret Boss #9 Umbrinoth!',
     reputation: 'The Watchers',
-    ilvlRange: '68–70 standard · 75 chaser (Dec 14 Buff)',
+    ilvlRange: '68–70 standard · 72–75 Umbrinoth (Dec 14 Buff)',
     worldBuffs: false,
     wowheadOverview: 'https://www.wowhead.com/forever/guide/raids/barrow-deeps-overview',
     wowheadLoot: 'https://www.wowhead.com/forever/guide/raids/barrow-deeps/rewards-loot-item-levels',
-    summary: '10-player subterranean raid beneath Mount Hyjal. Run weekly alongside Hyjal Summit; trash & bosses build The Watchers reputation for Friendly–Exalted ilvl 60–68 signets.',
+    summary: '10-player subterranean raid beneath Mount Hyjal featuring 8 standard bosses + unnerfed Secret Boss #9 Umbrinoth. Trash & bosses build The Watchers reputation for Friendly–Exalted ilvl 60–68 signets.',
     bossOrder: [
-      'Chillhowl', 'Khalith the Dreadspinner', 'Amethrax', 'Ravus and Darlissa',
-      'Elder Tangleclaw', 'Well of Sorrow', 'Del\'lynar Songwood', 'Sonya Darkhallow'
+      'Chillhowl', 'Khalith the Dreadspinner', 'Amethrax', 'Elder Tangleclaw', 'Well of Sorrow',
+      'Ravus and Darlissa', 'Del\'lynar Songwood', 'Sonya Darkhallow', 'Umbrinoth'
     ],
     trashLoot: trashMap['Barrow Deeps'] || []
   },
@@ -392,8 +416,8 @@ const tier1Sets = allSets
 
 const payload = {
   meta: {
-    build: '1.60.1.71346 (Dec 14 Loot Overhaul)',
-    lastUpdated: '2026-12-14',
+    build: '1.60.1.71619 (Dec 14–18 Overhaul + Umbrinoth)',
+    lastUpdated: '2026-12-26',
     raidsOpened: '2026-12-09',
     totalRaids: RAIDS.length,
     totalBosses: RAIDS.reduce((acc, r) => acc + r.bosses.length, 0),

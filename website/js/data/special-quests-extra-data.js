@@ -63,6 +63,19 @@
       ]
     },
     {
+      key: 'quelshalla-perfect-darkness', name: 'Quel\'Shalla, the Perfect Darkness (Solved)', category: 'Secret', faction: 'Both',
+      startLocation: 'Cache of the Warden (Sonya Darkhallow), The Barrow Deeps (10-Player)',
+      summary: 'Hidden warglaive-model iLvl 70 epic 1H sword (51.6 DPS, +20 AP, +1% Crit, +60/+120 AP vs Demons proc) that unlocks Secret Boss #9 Umbrinoth in The Barrow Deeps.',
+      notes: 'Full walkthrough and Umbrinoth loot table in the Quel\'Shalla & Umbrinoth Secret Guide.',
+      rewards: [286298],
+      steps: [
+        step('Loot Sonya\'s Darkened Glaive', 'Open Vord\'anaar Prison with Brooch of the Wardens, defeat Sonya Darkhallow, and loot Sonya\'s Darkened Glaive (~9–14% drop) from Cache of the Warden. Do NOT vendor it!', 2482, '70.0, 62.0', 'Both', 'Looks like a -11 Stamina gag weapon until equipped.'),
+        step('Equip & Visit Mount Hyjal', 'Equip Sonya\'s Darkened Glaive at Level 60 and speak with Maerion Thaelemaches (near Dae\'gun) in Mount Hyjal.', 2482, null, 'Both', 'Must have the glaive equipped to trigger secret dialogue.'),
+        step('Consult Lorekeeper Lydros', 'Enter Dire Maul North and speak to Lorekeeper Lydros in the Athenaeum Library to pick up "The Darkened Glaive", then return to Maerion Thaelemaches.', null, null, 'Both', 'Bring Crescent Key or a Rogue/Blacksmith/Engineer for the library doors.'),
+        step('Resurrect Sonya & Defeat Umbrinoth', 'Defeat Sonya Darkhallow in The Barrow Deeps, cast any Resurrection spell on her corpse, and talk to her to open Umbrinoth\'s green-lit passage. Keep the glaive equipped to soak power from Umbrinoth\'s minions and kill Umbrinoth to forge Quel\'Shalla!', 2482, '70.0, 62.0', 'Both', 'Umbrinoth is excluded from Dec 16 nerfs (8:30 berserk, 1T/3H/6D meta).')
+      ]
+    },
+    {
       key: 'travelers-symbols', name: 'Traveler\'s Symbols', category: 'Secret', faction: 'Both',
       startLocation: 'Blackrock Depths, the bridge east of the Ring of Law',
       summary: 'A signpost toy, a shirt and Student Fodder on a hidden ledge in Blackrock Depths.',

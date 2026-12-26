@@ -1,7 +1,7 @@
 /**
  * World of Warcraft: Forever - World Events & Holiday Schedules Dataset
- * Datamined from WoW Forever Client (Build 1.60.1.71037)
- * Ingested from ForeverDB open data under GPL-3.0 attribution (Updated 2026-11-20)
+ * Datamined from WoW Forever Client (Build 1.60.1.71619)
+ * Ingested from ForeverDB open data under GPL-3.0 attribution (Updated 2026-12-26)
  */
 (function () {
   'use strict';
@@ -9,9 +9,9 @@
   window.WOW_EVENTS_DATA = {
   "meta": {
     "totalEvents": 15,
-    "build": "1.60.1.71037",
+    "build": "1.60.1.71619",
     "extracted": "2026-11-22",
-    "updatedAt": "2026-11-20"
+    "updatedAt": "2026-12-26"
   },
   "events": [
     {
@@ -742,7 +742,26 @@
       "questsCount": 31,
       "itemsCount": 25,
       "vendorsCount": 0,
-      "posts": []
+      "posts": [
+        {
+          "id": "hotfix-2026-12-25-presents",
+          "date": "2026-12-25",
+          "title": "Feast of Winter Veil Presents Open (Dec 25 – Jan 2)",
+          "quote": "Wrapped Winter Veil presents beneath the trees in Ironforge and Orgrimmar unlock starting December 25 through January 2, 2027."
+        },
+        {
+          "id": "hotfix-2026-12-18-wonderform",
+          "date": "2026-12-18",
+          "title": "WoW: Forever Hotfixes — December 18, 2026",
+          "quote": "Fixed an issue causing Powderfuse Port's Winter Wonderform holiday disguise not to function properly during Winter Veil."
+        },
+        {
+          "id": "hotfix-2026-12-17-hats",
+          "date": "2026-12-17",
+          "title": "WoW: Forever Hotfixes — December 17, 2026",
+          "quote": "Red and Green Winter Hats have been converted from Cloth armor to Cosmetic items so every armor class can wear them during Winter Veil."
+        }
+      ]
     },
     {
       "slug": "fireworks-spectacular",

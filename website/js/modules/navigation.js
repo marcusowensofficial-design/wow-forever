@@ -7,58 +7,100 @@
    1. REAL-TIME COUNTDOWN TIMERS
    ========================================================================== */
 function initCountdowns() {
-  const targets = {
-    launch: new Date(WOW_FOREVER_DATA.countdownTargets.globalLaunch).getTime(),
-    phase2: new Date(WOW_FOREVER_DATA.countdownTargets.betaPhase2).getTime(),
-    betaEnds: new Date(WOW_FOREVER_DATA.countdownTargets.betaEnds).getTime(),
-    nameReservation: new Date(WOW_FOREVER_DATA.countdownTargets.nameReservation || "2026-10-27T10:00:00-07:00").getTime(),
-    nameReservationEnds: new Date(WOW_FOREVER_DATA.countdownTargets.nameReservationEnds || "2026-11-03T10:00:00-08:00").getTime(),
-    raids: new Date(WOW_FOREVER_DATA.countdownTargets.raidUnlock).getTime()
+  const cfg = WOW_FOREVER_DATA.countdownTargets || {};
+  const targetIso = {
+    launch: cfg.globalLaunch,
+    phase2: cfg.betaPhase2,
+    betaEnds: cfg.betaEnds,
+    nameReservation: cfg.nameReservation || "2026-10-27T10:00:00-07:00",
+    nameReservationEnds: cfg.nameReservationEnds || "2026-11-03T10:00:00-08:00",
+    raids: cfg.raidUnlock,
+    hardcore: cfg.hardcoreLaunch || "2027-02-04T15:00:00-08:00"
   };
 
+  const targets = {
+    launch: new Date(targetIso.launch).getTime(),
+    phase2: new Date(targetIso.phase2).getTime(),
+    betaEnds: new Date(targetIso.betaEnds).getTime(),
+    nameReservation: new Date(targetIso.nameReservation).getTime(),
+    nameReservationEnds: new Date(targetIso.nameReservationEnds).getTime(),
+    raids: new Date(targetIso.raids).getTime(),
+    hardcore: new Date(targetIso.hardcore).getTime()
+  };
+
+  const temporalSupported = typeof Temporal !== 'undefined' && Temporal.Now && Temporal.Instant;
+  const temporalTargets = {};
+  if (temporalSupported) {
+    Object.entries(targetIso).forEach(([key, iso]) => {
+      try {
+        temporalTargets[key] = Temporal.Instant.from(iso);
+      } catch {
+        temporalTargets[key] = null;
+      }
+    });
+  }
+
+  function getCountdownParts(key, fallbackMs) {
+    if (temporalSupported && temporalTargets[key]) {
+      try {
+        const nowInstant = Temporal.Now.instant();
+        if (Temporal.Instant.compare(nowInstant, temporalTargets[key]) >= 0) {
+          return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+        }
+        const diff = nowInstant.until(temporalTargets[key], { largestUnit: 'day', smallestUnit: 'second' });
+        return { days: diff.days, hours: diff.hours, minutes: diff.minutes, seconds: diff.seconds };
+      } catch {
+        // Fallback to epoch math below
+      }
+    }
+    const diff = Math.max(0, fallbackMs - Date.now());
+    return {
+      days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+      minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+      seconds: Math.floor((diff % (1000 * 60)) / 1000)
+    };
+  }
+
   function update() {
-    const now = new Date().getTime();
+    const now = Date.now();
 
     // 1. Pre-Launch / Early Name Reservation Countdown (Oct 27 – Nov 3) or Beta Ends
     const isPostBeta = now >= targets.betaEnds;
     if (isPostBeta && now < targets.nameReservation) {
-      const diffNameRes = Math.max(0, targets.nameReservation - now);
-      renderTimerDigits('betaends', diffNameRes);
-      renderTimerDigits('nameres', diffNameRes);
+      const parts = getCountdownParts('nameReservation', targets.nameReservation);
+      renderTimerDigits('betaends', parts);
+      renderTimerDigits('nameres', parts);
     } else if (now >= targets.nameReservation && now < targets.nameReservationEnds) {
-      const diffNameResWindow = Math.max(0, targets.nameReservationEnds - now);
-      renderTimerDigits('betaends', diffNameResWindow);
-      renderTimerDigits('nameres', diffNameResWindow);
+      const parts = getCountdownParts('nameReservationEnds', targets.nameReservationEnds);
+      renderTimerDigits('betaends', parts);
+      renderTimerDigits('nameres', parts);
     } else {
-      const diffBetaEnds = Math.max(0, targets.betaEnds - now);
-      renderTimerDigits('betaends', diffBetaEnds);
-      renderTimerDigits('nameres', diffBetaEnds);
+      const parts = getCountdownParts('betaEnds', targets.betaEnds);
+      renderTimerDigits('betaends', parts);
+      renderTimerDigits('nameres', parts);
     }
 
     // 2. Global Launch Countdown (Nov 4, 2026)
-    const diffLaunch = Math.max(0, targets.launch - now);
-    renderTimerDigits('launch', diffLaunch);
+    renderTimerDigits('launch', getCountdownParts('launch', targets.launch));
 
     // 3. Raid Unlock Countdown (Dec 9, 2026)
-    const diffRaids = Math.max(0, targets.raids - now);
-    renderTimerDigits('raids', diffRaids);
+    renderTimerDigits('raids', getCountdownParts('raids', targets.raids));
+
+    // 4. Hardcore Ruleset Launch Countdown (Feb 4, 2027)
+    renderTimerDigits('hardcore', getCountdownParts('hardcore', targets.hardcore));
   }
 
-  function renderTimerDigits(prefix, diff) {
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
+  function renderTimerDigits(prefix, parts) {
     const dElem = document.getElementById(`${prefix}-days`);
     const hElem = document.getElementById(`${prefix}-hours`);
     const mElem = document.getElementById(`${prefix}-mins`);
     const sElem = document.getElementById(`${prefix}-secs`);
 
-    if (dElem) dElem.textContent = String(days).padStart(2, '0');
-    if (hElem) hElem.textContent = String(hours).padStart(2, '0');
-    if (mElem) mElem.textContent = String(minutes).padStart(2, '0');
-    if (sElem) sElem.textContent = String(seconds).padStart(2, '0');
+    if (dElem) dElem.textContent = String(parts.days).padStart(2, '0');
+    if (hElem) hElem.textContent = String(parts.hours).padStart(2, '0');
+    if (mElem) mElem.textContent = String(parts.minutes).padStart(2, '0');
+    if (sElem) sElem.textContent = String(parts.seconds).padStart(2, '0');
   }
 
   update();

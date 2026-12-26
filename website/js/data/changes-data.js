@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Changes Master Dataset
- * Auto-synced from data/forever_changes.json (Updated December 7, 2026 — Build 1.60.1.71309)
+ * Auto-synced from data/forever_changes.json (Updated December 26, 2026 — Build 1.60.1.71619)
  */
 window.WOW_CHANGES_DATA = {
   "classes": {
@@ -9,7 +9,7 @@ window.WOW_CHANGES_DATA = {
       "name": "All",
       "icon": "inv_misc_book_09",
       "heroTitle": "WOW FOREVER CHANGES VS CLASSIC",
-      "heroDesc": "Every World of Warcraft: Forever talent and spell change, compared with Classic: 119 new talents, 302 changed talents and 263 changed spells across the nine classes. Pick a class to read its changes.",
+      "heroDesc": "Every World of Warcraft: Forever talent and spell change through Build 1.60.1.71619 (Dec 22–23 live tuning), compared with Classic: 119 new talents, 302 changed talents and 263 changed spells across the nine classes. Pick a class to read its changes.",
       "races": [],
       "stats": {
         "allChanges": 768,
@@ -26,7 +26,7 @@ window.WOW_CHANGES_DATA = {
       "name": "Warrior",
       "icon": "classicon_warrior",
       "heroTitle": "WARRIOR CHANGES IN WOW FOREVER",
-      "heroDesc": "Arms adds Spearing Strike, Bloodthrill and Weaponmaster, which takes in the four weapon specializations. Fury adds Raging Blows, Lingering Rage, Furious Precision and Gore Drinker, Whirlwind strikes with both weapons, and Tactical Mastery is now trained at level 14.Every Warrior talent and spell change in World of Warcraft: Forever, compared with Classic, with its source.",
+      "heroDesc": "Arms adds Spearing Strike, Bloodthrill and Weaponmaster, which takes in the four weapon specializations. Fury adds Raging Blows, Lingering Rage, Furious Precision and Gore Drinker, Whirlwind strikes with both weapons, and Tactical Mastery is now trained at level 14. Dec 17 hotfix restored Iron Will; 1.60.2 PTR adds unified Sundered Armor.",
       "races": [
         {
           "id": "horde-orc",
@@ -124,7 +124,7 @@ window.WOW_CHANGES_DATA = {
       "name": "Hunter",
       "icon": "classicon_hunter",
       "heroTitle": "HUNTER CHANGES IN WOW FOREVER",
-      "heroDesc": "Every Hunter talent and spell change in World of Warcraft: Forever, compared with Classic, with its source.",
+      "heroDesc": "Every Hunter talent and spell change in World of Warcraft: Forever, compared with Classic. Build 1.60.1.71619 rolls up pet creature-type AP/SP scaling across 8 categories, Volley LoS alignment, and shared Sniper Shot rank cooldowns.",
       "races": [
         {
           "id": "horde-orc",
@@ -206,7 +206,7 @@ window.WOW_CHANGES_DATA = {
       "name": "Mage",
       "icon": "classicon_mage",
       "heroTitle": "MAGE CHANGES IN WOW FOREVER",
-      "heroDesc": "Arcane adds Arcane Blast and Missile Barrage, Fire gains Accelerant and Heating Up, and Frost adds Ice Lance (8s cooldown), Fingers of Frost, and Precision for all schools. Frostfire Bolt is trained baseline.",
+      "heroDesc": "Arcane adds Arcane Blast and Missile Barrage, Fire gains Accelerant and Heating Up, and Frost adds Ice Lance (8s cooldown), Fingers of Frost, and Precision for all schools. Frostfire Bolt is trained baseline. Dec 22–23 tuning buffed 7 Arcane & Fire spells +9% to +19% (Arcane Wrath +19%, Arcane Blast +14%, Arcane Missiles/Fireball +13%, Scorch +12%, Pyroblast +11%, Fire Blast +9%).",
       "races": [
         {
           "id": "horde-orc",
@@ -486,7 +486,7 @@ window.WOW_CHANGES_DATA = {
       "name": "Paladin",
       "icon": "classicon_paladin",
       "heroTitle": "PALADIN CHANGES IN WOW FOREVER",
-      "heroDesc": "Paladins gain dual-faction status with Horde Undead Paladins and the Forsaken Charger. Righteous Fury is learned at level 10, Consecration and Blessing of Kings become baseline at level 20, Blessings last 60 minutes, and Holy Strike and Seal of Fury provide active tanking and DPS rotations alongside the new Revoke utility.",
+      "heroDesc": "Paladins gain dual-faction status with Horde Undead Paladins and the Forsaken Charger. Righteous Fury is learned at level 10, Consecration and Blessing of Kings become baseline at level 20, Blessings last 60 minutes, and Holy Strike and Seal of Fury provide active tanking and DPS rotations alongside Revoke and Light's Vigil (Dec 15 tuning live).",
       "races": [
         {
           "id": "horde-undead",
