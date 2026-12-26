@@ -694,8 +694,21 @@ FDJ.events:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4, arg5,
         if FDJ.itemStatsSummaryCache and questID and not IsSecret(questID) then
             FDJ.itemStatsSummaryCache[questID] = nil
         end
+        if FDJ.itemTooltip and FDJ.itemTooltip:IsShown() and questID and not IsSecret(questID) and FDJ.ShowItemTooltip then
+            local owner = FDJ.itemTooltip.GetOwner and FDJ.itemTooltip:GetOwner()
+            if owner and owner.item and tonumber(owner.item[1]) == tonumber(questID) then
+                pcall(FDJ.ShowItemTooltip, owner)
+            end
+        end
         local frame = FDJ.frame or _G["ForeverDungeonJournalFrame"]
         if frame and frame:IsShown() then
+            if frame.homeRealsPanel and frame.homeRealsPanel:IsShown() then
+                if FDJ.ScheduleUndermineRealsRefresh then
+                    FDJ.ScheduleUndermineRealsRefresh()
+                elseif FDJ.RefreshUndermineRealsPanel then
+                    FDJ.RefreshUndermineRealsPanel()
+                end
+            end
             if frame.homeWishlistPanel and frame.homeWishlistPanel:IsShown() and FDJ.RefreshWishlistPanel then
                 FDJ.RefreshWishlistPanel()
             end

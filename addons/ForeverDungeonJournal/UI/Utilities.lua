@@ -290,21 +290,42 @@ end
 
 FDJ.itemTooltipQualityCache = FDJ.itemTooltipQualityCache or {}
 
+local function IsUnresolvedTooltipText(text)
+    if type(text) ~= "string" or text == "" then return true end
+    if FDJ.IsSecret and FDJ.IsSecret(text) then return true end
+    if RETRIEVING_ITEM_INFO and text == RETRIEVING_ITEM_INFO then return true end
+    if text == "Retrieving item information" then return true end
+    return false
+end
+
 function FDJ.GetTooltipRenderedItemColor(itemID)
     if not itemID then return nil end
 
     local cached = FDJ.itemTooltipQualityCache[itemID]
     if cached then return cached[1], cached[2], cached[3] end
 
+    -- Never read or cache red "Retrieving item information" colors for uncached items.
+    if C_Item and type(C_Item.IsItemDataCachedByID) == "function" then
+        local okC, isCached = pcall(C_Item.IsItemDataCachedByID, itemID)
+        if okC and isCached == false then
+            if type(C_Item.RequestLoadItemDataByID) == "function" then
+                pcall(C_Item.RequestLoadItemDataByID, itemID)
+            end
+            return nil
+        end
+    end
+
     -- Best source: the same tooltip-data pipeline WoW uses to draw the item.
     if C_TooltipInfo and type(C_TooltipInfo.GetItemByID) == "function" then
         local ok, data = pcall(C_TooltipInfo.GetItemByID, itemID)
         if ok and type(data) == "table" and type(data.lines) == "table" and data.lines[1] then
             local line = data.lines[1]
-            local r, g, b = FDJ.ExtractRGB(line.leftColor or line.color)
-            if r then
-                FDJ.itemTooltipQualityCache[itemID] = {r, g, b}
-                return r, g, b
+            if not IsUnresolvedTooltipText(line.leftText) then
+                local r, g, b = FDJ.ExtractRGB(line.leftColor or line.color)
+                if r then
+                    FDJ.itemTooltipQualityCache[itemID] = {r, g, b}
+                    return r, g, b
+                end
             end
         end
     end
@@ -327,7 +348,8 @@ function FDJ.GetTooltipRenderedItemColor(itemID)
         local ok = pcall(FDJ.qualityScanTooltip.SetHyperlink, FDJ.qualityScanTooltip, "item:" .. tostring(itemID))
         if ok then
             local line = _G["ForeverDungeonJournalQualityScanTooltipTextLeft1"]
-            if line and line.GetTextColor and line.GetText and line:GetText() and line:GetText() ~= "" then
+            local lineText = line and line.GetText and line:GetText()
+            if line and line.GetTextColor and not IsUnresolvedTooltipText(lineText) then
                 local r, g, b = line:GetTextColor()
                 FDJ.qualityScanTooltip:Hide()
                 if type(r) == "number" and type(g) == "number" and type(b) == "number" then

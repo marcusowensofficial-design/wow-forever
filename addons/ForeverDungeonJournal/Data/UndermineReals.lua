@@ -70,26 +70,25 @@ FDJ.UNDERMINE_REAL_REWARDS = {
 }
 
 -- Damaged Undermine Supply Crate (item 272151): { itemID, name, quality, minQty, maxQty, pct }
+-- Updated for Dec 11 crate overhaul (+Dark Rune & Death Lotus; clutter removed)
 FDJ.UNDERMINE_CRATE_CONTENTS = {
-    { 13465, "Mountain Silversage",     1, 2, 5, 10.9 },
-    { 13466, "Plaguebloom",             1, 2, 5, 10.5 },
-    { 8846,  "Gromsblood",              1, 2, 5, 10.2 },
-    { 13467, "Icecap",                  1, 2, 5, 8.8 },
-    { 15417, "Devilsaur Leather",       1, 2, 3, 8.6 },
-    { 13755, "Raw Winter Squid",        1, 2, 4, 8.4 },
-    { 10620, "Thorium Ore",             1, 2, 5, 8.2 },
-    { 13463, "Dreamfoil",               1, 2, 5, 7.2 },
-    { 13422, "Stonescale Eel",          1, 2, 5, 6.8 },
-    { 12820, "Winterfall Firewater",    1, 2, 3, 6.7 },
-    { 14344, "Large Brilliant Shard",   3, 1, 3, 6.4 },
-    { 13468, "Black Lotus",             2, 1, 1, 6.2 },
-    { 7078,  "Essence of Fire",         2, 1, 1, 5.6 },
-    { 16203, "Greater Eternal Essence", 2, 2, 3, 4.1 },
-    { 12363, "Arcane Crystal",          2, 1, 1, 3.8 },
-    { 7082,  "Essence of Air",          2, 1, 1, 3.7 },
-    { 7080,  "Essence of Water",        2, 1, 1, 3.6 },
-    { 12811, "Righteous Orb",           2, 1, 1, 2.1 },
-    { 12364, "Huge Emerald",            2, 1, 1, 0.8 },
+    { 13465,  "Mountain Silversage",     1, 2, 5, 10.9 },
+    { 13466,  "Plaguebloom",             1, 2, 5, 10.5 },
+    { 8846,   "Gromsblood",              1, 2, 5, 10.2 },
+    { 13467,  "Icecap",                  1, 2, 5, 8.8 },
+    { 10620,  "Thorium Ore",             1, 2, 5, 8.2 },
+    { 13463,  "Dreamfoil",               1, 2, 5, 7.2 },
+    { 12820,  "Winterfall Firewater",    1, 2, 3, 6.7 },
+    { 14344,  "Large Brilliant Shard",   3, 1, 3, 6.4 },
+    { 13468,  "Black Lotus",             2, 1, 1, 6.2 },
+    { 7078,   "Essence of Fire",         2, 1, 1, 5.6 },
+    { 16203,  "Greater Eternal Essence", 2, 2, 3, 4.1 },
+    { 12363,  "Arcane Crystal",          2, 1, 1, 3.8 },
+    { 7082,   "Essence of Air",          2, 1, 1, 3.7 },
+    { 7080,   "Essence of Water",        2, 1, 1, 3.6 },
+    { 12811,  "Righteous Orb",           2, 1, 1, 2.1 },
+    { 20520,  "Dark Rune",               1, 1, 2, 0 },
+    { 248822, "Death Lotus",             2, 1, 1, 0 },
 }
 
 -- Dungeons whose bosses drop Tarnished Undermine Reals (once per boss per day)
@@ -346,10 +345,18 @@ do
                 end
                 if FDJ.UpdateHomeRealsButton then pcall(FDJ.UpdateHomeRealsButton) end
                 if FDJ.RefreshHomeDungeonCards then pcall(FDJ.RefreshHomeDungeonCards) end
+                local frame = FDJ.frame or _G["ForeverDungeonJournalFrame"]
+                if frame and frame.homeRealsPanel and frame.homeRealsPanel:IsShown() and FDJ.RefreshUndermineRealsPanel then
+                    pcall(FDJ.RefreshUndermineRealsPanel)
+                end
             end
         elseif event == "CURRENCY_DISPLAY_UPDATE" then
-            if CanAccess(arg1) and arg1 == REAL_CURRENCY then
+            if CanAccess(arg1) and (arg1 == nil or arg1 == REAL_CURRENCY) then
                 if FDJ.UpdateHomeRealsButton then pcall(FDJ.UpdateHomeRealsButton) end
+                local frame = FDJ.frame or _G["ForeverDungeonJournalFrame"]
+                if frame and frame.homeRealsPanel and frame.homeRealsPanel:IsShown() and FDJ.RefreshUndermineRealsPanel then
+                    pcall(FDJ.RefreshUndermineRealsPanel)
+                end
             end
         end
     end)

@@ -4321,4 +4321,351 @@ FDJ.BOSS_TACTICS = {
             abilities = {},
         },
     },
+
+    -- ============================================================
+    -- TIER 1 RAIDS (Build 1.60.1.71619 — Post-Dec 16 Raid Nerfs)
+    -- ============================================================
+    ["Barrow Deeps"] = {
+        ["Chillhowl"] = {
+            overview = "10-Player Frost Yeti (Dec 16 nerfed). Spread 5+ yards at all times and re-spread after every storm. Tank along the outer wall so [Furious Smash] leaves [Snowdrift] ice patches at the edge, and run 20+ yards outward immediately when [Frigid Squall] begins.",
+            roleTips = {
+                tank = "Anchor against the outer wall and rotate clockwise onto clean floor after each [Furious Smash]. Swap or use defensives as [Rime Slam] stacks Bitter Cold (+2% dmg taken/stack). Run 20+ yds out the instant [Frigid Squall] starts.",
+                healer = "Keep the raid topped against [Stalagmite Upheaval] spikes and spot-heal the tank after [Rime Slam]. Heal on the move while escaping [Frigid Squall] to 20+ yds.",
+                melee = "Fan out 5+ yds around the hitbox—never stack behind Chillhowl. Leave immediately when [Frigid Squall] starts and stay off [Snowdrift] ice patches.",
+                ranged = "Hold open center with 5+ yd spacing. Dodge [Stalagmite Upheaval] trails, side-step 5+ yds after [Snowlder Toss] casts, and fight [Frigid Squall] pull to stay 20+ yds out.",
+            },
+            abilities = {
+                { id = 0, name = "Stalagmite Upheaval", icon = "Interface\\Icons\\Spell_Frost_FrostShock", desc = "Two underground frost spikes erupt under players; 5+ yd spread prevents multi-hits." },
+                { id = 0, name = "Frigid Squall", icon = "Interface\\Icons\\Spell_Frost_ArcticWinds", desc = "10 sec inward wind pull paired with Blizzard. Everyone must be 20+ yds out before it ends." },
+                { id = 0, name = "Furious Smash", icon = "Interface\\Icons\\Ability_Warrior_Shockwave", desc = "Lethal 20-yd blast at the end of Frigid Squall that leaves a damaging Snowdrift ice pool." },
+                { id = 0, name = "Rime Slam", icon = "Interface\\Icons\\Ability_GolemThunderClap", desc = "Heavy tank hit applying permanent Bitter Cold (+2% Rime Slam damage taken per stack)." },
+                { id = 0, name = "Snowlder Toss", icon = "Interface\\Icons\\Spell_Frost_IceShard", desc = "5-yd splash snowball knockback; step 5+ yds off your spot once the cast finishes." },
+            },
+        },
+        ["Khalith the Dreadspinner"] = {
+            overview = "Dual spider fight with Broodweaver Arrax (Dec 16 nerfed). Cleave and balance HP so both die together (killing one enrages the survivor). Khalith cannot be tanked—she Fixates random players for 20s and must be kept slowed and kited around Arrax.",
+            roleTips = {
+                tank = "Hold Broodweaver Arrax centrally with 360-degree kiting lanes—never taunt Khalith. Pop defensives for [Dreadful Pierce] spikes and help cleanse [Ruinous Blight] if hybrid.",
+                healer = "Top the raid for [Ruinous Blight] and cleanse the Poison DoT relentlessly (60% of raid damage). Pre-heal the tank for [Dreadful Pierce].",
+                melee = "Keep Hamstring/Crippling Poison up on Khalith and cleave both bosses. Back away before the 20s Fixate ends (1s recast cocoons nearby players) and hard-swap to [Coiled Gallows] webs.",
+                ranged = "Keep kiting lanes clear of [Binding Webs]. Focus higher-HP Arrax so both die together, apply backup slows, and hard-swap immediately to [Coiled Gallows] cocoons.",
+            },
+            abilities = {
+                { id = 0, name = "Ruinous Blight", icon = "Interface\\Icons\\Spell_Nature_CorrosiveBreath", desc = "Raid-wide Poison hit + heavy DoT from Arrax. Cleanse Poison immediately." },
+                { id = 0, name = "Coiled Gallows", icon = "Interface\\Icons\\Spell_Nature_Web", desc = "Cocoons a caught Fixate target; hard-swap immediately to free them." },
+                { id = 0, name = "Dreadful Pierce", icon = "Interface\\Icons\\Ability_BackStab", desc = "Heavy tank spike on Arrax; pair with defensives and immediate direct heals." },
+                { id = 0, name = "Binding Webs", icon = "Interface\\Icons\\Ability_Ensnare", desc = "Ground webs that slow movement; fixated runners must kite around them." },
+            },
+        },
+        ["Amethrax"] = {
+            overview = "Strict repeatable cycle (Dec 16 nerfed): 2x [Geode Pulse] -> [Amethyst Attunement] -> 3x [Crystal Breaker] -> [Amethyst Expulsion]. Tank back to outer wall facing away; rotate clockwise out of every [Unstable Amethyst] crystal.",
+            roleTips = {
+                tank = "Pin your back to the outer wall so [Crystal Breaker] cannot punt you. Swap tanks cleanly across the 3 [Crystal Breaker] hits (threat wipe + Jagged Wounds +50% dmg) and drag clockwise away from crystals.",
+                healer = "Top the raid before each of the 2 [Geode Pulse] casts and heal the 5s Arcane DoT. Pivot to heavy tank spot-healing on [Crystal Breaker], especially hit #3.",
+                melee = "Stay strictly behind or flanking Amethrax—never cross his frontal cone. Rotate clockwise immediately when [Unstable Amethyst] spawns.",
+                ranged = "Stay behind/flanking and move clockwise with the raid on every crystal spawn. Push hard single-target DPS to beat the room-fill soft enrage.",
+            },
+            abilities = {
+                { id = 0, name = "Geode Pulse", icon = "Interface\\Icons\\Spell_Arcane_Arcane04", desc = "Raid-wide Arcane blast + 5s DoT cast twice per cycle." },
+                { id = 0, name = "Crystal Breaker", icon = "Interface\\Icons\\Ability_Warrior_Cleave", desc = "3x frontal cone knockback + threat wipe + Jagged Wounds (+50% Breaker dmg for 20s)." },
+                { id = 0, name = "Unstable Amethyst", icon = "Interface\\Icons\\INV_Misc_Gem_Amethyst_02", desc = "Ticking crystal spawned by Attunement and Expulsion; rotate clockwise out of its radius." },
+            },
+        },
+        ["Elder Tangleclaw"] = {
+            overview = "Spread 5+ yards everywhere for [Chain Lightning] (Dec 16 nerfed). Summons 2 random totems per cast—AoE does NOT hit totems, so hard-swap with single-target spells: Trapped Healer ([Crushing Waters]) -> Fire Totem -> Wind Totem -> Water -> Earth. At 30%, [Totemic Resurgence] drops all 4 totems at once.",
+            roleTips = {
+                tank = "Hold Tangleclaw steady and pick up Raging Rumblers from Earth Totem (killing Earth Totem despawns them). Pop big defensives for Wind Totem stacks and 30% [Totemic Resurgence].",
+                healer = "Stay 5+ yds apart. Call out instantly if trapped in [Crushing Waters]. Save major healing cooldowns for 30% [Totemic Resurgence].",
+                melee = "Spread 5+ yds without bridging melee and ranged. Single-target swap: Bubble -> Fire -> Wind -> Water -> Earth. Hold burst CDs for 30%.",
+                ranged = "Spread 5+ yds with full room reach to pop [Crushing Waters] bubbles fast. Single-target swap totems strictly in priority order and burn at 30%.",
+            },
+            abilities = {
+                { id = 0, name = "Chain Lightning", icon = "Interface\\Icons\\Spell_Nature_ChainLightning", desc = "Bounces up to 5 times within 5 yds; maintain 5+ yd spread." },
+                { id = 0, name = "Crushing Waters", icon = "Interface\\Icons\\Spell_Frost_FrostNova", desc = "Water Totem bubble trapping a player; #1 emergency single-target swap on healers." },
+                { id = 0, name = "Flame Nova", icon = "Interface\\Icons\\Spell_Fire_SealOfFire", desc = "Fire Totem stacks Kindling Flame (+20% Flame Nova dmg/stack); top totem kill priority." },
+                { id = 0, name = "Totemic Resurgence", icon = "Interface\\Icons\\Spell_Totem_WardOfDraining", desc = "At 30% HP, summons all 4 totems simultaneously and heals existing totems to 100%." },
+            },
+        },
+        ["Well of Sorrow"] = {
+            overview = "1-Tank, 7-DPS burn check (enrage timer extended Dec 16). Spread 8+ yards for [Power Overwhelming] (free resources + stacking Haste + 8-yd pulse), ride high stacks for DPS, then reset in green puddles from dead [Corrupted Tears]. Tank must NEVER leave melee range ([Violent Swell]) and wears Frost Resistance.",
+            roleTips = {
+                tank = "Stay glued in melee range at all times so [Violent Swell] never wipes the raid. Wear Frost Res for [Hydraulic Press] and park the 3 [Corrupted Tears] slightly spaced so puddles don't overlap.",
+                healer = "Track the 3 [Power Overwhelming] carriers—call resets before [Merciless Flood] when stacks get high. Pre-top raid for [Merciless Flood] and spot-heal [Hydraulic Press].",
+                melee = "Step 8+ yds out of melee immediately if marked with [Power Overwhelming]. Pump free hasted DPS, reset in a green puddle when called, and cleave Tears spaced apart.",
+                ranged = "Hold 8+ yd spread with clear lanes to green puddles. Spam max-DPS spells during [Power Overwhelming] and kill [Corrupted Tears] promptly before carriers need resets.",
+            },
+            abilities = {
+                { id = 0, name = "Power Overwhelming", icon = "Interface\\Icons\\Spell_Arcane_MindMastery", desc = "3 players gain free casts + stacking Haste while pulsing damage within 8 yds. Reset in Tear puddles." },
+                { id = 0, name = "Merciless Flood", icon = "Interface\\Icons\\Spell_Frost_SummonWaterElemental_2", desc = "Heavy raid-wide Frost blast; pre-top raid and run Frost Res aura/totem." },
+                { id = 0, name = "Hydraulic Press", icon = "Interface\\Icons\\Spell_Frost_IceStorm", desc = "Instant Frost tank-buster; mitigate with Frost Res and instant spot-heals." },
+                { id = 0, name = "Violent Swell", icon = "Interface\\Icons\\Spell_Frost_ChillingBlast", desc = "Triggers every 0.25s if nobody is in melee range—keep the tank anchored in melee." },
+            },
+        },
+        ["Ravus and Darlissa"] = {
+            overview = "Vord'anaar Prison Boss #6 (requires Brooch of the Wardens). Shared health pool ([Eternal Bondage]). 2-Tank split into opposite back corners so players charmed by [Primal Attraction] can be rooted/stunned/feared before reaching Darlissa (7 devotee stacks = enrage wipe). Drop [Out With a Bang] pools on outer walls.",
+            roleTips = {
+                tank = "Pull Ravus and Darlissa into opposite back corners immediately to maximize CC runway for charmed allies. Keep bosses angled away from the raid stack.",
+                healer = "Stay with the main raid stack, watch runners dropping [Out With a Bang] shadow pools, and assist CC if a primary controller gets charmed.",
+                melee = "Stay stacked on the focus boss, keep stuns/slows ready for [Primal Attraction] runners, and sprint to the wall immediately if targeted by [Out With a Bang].",
+                ranged = "Multi-DoT both bosses (shared HP) while keeping Frost Nova, Roots, Psychic Scream, and Frost Traps ready for [Primal Attraction]. Drop shadow pools on the wall.",
+            },
+            abilities = {
+                { id = 0, name = "Eternal Bondage", icon = "Interface\\Icons\\Spell_Shadow_SoulLeech_2", desc = "Ravus and Darlissa share a single health pool; multi-DoTs deal double value." },
+                { id = 0, name = "Primal Attraction", icon = "Interface\\Icons\\Spell_Shadow_Charm", desc = "Charms a player toward Darlissa; reaching her grants a devotee stack (7 = wipe). Root/stun/fear fast." },
+                { id = 0, name = "Out With a Bang", icon = "Interface\\Icons\\Spell_Shadow_Shadowfury", desc = "Drops a shadow pool on expiration; targeted player sprints to the outer wall." },
+            },
+        },
+        ["Del'lynar Songwood"] = {
+            overview = "Vord'anaar Prison Boss #7. Anchor Del'lynar in one consistent spot and run two alternating 4-player groups (Group A / Group B) to soak [Arcane Orb] charges without doubling [Arcane Vulnerability]. Dodge [Arcane Images] and teleport mana pools, and pre-top everyone before [Time Stop].",
+            roleTips = {
+                tank = "Hold Del'lynar in a fixed anchor spot and re-anchor promptly after teleports, pulling her clear of trailing teleport mana pools.",
+                healer = "Top the entire raid to 100% before every [Time Stop] freeze. Track the active 4-player [Arcane Orb] soak group and rotate cooldowns on overlaps.",
+                melee = "Know your soak group (A or B) and never double-soak with [Arcane Vulnerability]. Step off teleport mana pools immediately and spread for runes.",
+                ranged = "Alternate 4-player [Arcane Orb] soaks cleanly, dodge [Arcane Images], spread for runes, and pop personal defensives if low before [Time Stop].",
+            },
+            abilities = {
+                { id = 0, name = "Arcane Orb", icon = "Interface\\Icons\\Spell_Arcane_Arcane01", desc = "Multi-charge orb applying Arcane Vulnerability; alternate two 4-player soak groups." },
+                { id = 0, name = "Time Stop", icon = "Interface\\Icons\\Spell_Nature_TimeStop", desc = "Freezes the raid; healers must pre-top everyone to 100% before it resolves." },
+                { id = 0, name = "Arcane Images", icon = "Interface\\Icons\\Spell_Arcane_Blink", desc = "Illusions and trailing teleport mana pools; step clear immediately." },
+            },
+        },
+        ["Sonya Darkhallow"] = {
+            overview = "Vord'anaar Prison Boss #8. Tanks pin backs to a wall and taunt-swap EVERY [Forceful Kick]. Spread 13+ yds for [Fan of Knives], tight-stack on the marker during 75%/50%/25% Dark Phases, and hard-swap to [Avatar of Vengeance] at 20% (grants Sonya 99% DR). Post-kill: cast Resurrection on Sonya's corpse to unlock Secret Boss Umbrinoth! (Cache drops Sonya's Darkened Glaive to start Quel'Shalla.)",
+            roleTips = {
+                tank = "Keep your back to a wall for [Forceful Kick] and taunt-swap on every single armor-strip kick. Snap and stun [Avatar of Vengeance] immediately at 20%.",
+                healer = "Roll raid cooldowns for [Enveloping Shadows], stack tightly during 75%/50%/25% Dark Phases, and keep a Resurrection spell ready after the kill for Umbrinoth.",
+                melee = "Spread 13+ yds during light phases, collapse onto the stack marker during Dark Phases, and hard-swap/stun/disarm [Avatar of Vengeance] at 20%.",
+                ranged = "Maintain 13+ yd spread for [Fan of Knives], drop shadow pools away from stack, and hold burst cooldowns to melt [Avatar of Vengeance] at 20%.",
+            },
+            abilities = {
+                { id = 0, name = "Forceful Kick", icon = "Interface\\Icons\\Ability_Kick", desc = "Heavy tank punt + severe armor strip; tanks pin backs to wall and swap every kick." },
+                { id = 0, name = "Fan of Knives", icon = "Interface\\Icons\\Ability_Rogue_FanofKnives", desc = "13-yd splash bleed/knives; spread 13+ yds during light phases." },
+                { id = 0, name = "Enveloping Shadows", icon = "Interface\\Icons\\Spell_Shadow_ShadesOfDarkness", desc = "Unavoidable AoE + 75%/50%/25% Dark Phases; tight-stack on marker and move together on blinks." },
+                { id = 0, name = "Avatar of Vengeance", icon = "Interface\\Icons\\Spell_Shadow_DemonForm", desc = "Spawns at 20% HP giving Sonya 99% DR; hard-swap, stun/disarm, and burst down immediately." },
+            },
+        },
+        ["Umbrinoth"] = {
+            overview = "SECRET 9TH BOSS (Explicitly EXCLUDED from Dec 16 raid nerfs!). Unlock by casting any Resurrection spell on Sonya Darkhallow's corpse and speaking to her. Brutal 8:30 Berserk (~5,500 raid DPS) — most kills run 1 Tank / 3 Healers / 6 DPS with Fire Resistance for [Rain of Chaos]. Drops iLvl 72-75 gear (Armplates of Dominion, Umbrinoth's Heart, Deepburn Mantle, Legionmaster's Handgrips, Defiance Waistcord, Legwraps of Gathering Flame, Darklash Girdle, Warhide Vest, Fallen World Girdle) and empowers Sonya's Darkened Glaive into Quel'Shalla, the Perfect Darkness!",
+            roleTips = {
+                tank = "Solo-tank if possible to free a 3rd healer slot. Stack mitigation, Fire Res, and healer externals for [Infernal Slash], and snap 60% Enraged Felguard & 40% Felhunters without cleaving melee.",
+                healer = "Maintain Fire Resistance Aura/Totem for constant [Rain of Chaos]. Druids decurse [Mark of Doom]; Priests/Paladins dispel [Mark of Chaos] ONLY after the target moves to the wall! Save CDs for the 20% burn.",
+                melee = "Push maximum uptime for the 8:30 berserk, cleave 80% Fel Imps / 60% Felguard / 40% Felhunters cleanly, step to the wall if hit by [Mark of Chaos], and go all-in on Umbrinoth below 20%.",
+                ranged = "Bring Fire Res pots/elixirs for [Rain of Chaos]. Mages/Druids decurse [Mark of Doom] fast, run [Mark of Chaos] to the wall before dispel, clear threshold waves, and tunnel boss below 20%.",
+            },
+            abilities = {
+                { id = 0, name = "Infernal Slash", icon = "Interface\\Icons\\Ability_Warrior_SavageBlow", desc = "Massive tank hit; pair with defensives, Fire Res, and synced healer externals." },
+                { id = 0, name = "Rain of Chaos", icon = "Interface\\Icons\\Spell_Shadow_RainOfFire", desc = "Continuous raid-wide Fire pulsing; Fire Resistance aura/totem and elixirs are vital." },
+                { id = 0, name = "Mark of Chaos", icon = "Interface\\Icons\\Spell_Shadow_CurseOfTounges", desc = "Magic debuff that explodes on dispel; afflicted player runs to the wall before Priests/Paladins dispel." },
+                { id = 0, name = "Mark of Doom", icon = "Interface\\Icons\\Spell_Shadow_AuraOfDarkness", desc = "Deadly Curse; Mages and Druids decurse immediately." },
+                { id = 0, name = "Legion Waves (80/60/40%)", icon = "Interface\\Icons\\Spell_Shadow_SummonFelGuard", desc = "80% Fel Imps, 60% Enraged Felguard, 40% Felhunters. At 20%, ignore adds and burn before 8:30 Berserk!" },
+            },
+        },
+    },
+
+    ["Hyjal Summit"] = {
+        ["Bandalar"] = {
+            overview = "Mandatory Gateway Boss (Dec 16 nerfed: -30% melee, -40% Thorns Aura). Face strictly away for [Wild Slash], scatter 10+ yards with [Heaven's Wrath], and stack/cleave the 7 [Force of Nature] Treants beside Bandalar.",
+            roleTips = {
+                tank = "Face Bandalar away from the raid ([Wild Slash]). Off-tank snaps all 7 Treants onto Bandalar's flank for fast AoE cleave.",
+                healer = "Keep Nature Resistance Totem/Aspect up, dispel [Entangling Roots] fast (especially on [Heaven's Wrath] targets), and top melee through [Thorns Aura].",
+                melee = "Stay strictly behind Bandalar, run 10+ yds out with [Heaven's Wrath], and save cleave CDs for the 7-Treant waves.",
+                ranged = "Maintain loose spread for [Heaven's Wrath], wait 1-2s for OT pickup, then AoE-nuke Treants down rapidly.",
+            },
+            abilities = {
+                { id = 0, name = "Wild Slash", icon = "Interface\\Icons\\Ability_Warrior_Cleave", desc = "Lethal frontal Nature cone; only the active tank stands in front." },
+                { id = 0, name = "Heaven's Wrath", icon = "Interface\\Icons\\Spell_Nature_CallStorm", desc = "Explodes in a 10-yd lightning blast on expiration; run 10+ yds away from allies." },
+                { id = 0, name = "Force of Nature", icon = "Interface\\Icons\\Ability_Druid_ForceofNature", desc = "Summons 7 Treants; OT gathers them on boss flank for rapid cleave." },
+                { id = 0, name = "Thorns Aura", icon = "Interface\\Icons\\Spell_Nature_Thorns", desc = "Reflects Nature damage on melee hits (nerfed -40% Dec 16)." },
+            },
+        },
+        ["Ancient of Decay"] = {
+            overview = "Room-space management fight. NEVER blindly dispel [Mycosis] in the raid—dispelling drops a permanent fungus patch! Infected players run to the outer wall BEFORE healers cleanse. Swap tanks every 1-2 stacks of [Rotting Breath] (-25% healing/stack).",
+            roleTips = {
+                tank = "Face away for 15-yd [Rotting Breath] and taunt-swap every 1-2 stacks. Rotate steadily around clean floor as outer-wall [Mycosis] patches accumulate.",
+                healer = "NEVER spam-cleanse [Mycosis] in center—wait until the player reaches the outer wall. Cover tank heals tightly during [Rotting Breath] stacks.",
+                melee = "Stay out of the front and sidestep [Putrefaction] blooms. With [Mycosis], stop DPS and sprint to the outer wall before calling for cleanse.",
+                ranged = "Move together as a loose pack to bait [Putrefaction] neatly, and run [Mycosis] debuffs directly to the outer perimeter wall.",
+            },
+            abilities = {
+                { id = 0, name = "Mycosis", icon = "Interface\\Icons\\Spell_Nature_NullifyDisease", desc = "Disease that drops a permanent fungus patch when dispelled; run to outer wall FIRST." },
+                { id = 0, name = "Rotting Breath", icon = "Interface\\Icons\\Spell_Shadow_PlagueCloud", desc = "15-yd frontal cone reducing healing received by 25% per stack; swap at 1-2 stacks." },
+                { id = 0, name = "Putrefaction", icon = "Interface\\Icons\\Spell_Nature_Acid_01", desc = "Exploding mushroom blooms under player feet; sidestep smoothly." },
+            },
+        },
+        ["Time-Lost Battalion"] = {
+            overview = "3 sequential commanders (Vaelorian -40% HP / -20% melee Dec 16, Basaltus, Astraea) + historical add waves. Spread and dispel [Fel Kindling], kite Vaelorian's [Chaos Brand] Fel Fire along the perimeter, and keep Basaltus/Astraea frontals turned away.",
+            roleTips = {
+                tank = "Slowly kite Vaelorian along the outer rim out of [Chaos Brand] Fel Fire, snap incoming add waves fast, and turn Basaltus & Astraea away from the raid.",
+                healer = "Dispel [Fel Kindling] (Magic) fast to prevent splash damage, watch [Time-Lost Arrows] spikes on ranged, and pace mana across commander transitions.",
+                melee = "Cleave adds into the active commander, avoid Fel Fire trails and frontals, and spread slightly during Vaelorian's [Metamorphosis].",
+                ranged = "Stay loosely spread for [Fel Kindling], burn/interrupt healer dryads and priority adds, and dodge targeted [Time-Lost Arrows].",
+            },
+            abilities = {
+                { id = 0, name = "Fel Kindling", icon = "Interface\\Icons\\Spell_Fire_FelImmolation", desc = "Magic DoT splashing nearby allies; spread loosely and dispel quickly." },
+                { id = 0, name = "Chaos Brand", icon = "Interface\\Icons\\Spell_Fire_FelFlameRing", desc = "Leaves Fel Fire pools under Vaelorian; kite along the room perimeter." },
+                { id = 0, name = "Metamorphosis", icon = "Interface\\Icons\\Spell_Shadow_DemonForm", desc = "Vaelorian transformation adding chaotic AoE splash damage." },
+            },
+        },
+        ["Sylvestris Dusksong"] = {
+            overview = "Sylvestris and giant storm bird Stormwraith share ONE health bar—multi-DoT and cleave both! Spread to break [Ricochet] arrow bounces, dodge [Rain of Arrows] zones, and roll raid healing cooldowns during Stormwraith air phases.",
+            roleTips = {
+                tank = "Tank 1 holds Sylvestris and Tank 2 holds Stormwraith; angle both safely away from the raid and pop CDs during swoops.",
+                healer = "Roll raid-wide healing CDs whenever Stormwraith lifts off for storm AoE, stay spread against [Ricochet], and spot-heal arrow targets fast.",
+                melee = "Maximize uptime on Sylvestris and cleave Stormwraith whenever in range. Step out of [Rain of Arrows] immediately.",
+                ranged = "Spread wide to stop [Ricochet] chains, multi-DoT both bosses for double value, and pivot cleanly during air/shield phases.",
+            },
+            abilities = {
+                { id = 0, name = "Ricochet", icon = "Interface\\Icons\\Ability_UpgradeMoonGlaive", desc = "Bouncing arrow attack; ranged and healers spread to break chains." },
+                { id = 0, name = "Rain of Arrows", icon = "Interface\\Icons\\Ability_Marksmanship", desc = "Targeted ground barrage; move out of reticles immediately." },
+                { id = 0, name = "Stormwraith Air Phase", icon = "Interface\\Icons\\Spell_Nature_Cyclone", desc = "Stormwraith lifts off pulsing raid-wide storm AoE; use healing CDs." },
+            },
+        },
+        ["Old Gloomlurker"] = {
+            overview = "Dec 16 nerfed (-30% melee). HARD-SWAP immediately to [Mist-Forgotten Horrors] (they channel raid-wide [Writhing Agony]) and drag them AWAY from the boss so [Renewing Fog] doesn't heal them for 10% HP/sec! Off-tank taunts instantly after every [Mournful Blow] threat wipe.",
+            roleTips = {
+                tank = "Tank 1 holds Gloomlurker stationary; Tank 2 stays #2 threat and taunts immediately after [Mournful Blow]. Off-tank drags every Horror out of [Renewing Fog].",
+                healer = "Ramp AoE heals whenever a Horror channels [Writhing Agony] and top the tank taking [Mournful Blow] knockback.",
+                melee = "Wait until the OT pulls each Horror out of [Renewing Fog], then burst it down. Watch threat right after [Mournful Blow].",
+                ranged = "Stand ~30 yds out, scan fog edges for Horrors, and hard-swap immediately to stop [Writhing Agony].",
+            },
+            abilities = {
+                { id = 0, name = "Beseech the Mists", icon = "Interface\\Icons\\Spell_Shadow_Shadowfiend", desc = "Spawns Mist-Forgotten Horrors channeling raid-wide Writhing Agony; burn within 20s." },
+                { id = 0, name = "Renewing Fog", icon = "Interface\\Icons\\Spell_Nature_Regeneration", desc = "Heals any add near Gloomlurker for 10% max HP/sec; drag Horrors away first." },
+                { id = 0, name = "Mournful Blow", icon = "Interface\\Icons\\Ability_Warrior_PunishingBlow", desc = "Knocks back active tank and wipes threat to zero; OT taunts immediately." },
+            },
+        },
+        ["Gharalis the Abyssal"] = {
+            overview = "Collect 4 Pearls of Elune underwater to summon Gharalis. Circle smoothly around the platform rim ahead of [Rotting Spit] acid pools, assign healer cooldowns for every [Boiling Scream] raid bleed, and swap tanks on stacking [Vicious Bite] bleeds.",
+            roleTips = {
+                tank = "Swap steadily on [Vicious Bite] tank bleeds and circle Gharalis smoothly around the platform perimeter after every [Rotting Spit]. Snap ghostly transition adds fast.",
+                healer = "Assign a strict healing CD rotation for every [Boiling Scream] (non-dispellable raid bleed) and keep HoTs rolling on tanks.",
+                melee = "Follow Gharalis cleanly around the edge—never stand in purple [Rotting Spit] acid—and pop defensives during overlapping [Boiling Scream] ticks.",
+                ranged = "Hold dry ground near center/opposite arc, shift ahead of acid pools, and watch water edges for elite Underdusk Frenzy packs.",
+            },
+            abilities = {
+                { id = 0, name = "Boiling Scream", icon = "Interface\\Icons\\Spell_Shadow_PsychicScream", desc = "Heavy raid AoE + non-dispellable Bleed; rotate raid healing CDs." },
+                { id = 0, name = "Rotting Spit", icon = "Interface\\Icons\\Spell_Nature_Acid_01", desc = "Purple acid cones/pools restricting the circular platform; rotate around the rim." },
+                { id = 0, name = "Vicious Bite", icon = "Interface\\Icons\\Ability_Druid_FerociousBite", desc = "Stacking tank bleed; swap tanks cleanly." },
+            },
+        },
+        ["Kathris the Haunted"] = {
+            overview = "Starts at ~40% HP (Dec 16 nerfed: -20% HP, Fragmented Soul -80% HP). Interrupt EVERY 1.5s [Shriek] (raid silence = wipe), INSTANT-decurse [Tortured Mind] (prevents permanent MC), swap every [Shrouding Bolt], and AoE-stun/nuke player ghosts at 30%/20%/10% before they reach Kathris!",
+            roleTips = {
+                tank = "Taunt-swap after EVERY [Shrouding Bolt] (taking two in a row one-shots). Assist [Shriek] kicks and stun stray ghosts at 30%/20%/10%.",
+                healer = "Pre-heal the incoming tank before [Shrouding Bolt]. Run [Soul Tether] out to the drop zone; Paladins weave Holy Wrath on undead ghosts!",
+                melee = "Run a strict 3-person kick rotation on every 1.5s [Shriek]. At 30%/20%/10%, pivot immediately to stun, slow, and nuke ghosts.",
+                ranged = "Mages/Druids: [Tortured Mind] decurse is #1 priority over DPS! Run [Soul Tether] out, then Frost Nova/AoE-burst ghosts at 30%/20%/10%.",
+            },
+            abilities = {
+                { id = 0, name = "Shriek", icon = "Interface\\Icons\\Spell_Shadow_SoulLeech_3", desc = "1.5s cast raid-wide silence; MUST be interrupted every single time." },
+                { id = 0, name = "Tortured Mind", icon = "Interface\\Icons\\Spell_Shadow_ShadowWordDominate", desc = "Curse causing permanent Mind Control if not decursed immediately." },
+                { id = 0, name = "Shrouding Bolt", icon = "Interface\\Icons\\Spell_Shadow_ShadowBolt", desc = "Massive tank hit with stacking vulnerability; taunt-swap on every cast." },
+                { id = 0, name = "Soul Tether (30/20/10%)", icon = "Interface\\Icons\\Spell_Shadow_Possession", desc = "Run away from boss; chain stuns, Holy Wrath, and AoE to kill ghosts before they reach Kathris." },
+            },
+        },
+        ["Anara Chillwind"] = {
+            overview = "Respect the fixed ~2:25 [Singularity] clock (timer-based, NOT HP%). Spread cleanly so the 5 [Lunar Mark] targets and [Starfall] (+0.5s lock) never overlap, and bring Arcane/Frost Resistance (fully effective after Dec 11 tuning).",
+            roleTips = {
+                tank = "Hold Anara in an open lane for clear [Starfall] visibility, call out the 2:25 [Singularity] timer 15s early, and mitigate [Lunar Fire].",
+                healer = "Top the 5 [Lunar Mark] targets ahead of [Starfall]/[Lunar Cascade] and roll raid healing CDs + Arcane/Frost Protection Potions on the 2:25 [Singularity].",
+                melee = "Sidestep immediately out of locked [Starfall] impact zones and pop defensives/pots for the 2:25 [Singularity] pulse.",
+                ranged = "Hold wide spread so [Lunar Mark] and [Starfall] stay isolated, benefit from Resistance auras/totems, and don't cross allies during [Singularity].",
+            },
+            abilities = {
+                { id = 0, name = "Singularity", icon = "Interface\\Icons\\Spell_Arcane_StarFire", desc = "Massive raid pulse on a fixed ~2:25 timer (resistable with Arcane/Frost Res); stack raid CDs." },
+                { id = 0, name = "Starfall", icon = "Interface\\Icons\\Ability_Druid_Starfall", desc = "Targeted Arcane/Frost impacts with +0.5s target lock; sidestep immediately." },
+                { id = 0, name = "Lunar Mark", icon = "Interface\\Icons\\Spell_Arcane_Arcane02", desc = "Marks 5 players for heavy Lunar damage; keep spread and pre-topped." },
+            },
+        },
+        ["Elder Minderel"] = {
+            overview = "Dual encounter with companion Ala'ro (Dec 10 nerfed -10% HP & Moonfire). Assign dedicated tanks to both Elder Minderel and Ala'ro to split cleave damage, rapidly dispel ticking [Moonfire] DoTs, and follow focus target calls cleanly.",
+            roleTips = {
+                tank = "Tank 1 holds Elder Minderel and Tank 2 holds Ala'ro; keep cleaves angled away from melee and healers.",
+                healer = "Maintain dual-tank healing coverage and aggressively cleanse/heal [Moonfire] DoT pressure across the raid.",
+                melee = "Focus the raid leader's priority target, stay clear of Ala'ro frontal cleaves, and interrupt kickable casts.",
+                ranged = "Multi-DoT both targets when allowed, funnel burst into the focus target, and keep neat spacing on the ridge.",
+            },
+            abilities = {
+                { id = 0, name = "Moonfire", icon = "Interface\\Icons\\Spell_Nature_StarFall", desc = "Direct + periodic Arcane DoT across the raid; dispel Magic promptly." },
+                { id = 0, name = "Ala'ro Cleave", icon = "Interface\\Icons\\Ability_Druid_Maul", desc = "Heavy frontal physical hits from companion Ala'ro; off-tank faced away." },
+            },
+        },
+        ["Tracker Stillwind"] = {
+            overview = "OPEN CLIFF ARENA — FALLING IS INSTANT DEATH! Position centrally with maximum runway behind you. Walk STRAIGHT INTO [Howling Wind] (never jump!), swap tanks on [Pierce Armor], dodge 3-second arming [Freezing Traps], and stay out of [Multi-Shot] frontal cones.",
+            roleTips = {
+                tank = "Anchor Stillwind near center with your back to the widest floor. Taunt-swap immediately on [Pierce Armor] and point [Multi-Shot] away from healers.",
+                healer = "Stay central and walk into [Howling Wind] FIRST—never tunnel castbars off the cliff! Spot-heal tanks during [Pierce Armor] swaps.",
+                melee = "Stay centered behind Stillwind, step out of 3-second arming [Freezing Traps], and run straight into [Howling Wind].",
+                ranged = "Stay at least 15 yds inside the cliff edge, watch feet for [Freezing Traps], and walk directly into [Howling Wind].",
+            },
+            abilities = {
+                { id = 0, name = "Howling Wind", icon = "Interface\\Icons\\Spell_Nature_EarthBind", desc = "Strong knockback wind toward the cliff edge; hold W and run straight into the wind (never jump)." },
+                { id = 0, name = "Pierce Armor", icon = "Interface\\Icons\\Ability_Warrior_Sunder", desc = "Heavy tank armor reduction; taunt-swap immediately." },
+                { id = 0, name = "Freezing Arrow", icon = "Interface\\Icons\\Spell_Frost_ChainsOfIce", desc = "Spawns traps that arm after 3 seconds; sidestep before they arm." },
+                { id = 0, name = "Multi-Shot", icon = "Interface\\Icons\\Ability_UpgradeMoonGlaive", desc = "Wide frontal volley; keep Stillwind angled toward empty ground." },
+            },
+        },
+        ["Council of Thorns"] = {
+            overview = "4 simultaneous Druid bosses requiring strict 20+ yard separation (3-4 tanks) and pre-assigned kicks for [Hurricane] and heals. The instant the focus Druid activates [Barkskin], hard-swap immediately to the backup focus target until Barkskin fades.",
+            roleTips = {
+                tank = "Assign 1 tank per Druid (20+ yds apart) so proximity buffs never overlap. Mitigate [Maul] spikes and intercept Treants without dragging bosses together.",
+                healer = "Assign dedicated healers per tank lane across the 20+ yd split. Roll AoE heals for [Hurricane] and cleanse Druid DoTs/roots fast.",
+                melee = "Stick strictly to Skull, hard-swap off [Barkskin] immediately, and maintain tight interrupt coverage on assigned casters.",
+                ranged = "Stay within healer range across the wide split, dodge [Hurricane], swap off [Barkskin] instantly, and burn Treant waves.",
+            },
+            abilities = {
+                { id = 0, name = "Barkskin", icon = "Interface\\Icons\\Spell_Nature_StoneClawTotem", desc = "Heavy damage reduction on a council Druid; hard-swap immediately to backup target." },
+                { id = 0, name = "Hurricane", icon = "Interface\\Icons\\Spell_Nature_Cyclone", desc = "Deadly channeled Nature AoE; interrupt immediately or move clear." },
+                { id = 0, name = "Council Proximity", icon = "Interface\\Icons\\Spell_Nature_Regeneration", desc = "Keep non-focus Druids 20+ yards apart so proximity buffs do not stack." },
+            },
+        },
+        ["Nythus the Dreambound"] = {
+            overview = "Continuous Nature rot ([Rootbound Agony] every 2s). Swap tanks at 2 stacks of [Breath of Decay] (+60% Nature dmg taken/stack) and hard-swap to free ~6 players from [Crushing Brambles] before the 20s lethal crush. At 100% mana: ride 30s [Unstable Dream] (+1000% Mana Regen, +15% Haste), then unleash ALL offensive CDs during the 10s [Dreamless Waking] (+100% dmg taken stun)!",
+            roleTips = {
+                tank = "Face Nythus toward one wall, taunt-swap cleanly at 2 stacks of [Breath of Decay], and re-anchor fast after the [Unstable Dream] knockback.",
+                healer = "Stack tightly with melee on the flank for efficient AoE heals through [Rootbound Agony]. Abuse [Unstable Dream] (+1000% Mana Regen) with max-rank heals!",
+                melee = "Stack cleanly on the designated flank, free nearby [Crushing Brambles] fast, and save ALL burst CDs/potions for 10s [Dreamless Waking].",
+                ranged = "Spread wide against [Emerald Lightning], hard-swap/CC [Crushing Brambles], and dump all burst during [Dreamless Waking].",
+            },
+            abilities = {
+                { id = 0, name = "Rootbound Agony", icon = "Interface\\Icons\\Spell_Nature_StrangleVines", desc = "Unavoidable Nature aura ticking every 2s; bring Nature Res auras/totems." },
+                { id = 0, name = "Breath of Decay", icon = "Interface\\Icons\\Spell_Nature_CorrosiveBreath", desc = "Frontal cone increasing Nature dmg taken +60%/stack; swap cleanly at 2 stacks." },
+                { id = 0, name = "Crushing Brambles", icon = "Interface\\Icons\\Spell_Nature_Web", desc = "Traps ~6 players with a 20s lethal crush; hard-swap and free immediately." },
+                { id = 0, name = "Dreamless Waking", icon = "Interface\\Icons\\Spell_Nature_Sleep", desc = "After 30s Unstable Dream, Nythus is stunned taking +100% damage for 10s—pop ALL CDs!" },
+            },
+        },
+        ["The Wild King"] = {
+            overview = "Endurance Finale (Dec 16 nerfed: -40% HP, -30% melee, -60% [Dreamfall]!). Grab 'The Wild King Must Die' from Jereman for the 22-slot Big Bauble Bag. Swap EVERY [Dire Laceration], cleave Spider [Silken Tombs], nuke 60% [Wild Spirits] before they touch targets (wipe explosion!), and stay OUT of 45% green [Assimilation] pools (standing in them heals him!).",
+            roleTips = {
+                tank = "Taunt-swap on EVERY [Dire Laceration] (-50% healing + 10-yd splash) away from melee. Pull Valdrus cleanly out of 45% green [Assimilation] pools and prep Fear Ward/Tremor for Raven Form.",
+                healer = "Pre-top raid during the 3s [Dreamfall] cast, use mana pots/runes early for the 45%->0% burn, step out of [Assimilation] pools, and drop Tremor/Fear Ward in Raven Form.",
+                melee = "Stack tightly in Spider Form to AoE-cleave [Silken Tombs]. Below 60% slow/kill crossing [Wild Spirits]; below 45% NEVER swing while standing in green [Assimilation] pools!",
+                ranged = "Below 60%, [Wild Spirits] are #1 priority over boss DPS (touching a player wipes the raid!). Stack fast for Spider webs and stay out of [Assimilation] healing pools below 45%.",
+            },
+            abilities = {
+                { id = 0, name = "Dire Laceration", icon = "Interface\\Icons\\Ability_Druid_Lacerate", desc = "Heavy tank bleed (-50% healing + 10-yd splash); taunt-swap on EVERY application." },
+                { id = 0, name = "Dreamfall", icon = "Interface\\Icons\\Spell_Nature_StarFall", desc = "3s cast persistent raid DoT (nerfed -60% Dec 16); pre-top raid." },
+                { id = 0, name = "Wild Spirits (60%)", icon = "Interface\\Icons\\Ability_Druid_Cower", desc = "Fixating spirits that explode and wipe the raid if they reach their target; #1 nuke priority." },
+                { id = 0, name = "Assimilation Pools (45%)", icon = "Interface\\Icons\\Spell_Nature_Acid_01", desc = "Green pools in Wild Form that HEAL The Wild King if any player stands inside them." },
+            },
+        },
+    },
+
+    ["Onyxia's Lair"] = {
+        ["Onyxia"] = {
+            overview = "40-Player Classic Dragon Encounter (Dec 16 nerfed: -33% Health). Phase 1 (100%-65%): tank north wall facing away—never cross head ([Flame Breath]) or tail ([Tail Sweep]). Phase 2 (65%-40%): ranged burn airborne Onyxia while melee/AoE clear whelp waves and dodge [Deep Breath] flight paths. Phase 3 (40%-0%): Tremor Totem / Fear Ward for [Bellowing Roar], dodge lava fissures, and re-establish tank threat cleanly.",
+            roleTips = {
+                tank = "Phase 1: face Onyxia strictly north away from raid. Phase 3: maintain stance-dance / Fear Ward / Tremor Totem uptime against [Bellowing Roar] so threat never slips during fears.",
+                healer = "Stay at Onyxia's flanks (never head or tail). Spread loosely in Phase 2 against [Fireball] splashes and keep tanks topped through [Bellowing Roar] fears in Phase 3.",
+                melee = "Attack strictly from the flanks in P1/P3. In P2, intercept and cleave whelp waves emerging from side caves while dodging [Deep Breath].",
+                ranged = "Wait for solid tank threat in P1 and P3 transition. In P2, stay spread against [Fireball], watch Onyxia's emote/facing to dodge [Deep Breath], and push her down to 40% fast.",
+            },
+            abilities = {
+                { id = 0, name = "Flame Breath", icon = "Interface\\Icons\\Spell_Fire_Fire", desc = "Lethal frontal Fire cone; only the active tank stands in front of Onyxia." },
+                { id = 0, name = "Tail Sweep", icon = "Interface\\Icons\\Ability_Racial_TailSwipe", desc = "Knocks players behind Onyxia into the whelp eggs; stay strictly on flanks." },
+                { id = 0, name = "Deep Breath", icon = "Interface\\Icons\\Spell_Fire_Incinerate", desc = "Phase 2 aerial Fire sweep across the center line; run perpendicular to her flight path." },
+                { id = 0, name = "Bellowing Roar", icon = "Interface\\Icons\\Spell_Shadow_PsychicScream", desc = "Phase 3 raid-wide Fear triggering floor lava eruptions; use Fear Ward, Tremor Totem, and Berserker Rage." },
+            },
+        },
+    },
 }

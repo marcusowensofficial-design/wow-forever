@@ -53,8 +53,23 @@ end
 local function OpenVendorWaypoint()
     local v = FDJ.UNDERMINE_REAL_VENDOR
     if not v then return end
-    if FDJ.ShowWorldMapMarker then
-        pcall(FDJ.ShowWorldMapMarker, v)
+    local opened = false
+    if FDJ.MapMarkers and FDJ.MapMarkers.ShowRecordedLocationOnMap then
+        local ok = pcall(FDJ.MapMarkers.ShowRecordedLocationOnMap, v, v.label)
+        if ok then opened = true end
+    elseif FDJ.ShowWorldMapMarker then
+        local ok = pcall(FDJ.ShowWorldMapMarker, v)
+        if ok then opened = true end
+    end
+    if not opened then
+        if C_Map and type(C_Map.OpenWorldMap) == "function" then
+            pcall(C_Map.OpenWorldMap, v.mapID)
+        elseif type(OpenWorldMap) == "function" then
+            pcall(OpenWorldMap, v.mapID)
+        elseif WorldMapFrame and WorldMapFrame.SetMapID then
+            if not WorldMapFrame:IsShown() and ToggleWorldMap then pcall(ToggleWorldMap) end
+            pcall(WorldMapFrame.SetMapID, WorldMapFrame, v.mapID)
+        end
     end
     if C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates then
         pcall(function()
@@ -72,6 +87,44 @@ end
 
 -- Floating Damaged Undermine Supply Crate contents popover
 local cratePopup
+
+local function RefreshCratePopup()
+    if not cratePopup or not cratePopup.rows then return end
+    local contents = FDJ.UNDERMINE_CRATE_CONTENTS or {}
+    for i, c in ipairs(contents) do
+        local r = cratePopup.rows[i]
+        if r then
+            local itemID, fallbackName, fallbackQual, minQty, maxQty, chance = c[1], c[2], c[3], c[4], c[5], c[6]
+            if C_Item and C_Item.RequestLoadItemDataByID then
+                pcall(C_Item.RequestLoadItemDataByID, itemID)
+            end
+            local liveName, liveLink, liveQuality
+            if FDJ.ItemInfo then
+                liveName, liveLink, liveQuality = FDJ.ItemInfo(itemID)
+            end
+            local displayName = liveName or fallbackName
+            local q = liveQuality or fallbackQual or 1
+            local cr, cg, cb = QualityRGB(itemID, q)
+
+            r.itemID = itemID
+            r.itemName = displayName
+            r.itemQuality = q
+            r.item = { itemID, displayName, "Supply Crate Drop", q }
+            r.fdjSourceText = "Damaged Undermine Supply Crate (5 Reals)"
+            r.icon:SetTexture(ItemIcon(itemID))
+            r.name:SetText(displayName)
+            r.name:SetTextColor(cr, cg, cb)
+
+            local qtyText = (minQty == maxQty) and ("x" .. tostring(minQty)) or ("x" .. tostring(minQty) .. "-" .. tostring(maxQty))
+            if chance and chance > 0 then
+                r.pct:SetText(string.format("%s  (%.1f%%)", qtyText, chance))
+            else
+                r.pct:SetText(qtyText .. "  |cff44ee66(Bonus)|r")
+            end
+        end
+    end
+end
+
 local function ToggleCratePopup(anchorRow)
     if cratePopup and cratePopup:IsShown() and cratePopup.anchorRow == anchorRow then
         cratePopup:Hide()
@@ -105,48 +158,60 @@ local function ToggleCratePopup(anchorRow)
 
         local contents = FDJ.UNDERMINE_CRATE_CONTENTS or {}
         local rowH = 22
+        p.rows = {}
         for i, c in ipairs(contents) do
             local r = CreateFrame("Button", nil, p)
-            r:SetSize(256, rowH)
+            r:SetSize(264, rowH)
             r:SetPoint("TOPLEFT", 10, -44 - (i - 1) * rowH)
-            r.itemID = c[1]
+            r:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
 
             local ic = r:CreateTexture(nil, "ARTWORK")
             ic:SetSize(18, 18)
             ic:SetPoint("LEFT", 2, 0)
-            ic:SetTexture(ItemIcon(c[1]))
             ic:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+            r.icon = ic
 
-            local nm = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-            nm:SetPoint("LEFT", ic, "RIGHT", 6, 0)
-            nm:SetWidth(155)
-            nm:SetJustifyH("LEFT")
-            local cr, cg, cb = QualityRGB(c[1], c[3])
-            nm:SetText(c[2])
-            nm:SetTextColor(cr, cg, cb)
-
-            local qtyText = (c[4] == c[5]) and ("x" .. c[4]) or ("x" .. c[4] .. "-" .. c[5])
             local pct = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
             pct:SetPoint("RIGHT", -4, 0)
             pct:SetJustifyH("RIGHT")
             pct:SetTextColor(0.88, 0.80, 0.56)
-            pct:SetText(string.format("%s  (%.1f%%)", qtyText, c[6]))
+            r.pct = pct
+
+            local nm = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            nm:SetPoint("LEFT", ic, "RIGHT", 6, 0)
+            nm:SetPoint("RIGHT", pct, "LEFT", -6, 0)
+            nm:SetJustifyH("LEFT")
+            nm:SetWordWrap(false)
+            r.name = nm
 
             r:SetScript("OnEnter", function(self)
-                if FDJ.ShowItemTooltip then
-                    FDJ.ShowItemTooltip(self, self.itemID, c[2])
-                else
+                if FDJ.ShowItemTooltip and self.item then
+                    FDJ.ShowItemTooltip(self)
+                elseif self.itemID then
                     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-                    GameTooltip:SetItemByID(self.itemID)
+                    GameTooltip:SetHyperlink("item:" .. tostring(self.itemID))
                     GameTooltip:Show()
                 end
             end)
-            r:SetScript("OnLeave", function()
+            r:SetScript("OnLeave", function(self)
+                self.fdjComparing = nil
                 if FDJ.HideItemTooltip then FDJ.HideItemTooltip() else GameTooltip:Hide() end
             end)
+            r:SetScript("OnUpdate", function(self)
+                if FDJ.UpdateItemComparison then FDJ.UpdateItemComparison(self) end
+            end)
+            r:SetScript("OnClick", function(self)
+                if not self.itemID then return end
+                local link = FDJ.GetAuthoritativeItemLink and FDJ.GetAuthoritativeItemLink(self.itemID, self.itemName, self.itemQuality)
+                if FDJ.HandleModifiedItemClick then
+                    FDJ.HandleModifiedItemClick(link, self.itemID, self.itemName, self.itemQuality)
+                end
+            end)
+
+            p.rows[i] = r
         end
 
-        p:SetSize(280, 54 + #contents * rowH)
+        p:SetSize(288, 54 + #contents * rowH)
         p:SetScript("OnUpdate", function(self)
             if not (self.anchorRow and self.anchorRow:IsVisible()) then
                 self:Hide()
@@ -154,6 +219,7 @@ local function ToggleCratePopup(anchorRow)
         end)
     end
 
+    RefreshCratePopup()
     cratePopup.anchorRow = anchorRow
     cratePopup:ClearAllPoints()
     cratePopup:SetPoint("TOPLEFT", anchorRow, "TOPRIGHT", 8, 20)
@@ -202,6 +268,26 @@ function FDJ.ApplyRealCardBadge(card, dungeonName)
     card.realsBadgeText:Show()
 end
 
+local realsRefreshPending = false
+function FDJ.ScheduleUndermineRealsRefresh()
+    if realsRefreshPending then return end
+    realsRefreshPending = true
+    local function Run()
+        realsRefreshPending = false
+        local frame = FDJ.frame or _G["ForeverDungeonJournalFrame"]
+        if frame and frame.homeRealsPanel and frame.homeRealsPanel:IsShown() then
+            FDJ.RefreshUndermineRealsPanel()
+        elseif cratePopup and cratePopup:IsShown() then
+            RefreshCratePopup()
+        end
+    end
+    if C_Timer and type(C_Timer.After) == "function" then
+        C_Timer.After(0.05, Run)
+    else
+        Run()
+    end
+end
+
 function FDJ.RefreshUndermineRealsPanel()
     local frame = FDJ.frame or _G["ForeverDungeonJournalFrame"]
     local panel = frame and frame.homeRealsPanel
@@ -225,10 +311,19 @@ function FDJ.RefreshUndermineRealsPanel()
         panel.trackToggle.text:SetText(trackOn and "|cff44ee66[x]|r Track Daily Reals" or "|cffaaaaaa[ ]|r Track Daily Reals")
     end
 
+    local allRewards = FDJ.UNDERMINE_REAL_REWARDS or {}
     local rewards = {}
-    for _, entry in ipairs(FDJ.UNDERMINE_REAL_REWARDS or {}) do
+    for _, entry in ipairs(allRewards) do
         if (not onlyMine) or IsForPlayerClass(entry) then
             rewards[#rewards + 1] = entry
+        end
+    end
+
+    if panel.countText then
+        if onlyMine then
+            panel.countText:SetText(string.format("Showing %d of %d vendor items", #rewards, #allRewards))
+        else
+            panel.countText:SetText(string.format("Showing all %d vendor items", #rewards))
         end
     end
 
@@ -236,10 +331,10 @@ function FDJ.RefreshUndermineRealsPanel()
     local availW = math.max(660, (panel.scroll:GetWidth() or 720) - 24)
     local gapX, gapY = 10, 6
     local colW = math.floor((availW - gapX) / 2)
-    local rowH = 48
+    local rowH = 56
 
     for i, entry in ipairs(rewards) do
-        local itemID, cost, fallbackName, _, _, fallbackQual = entry[1], entry[2], entry[3], entry[4], entry[5], entry[6]
+        local itemID, cost, fallbackName, _, slotLabel, fallbackQual = entry[1], entry[2], entry[3], entry[4], entry[5], entry[6]
         local isCrate = entry.isCrate
         if C_Item and C_Item.RequestLoadItemDataByID then
             pcall(C_Item.RequestLoadItemDataByID, itemID)
@@ -252,59 +347,104 @@ function FDJ.RefreshUndermineRealsPanel()
             row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
 
             row.icon = row:CreateTexture(nil, "ARTWORK")
-            row.icon:SetSize(34, 34)
-            row.icon:SetPoint("LEFT", 8, 0)
+            row.icon:SetSize(36, 36)
+            row.icon:SetPoint("LEFT", 9, 0)
             row.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 
-            row.costText = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-            row.costText:SetPoint("RIGHT", -32, 0)
-            row.costText:SetJustifyH("RIGHT")
+            row.iconBorder = row:CreateTexture(nil, "OVERLAY")
+            row.iconBorder:SetSize(40, 40)
+            row.iconBorder:SetPoint("CENTER", row.icon, "CENTER", 0, 0)
+            row.iconBorder:SetTexture("Interface\\Common\\WhiteIconFrame")
 
             row.starBtn = CreateFrame("Button", nil, row)
             row.starBtn:SetSize(20, 20)
             row.starBtn:SetPoint("RIGHT", -8, 0)
             row.starBtn.icon = row.starBtn:CreateTexture(nil, "ARTWORK")
             row.starBtn.icon:SetAllPoints()
+            row.starBtn:SetHighlightTexture("Interface\\AddOns\\ForeverDungeonJournal\\Media\\Star_Gold.tga", "ADD")
+            local starHl = row.starBtn:GetHighlightTexture()
+            if starHl then starHl:SetVertexColor(1.0, 0.85, 0.25, 0.40) end
             row.starBtn:SetScript("OnClick", function(self)
                 local pRow = self:GetParent()
                 if pRow and pRow.itemID and FDJ.ToggleWishlist then
                     FDJ.PlayJournalOptionSound()
-                    FDJ.ToggleWishlist(pRow.itemID, pRow.itemName, "Tarnished Undermine Real", "Pix Xizzix")
+                    local isWish = FDJ.ToggleWishlist(pRow.itemID, pRow.itemName, "Tarnished Undermine Real", "Pix Xizzix")
                     FDJ.RefreshUndermineRealsPanel()
                     if FDJ.UpdateHomeWishlistButton then FDJ.UpdateHomeWishlistButton() end
+                    if GameTooltip and GameTooltip:GetOwner() == self then
+                        GameTooltip:ClearLines()
+                        GameTooltip:SetText(isWish and (L("REMOVE_FROM_WISHLIST") or "Remove from Wishlist") or (L("ADD_TO_WISHLIST") or "Add to Wishlist"), 1, 0.82, 0)
+                        GameTooltip:Show()
+                    end
                 end
             end)
+            row.starBtn:SetScript("OnEnter", function(self)
+                local pRow = self:GetParent()
+                local isWish = pRow and pRow.itemID and FDJ.IsWishlisted and FDJ.IsWishlisted(pRow.itemID)
+                self.icon:SetTexture("Interface\\AddOns\\ForeverDungeonJournal\\Media\\Star_Gold.tga")
+                self.icon:SetVertexColor(1.0, 0.92, 0.35, 1.0)
+                if GameTooltip then
+                    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                    GameTooltip:SetText(isWish and (L("REMOVE_FROM_WISHLIST") or "Remove from Wishlist") or (L("ADD_TO_WISHLIST") or "Add to Wishlist"), 1, 0.82, 0)
+                    GameTooltip:Show()
+                end
+            end)
+            row.starBtn:SetScript("OnLeave", function(self)
+                local pRow = self:GetParent()
+                local isWish = pRow and pRow.itemID and FDJ.IsWishlisted and FDJ.IsWishlisted(pRow.itemID)
+                if isWish then
+                    self.icon:SetTexture("Interface\\AddOns\\ForeverDungeonJournal\\Media\\Star_Gold.tga")
+                    self.icon:SetVertexColor(1.0, 0.82, 0.0, 1.0)
+                else
+                    self.icon:SetTexture("Interface\\AddOns\\ForeverDungeonJournal\\Media\\Star_Empty.tga")
+                    self.icon:SetVertexColor(0.45, 0.40, 0.30, 0.55)
+                end
+                if GameTooltip then GameTooltip:Hide() end
+            end)
+
+            row.costText = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+            row.costText:SetPoint("TOPRIGHT", row.starBtn, "TOPLEFT", -6, 6)
+            row.costText:SetJustifyH("RIGHT")
+
+            row.affordText = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            row.affordText:SetPoint("BOTTOMRIGHT", row.starBtn, "BOTTOMLEFT", -6, -6)
+            row.affordText:SetJustifyH("RIGHT")
 
             row.name = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-            row.name:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 8, -2)
-            row.name:SetPoint("RIGHT", row.costText, "LEFT", -6, 0)
+            row.name:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 9, -2)
+            row.name:SetPoint("RIGHT", row.costText, "LEFT", -8, 0)
             row.name:SetJustifyH("LEFT")
+            row.name:SetWordWrap(false)
 
             row.sub = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-            row.sub:SetPoint("TOPLEFT", row.name, "BOTTOMLEFT", 0, -2)
-            row.sub:SetPoint("RIGHT", row.costText, "LEFT", -6, 0)
+            row.sub:SetPoint("TOPLEFT", row.name, "BOTTOMLEFT", 0, -4)
+            row.sub:SetPoint("RIGHT", row.affordText, "LEFT", -8, 0)
             row.sub:SetJustifyH("LEFT")
-            row.sub:SetTextColor(0.70, 0.65, 0.56)
+            row.sub:SetWordWrap(false)
+            row.sub:SetTextColor(0.76, 0.70, 0.58)
 
             row:SetScript("OnEnter", function(self)
                 self:SetBackdropBorderColor(1.0, 0.82, 0.25, 1)
-                if FDJ.ShowItemTooltip then
-                    FDJ.ShowItemTooltip(self, self.itemID, self.itemName)
-                else
+                if FDJ.ShowItemTooltip and self.item then
+                    FDJ.ShowItemTooltip(self)
+                elseif self.itemID then
                     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-                    GameTooltip:SetItemByID(self.itemID)
+                    GameTooltip:SetHyperlink("item:" .. tostring(self.itemID))
                     GameTooltip:Show()
                 end
             end)
             row:SetScript("OnLeave", function(self)
                 self:SetBackdropBorderColor(0.42, 0.34, 0.22, 0.9)
+                self.fdjComparing = nil
                 if FDJ.HideItemTooltip then FDJ.HideItemTooltip() else GameTooltip:Hide() end
             end)
+            row:SetScript("OnUpdate", function(self)
+                if FDJ.UpdateItemComparison then FDJ.UpdateItemComparison(self) end
+            end)
             row:SetScript("OnClick", function(self)
-                if IsShiftKeyDown() and self.itemID and C_Item and C_Item.GetItemInfo then
-                    local _, link = C_Item.GetItemInfo(self.itemID)
-                    if link and ChatEdit_InsertLink then
-                        ChatEdit_InsertLink(link)
+                if self.itemID then
+                    local link = FDJ.GetAuthoritativeItemLink and FDJ.GetAuthoritativeItemLink(self.itemID, self.itemName, self.itemQuality)
+                    if FDJ.HandleModifiedItemClick and FDJ.HandleModifiedItemClick(link, self.itemID, self.itemName, self.itemQuality) then
                         return
                     end
                 end
@@ -325,10 +465,12 @@ function FDJ.RefreshUndermineRealsPanel()
         row:SetBackdropColor(0.11, 0.09, 0.065, 0.95)
         row:SetBackdropBorderColor(0.42, 0.34, 0.22, 0.9)
 
-        local liveName, _, liveQuality = nil, nil, nil
-        if C_Item and C_Item.GetItemInfo then
-            local okI, n1, _, q1 = pcall(C_Item.GetItemInfo, itemID)
-            if okI then liveName, liveQuality = n1, q1 end
+        local liveName, liveLink, liveQuality = nil, nil, nil
+        if FDJ.ItemInfo then
+            liveName, liveLink, liveQuality = FDJ.ItemInfo(itemID)
+        elseif C_Item and C_Item.GetItemInfo then
+            local okI, n1, l1, q1 = pcall(C_Item.GetItemInfo, itemID)
+            if okI then liveName, liveLink, liveQuality = n1, l1, q1 end
         end
         local displayName = liveName or fallbackName
         local q = liveQuality or fallbackQual or (isCrate and 2 or 3)
@@ -336,20 +478,47 @@ function FDJ.RefreshUndermineRealsPanel()
 
         row.itemID = itemID
         row.itemName = displayName
+        row.itemQuality = q
         row.isCrate = isCrate and true or false
+        row.item = { itemID, displayName, slotLabel, q }
+        row.fdjSourceText = "Pix Xizzix (Booty Bay) — " .. tostring(cost) .. " Reals"
+
         row.icon:SetTexture(ItemIcon(itemID))
+        if row.iconBorder then row.iconBorder:SetVertexColor(r, g, b) end
         row.name:SetText(displayName)
         row.name:SetTextColor(r, g, b)
+
+        local isOwned = false
+        if not isCrate and C_Item and type(C_Item.GetItemCount) == "function" then
+            local okC, cnt = pcall(C_Item.GetItemCount, itemID, true)
+            if okC and type(cnt) == "number" and cnt > 0 then isOwned = true end
+        end
 
         if isCrate then
             row.sub:SetText("|cff44ddffClick to preview crate drops|r")
         else
-            local canAfford = qty >= cost
-            row.sub:SetText(canAfford and "|cff44ee66Affordable|r" or ("Need " .. tostring(cost - qty) .. " more"))
+            local statsSummary = FDJ.GetItemStatsSummary and FDJ.GetItemStatsSummary(itemID, liveLink) or ""
+            if statsSummary ~= "" then
+                if slotLabel and slotLabel ~= "" then
+                    row.sub:SetText("|cffd2b888" .. slotLabel .. "|r  |cff666666•|r  " .. statsSummary)
+                else
+                    row.sub:SetText(statsSummary)
+                end
+            else
+                row.sub:SetText(slotLabel or "")
+            end
         end
 
         local costColor = (qty >= cost) and "|cffffd200" or "|cffcc8866"
         row.costText:SetText(costColor .. tostring(cost) .. "|r |T" .. tostring(icon) .. ":13:13:0:0:64:64:4:60:4:60|t")
+
+        if isOwned then
+            row.affordText:SetText("|cff44ee66[Owned]|r")
+        elseif qty >= cost then
+            row.affordText:SetText("|cff44ee66Affordable|r")
+        else
+            row.affordText:SetText("|cff9e917dNeed " .. tostring(cost - qty) .. "|r")
+        end
 
         local isWish = FDJ.IsWishlisted and FDJ.IsWishlisted(itemID)
         if isWish then
@@ -365,6 +534,10 @@ function FDJ.RefreshUndermineRealsPanel()
 
     for i = #rewards + 1, #panel.rows do
         panel.rows[i]:Hide()
+    end
+
+    if cratePopup and cratePopup:IsShown() then
+        RefreshCratePopup()
     end
 
     local numRows = math.max(1, math.ceil(#rewards / 2))
@@ -493,6 +666,21 @@ function FDJ.CreateUndermineRealsUI(frame, home, anchorButton)
         FDJ.PlayJournalOptionSound()
         OpenVendorWaypoint()
     end)
+    vendorBtn:SetScript("OnEnter", function(self)
+        local v = FDJ.UNDERMINE_REAL_VENDOR
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:SetText((v and v.label) or "Pix Xizzix — Booty Bay", 1.0, 0.82, 0.25)
+        GameTooltip:AddLine((v and v.detail) or "Tarnished Undermine Real vendor on the docks in Booty Bay, Stranglethorn Vale.", 0.9, 0.9, 0.9, true)
+        GameTooltip:AddLine(string.format("|cff00ff00Click to open map & set waypoint (%.1f, %.1f).|r", ((v and v.x) or 0.285) * 100, ((v and v.y) or 0.758) * 100), 0.2, 1.0, 0.4)
+        GameTooltip:Show()
+    end)
+    vendorBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+
+    local countText = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    countText:SetPoint("RIGHT", panel, "TOPRIGHT", -18, -68)
+    countText:SetJustifyH("RIGHT")
+    countText:SetTextColor(0.72, 0.66, 0.54)
+    panel.countText = countText
 
     -- Scrollable reward grid
     local scroll = CreateFrame("ScrollFrame", "ForeverDungeonJournalRealsScroll", panel, "UIPanelScrollFrameTemplate")

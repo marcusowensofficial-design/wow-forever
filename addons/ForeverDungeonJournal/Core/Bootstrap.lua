@@ -352,6 +352,21 @@ function FDJ.GetWishlistItems()
             end
         end
     end
+
+    for _, rw in ipairs(FDJ.UNDERMINE_REAL_REWARDS or {}) do
+        local itemID = tonumber(rw[1])
+        if itemID and charWishlist[itemID] then
+            results[#results + 1] = {
+                itemID = itemID,
+                name = rw[3],
+                slot = rw[5],
+                quality = rw[6] or 3,
+                dungeon = "Tarnished Undermine Real",
+                boss = "Pix Xizzix (" .. tostring(rw[2] or 0) .. " Reals)",
+                isRealVendor = true,
+            }
+        end
+    end
     return results
 end
 
@@ -412,6 +427,21 @@ function FDJ.BuildItemLookup()
                     end
                 end
             end
+        end
+    end
+
+    for _, rw in ipairs(FDJ.UNDERMINE_REAL_REWARDS or {}) do
+        local itemID = tonumber(rw[1])
+        if itemID and itemID > 0 and not FDJ.ItemLookup[itemID] then
+            FDJ.ItemLookup[itemID] = {
+                itemID = itemID,
+                name = rw[3],
+                slot = rw[5],
+                quality = rw[6] or 3,
+                dungeon = "Tarnished Undermine Real",
+                boss = "Pix Xizzix (" .. tostring(rw[2] or 0) .. " Reals)",
+                isRealVendor = true,
+            }
         end
     end
 end

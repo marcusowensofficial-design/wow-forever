@@ -15,11 +15,12 @@ local RAIDS = {
         page = "Barrow Deeps",
         size = 10,
         location = "Mount Hyjal",
-        description = "Ancient subterranean barrow dens beneath Mount Hyjal, twisted by corruption and guarded by slumbering druids and dread beasts.",
+        description = "Ancient subterranean barrow dens beneath Mount Hyjal, including Vord'anaar Prison and Secret Boss #9 Umbrinoth.",
         art = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BarrowDeepsHome",
         bosses = {
             "Chillhowl", "Khalith the Dreadspinner", "Amethrax", "Ravus and Darlissa",
             "Elder Tangleclaw", "Well of Sorrow", "Del'lynar Songwood", "Sonya Darkhallow",
+            "Umbrinoth",
         },
     },
     {
@@ -82,7 +83,7 @@ local RAID_BOSS_LOCALES = {
             "Rat der Dornen", "Der Wildniskönig", "Urtum des Verfalls", "Sylvestris Dusksong", "Gharalis der Abgründige",
             "Anara Chillwind", "Fährtenleser Stillwind", "Nythus der Traumgebundene" },
         BARROW = { "Frostheuler", "Khalith die Schreckensspinnerin", "Amethrax", "Ravus und Darlissa", "Ältester Tangleclaw",
-            "Brunnen des Kummers", "Del'lynar Sangholz", "Sonya Darkhallow" },
+            "Brunnen des Kummers", "Del'lynar Sangholz", "Sonya Darkhallow", "Umbrinoth" },
         ONYXIA = { "Onyxia" },
     },
     frFR = {
@@ -90,7 +91,7 @@ local RAID_BOSS_LOCALES = {
             "Conseil des Épines", "Le roi sauvage", "Ancien de la putréfaction", "Sylvestris Chandelaube", "Gharalis l’Abyssal",
             "Anara Noroît", "Pisteur Mortebrise", "Nythus le Ligerêve" },
         BARROW = { "Froidhurle", "Khalith la Tisseffroi", "Améthrax", "Ravus et Darlissa", "Ancien Griffe-nouée",
-            "Puits du chagrin", "Del’lynar Chantebois", "Sonya Sanctombre" },
+            "Puits du chagrin", "Del’lynar Chantebois", "Sonya Sanctombre", "Umbrinoth" },
         ONYXIA = { "Onyxia" },
     },
     esES = {
@@ -98,7 +99,7 @@ local RAID_BOSS_LOCALES = {
             "Consejo de las Espinas", "El Rey Salvaje", "Anciano de la Descomposición", "Sylvestris Cantocaso", "Gharalis el Abisal",
             "Anara Viento Gélido", "Rastreador Ventoleve", "Nythus el Vinculasueño" },
         BARROW = { "Aullido Gélido", "Khalith la Tejepavor", "Amethrax", "Ravus y Darlissa", "Anciano Garranudo",
-            "Pozo de las Penas", "Del'lynar Melomadera", "Sonya Sombrasanto" },
+            "Pozo de las Penas", "Del'lynar Melomadera", "Sonya Sombrasanto", "Umbrinoth" },
         ONYXIA = { "Onyxia" },
     },
     ptBR = {
@@ -106,7 +107,7 @@ local RAID_BOSS_LOCALES = {
             "Concílio dos Espinhos", "O Rei Selvagem", "Anciente da Decomposição", "Sylvestris Melipoente", "Gharalis, o Abissal",
             "Anara Ventogelante", "Rastreador Brisacalma", "Nythus, o Atado aos Sonhos" },
         BARROW = { "Bradofrio", "Khalitha, a Girateia", "Amethrax", "Ravus e Darlissa", "Ancião Garrosca",
-            "Poço dos Lamentos", "Del'lynar Cantadeira", "Sonya Santumbra" },
+            "Poço dos Lamentos", "Del'lynar Cantadeira", "Sonya Santumbra", "Umbrinoth" },
         ONYXIA = { "Onyxia" },
     },
     ruRU = {
@@ -114,7 +115,7 @@ local RAID_BOSS_LOCALES = {
             "Совет Шипов", "Дикий король", "Древо Увядания", "Сильвестрис Песнь Сумерек", "Гаралис Бездонный",
             "Анара Леденящий Ветер", "Следопыт Тихий Ветер", "Нитус Связанный Сном" },
         BARROW = { "Хладовой", "Халит Ужасная Прядильщица", "Аметракс", "Равус и Дарлисса", "Старейшина Спутанный Коготь",
-            "Колодец Скорби", "Дел'линар Песнь Древа", "Соня Темная Полость" },
+            "Колодец Скорби", "Дел'линар Песнь Древа", "Соня Темная Полость", "Умбринот" },
         ONYXIA = { "Ониксия" },
     },
     koKR = {
@@ -122,7 +123,7 @@ local RAID_BOSS_LOCALES = {
             "가시 의회", "야생의 왕", "부패의 고대정령", "실베스트리스 더스크송", "심연의 가랄리스",
             "아나라 칠윈드", "추적자 스틸윈드", "꿈결속의 니투스" },
         BARROW = { "서리울음", "공포거미 칼리스", "아메트락스", "라부스와 달릿사", "장로 탱글클로",
-            "슬픔의 우물", "델리나르 송우드", "소냐 다크할로우" },
+            "슬픔의 우물", "델리나르 송우드", "소냐 다크할로우", "움브리노스" },
         ONYXIA = { "오닉시아" },
     },
     zhCN = {
@@ -130,7 +131,7 @@ local RAID_BOSS_LOCALES = {
             "荆棘议会", "荒野之王", "腐朽古树", "希尔维斯特里斯·暮歌", "深渊之加拉里斯",
             "阿娜拉·寒风", "追踪者静风", "梦缚者尼萨斯" },
         BARROW = { "寒嚎", "恐惧织网者卡莉丝", "阿梅斯拉克斯", "拉乌斯与达丽萨", "长老纠爪",
-            "悲伤之井", "德尔莉娜·歌林", "索尼娅·暗窟" },
+            "悲伤之井", "德尔莉娜·歌林", "索尼娅·暗窟", "乌姆布里诺斯" },
         ONYXIA = { "奥妮克希亚" },
     },
     zhTW = {
@@ -138,7 +139,7 @@ local RAID_BOSS_LOCALES = {
             "荊棘議會", "荒野之王", "腐朽古樹", "希爾維斯特里斯·暮歌", "深淵之加拉里斯",
             "阿娜拉·寒風", "追蹤者靜風", "夢縛者尼薩斯" },
         BARROW = { "寒嚎", "恐懼織網者卡莉絲", "阿梅斯拉克斯", "拉烏斯與達麗薩", "長老糾爪",
-            "悲傷之井", "德爾莉娜·歌林", "索尼婭·暗窟" },
+            "悲傷之井", "德爾莉娜·歌林", "索尼婭·暗窟", "烏姆布里諾斯" },
         ONYXIA = { "奧妮克希亞" },
     },
 }
@@ -280,6 +281,14 @@ local LOOT = {
         {278931, "Breastplate of the Drowned Moon", "Chest, Mail", 4},
         {278932, "Undertow Legplates", "Legs, Plate", 4},
         {277178, "Corrupted Sorrowful Shard", "Quest Item", 3},
+    },
+    ["Sonya Darkhallow"] = {
+        {286300, "Sonya Darkhallow's Gold Coin", "Miscellaneous", 3},
+    },
+    ["Umbrinoth"] = {
+        {278685, "Armplates of Dominion", "Wrist, Plate", 4},
+        {278913, "Umbrinoth's Heart", "Neck", 4},
+        {286298, "Umbrinoth's Gold Coin", "Miscellaneous", 3},
     },
     ["Bandalar"] = {
         {278202, "Dreampiercer", "Two-Hand, Polearm", 4},

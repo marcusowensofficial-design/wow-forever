@@ -1022,6 +1022,12 @@ function FDJ.RefreshWishlistPanel()
                     end
                     FDJ.PlayJournalOptionSound()
                     if frame.homeWishlistPanel then frame.homeWishlistPanel:Hide() end
+                    if self.itemData.isRealVendor then
+                        if FDJ.ShowHomePage then FDJ.ShowHomePage() end
+                        if FDJ.RefreshUndermineRealsPanel then FDJ.RefreshUndermineRealsPanel() end
+                        if frame.homeRealsPanel then frame.homeRealsPanel:Show() end
+                        return
+                    end
                     if FDJ.SelectDungeon then FDJ.SelectDungeon(self.itemData.dungeon) end
                     if FDJ.SetMode then FDJ.SetMode("bosses") end
                     if self.itemData.bossIndex and FDJ.SelectBoss then
