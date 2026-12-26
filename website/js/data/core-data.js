@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Core Dataset
- * Up-to-date as of December 14, 2026 (Live build 1.60.1.71346)
+ * Up-to-date as of December 25, 2026 (Live build 1.60.1.71619 · Patch 1.60.2 PTR Active)
  * Includes beta schedule, countdowns, news, zones, dungeons, camping, stats, and milestones.
  */
 
@@ -15,14 +15,15 @@ const WOW_FOREVER_DATA = {
     "betaTotalWeeks": 5,
     "launchDate": "November 4, 2026",
     "raidsDate": "December 9, 2026",
-    "currentBetaPhase": "WoW Forever Live Worldwide (Level 60 • Tier 1 Raids Live: Barrow Deeps, Hyjal Summit & Onyxia's Lair)",
-    "clientBuild": "1.60.1.71346",
+    "hardcoreDate": "February 4, 2027 (3:00 PM PST)",
+    "currentBetaPhase": "WoW Forever Live Worldwide (Level 60 • Tier 1 Raids + Umbrinoth Live • Winter Veil Active • 1.60.2 Hardcore PTR)",
+    "clientBuild": "1.60.1.71619",
     "engineInfo": "Custom Ray-Traced Engine (Post-Warcraft III: Reforged Continuity)",
     "maxLevel": 60,
     "currentBetaCap": 60,
     "preloadSize": "~50 GB (Battle.net)",
     "legacyPointsAtLaunch": 16,
-    "lastUpdated": "December 14, 2026"
+    "lastUpdated": "December 25, 2026"
   },
   "betaSchedule": {
     "totalDays": 37,
@@ -71,7 +72,8 @@ const WOW_FOREVER_DATA = {
     "nameReservation": "2026-10-27T10:00:00-07:00",
     "nameReservationEnds": "2026-11-03T10:00:00-08:00",
     "globalLaunch": "2026-11-04T15:00:00-08:00",
-    "raidUnlock": "2026-12-09T15:00:00-08:00"
+    "raidUnlock": "2026-12-09T15:00:00-08:00",
+    "hardcoreLaunch": "2027-02-04T15:00:00-08:00"
   },
   "launchTimezones": [
     { "region": "Americas (West Coast)", "tz": "PST", "date": "Nov 4, 2026", "time": "3:00 PM PST", "utc": "23:00 UTC", "status": "Simultaneous Global Unlock" },
@@ -197,6 +199,173 @@ const WOW_FOREVER_DATA = {
     }
   ],
   "newsFeed": [
+    {
+      "id": "news-119",
+      "title": "Feast of Winter Veil Presents OPEN TODAY (Dec 25) + Holiday Hotfixes: Cosmetic Winter Hats & Winter Wonderform Restored",
+      "source": "Blizzard Live Events & Hotfixes (Dec 15–25, 2026)",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 25, 2026",
+      "tag": "Holiday Event",
+      "url": "https://www.wowhead.com/forever/event=141/feast-of-winter-veil",
+      "guideId": "guide-winter-veil-forever",
+      "summary": "Merry Winter Veil! Wrapped presents under the trees in Ironforge and Orgrimmar unlock TODAY (December 25 through January 2, 2027). Plus holiday hotfixes: Red & Green Winter Hats converted from Cloth to Cosmetic for all classes (Dec 17) and Powderfuse Port's Winter Wonderform fixed (Dec 18).",
+      "content": `Happy Feast of Winter Veil, Azeroth! **December 25** brings the opening of the holiday presents beneath the Winter Veil trees in **Ironforge** and **Orgrimmar** (available through **January 2, 2027**):
+
+• **Open Your Presents Today (Dec 25 – Jan 2):** Visit Greatfather Winter's trees in Ironforge (The Commons) or Orgrimmar (Valley of Strength) on every character to unwrap seasonal gifts, including the new Patch 1.60.1 quest **A Winter Veil Gift** (\`quest=99145\`), *Gently Shaken Gift*, and *Carefully Wrapped Present*.
+• **Dec 17–18 Winter Veil Hotfixes:**
+  - **Cosmetic Winter Hats (Dec 17):** **Red Winter Hat** (\`item=21524\`) and **Green Winter Hat** (\`item=21525\`) were converted from *Cloth* to **Cosmetic** so Plate, Mail, and Leather classes can equip and transmog them freely!
+  - **Winter Wonderform Restored (Dec 18):** The goblins of Powderfuse Port fixed the *Winter Wonderform* so players can transform into winter helpers again.
+  - **Winter Reveler Fixes (Dec 17):** Winter Revelers no longer transform into non-festive humans when slain, and dead Winter Revelers no longer spread cheer under the mistletoe.
+• **Full Holiday Walkthrough:** Check our updated [Feast of Winter Veil 2026 Guide](#guides/guide-winter-veil-forever) for quests, cookies, and all 4 Festive Transmog sets.`
+    },
+    {
+      "id": "news-118",
+      "title": "Mage Class Buffs LIVE (+9%–19% Arcane & Fire) + Client Build 1.60.1.71619: Pet Creature-Type Scaling, Arcanum of Rapidity Spell Haste & Known Crash Alert",
+      "source": "Blizzard Blue Post (Kaivax) · ForeverChanges.pro Build 71619",
+      "sourceType": "blizzard",
+      "author": "Kaivax (Blizzard Entertainment)",
+      "date": "December 22, 2026",
+      "tag": "Class Tuning",
+      "url": "https://foreverchanges.pro/",
+      "guideId": "guide-class-mage-60",
+      "summary": "Announced Dec 21 and LIVE with Dec 22 (US) / Dec 23 (EU) maintenance: 7 Arcane & Fire Mage spells buffed +9% to +19% (Arcane Wrath +19%, Arcane Blast +14%, Arcane Missiles/Fireball +13%, Scorch +12%, Pyroblast +11%, Fire Blast +9%). Build 1.60.1.71619 also rolls up pet creature-type AP/SP scaling (8 categories), Arcanum of Rapidity +1% Spell Haste, Volley/Blizzard LoS, and Sniper Shot shared rank CDs.",
+      "content": `Blizzard deployed targeted **Mage DPS buffs** alongside **Client Build 1.60.1.71619** during weekly maintenance on **December 22 (US) / December 23 (EU)** (announced Dec 21 by Kaivax):
+
+• **Mage Class Tuning (NOW LIVE — 7 Spells Buffed +9% to +19%):**
+  - **Arcane Wrath:** Base damage increased by **+19%**.
+  - **Arcane Blast:** Base damage increased by **+14%**.
+  - **Arcane Missiles:** Base damage increased by **+13%**.
+  - **Fireball** *(non-periodic impact damage)*: Increased by **+13%**.
+  - **Scorch:** Base damage increased by **+12%**.
+  - **Pyroblast** *(non-periodic impact damage)*: Increased by **+11%**.
+  - **Fire Blast:** Base damage increased by **+9%**.
+  - *Note:* Frost Mage received no changes in this pass; Blizzard confirmed further class balance evaluation will resume in **January 2027**.
+• **Client Build 1.60.1.71619 Rollups & Datamined Live Changes:**
+  - **Pet Creature-Type Scaling (Hunter & Warlock):** Hunter pets, *Summon Hawk*, and Warlock demons now inherit master Attack Power (and Warlock demon Spell Damage) against **8 specific creature types** (*Beast, Dragonkin, Demon, Elemental, Giant, Undead, Humanoid, Mechanical* — e.g., Beastslayer, Argent Avenger, Blessed Wizard Oil).
+  - **Arcanum of Rapidity Buff:** Now grants **+1% Haste** affecting **both Attack Speed and Spell Casting Speed** (huge caster head/leg enchant option!).
+  - **Spell & Economy Cleanups:** Shared cooldown enforced across *Sniper Shot* ranks; explicit line-of-sight rules coded into *Volley* and *Blizzard*; consumable damage scaling with raw spell power capped; *Shaper's Terrace* outlier gold farm nerfed.
+• **⚠️ Known Client Bug in Build 1.60.1.71619:** Players in large battlegrounds (especially Alterac Valley) are reporting an **Error #132** (\`ACCESS_VIOLATION\` in \`Blizzard_Menu / SecureTypes.lua\`) triggered when \`PLAYER_FLAGS_CHANGED\` updates Friends/Ignore dropdown menus during heavy BG combat.`
+    },
+    {
+      "id": "news-117",
+      "title": "A Letter From the WoW Forever Team (Dec 19): Slower Tuning Cadence Ahead & January 2027 Roadmap Teased",
+      "source": "Blizzard Official Blue Post (Kaivax)",
+      "sourceType": "blizzard",
+      "author": "Kaivax (Blizzard Entertainment)",
+      "date": "December 19, 2026",
+      "tag": "Dev Letter",
+      "url": "https://us.forums.blizzard.com/en/wow/",
+      "summary": "Posted Dec 19 by Kaivax: After weeks of decisive launch hotfixes (600+ item buffs, raid retuning, and class passes), the WoW Forever team confirms this rapid pace of sweeping changes will NOT be the permanent norm going forward — and promises more news on future content & systems in January 2027.",
+      "content": `Community Manager **Kaivax** shared an official holiday letter from the *World of Warcraft: Forever* development team on **December 19, 2026**:
+
+> *"As you've no doubt noticed, WoW Forever has seen a variety of sizable changes over the past few days and weeks as players took on new content for the first time and we received a lot of new data. We want to take a moment to let you know that it's our intention that the magnitude and frequency of changes over the past month will not be the norm going forward. It has been important that we fix issues and make adjustments decisively in these early days, while most players are still working their way through leveling and gearing up their characters. We appreciate everyone who have joined us on this journey, and we look forward to talking more with you in the new year about our plans for future content, systems, and other subjects that are of interest to WoW Forever players. Thank you very much, and have a happy holiday!"*
+
+• **Key Takeaway:** Expect steadier, less disruptive patch cycles as launch stabilization winds down, with full details on 2027 content, class tuning follow-ups, and systems landing in **January 2027**.`
+    },
+    {
+      "id": "news-116",
+      "title": "WoW: Forever Hotfixes — December 17 & 18, 2026: Camping Buffs Pause Instead of Wiping, Warrior Iron Will Fix, Fallen Warden Spirit Teleport & Level 40 Class Riding Recovery",
+      "source": "Blizzard Official Hotfixes",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 18, 2026",
+      "tag": "Hotfixes",
+      "url": "https://us.forums.blizzard.com/en/wow/",
+      "guideId": "guide-world-buffs-stacking-rules",
+      "summary": "Major Dec 17–18 QoL & bugfix wave: Camping buffs now pause at 0 value instead of vanishing when overlapped by a class buff; Warrior Iron Will fixed; Mage Arcane Wrath/Counterspell fixed with Arcane Subtlety & Eureka!; Barrow Deeps Fallen Warden spirit teleport + unlocked Cache of the Wardens; Blackmaw/Maraudon group quest loot fixes; Venomhide Ravasaur riding req removed; Paladin/Warlock Lv40 riding recovery NPCs.",
+      "content": `Official **December 17–18, 2026** live hotfixes across systems, classes, dungeons, raids, and mounts:
+
+• **Camping Buffs Quality-of-Life Overhaul (Dec 17–18):**
+  - **No More Lost Camp Buffs (Dec 18):** Camping buffs are **no longer wiped/removed** when you receive an overlapping class buff (e.g., *Power Word: Fortitude* over *First Aid Kit*). Instead, the Camping buff dynamically shifts to **0 value** while the stronger non-camping buff is active and **automatically resumes its full effect** once the class buff expires or is canceled!
+  - **Camp Chair Fix (Dec 17):** *Leader of the Pack* and *Moonkin Aura* no longer improperly stack with the *Camp Chair* camping buff.
+• **Classes (Dec 17–18):**
+  - **Warrior (Dec 18):** Fixed a bug where *Iron Will* failed to grant its intended duration reduction to Fear and Stun effects.
+  - **Mage (Dec 17):** *Arcane Wrath* and *Counterspell* now properly benefit from *Arcane Subtlety* (and *Arcane Wrath* benefits from the Gnome racial *Eureka!*).
+  - **Warlock (Dec 17):** Fixed an issue where *Rain of Fire*'s channel was incorrectly scaling with Haste.
+• **Dungeons & Raids (Dec 17–18):**
+  - **The Barrow Deeps:** Dead players can now speak to a ghostly **Fallen Warden** near the Winterspring entrance to teleport their spirit straight to the Mount Hyjal entrance (Dec 17); fixed *Conqueror of the Deeps* credit for *Del'lynar Songwood* & *Sonya Darkhallow* (retroactive credit awarded; Legacy Points apply on next clear); resolved stuck-in-combat bugs inside *Seat of the Raven* and made *Cache of the Wardens* spawn unlocked and lootable by all participants (Dec 18).
+  - **Hyjal Summit (Dec 17):** Reset and scripting fixes for *Elder Minderel*, *Council of Thorns*, and *Anara Chillwind*; clarified *The Wild King*'s Dec 16 HP nerf was **-40%** (the earlier 60% note was a typo).
+  - **Blackmaw Hold & Maraudon (Dec 18):** *"The Reliquary of Tyr"* quest item in Blackmaw Hold can now be looted by multiple group members simultaneously; *Shadowshard Fragments* in Maraudon now drop for all group members; fixed erratic spell behavior inside *Gadgetzan*.
+• **Items & Mounts (Dec 17–18):**
+  - **Ranged Set Bonuses (Dec 18):** Creature-specific Attack Power set bonuses now properly apply to Ranged Attack Power.
+  - **Paladin & Warlock Level 40 Riding Recovery (Dec 18):** Added dialogue options at *Danitha Morr*, *Lord Grayson Shadowbreaker*, *Zevrost*, and *Ursula Deline* to grant free Apprentice Riding to characters who missed it on their level 40 class mount quests.
+  - **Darkmoon Card: Heroism & Venomhide Ravasaur (Dec 17):** Fixed *Darkmoon Card: Heroism* granting bonus proc rates improperly inside cities/strongholds; *Venomhide Ravasaur* no longer requires Raptor Riding.`
+    },
+    {
+      "id": "news-115",
+      "title": "Massive Tier 1 Raid Nerfs (Dec 16) + Big Bauble Bag 22-Slot Quest Reward Fix (Dec 15): Hyjal, Barrow Deeps & Onyxia (-33% HP) Retuned — Umbrinoth Untouched",
+      "source": "Blizzard Official Hotfixes",
+      "sourceType": "blizzard",
+      "author": "Blizzard Entertainment",
+      "date": "December 16, 2026",
+      "tag": "Raid Update",
+      "url": "https://us.forums.blizzard.com/en/wow/",
+      "guideId": "guide-tier1-barrow-deeps-hyjal-prep",
+      "summary": "Blizzard acknowledged launch raid tuning 'missed the mark' and drove prohibitive consumable costs: trash cut -15% HP / -10% melee across Barrow Deeps & Hyjal, sweeping boss nerfs (Onyxia -33% HP, The Wild King -40% HP / -60% Dreamfall, Vaelorian -40% HP, Bandalar/Gloomlurker -30% melee, Kathris -20% HP, Well of Sorrow timer extended), while Secret Boss Umbrinoth stays UNNERFED. Plus Dec 15: 'The Wild King Must Die' now rewards Big Bauble Bag (22-slot)!",
+      "content": `On **December 16, 2026**, Blizzard deployed a sweeping round of **Tier 1 Raid difficulty nerfs** across *Hyjal Summit*, *The Barrow Deeps*, and *Onyxia's Lair* — openly acknowledging that launch tuning "missed the mark" and made consumable costs unsustainable during early progression:
+
+• **Trash Nerfs (Barrow Deeps & Hyjal Summit):** All non-encounter enemies received **-15% Health** and **-10% Melee Damage**.
+• **Hyjal Summit (20-Player) Headline Boss Nerfs:**
+  - **The Wild King:** Health **-40%** *(clarified Dec 17 from an initial 60% typo)*, melee damage **-30%**, *Dreamfall* damage **-60%**.
+  - **Bandalar:** Melee damage **-30%**, *Thorns Aura* damage **-40%**.
+  - **Time-Lost Battalion (Vaelorian):** *Vaelorian* health **-40%**, melee damage **-20%**.
+  - **Old Gloomlurker:** Melee damage **-30%**.
+  - **Kathris the Haunted:** Health **-20%**, *Fragmented Soul* health **-80%**, and *Tortured Mind* adjustments.
+• **The Barrow Deeps (10-Player) Headline Boss Nerfs:**
+  - Broad health and melee damage cuts across *Chillhowl*, *Khalith the Dreadspinner*, *Broodweaver Arrax*, *Amethrax*, and *Elder Tangleclaw*, plus an **extended enrage timer on Well of Sorrow**.
+  - **🔥 The One Exception — Umbrinoth:** The secret 9th boss **Umbrinoth** was **explicitly excluded** from all nerfs so he stays an elite optional challenge for hardcore progression groups.
+• **Onyxia's Lair (40-Player):** **Onyxia's health cut by -33%**, and *Onyxian Lair Guards* & *Whelps* health cut by **-30%**.
+• **Dec 16 Warrior Fix:** Fixed a bug preventing Fury Warriors' newly reworked *Enrage* talent from properly granting its damage increase upon being critically struck.
+• **Dec 15 Hyjal Capstone Reward — Big Bauble Bag (22-Slot Bag!):** *"The Wild King Must Die"* (final step of Jereman's 3-part Hyjal raid chain) now rewards **Big Bauble Bag** (Unique BoP **22-slot bag** — the largest standard bag in Forever!) plus Guardians of Hyjal reputation. Players who completed the quest before the fix can claim it retroactively from **Rix Xizzix** in Booty Bay (\`/way 28.4, 75.8\`).`
+    },
+    {
+      "id": "news-114",
+      "title": "Patch 1.60.2 PTR NOW OPEN & Hardcore Ruleset Officially Launches February 4, 2027! Plus Sundered Armor Rework & Datamined Mounts",
+      "source": "Blizzard Official Announcement (Kaivax) · PTR 1.60.2 Datamining",
+      "sourceType": "blizzard",
+      "author": "Kaivax (Blizzard Entertainment)",
+      "date": "December 16, 2026",
+      "tag": "Patch 1.60.2 PTR",
+      "url": "https://us.forums.blizzard.com/en/wow/",
+      "guideId": "guide-hardcore-launch-prep",
+      "summary": "Blizzard opened the Patch 1.60.2 PTR on Dec 15 and enabled Hardcore testing on Dec 16, locking in the official global Hardcore launch for February 4, 2027 (3:00 PM PST)! Confirmed: Self-Found mode, Free Mortal Transfers, 12 Hardcore Legacy Points, 'the Undying' / 'the Lone Survivor' titles, unified Sundered Armor debuff, Skyborne SD/HD models, and Golden Rooster / Golden Sea Turtle mounts.",
+      "content": `Blizzard opened the **Patch 1.60.2 Public Test Realm (PTR)** on **December 15** (selectable in Battle.net under *PTR (WoW: Forever)*) and enabled **Hardcore Ruleset testing** on **December 16**, locking in the official global Hardcore launch date:
+
+• **Hardcore Ruleset Global Launch: Thursday, February 4, 2027 at 3:00 PM PST!**
+  - **Permadeath & Free Mortal Transfer:** Death is permanent on Hardcore realms (no resurrections), with **free transfers** to move fallen characters onto non-Hardcore megarealms.
+  - **Optional Self-Found Mode:** Character-creation toggle that disables trading, Auction House, and player mail — rely strictly on drops, vendors, and your own crafting.
+  - **Dedicated Hardcore Legacy Track:** Isolated one-way track introducing **12 Hardcore-only Legacy Point achievements** (level milestones up to 50 and solo-kill elite challenges) plus exclusive Level 60 titles: **the Undying** (Hardcore) and **the Lone Survivor** (Self-Found Hardcore).
+  - **Classic Hardcore Guardrails:** 24-hour sub-60 dungeon lockouts, disabled Battlegrounds, anti-kiting mob leashing, no Bubble-Hearth escapes, and **Mak'gora (Duel to the Death)**.
+• **Patch 1.60.2 PTR Systems & Datamining Highlights:**
+  - **⚔️ Unified "Sundered Armor" Debuff:** Warrior *Sunder Armor* and Rogue *Expose Armor* have been merged into a single shared 5-stack debuff (**Sundered Armor**), ending the Classic conflict where Rogues and Warriors overwrote or blocked each other's armor shred!
+  - **Visuals, Titles & Mounts:** Early **Skyborne SD/HD model-swapping** assets (plus creature/Druid form & Shaman totem swap support), account-wide profession titles (*Miner, Chef*, etc.), and two datamined epic mounts (**Golden Rooster** & **Golden Sea Turtle**).
+• **Prepare Early:** Read our updated [Hardcore Launch Prep Guide](#guides/guide-hardcore-launch-prep) for Feb 4 survival tiers and rules.`
+    },
+    {
+      "id": "news-113",
+      "title": "Barrow Deeps Vord'anaar Prison UNLOCKED & Secret 9th Boss UMBRINOTH Solved & Defeated! (World First: ice bear · Drops iLvl 72–75 Loot & Quel'Shalla)",
+      "source": "WoW Forever Raid Community · Method.gg · Warcraft Logs",
+      "sourceType": "community",
+      "author": "WoW Forever Raid Coverage",
+      "date": "December 16, 2026",
+      "tag": "Secret Boss",
+      "url": "https://www.warcraftlogs.com/forever/",
+      "guideId": "guide-barrow-deeps-boss-guide",
+      "summary": "Week 2 raiders hit Watchers Honored, forged Brooch of the Wardens, cleared Vord'anaar Prison (Ravus & Darlissa, Del'lynar Songwood, Sonya Darkhallow), and uncovered the hidden 9th boss — Pit Lord Umbrinoth! Resurrect Sonya Darkhallow's corpse to open his lair. US guild ice bear (POLAR) claimed World First Dec 15 (16 pulls) for iLvl 72–75 drops & Quel'Shalla.",
+      "content": `With **The Watchers (Honored)** and **Brooch of the Wardens** unlocked during Week 2, **The Barrow Deeps** revealed its entire endgame — including a **hidden 9th raid boss** that Blizzard deliberately left unnerfed on December 16:
+
+• **Vord'anaar Prison (Bosses 6–8) Now Open:**
+  - **6. Ravus and Darlissa:** Shared health pool (*Eternal Bondage*); 2-tank corner split, CC *Primal Attraction* charmed players immediately before they empower Darlissa (7 stacks = wipe), and drop *Out With a Bang* shadow pools at room edges.
+  - **7. Del'lynar Songwood:** Two 4-player soak groups alternating *Arcane Orb* charges around *Arcane Vulnerability*, dodge *Arcane Images* & teleport mana pools, and pre-top for *Time Stop*.
+  - **8. Sonya Darkhallow:** Tank with back to wall and swap every *Forceful Kick*, spread 13+ yds for *Fan of Knives*, stack tightly during 75%/50%/25% *Dark Phases*, and instantly hard-swap to kill **Avatar of Vengeance** (~20%, grants 99% DR).
+• **🔥 Secret 9th Boss — Umbrinoth (Pit Lord):**
+  - **How to Summon:** After defeating **Sonya Darkhallow** (and progressing *The Darkened Glaive* chain from *Sonya's Darkened Glaive*), **cast a resurrection spell on Sonya's corpse** and speak to her to unlock a green-lit passage leading down to **Umbrinoth**.
+  - **World First:** US guild **ice bear** *(now POLAR)* claimed Global World First on **December 15, 2026** (16 pulls), followed by EU first public kill from **Центури Трайб** on **December 16** (16 pulls).
+  - **Why He's Brutal (Excluded from Dec 16 Nerfs):** Strict **8:30 hard berserk** (~5,500 raid DPS check; many teams run 1T/3H/6D), heavy *Infernal Slash* tank hits, *Rain of Chaos* raid pulses (Fire Res helps), split dispels (*Mark of Doom* = Druid/Mage decurse; *Mark of Chaos* = Priest/Paladin magic dispel), add waves at **80% Fel Imps / 60% Enraged Felguard / 40% Felhunters**, and an all-in **20% Burn Phase**.
+  - **Notable Loot (iLvl 72–75):** **Armplates of Dominion** (iLvl 75 chase plate wrists, ~3% drop), *Umbrinoth's Heart* (healer neck), *Deepburn Mantle*, *Legionmaster's Handgrips*, *Defiance Waistcord*, *Legwraps of Gathering Flame*, *Darklash Girdle*, *Warhide Vest*, *Fallen World Girdle*, plus the hidden questline sword **Quel'Shalla, the Perfect Darkness**!
+• **Updated Full 9-Boss Guide:** See our newly expanded [Barrow Deeps Complete 9-Boss & Macros Guide](#guides/guide-barrow-deeps-boss-guide) for full role breakdowns and copy-paste \`/rw\` macros!`
+    },
     {
       "id": "news-112",
       "title": "Over 350 Raid & Tier 1 Items Buffed — NOW LIVE! Onyxia, Barrow Deeps, Hyjal Summit & All 18 Tier 1 Sets Upgraded to iLvl 68–72",
@@ -2067,8 +2236,8 @@ Several of these were walked back in the October 26 racial pass.`,
       "id": "hardcore-transfer",
       "title": "Hardcore & Mortal Safety Net",
       "icon": "💀",
-      "badge": "Winter Ruleset",
-      "desc": "A permadeath Hardcore ruleset is confirmed for winter 2026/27. Blizzard has not yet published its full rules."
+      "badge": "Launches Feb 4, 2027",
+      "desc": "Launches globally February 4, 2027 at 3:00 PM PST (playable now on Patch 1.60.2 PTR!). Features permanent death, Free Mortal Transfers to non-Hardcore realms, optional Self-Found mode, Mak'gora, 24h sub-60 dungeon lockouts, and 12 Hardcore-only Legacy Point achievements with 'the Undying' & 'the Lone Survivor' titles."
     },
     {
       "id": "ray-tracing-graphics",
@@ -4248,10 +4417,10 @@ Several of these were walked back in the October 26 racial pass.`,
       "id": "hardcore-ruleset",
       "name": "Hardcore Ruleset & Safety Net",
       "icon": "💀",
-      "summary": "Permadeath ruleset arriving winter 2026/27; details to be announced.",
+      "summary": "Launches globally February 4, 2027 (3:00 PM PST) — live now on the Patch 1.60.2 PTR with Self-Found mode, Free Mortal Transfers & 12 Hardcore Legacy Points.",
       "details": [
-        "Confirmed for winter 2026/27 with permanent character death. Full rules not yet published.",
-                "Blizzard has not yet announced what happens to characters after death."
+        "Permanent character death with Free Mortal Transfers to non-Hardcore realms, optional Self-Found toggle (no trade/AH/mail), 24h sub-60 dungeon lockouts, no BGs, no bubble-hearth, and Mak'gora.",
+        "Dedicated Hardcore Legacy track with 12 Hardcore-only Legacy Point achievements and exclusive Level 60 titles ('the Undying' and 'the Lone Survivor')."
       ]
     }
   ],
@@ -4311,12 +4480,14 @@ Several of these were walked back in the October 26 racial pass.`,
     {
       "id": "hardcore",
       "name": "Hardcore Megarealm",
-      "badge": "Permadeath",
+      "badge": "Permadeath • Feb 4, 2027",
       "icon": "💀",
-      "status": "Arriving Winter 2026/27",
+      "status": "Launches Feb 4, 2027 (1.60.2 PTR Live Now!)",
       "rules": [
-        "Permanent death: Dying means your character cannot resurrect on the Hardcore megarealm.",
-        "Full ruleset details (transfers, duels, lockouts) have not been published yet."
+        "Permanent death: Dying means your character cannot resurrect on Hardcore — Free Mortal Transfers move fallen characters to non-Hardcore realms.",
+        "Optional Self-Found mode disables trading, Auction House, and player mail for pure self-earned progression.",
+        "24-hour sub-60 dungeon lockouts, disabled Battlegrounds, anti-kiting leashing, no bubble-hearth escapes, and Mak'gora (Duel to the Death).",
+        "Dedicated Hardcore Legacy track with 12 Hardcore-only Legacy Point achievements and exclusive Level 60 titles ('the Undying' / 'the Lone Survivor')."
       ]
     }
   ],

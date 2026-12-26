@@ -1,12 +1,12 @@
 /**
  * World of Warcraft: Forever — The Barrow Deeps (10-Player) Raid Boss Guide Data
- * Pure data layer for the color-coded 10-man Barrow Deeps guide (all 5 open bosses as of Dec 11, 2026)
+ * Pure data layer for the color-coded 10-man Barrow Deeps guide (all 8 bosses + Secret 9th Boss Umbrinoth)
  * plus copy-ready Raid Leader /rw callout macros (all verified <= 255 characters).
  *
- * Sources (verified Dec 11, 2026 — Patch 1.60.1 post-Dec 10 hotfixes):
- *  - Wowhead Forever: Barrow Deeps Overview, Rewards & Dec 10 Hotfix Notes
- *  - Method.gg: WoW Forever Barrow Deeps Boss Guides (Dec 10–11, 2026)
- *  - Timesaver.gg: Patch 1.60.1 Raid Log Damage Shares & Wipe Diagnostics
+ * Sources (verified Dec 25, 2026 — Patch 1.60.1.71619 post-Dec 14–18 hotfixes):
+ *  - Blizzard Official Hotfixes (Dec 10–18): Raid Tuning, Dec 14 Loot Overhaul, Dec 16 Nerfs & Dec 17–18 Fixes
+ *  - Method.gg, Wowhead Forever & Community Guides: Vord'anaar Prison (Bosses 6–8) & Secret Boss Umbrinoth
+ *  - Timesaver.gg & Warcraft Logs Forever: Damage Shares & Wipe Diagnostics
  */
 (function () {
   'use strict';
@@ -14,40 +14,40 @@
 
   const DATA = {
     key: 'barrow-deeps',
-    title: 'The Barrow Deeps (10-Player) — Complete Boss & Role Guide',
-    asOf: 'December 14, 2026 · Patch 1.60.1 (Post-Dec 10–11 Tuning + Dec 14 Raid Loot Overhaul)',
-    statusNote: '5 of 8 bosses are currently open and can be killed in any order. The final 3 bosses inside Vord\'anaar Prison remain sealed behind The Watchers reputation gate (Brooch of the Wardens).',
+    title: 'The Barrow Deeps (10-Player) — Complete 9-Boss & Role Guide (Incl. Secret Boss Umbrinoth)',
+    asOf: 'December 25, 2026 · Build 1.60.1.71619 (Post-Dec 16 Raid Nerfs · Vord\'anaar & Umbrinoth Unlocked)',
+    statusNote: 'All 8 main bosses PLUS the secret 9th boss Umbrinoth are now LIVE and unlocked! First 5 bosses require no attunement; Vord\'anaar Prison (Bosses 6–8) opens with Brooch of the Wardens (The Watchers Honored); resurrect Sonya Darkhallow after defeating her to unlock Umbrinoth (explicitly EXCLUDED from the Dec 16 raid nerfs!).',
     quickFacts: [
       { label: 'Raid Size', value: '10 Players · Level 60', tone: 'gold' },
-      { label: 'Open Bosses', value: '5 / 8 Available Now', tone: 'emerald' },
-      { label: 'Attunement', value: 'None for First 5 Bosses', tone: 'sky' },
+      { label: 'Total Bosses', value: '8 Standard + 1 Secret (Umbrinoth)', tone: 'emerald' },
+      { label: 'Vord\'anaar Key', value: 'Brooch of the Wardens (Honored)', tone: 'sky' },
       { label: 'Weekly Reset', value: 'NA Tue 07:00 PST · EU Wed 04:00 GMT', tone: 'violet' }
     ],
     entrances: [
-      { zone: 'Winterspring', coords: '/way 49.8 47.1', note: 'Watchers Quartermaster Nelanna Keeneye is nearby at /way 52.8 40.4' },
-      { zone: 'Mount Hyjal', coords: '/way 70.0 62.0', note: 'Direct mountain entrance inside Hyjal' },
+      { zone: 'Winterspring', coords: '/way 49.8 47.1', note: 'Watchers Quartermaster Nelanna Keeneye (/way 52.8 40.4) · Dec 17: Ghostly Fallen Warden teleports dead spirits to Hyjal entrance!' },
+      { zone: 'Mount Hyjal', coords: '/way 70.0 62.0', note: 'Direct mountain entrance inside Hyjal (reachable via Fallen Warden spirit teleport from Winterspring)' },
       { zone: 'Blackmaw Hold', coords: 'Portal behind final boss', note: 'Shortcut directly from a Blackmaw Hold clear' }
     ],
     prepChecklist: [
       {
         title: 'Flexible 10-Man Comp',
         tone: 'sky',
-        text: 'Bring **1 Main Tank + 1 Off-Tank with a DPS off-spec + 2 Healers + 6 DPS**. Use **2 Tanks** on Chillhowl & Amethrax, and drop to **1 Tank / 7 DPS** on Khalith, Tangleclaw, and especially **Well of Sorrow** (4:00 hard enrage).'
+        text: 'Bring **1 Main Tank + 1 Off-Tank with a DPS off-spec + 2 Healers + 6 DPS** (note: many **Umbrinoth** progression teams swap to **1 Tank / 3 Healers / 6 DPS**!). Use **2 Tanks** on Chillhowl, Amethrax, Ravus & Darlissa, and Sonya Darkhallow, and **1 Tank / 7 DPS** on Khalith, Tangleclaw, and Well of Sorrow.'
       },
       {
         title: 'Mandatory Utility',
         tone: 'emerald',
-        text: '**Poison Dispels** (Paladin / Druid / Shaman) are essential for Khalith\'s *Ruinous Blight* (60% of raid damage) & spider trash. **Reliable Slows** (Hamstring, Crippling Poison, Frostbolt) are required to kite Khalith.'
+        text: '**Poison Dispels** (Khalith), **Reliable Slows & Hard CC** (kiting Khalith + rooting/stunning *Primal Attraction* on Ravus & Darlissa), **Resurrection Spell** (required on Sonya Darkhallow\'s corpse to unlock **Umbrinoth**!), plus **Decurse + Magic Dispel** for Umbrinoth\'s *Mark of Doom* & *Mark of Chaos*.'
       },
       {
-        title: 'No World Buffs · Bring Frost Res',
+        title: 'No World Buffs · Frost & Fire Res',
         tone: 'amber',
-        text: '**World Buffs fall off** on zone-in—bring standard consumables (all stat elixirs now last **1 hr** as of Dec 11) & Hyjal flasks instead. Frost Resistance Aura/Totem + optional Tank FR pieces soften Well of Sorrow\'s *Hydraulic Press* & *Merciless Flood*.'
+        text: '**World Buffs fall off** on zone-in — bring **1-hr Stat Elixirs**, **Hyjal Flasks**, and **Camping Objects** (Dec 18 QoL: Camp buffs now pause instead of wiping when overlapped!). Bring **Frost Res** for Well of Sorrow and **Fire Res** for Umbrinoth\'s *Rain of Chaos*.'
       },
       {
-        title: 'Dec 10–11 Tuning & Dec 14 Loot Overhaul (LIVE)',
+        title: 'Dec 14–18 Overhauls & Nerfs (LIVE)',
         tone: 'violet',
-        text: 'All enemy melee damage **-25%**, boss nerfs across Chillhowl, Khalith, Amethrax, Tangleclaw & Well of Sorrow, plus the two portal-camp mobs outside Winterspring removed Dec 11. **Dec 14 Loot Overhaul NOW LIVE:** 42 Barrow Deeps drops upgraded — armor up to **iLvl 68**, weapons & shields to **iLvl 70** (e.g. *Hexcalibur* 67.1 DPS / 3.40s +13 Holy SP, *Strataspike* 67.1 DPS, *Blackmaw Chopper* 67.1 DPS, *Gallowsbough* +184 Heal / +61 SP / +1.5% Crit) with broad Hit/Crit/Expertise/SP stat buffs!'
+        text: '**Dec 16 Raid Nerfs LIVE:** Trash **-15% HP / -10% melee**, sweeping boss HP/melee cuts across Bosses 1–5, and **Well of Sorrow enrage timer extended** — while **Umbrinoth was explicitly EXCLUDED** to stay an elite challenge! **Dec 14 Loot Overhaul:** 42 drops buffed to **iLvl 68–70** (Umbrinoth drops **iLvl 72–75**!). **Dec 17–18 Fixes:** Ghostly *Fallen Warden* spirit teleport, *Seat of the Raven* combat-stuck fix, and *Cache of the Wardens* spawns unlocked.'
       }
     ],
     recommendedOrder: [
@@ -55,7 +55,11 @@
       { num: 2, name: 'Khalith & Arrax', anchor: 'sec-2-khalith-the-dreadspinner-broodweaver-arrax', diff: '2/5', comp: '1T · 2H · 7D', theme: 'venom' },
       { num: 3, name: 'Amethrax', anchor: 'sec-3-amethrax', diff: '3/5', comp: '2T · 2H · 6D', theme: 'arcane' },
       { num: 4, name: 'Elder Tangleclaw', anchor: 'sec-4-elder-tangleclaw', diff: '3/5', comp: '1–2T · 2H · 6–7D', theme: 'nature' },
-      { num: 5, name: 'Well of Sorrow', anchor: 'sec-5-well-of-sorrow', diff: '4/5', comp: '1T · 2H · 7D', theme: 'abyss' }
+      { num: 5, name: 'Well of Sorrow', anchor: 'sec-5-well-of-sorrow', diff: '3/5', comp: '1T · 2H · 7D', theme: 'abyss' },
+      { num: 6, name: 'Ravus & Darlissa', anchor: 'sec-6-ravus-and-darlissa', diff: '3/5', comp: '2T · 2H · 6D', theme: 'venom' },
+      { num: 7, name: 'Del\'lynar Songwood', anchor: 'sec-7-del-lynar-songwood', diff: '4/5', comp: '1–2T · 2H · 6–7D', theme: 'arcane' },
+      { num: 8, name: 'Sonya Darkhallow', anchor: 'sec-8-sonya-darkhallow', diff: '4/5', comp: '2T · 2H · 6D', theme: 'abyss' },
+      { num: 9, name: 'Umbrinoth (Secret)', anchor: 'sec-9-umbrinoth-secret-boss', diff: '5/5', comp: '1T · 3H · 6D', theme: 'frost' }
     ],
     bosses: [
       {
@@ -299,18 +303,183 @@
         wipes: [
           { symptom: 'Melee group melts between Merciless Floods', fix: 'A melee Power Overwhelming carrier stayed inside the pack instead of stepping 8+ yds out.' },
           { symptom: 'Carrier dies walking to a green puddle', fix: 'Tears died too late or in unreachable/clustered spots—kill Tears earlier on open ground with clear lanes.' },
-          { symptom: 'Boss hits 4:00 enrage above 5% HP', fix: 'Switch to 1 Tank / 7 DPS and have Power Overwhelming carriers hold higher stacks before clearing.' }
+          { symptom: 'Boss hits enrage above 5% HP (timer extended Dec 16)', fix: 'Switch to 1 Tank / 7 DPS and have Power Overwhelming carriers hold higher stacks before clearing.' }
+        ]
+      },
+      {
+        id: 'sec-6-ravus-and-darlissa',
+        order: 6,
+        name: 'Ravus and Darlissa',
+        subtitle: 'Vord\'anaar Prison · Shared Health Pool & Charm Crowd-Control',
+        theme: 'venom',
+        icon: '⛓️',
+        difficulty: '3 / 5',
+        comp: '2 Tanks · 2 Healers · 6 DPS',
+        killTime: '4 – 5 mins',
+        shard: 'Vord\'anaar Prison (Brooch Key)',
+        damageProfile: 'Shared HP (Eternal Bondage) · Primal Attraction Charms · Out With a Bang Shadow Pools',
+        overall: [
+          '**Shared Health Pool (`Eternal Bondage`):** Ravus and Darlissa share a single HP bar — multi-DoT and funnel your strongest single-target rotation cleanly.',
+          '**Opposite-Corner 2-Tank Split:** Park Ravus and Darlissa in **opposite back corners** of the room while the rest of the raid stacks together near one boss to give maximum runway against charms.',
+          '**Instant CC on `Primal Attraction`:** Charmed players march toward the boss; if they physically reach Darlissa, she gains a devotee stack (**7 stacks triggers an enrage wipe**). **Root, stun, slow, or fear** charmed teammates immediately!',
+          '**Drop `Out With a Bang` at the Edges:** Targeted players must sprint out of the raid stack so shadow puddles drop cleanly along the perimeter.'
+        ],
+        roles: {
+          tank: [
+            'Pull Ravus and Darlissa into **opposite back corners** immediately so *Primal Attraction* targets have maximum travel distance to be CC\'d.',
+            'Keep bosses angled safely away from the stacked raid and use defensives whenever raid movement stretches healer range.'
+          ],
+          healer: [
+            'Stay with the main raid stack and watch players running *Out With a Bang* shadow pools to the edge.',
+            'Coordinate Fear/Root/CC coverage with DPS if a healer or CC class gets hit by *Primal Attraction*.'
+          ],
+          melee: [
+            'Stay stacked on the assigned primary boss and keep stuns/slows (*Hamstring*, *Kidney Shot*, *Hammer of Justice*) ready for any charmed ally walking across the room.',
+            'Sprint straight to the wall the instant you are targeted by *Out With a Bang* so you never foul the melee stack.'
+          ],
+          ranged: [
+            'Multi-DoT both bosses if range permits (shared HP pool!) while keeping *Frost Nova*, *Entangling Roots*, *Psychic Scream*, and *Frost Trap* ready for *Primal Attraction* runners.',
+            'Drop *Out With a Bang* shadow pools neatly on the outer wall away from escape lanes.'
+          ]
+        },
+        wipes: [
+          { symptom: 'Darlissa suddenly enrages and one-shots the raid', fix: 'Too many Primal Attraction charmed players reached her (7 stacks = enrage)—assign dedicated root/stun/slow backups.' },
+          { symptom: 'Raid stack trapped in shadow pools', fix: 'Players failed to run Out With a Bang out to the room perimeter before expiration.' }
+        ]
+      },
+      {
+        id: 'sec-7-del-lynar-songwood',
+        order: 7,
+        name: 'Del\'lynar Songwood',
+        subtitle: 'Vord\'anaar Prison · Alternating 4-Player Arcane Orb Soaks & Time Stop',
+        theme: 'arcane',
+        icon: '🌀',
+        difficulty: '4 / 5',
+        comp: '1–2 Tanks · 2 Healers · 6–7 DPS',
+        killTime: '4 – 6 mins',
+        shard: 'Vord\'anaar Prison (Dec 17 Credit Fixed)',
+        damageProfile: 'Arcane Orb Soak Charges · Arcane Vulnerability · Arcane Images & Mana Pools · Time Stop',
+        overall: [
+          '**Anchor Del\'lynar in a Fixed Spot:** Holding the boss in one consistent position keeps teleport/linear mechanics predictable for soak groups.',
+          '**Two Alternating 4-Player `Arcane Orb` Soak Groups:** Orbs track the current target with multiple charges and apply *Arcane Vulnerability*. Assign **Group A (4 players)** and **Group B (4 players)** to alternate soaking orbs so *Arcane Vulnerability* drops off cleanly between sets.',
+          '**Dodge `Arcane Images`, Teleport Mana Pools & Runes:** Stay clear of *Arcane Images*, step immediately out of trailing mana pools left behind after teleports, and spread out when targeted by a rune.',
+          '**Pre-Top for `Time Stop`:** Healers must top the entire raid before *Time Stop* resolves so nobody dies during the freeze window.'
+        ],
+        roles: {
+          tank: [
+            'Hold Del\'lynar squarely in the designated anchor spot and re-anchor promptly after teleports so soak paths stay predictable.',
+            'Keep the boss pulled away from trailing teleport mana pools so melee have clean floor.'
+          ],
+          healer: [
+            'Top the entire raid to 100% ahead of every **Time Stop** cast.',
+            'Track the active 4-player *Arcane Orb* soak group and spot-heal heavy Arcane hits; rotate cooldowns if an overlap occurs.'
+          ],
+          melee: [
+            'Know whether you are in **Soak Group A or Group B** and never double-soak while carrying *Arcane Vulnerability*.',
+            'Move off trailing teleport mana pools immediately and spread cleanly if marked with a rune.'
+          ],
+          ranged: [
+            'Execute alternating 4-player *Arcane Orb* soaks cleanly, keep safe distance from *Arcane Images*, and spread for runes.',
+            'Pop defensive cooldowns or Healthstones if low right before *Time Stop* lands.'
+          ]
+        },
+        wipes: [
+          { symptom: 'Soakers get one-shot by Arcane Orbs', fix: 'Players soaked consecutively with Arcane Vulnerability still active—strictly alternate Group A and Group B.' },
+          { symptom: 'Multiple deaths during Time Stop', fix: 'Raid wasn\'t pre-topped before the cast resolved, or players stood inside teleport mana pools.' }
+        ]
+      },
+      {
+        id: 'sec-8-sonya-darkhallow',
+        order: 8,
+        name: 'Sonya Darkhallow',
+        subtitle: 'Vord\'anaar Prison Final Boss · Dark Phases, Avatar Swap & Gateway to Umbrinoth',
+        theme: 'abyss',
+        icon: '🗡️',
+        difficulty: '4 / 5',
+        comp: '2 Tanks · 2 Healers · 6 DPS',
+        killTime: '5 – 6 mins',
+        shard: 'Sonya\'s Darkened Glaive · Resurrect Corpse for Umbrinoth!',
+        damageProfile: 'Enveloping Shadows Raid AoE · Fan of Knives · Forceful Kick Tank Swaps · 20% Avatar of Vengeance',
+        overall: [
+          '**Tanks Back to Wall & Swap Every `Forceful Kick`:** *Forceful Kick* punts the tank across the room and strips armor severely — anchor with backs to a wall and **taunt-swap on every single kick**.',
+          '**Spread 13+ Yards for `Fan of Knives`:** Maintain loose 13+ yard spacing during normal phases to avoid overlapping bleed/knife damage and drop shadow pools cleanly.',
+          '**Dark Phases (75% / 50% / 25%):** When the lights go out, **tight-stack on the designated raid marker**, watch for invisible spawning shadow traps, and move together as one pack whenever she blinks.',
+          '**20% `Avatar of Vengeance` Hard-Swap:** At ~20% HP she summons the Avatar, granting Sonya **99% damage reduction**. **Immediately hard-swap, stun/disarm, and burn the Avatar down** with offensive cooldowns before finishing Sonya. *(After killing her, cast a Resurrection spell on her corpse to unlock **Umbrinoth**!)*'
+        ],
+        roles: {
+          tank: [
+            'Keep your **back squarely against a wall** so *Forceful Kick* never launches you out of healer range.',
+            'Taunt-swap immediately on **every *Forceful Kick*** armor-strip debuff, and snap/stun the **Avatar of Vengeance** at 20%.'
+          ],
+          healer: [
+            'Plan major raid cooldowns for **Enveloping Shadows** unavoidable AoE damage and keep both tanks topped through *Forceful Kick* swaps.',
+            'Move tightly with the stack marker during the **75% / 50% / 25% Dark Phases** and keep a resurrection spell ready post-kill if your raid is pulling **Umbrinoth**!'
+          ],
+          melee: [
+            'Spread 13+ yds around her hitbox when lights are on, then instantly collapse onto the stack marker during Dark Phases and move as one unit when she blinks.',
+            '**Hard-swap at 20%** onto *Avatar of Vengeance* (apply stuns/Disarm!) — hitting Sonya while it lives deals 1% damage.'
+          ],
+          ranged: [
+            'Stay spread 13+ yds for *Fan of Knives* and keep shadow pools clear of the stack area.',
+            'Hold burst cooldowns for the **20% Avatar of Vengeance** burn so Sonya\'s 99% DR shield drops as fast as possible.'
+          ]
+        },
+        wipes: [
+          { symptom: 'Tank dies instantly after Forceful Kick', fix: 'Tank wasn\'t backed against a wall or co-tank delayed the swap after the armor-strip debuff.' },
+          { symptom: 'Boss stops taking damage at 20%', fix: 'DPS didn\'t hard-swap to Avatar of Vengeance (grants Sonya 99% damage reduction)—burn & stun/disarm it immediately.' }
+        ]
+      },
+      {
+        id: 'sec-9-umbrinoth-secret-boss',
+        order: 9,
+        name: 'Umbrinoth (Secret 9th Boss)',
+        subtitle: 'Hidden Pit Lord · UNNERFED Dec 16 · Strict 8:30 Berserk (~5,500 Raid DPS)',
+        theme: 'frost',
+        icon: '🔥',
+        difficulty: '5 / 5 (Secret Elite)',
+        comp: '1 Tank · 3 Healers · 6 DPS (Meta)',
+        killTime: '7:30 – 8:30 (Hard Berserk)',
+        shard: 'iLvl 72–75 Loot (Armplates of Dominion · Umbrinoth\'s Heart · Quel\'Shalla)',
+        damageProfile: 'Infernal Slash · Rain of Chaos (Fire Res!) · Mark of Doom & Mark of Chaos · 80/60/40% Demon Waves',
+        overall: [
+          '**How to Unlock (Secret 9th Boss):** Defeat **Sonya Darkhallow** (progressing *The Darkened Glaive* chain), **cast any Resurrection spell on her corpse**, and talk to her — she opens a green-lit passage leading down to **Umbrinoth**. Explicitly **EXCLUDED from Dec 16 raid nerfs!**',
+          '**Brutal 8:30 Berserk & Healer Check:** Requires roughly **~5,500 total raid DPS** alongside punishing healing throughput; most progression clears drop a second tank to run **1 Tank / 3 Healers / 6 DPS** with **Fire Resistance** gear/elixirs/auras for *Rain of Chaos*.',
+          '**Split Dispel Assignments (`Mark of Doom` & `Mark of Chaos`):** **Druids/Mages** decurse *Mark of Doom*; **Priests/Paladins** magic-dispel *Mark of Chaos* **only after the target steps out toward the wall** away from the stack!',
+          '**Threshold Demon Waves → 20% All-In Burn:** Handle **80% Fel Imps**, **60% Enraged Felguard**, and **40% Felhunters** cleanly. At **20% HP**, all mechanics converge — **ignore remaining adds/mechanics, pop every cooldown, and burn Umbrinoth** before 8:30!'
+        ],
+        roles: {
+          tank: [
+            'Brace with heavy mitigation, Fire Resistance, and synced healer externals for massive **Infernal Slash** hits (solo-tanking frees a 3rd healer slot).',
+            'Snap incoming **60% Enraged Felguard** and **40% Felhunters** promptly without cleaving *Infernal Slash* into melee.'
+          ],
+          healer: [
+            'Run **3 Healers** if your DPS meets the ~5,500 check. Maintain **Fire Resistance Aura/Totem** for constant *Rain of Chaos* raid pulses.',
+            '**Priests/Paladins:** Dispel *Mark of Chaos* only once the afflicted player moves to the wall; **Druids** decurse *Mark of Doom* rapidly. Save major cooldowns for the **20% Burn Phase**.'
+          ],
+          melee: [
+            'Push maximum single-target uptime to beat the strict **8:30 berserk** while cleaving **80% Fel Imps**, **60% Felguard**, and **40% Felhunters** cleanly.',
+            'Step to the wall immediately if marked with *Mark of Chaos*, and tunnel Umbrinoth with every remaining cooldown below **20% HP**.'
+          ],
+          ranged: [
+            'Bring Fire Resistance potions/elixirs for *Rain of Chaos*; **Mages/Druids** assist immediately on *Mark of Doom* decurses.',
+            'Run *Mark of Chaos* out to the wall before calling for dispel, clean up the 80/60/40% waves efficiently, and go full burn below **20%**.'
+          ]
+        },
+        wipes: [
+          { symptom: 'Raid wipes to Rain of Chaos / healer OOM', fix: 'Drop the off-tank for a 3rd healer (1T/3H/6D) and stack Fire Resistance auras, totems, and protection potions.' },
+          { symptom: 'Explosions inside the raid stack', fix: 'Mark of Chaos was dispelled inside the group instead of waiting for the player to move out to the wall.' },
+          { symptom: 'Boss hits 8:30 berserk under 10%', fix: 'Hold major potions/trinkets for the 20% Burn Phase and ignore adds once Umbrinoth crosses 20% HP.' }
         ]
       }
     ],
     lockedWing: {
       id: 'sec-locked-inner-sanctum-vord-anaar-prison',
-      title: 'Locked Inner Sanctum: Vord\'anaar Prison (Bosses 6–8)',
-      bosses: ['Del\'lynar Songwood', 'Ravus and Darlissa', 'Sonya Darkhallow (Final Boss)'],
+      title: 'Unlock Checklist: Vord\'anaar Prison (Bosses 6–8) & Secret Boss Umbrinoth (#9)',
+      bosses: ['6. Ravus & Darlissa', '7. Del\'lynar Songwood', '8. Sonya Darkhallow', '9. Umbrinoth (Secret · Unnerfed)'],
       steps: [
-        'Loot all **5 Corrupted Shards** from the 5 open bosses above and combine them into the **Corrupted Gemstone** (starts *Secret of the Barrow Deeps* with Thera Duskwhisper in Winterspring).',
-        'Reach **Honored** with **The Watchers** (turn in **Unsullied Owl Statuettes** found inside the raid for +1,500 rep each) and buy **Intricate Filigree** (200g) from Quartermaster **Nelanna Keeneye** (`/way 52.8 40.4` Winterspring).',
-        'Bring **Intricate Filigree**, **2 Arcanite Bars**, and **1 Greater Eternal Essence** to Thera Duskwhisper to forge the **Brooch of the Wardens** key.'
+        '**Brooch of the Wardens (Unlocks Bosses 6–8):** Have one player loot all **5 Corrupted Shards** from Bosses 1–5 and combine them into the **Corrupted Gemstone** (*Secret of the Barrow Deeps* with Thera Duskwhisper in Winterspring).',
+        'Reach **Honored** with **The Watchers** (turn in **Unsullied Owl Statuettes** for rep), buy **Intricate Filigree** (~190–200g) from **Nelanna Keeneye** (`/way 52.8 40.4`), and forge **Brooch of the Wardens** with **2 Arcanite Bars** + **1 Greater Eternal Essence**.',
+        '**Secret 9th Boss — Umbrinoth:** Defeat **Sonya Darkhallow** (progressing *The Darkened Glaive* chain from *Sonya\'s Darkened Glaive*), **cast a Resurrection spell on Sonya\'s corpse**, and speak to her to open the green-lit passage down to **Umbrinoth** (drops iLvl 72–75 loot incl. *Armplates of Dominion*, *Umbrinoth\'s Heart*, and awards *Quel\'Shalla, the Perfect Darkness* via quest!).'
       ]
     },
     macroGroups: [
@@ -401,6 +570,45 @@
             id: 'rl-macro-well-tears',
             label: 'Live Callout — Corrupted Tears & Reset (/rw)',
             code: '/rw >>> CORRUPTED TEARS UP! Tank grab + pop CD for Hydraulic Press. Kill Tears SPREAD OUT — high-stack carriers clear in green puddles before Merciless Flood! <<<'
+          }
+        ]
+      },
+      {
+        boss: 'Vord\'anaar Prison (Ravus, Del\'lynar & Sonya)',
+        icon: '⛓️',
+        theme: 'arcane',
+        macros: [
+          {
+            id: 'rl-macro-ravus-pull',
+            label: 'Ravus & Darlissa — Pre-Pull Briefing (/rw)',
+            code: '/rw RAVUS & DARLISSA (2T): SHARED HP! Split bosses into opposite back corners; raid stacks on one. INSTANT CC (root/stun/slow/fear) on Primal Attraction charms so they NEVER reach bosses (7 stacks = enrage)! Run Out With a Bang pools to edges!'
+          },
+          {
+            id: 'rl-macro-dellynar-pull',
+            label: 'Del\'lynar Songwood — Pre-Pull Briefing (/rw)',
+            code: '/rw DEL\'LYNAR SONGWOOD: Tank in a FIXED spot! Split into TWO 4-player soak groups alternating Arcane Orb charges as Arcane Vulnerability fades. Keep clear of Arcane Images, move out of teleport mana pools, spread for runes, and pre-top for Time Stop!'
+          },
+          {
+            id: 'rl-macro-sonya-pull',
+            label: 'Sonya Darkhallow — Pre-Pull Briefing (/rw)',
+            code: '/rw SONYA DARKHALLOW (2T): Tanks BACK TO WALL & swap EVERY Forceful Kick! Spread 13+ yds (Fan of Knives). Dark Phases (75/50/25%): STACK on marker & dodge traps. 20% Avatar of Vengeance (99% DR): INSTANT SWAP, stun/disarm & BURN!'
+          }
+        ]
+      },
+      {
+        boss: 'Umbrinoth (Secret 9th Boss)',
+        icon: '🔥',
+        theme: 'frost',
+        macros: [
+          {
+            id: 'rl-macro-umbrinoth-pull',
+            label: 'Umbrinoth — Pre-Pull Briefing (/rw)',
+            code: '/rw UMBRINOTH (SECRET · 8:30 BERSERK): Unnerfed check (1T/3H/6D)! Fire Res for Rain of Chaos. Mark of Doom = Druid/Mage DECURSE; Mark of Chaos = Priest/Pala DISPEL at wall. Adds: 80% Imps, 60% Felguard, 40% Felhunters -> 20% PURE BURN!'
+          },
+          {
+            id: 'rl-macro-umbrinoth-burn',
+            label: 'Umbrinoth — 20% Burn Phase (/rw)',
+            code: '/rw >>> UMBRINOTH 20% BURN PHASE! IGNORE ALL MECHANICS/ADDS — POP EVERY COOLDOWN & BURN BOSS BEFORE 8:30 BERSERK! <<<'
           }
         ]
       }
@@ -596,11 +804,19 @@
     '### 4. Elder Tangleclaw',
     'Furbolg Shaman (3/5, 1-2T/2H/6-7D). Spread 5+ yards for Chain Lightning. Totems only take single-target damage (AoE misses). Strict priority: Crushing Waters (Healer/Melee) > Fire Totem (Flame Nova / Kindling Flame) > Wind Totem (Furious Assault) > Crushing Waters (Ranged) > Water Totem > Earth Totem (Raging Rumblers die with totem) > Boss. Save all cooldowns for 30% Totemic Resurgence (all 4 totems spawn at once).',
     '### 5. Well of Sorrow',
-    'Water Elemental (4/5, 1T/2H/7D, strict 4:00 hard enrage). Tank must never leave melee range (prevents Violent Swell wipe). Spread 8+ yards for Power Overwhelming (free spells + 3% Haste per stack, 8-yd pulsing splash). Ride high stacks for DPS to beat the 4:00 enrage, and kill Corrupted Tears slightly spread out on reachable floor so carriers can step in green puddles to reset stacks. Pre-top for Merciless Flood and spot-heal instant Hydraulic Press (Frost Resistance helps).',
-    '### Locked Inner Sanctum: Vord\'anaar Prison',
-    'Bosses 6-8 (Del\'lynar Songwood, Ravus and Darlissa, Sonya Darkhallow) are sealed behind the Brooch of the Wardens + Honored with The Watchers (combine 5 Corrupted Shards into Corrupted Gemstone, farm Unsullied Owl Statuettes for rep, buy Intricate Filigree from Nelanna Keeneye + 2 Arcanite Bars + 1 Greater Eternal Essence).',
+    'Water Elemental (3/5 post-Dec 16 extended timer, 1T/2H/7D). Tank must never leave melee range (prevents Violent Swell wipe). Spread 8+ yards for Power Overwhelming (free spells + 3% Haste per stack, 8-yd pulsing splash). Ride high stacks for DPS, and kill Corrupted Tears slightly spread out on reachable floor so carriers can step in green puddles to reset stacks. Pre-top for Merciless Flood and spot-heal instant Hydraulic Press (Frost Resistance helps).',
+    '### 6. Ravus and Darlissa',
+    'Vord\'anaar Prison (3/5, 2T/2H/6D). Shared health pool (Eternal Bondage). Tank bosses in opposite back corners while raid stacks on one. Immediately CC (root/stun/slow/fear) Primal Attraction charmed teammates so they never reach Darlissa (7 stacks = enrage). Run Out With a Bang shadow pools to the perimeter.',
+    '### 7. Del\'lynar Songwood',
+    'Vord\'anaar Prison (4/5, 1-2T/2H/6-7D). Tank in a fixed spot. Split into two alternating 4-player soak groups for Arcane Orb charges around Arcane Vulnerability. Avoid Arcane Images, move off trailing teleport mana pools, spread for runes, and pre-top for Time Stop.',
+    '### 8. Sonya Darkhallow',
+    'Vord\'anaar Prison Final Boss (4/5, 2T/2H/6D). Tanks keep back to wall and swap every Forceful Kick armor strip. Spread 13+ yards for Fan of Knives. Stack tightly on designated marker during 75/50/25% Dark Phases and move together off invisible shadow traps. At 20%, hard-swap, stun/disarm, and burn Avatar of Vengeance (grants Sonya 99% DR). Resurrect Sonya\'s corpse post-kill to open Umbrinoth!',
+    '### 9. Umbrinoth (Secret 9th Boss)',
+    'Hidden Pit Lord unlocked by resurrecting Sonya Darkhallow (5/5, explicitly EXCLUDED from Dec 16 raid nerfs; strict 8:30 berserk, ~5,500 raid DPS, common 1T/3H/6D comp). Stack Fire Resistance for Rain of Chaos; Druids/Mages decurse Mark of Doom; Priests/Paladins dispel Mark of Chaos at the wall. Clear 80% Fel Imps, 60% Enraged Felguard, and 40% Felhunters, then ignore mechanics and pure-burn at 20%. Drops iLvl 72-75 gear (Armplates of Dominion, Umbrinoth\'s Heart) and Quel\'Shalla quest reward.',
+    '### Unlock Checklist: Vord\'anaar Prison & Secret Boss Umbrinoth',
+    'Bosses 6-8 (Ravus and Darlissa, Del\'lynar Songwood, Sonya Darkhallow) unlock with Brooch of the Wardens (Honored Watchers + 5 Corrupted Shards + Intricate Filigree + 2 Arcanite Bars + 1 Greater Eternal Essence). Cast any resurrection spell on Sonya Darkhallow\'s corpse to reveal Secret Boss #9 Umbrinoth.',
     '### Raid Leader Callout Macros',
-    'Copy-and-paste /rw Raid Warning pre-pull briefings and live mid-fight callout macros for Chillhowl, Khalith & Broodweaver Arrax, Amethrax, Elder Tangleclaw, and Well of Sorrow.',
+    'Copy-and-paste /rw Raid Warning pre-pull briefings and live mid-fight callout macros for Chillhowl, Khalith & Broodweaver Arrax, Amethrax, Elder Tangleclaw, Well of Sorrow, Ravus & Darlissa, Del\'lynar Songwood, Sonya Darkhallow, and Umbrinoth.',
     '### DPS Utility & Target-Swap Macros',
     'In-game working WoW Forever DPS macros: Khalith @focus and /targetexact slows, @mouseover single-target swaps for Elder Tangleclaw totems and Corrupted Tears, hybrid mouseover poison dispels, melee /startattack, trinket + CD burst sync, pet swap, and /stopcasting panic heal.',
     '### Tank Utility & Taunt-Swap Macros',
@@ -615,11 +831,11 @@
     pinLabel: '10-Man Raid',
     raid: true,
     structuredRaidKey: 'barrow-deeps',
-    title: 'The Barrow Deeps (10-Man) Boss Guide: Roles, Tactics & Raid Lead Macros',
+    title: 'The Barrow Deeps (10-Man) Boss Guide: All 8 Bosses + Secret Boss Umbrinoth & Macros',
     category: 'Dungeons & Raids',
-    source: 'Wowhead · Method.gg · Timesaver Logs (Dec 11, 2026)',
+    source: 'Blizzard Dec 16–18 Hotfixes · Method.gg · Wowhead · Timesaver Logs (Dec 25, 2026)',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/spell_frost_iceshock.jpg',
-    summary: 'Complete color-coded 10-player boss guide for all 5 currently open Barrow Deeps encounters (post-Dec 10 hotfixes): overall fight plans, Tank / Healer / Melee / Ranged breakdowns, wipe diagnostics, Vord\'anaar unlock steps, and fold-out copy-paste Raid Leader /rw macros.',
+    summary: 'Complete color-coded 10-player boss guide for all 8 Barrow Deeps bosses PLUS hidden 9th boss Umbrinoth (post-Dec 16 nerfs): Vord\'anaar Prison tactics, Tank/Healer/Melee/Ranged duties, wipe diagnostics, Umbrinoth unlock steps, and fold-out copy-paste /rw macros.',
     content: contentMarkdown
   };
 

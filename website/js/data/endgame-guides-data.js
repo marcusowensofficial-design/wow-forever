@@ -238,16 +238,19 @@ See the ${g('guide-legacy-talents', 'Legacy System guide')} for the perk trees.
   const HYJAL_RAIDS = {
     id: 'guide-tier1-barrow-deeps-hyjal-prep',
     pinned: 3, pinLabel: 'Raid Prep', raid: true,
-    title: 'Barrow Deeps & Hyjal Summit: Boss Rosters, Dec 10–11 Tuning & Raid Prep',
+    title: 'Barrow Deeps & Hyjal Summit: Boss Rosters, Dec 16 Nerfs, Umbrinoth & Raid Prep',
     category: 'Dungeons & Raids',
-    source: 'Blizzard raid overview & Dec 10–14 hotfixes · ForeverDungeonJournal · Wowhead Forever Dec 14 Raid Loot Overhaul (#384226)',
+    source: 'Blizzard Dec 10–18 Hotfixes · ForeverDungeonJournal · Wowhead Dec 14 Raid Loot Overhaul (#384226)',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_misc_herb_heartblossom.jpg',
-    summary: 'Confirmed sizes, entrances, live boss rosters, the Dec 10–11 raid tuning nerfs (-25% melee & Anara Chillwind Round 2), the LIVE Dec 14 Raid Loot Overhaul (375+ items buffed to iLvl 68–72), Hyjal flasks with live prices, and a prep checklist.',
-    content: `### Overview: Live Tier 1 Raids & Dec 10–14 Updates
+    summary: 'Confirmed sizes, entrances, live boss rosters (including secret 9th Barrow Deeps boss Umbrinoth), Dec 16 sweeping raid nerfs (-15% trash HP, Wild King -40% HP), Dec 14 Loot Overhaul (375+ items to iLvl 68–72), Big Bauble Bag 22-slot reward, and Hyjal flasks.',
+    content: `### Overview: Live Tier 1 Raids & Dec 14–18 Updates
 
-The two brand-new Tier 1 raids, **The Barrow Deeps** (10-player) and **Hyjal Summit** (20-player), are **live now** (opened **December 9, 2026**) alongside ${g('guide-onyxia-encounter', 'Onyxia\'s Lair')}. On **December 10–11, 2026**, Blizzard deployed major tuning passes across both raids — reducing **all enemies' melee damage by 25%**, hitting *Anara Chillwind* with a second wave of -35% damage nerfs, and removing two enemies spawning outside the Winterspring Barrow Deeps portal.
+The two brand-new Tier 1 raids, **The Barrow Deeps** (10-player) and **Hyjal Summit** (20-player), are **live now** (opened **December 9, 2026**) alongside ${g('guide-onyxia-encounter', 'Onyxia\'s Lair')}.
 
-📦 **LIVE December 14 — Raid Items Overhaul (375+ Items Buffed!):** Blizzard deployed massive stat and item-level upgrades across **Onyxia's Lair (19 items)**, **The Barrow Deeps (42 items)**, **Hyjal Summit (159 items)**, **all 18 Tier 1 Class Sets (104+ pieces & tokens)**, and **Quel'Serrar**: early/mid armor upgraded to **iLvl 68**, raid weapons/shields & mid-late gear upgraded to **iLvl 70** (2H weapons now **~67.0 DPS**, 1H weapons **~51.5 DPS**), and late-boss drops (*Council of Thorns*, *Nythus*, *The Wild King*) plus Tier 1 Chest/Legs upgraded up to **iLvl 72** — alongside sweeping Hit, Crit, Expertise, Spell Power, and Healing buffs. All site loot tables, Tier 1 BiS lists, and Codex stats are updated!
+- **🔥 Dec 16 Sweeping Raid Nerfs (NOW LIVE):** Acknowledging launch tuning drove prohibitive consumable costs, Blizzard cut all non-boss trash by **-15% HP / -10% melee** across both raids alongside major boss cuts (including *The Wild King* **-40% HP / -30% melee / -60% Dreamfall**, *Vaelorian* **-40% HP**, *Bandalar* & *Old Gloomlurker* **-30% melee**, *Kathris* **-20% HP / -80% Fragmented Soul**, extended *Well of Sorrow* enrage, and *Onyxia* **-33% HP**). **Secret 9th Barrow Deeps boss Umbrinoth was explicitly excluded** to stay an elite challenge!
+- **📦 Dec 14 Raid Items Overhaul (375+ Items Buffed):** Upgraded **Onyxia's Lair (19)**, **The Barrow Deeps (42)**, **Hyjal Summit (159)**, all **18 Tier 1 Sets**, and **Quel'Serrar** to **iLvl 68–72** (2H ~67 DPS, 1H ~51.5 DPS).
+- **🎒 Dec 15 Hyjal Quest Fix (22-Slot Bag!):** *"The Wild King Must Die"* now rewards **Big Bauble Bag** (Unique BoP 22-slot bag) — if you finished it before the fix, claim it retroactively from **Rix Xizzix** in Booty Bay (\`/way 28.4, 75.8\`).
+- **👻 Dec 17–18 QoL Fixes:** Dead raiders in Barrow Deeps can talk to the ghostly **Fallen Warden** near the Winterspring entrance to teleport to the Mount Hyjal entrance; *Cache of the Wardens* spawns unlocked; *Conqueror of the Deeps* credit fixed for Del'lynar & Sonya.
 
 This guide labels every fact by verification status:
 
@@ -256,54 +259,55 @@ ${LEGEND}
 | | The Barrow Deeps | Hyjal Summit |
 |---|---|---|
 | **Size** | ✅ 10-player | ✅ 20-player |
-| **Bosses** | ✅ 8 | ✅ 13 |
-| **Where** | ✅ Mount Hyjal. Entrances also in Winterspring and Blackmaw Hold | ✅ Mount Hyjal, beside Nordrassil |
-| **Attunement** | ✅ None required | ✅ None required |
+| **Bosses** | ✅ 8 Standard + **1 Secret (Umbrinoth)** | ✅ 13 |
+| **Where** | ✅ Mount Hyjal, Winterspring (with Fallen Warden spirit teleport) & Blackmaw Hold | ✅ Mount Hyjal, beside Nordrassil |
+| **Attunement** | ✅ None for Bosses 1–5; Brooch of the Wardens for 6–8; Resurrect Sonya for #9 | ✅ None required |
 | **Lockout** | ✅ Weekly | ✅ Weekly |
-| **Layout** | ✅ Several paths with different themes | ✅ Bandalar first, then routes above and below ground |
+| **Layout** | ✅ Several paths + Vord'anaar Prison + hidden Umbrinoth chamber | ✅ Bandalar first, then routes above and below ground |
 | **World buffs** | ✅ No effect inside raids | ✅ No effect inside raids |
-| **Dec 10 hotfix** | ✅ -25% all enemy melee damage + 5 boss & trash nerfs | ✅ -25% all enemy melee damage + 8 boss & Snow Giant nerfs |
+| **Dec 10–16 Tuning** | ✅ Dec 10 (-25% melee) + **Dec 16 (-15% trash HP / -10% melee, boss cuts, Well timer extended; Umbrinoth unnerfed)** | ✅ Dec 10 (-25% melee) + **Dec 16 (-15% trash HP / -10% melee, Wild King -40% HP, Bandalar/Gloomlurker -30% melee, Vaelorian -40% HP, Kathris -20% HP)** |
 
 🗺️ Getting there and the zone quests: ${g('guide-zone-mount-hyjal', 'Mount Hyjal zone guide')}. The road in has elite level 57–58 mobs, so travel in a group.
 
 ---
 
-### The Barrow Deeps: Boss Roster (8)
+### The Barrow Deeps: Boss Roster (8 + Secret Boss #9)
 
-✅ Verified in game and against Blizzard's **December 10 hotfix** notes. All enemy melee damage was reduced by **25%**, alongside trash nerfs to *Deepfrost Webspinner* (-12% Poison Spray), *Deepfrost Matriarch* (slower Poison Charge ticks), *Deepscar Wendigo* (-10% Frost Breath), *Deepscar Brute* (-30% War Stomp/Execute, -40% Cleave chaining to 3 targets down from 5), and *Deepscar Hunter* (-10% Rend Flesh).
+✅ Verified in game and against Blizzard's **December 10–18 hotfix** notes. All non-encounter trash received **-25% melee (Dec 10)** plus **-15% HP & -10% melee (Dec 16)**.
 
-| # | Encounter | Confirmed Dec 10 Tuning & Notes |
+| # | Encounter | Confirmed Dec 10–18 Tuning & Notes |
 |---|---|---|
-| 1 | **Chillhowl** | ✅ Health -20%, *Blizzard* -10%, fixed *Stalagmite Upheaval* double-hitting on a single cast |
-| 2 | **Khalith the Dreadspinner** | ✅ *Khalith* & *Broodweaver Arrax* health -10%; *Ruinous Blight* initial hit -10% (DoT unchanged) |
-| 3 | **Amethrax** | ✅ *Geode Pulse* damage -10% |
-| 4 | **Ravus and Darlissa** | Two-boss encounter |
-| 5 | **Elder Tangleclaw** | ✅ Boss, *Crushing Waters*, and all 4 totems (Earth, Fire, Wind, Water) health -20% |
-| 6 | **Well of Sorrow** | ✅ Boss & *Corrupted Tears* health -20%; *Power Overwhelming* -20% per stack |
-| 7 | **Del'lynar Songwood** | Confirmed live encounter |
-| 8 | **Sonya Darkhallow** | Confirmed live encounter |
+| 1 | **Chillhowl** | ✅ Dec 10 HP -20% / *Blizzard* -10%; further Dec 16 HP & melee nerfs |
+| 2 | **Khalith the Dreadspinner** | ✅ Dec 10 HP -10% / *Ruinous Blight* initial -10%; further Dec 16 nerfs |
+| 3 | **Amethrax** | ✅ Dec 10 *Geode Pulse* -10%; further Dec 16 HP & melee nerfs |
+| 4 | **Elder Tangleclaw** | ✅ Dec 10 Boss & Totems HP -20%; further Dec 16 nerfs |
+| 5 | **Well of Sorrow** | ✅ Dec 10 HP & *Power Overwhelming* -20%; **Dec 16 enrage timer extended** |
+| 6 | **Ravus and Darlissa** | ✅ Vord'anaar Prison (Brooch key) — shared HP dual-boss + charm CC |
+| 7 | **Del'lynar Songwood** | ✅ Vord'anaar Prison — alternating 4-player Arcane Orb soaks; Dec 17 credit fixed |
+| 8 | **Sonya Darkhallow** | ✅ Vord'anaar Final Boss — Dark Phases & 20% Avatar swap; **resurrect her corpse to unlock #9!** |
+| 9 | **🔥 Umbrinoth (Secret)** | ✅ **Hidden Pit Lord — EXCLUDED from Dec 16 nerfs!** 8:30 berserk, iLvl 72–75 loot (*Armplates of Dominion*, *Umbrinoth's Heart*) & *Quel'Shalla* quest |
 
 ---
 
 ### Hyjal Summit: Boss Roster (13)
 
-✅ Verified in game and against Blizzard's **December 10 hotfix** notes. All enemy melee damage was reduced by **25%**, and *Snow Giants* had *Frostbolt Volley* capped at 10 targets (was 15, +20% damage, less frequent) and *Frost Nova* damage cut by **50%**.
+✅ Verified in game and against Blizzard's **December 10–17 hotfix** notes. All non-encounter trash received **-25% melee (Dec 10)** plus **-15% HP & -10% melee (Dec 16)**.
 
-| # | Encounter | Confirmed Dec 10 Tuning & Notes |
+| # | Encounter | Confirmed Dec 10–17 Tuning & Notes |
 |---|---|---|
-| 1 | **Bandalar** | ✅ Boss & Treants health -20%; *Thorns* aura damage -15% |
-| 2 | **Ancient of Decay** | ✅ Health -20%; *Mycosis* damage -20% |
-| 3 | **Time-Lost Battalion** | ✅ *Chaotic Attack* & *Phasic Rend* damage -10% |
-| 4 | **Sylvestris Dusksong** | Confirmed live encounter |
-| 5 | **Old Gloomlurker** | ✅ *Mist-Forgotten Horrors* health -25%; *Gruesome Wail* damage -10% |
-| 6 | **Gharalis the Abyssal** | ✅ *Boiling Scream* initial damage -10%, periodic damage -20% |
-| 7 | **Kathris the Haunted** | Confirmed live encounter |
-| 8 | **Anara Chillwind** | ✅ Dec 10: Health -20%, *Lunar Cascade* -20%, *Singularity* DoT -20%, *Starfall* +0.5s delay & target lock. **Dec 11 Round 2:** *Singularity*, *Starfall* & *Lunar Venting* -35% dmg (now resistable); *Starfall* start CD +2s; *Lunar Mark* CD +7s, 5 targets (was 6), -4% dmg; *Lunar Fire* CD -2s |
-| 9 | **Elder Minderel** | ✅ *Elder Minderel* & *Ala'ro* health -10%; *Moonfire* direct & DoT damage -10% |
-| 10 | **Tracker Stillwind** | Confirmed live encounter |
-| 11 | **Council of Thorns** | Multi-boss council encounter |
-| 12 | **Nythus the Dreambound** | Confirmed live encounter |
-| 13 | **The Wild King** | ✅ *Dreamfall* damage -10%; fixed bug blocking *Dreamfall* / *Convoke the Spirits* casts |
+| 1 | **Bandalar** | ✅ Dec 10 HP -20% / Thorns -15%; **Dec 16 melee -30% & Thorns Aura -40%** |
+| 2 | **Ancient of Decay** | ✅ Dec 10 HP -20% / *Mycosis* -20%; Dec 16 trash & tuning pass |
+| 3 | **Time-Lost Battalion** | ✅ Dec 10 *Chaotic Attack* / *Phasic Rend* -10%; **Dec 16 Vaelorian HP -40% & melee -20%** |
+| 4 | **Sylvestris Dusksong** | ✅ Shared-HP Huntress & Stormwraith duo |
+| 5 | **Old Gloomlurker** | ✅ Dec 10 Horrors HP -25% / *Gruesome Wail* -10%; **Dec 16 melee -30%** |
+| 6 | **Gharalis the Abyssal** | ✅ Dec 10 *Boiling Scream* initial -10%, periodic -20% |
+| 7 | **Kathris the Haunted** | ✅ **Dec 16 HP -20%, *Fragmented Soul* HP -80%**, *Tortured Mind* tuned |
+| 8 | **Anara Chillwind** | ✅ Dec 10–11: HP -20%, *Singularity* / *Starfall* / *Lunar Venting* -35% (resistable); Dec 17 reset boundary fix |
+| 9 | **Elder Minderel** | ✅ Dec 10 HP & *Moonfire* -10%; Dec 17 reset & scripting fixes |
+| 10 | **Tracker Stillwind** | ✅ Outer Summit cliff boss (Tier 1 Boots + *Tome of Tranquilizing Shot*) |
+| 11 | **Council of Thorns** | ✅ 4-Druid council; Dec 17 reset & scripting fixes |
+| 12 | **Nythus the Dreambound** | ✅ Drops Stage 1 of **Taldramir** Healer Legendary Staff |
+| 13 | **The Wild King** | ✅ **Dec 16 (clarified Dec 17): HP -40%, melee -30%, *Dreamfall* -60%** · Quest *"The Wild King Must Die"* rewards **Big Bauble Bag (22-slot)**! |
 
 ---
 
@@ -346,7 +350,7 @@ Recipes: ${it(274277, 'Accuracy')}, ${it(274278, 'Aggression')}, ${it(274279, 'P
 - **Guardians of Hyjal (Revered):** **Rhylin Stonethorn** in Mount Hyjal sells ${it(274379, 'Rousing Seed Pod')} (Revered, 10g) — permanently increases your equippable **Artisan's Tier** item limit from 1 to **2**!
 - **Healer Legendary Staff:** **Nythus the Dreambound** drops ${it(266151, 'Twisted Bough of the World Tree')}, starting the 7-part quest chain for ${it(266153, 'Taldramir, the Whispering Wood')}. Full walkthrough: ${g('guide-taldramir-legendary', 'Taldramir Legendary Staff Guide')}.
 
-📦 Sources: verified against live Build 1.60.1.71346, Blizzard's Dec 10 hotfixes, ForeverDungeonJournal raid tables, and Wowhead Forever Dec 10–11 raid guides.`
+📦 Sources: verified against live Build 1.60.1.71619, Blizzard's Dec 10–18 hotfixes, ForeverDungeonJournal raid tables, and Wowhead Forever raid guides.`
   };
 
   const ONYXIA_FIGHT = {
@@ -356,12 +360,12 @@ Recipes: ${it(274277, 'Accuracy')}, ${it(274278, 'Aggression')}, ${it(274279, 'P
     category: 'Dungeons & Raids',
     source: 'Classic encounter mechanics · Blizzard raid overview · this site\'s item data',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/achievement_boss_onyxia.jpg',
-    summary: 'How the Onyxia fight works phase by phase for your 40-player raid (live since December 9), including the Dec 7 retuning and Dec 10 12-minute Enrage timer update.',
+    summary: 'How the Onyxia fight works phase by phase for your 40-player raid (live since December 9), including the Dec 10 12-minute Enrage update and Dec 16 -33% Onyxia HP / -30% Guards & Whelps nerf.',
     content: `### Overview: Read This First
 
 **Onyxia's Lair** (40-player, Dustwallow Marsh) is **live now** (opened December 9) and is the one Tier 1 raid with a Classic history. Every raider needs the **Drakefire Amulet** (${g('guide-onyxia-attunement', 'attunement guide')}).
 
-⚠️ **Classic baseline + Dec 7–10 retuning:** The phase outline below is 📜 how Onyxia worked in Classic. In Forever, **December 7 game data** retuned Onyxia for level 60 with updated base values on *Flame Breath*, *Wing Buffet*, *Fireball*, *Lava Eruption*, and *Deep Breath*, and a **December 10 hotfix** extended her new **Enrage timer to 12 minutes** (up from 10 minutes; +500 base Physical damage, +50% attack speed).
+⚠️ **Dec 7–16 Tuning (LIVE):** The phase outline below is 📜 how Onyxia worked in Classic. In Forever, **December 7** retuned Onyxia for level 60, **December 10** extended her **Enrage timer to 12 minutes** (was 10 min), and the **December 16 raid nerf hotfix** cut **Onyxia's health by -33%** and reduced **Onyxian Lair Guards & Whelps health by -30%**!
 
 ${LEGEND}
 
@@ -627,8 +631,8 @@ Blizzard enabled **Darkmoon Deck turn-ins on December 9, 2026** (two hours ahead
 - **Forever Currency Upgrade:** **Darkmoon Prize Tickets** are now stored in your **Character Currency tab** instead of consuming bag space.
 - **2–8 Cards:** Random world drops from level 45–60 **Undead** and **Humanoid** mobs (Stratholme, Scholomance, Tyr's Hand, Hearthglen, Timbermaw/Cultist camps).
 - **Schedule (1st Friday setup, open Monday–Sunday):**
-  - **Dec 7 – Dec 13, 2026:** Mulgore *(Active right now!)*
-  - **Jan 4 – Jan 10, 2027:** Elwynn Forest
+  - **Dec 7 – Dec 13, 2026:** Mulgore *(Completed)*
+  - **Jan 4 – Jan 10, 2027:** Elwynn Forest *(Next Faire!)*
   - **Feb 8 – Feb 14, 2027:** Mulgore
 
 ---
@@ -639,7 +643,7 @@ Blizzard enabled **Darkmoon Deck turn-ins on December 9, 2026** (two hours ahead
 |---|---|---|---|
 | ${it(19228, 'Beasts Deck')} | ${it(19288, 'Darkmoon Card: Blue Dragon')} | ${it(19227, 'Ace of Beasts')} — **The Beast** (UBRS) | **3% chance on successful spellcast** to increase Spirit by **150 for 15 sec** (Huge for Priests, Resto Druids, Arcane Mages, Holy Paladins) |
 | ${it(19267, 'Elementals Deck')} | ${it(19289, 'Darkmoon Card: Maelstrom')} | ${it(19268, 'Ace of Elementals')} — **Avalanchion** (Azshara), **Princess Tempestria** (Winterspring), **The Windreaver** (Silithus), **Baron Charr** (Un'Goro) | Chance on melee hit to strike for **200–300 Nature damage** (**2× damage vs Aquatic enemies**) |
-| ${it(19257, 'Warlords Deck')} | ${it(19287, 'Darkmoon Card: Heroism')} | ${it(19258, 'Ace of Warlords')} — **King Gordok** (Dire Maul North) | Chance on melee hit to heal wearer for **158–238** (**procs 2× as often in Strongholds and Cities**) |
+| ${it(19257, 'Warlords Deck')} | ${it(19287, 'Darkmoon Card: Heroism')} | ${it(19258, 'Ace of Warlords')} — **King Gordok** (Dire Maul North) | Chance on melee hit to heal wearer for **158–238** *(Dec 17 hotfix resolved a bug where its bonus activation chance triggered inside cities and strongholds)* |
 | ${it(19277, 'Portals Deck')} | ${it(19290, 'Darkmoon Card: Twisting Nether')} | ${it(19276, 'Ace of Portals')} — **Darkmaster Gandling** (Scholomance) | **10% chance on death** to resurrect with **20% health and mana** |
 
 ---
@@ -741,47 +745,58 @@ Every main boss in the **12 eligible Level 60 dungeons** (*Sunken Temple, BRD, L
 
   const WINTER_VEIL = {
     id: 'guide-winter-veil-forever',
-    title: 'Feast of Winter Veil 2026: Forever Gifts, Quests & Transmog Sets',
+    title: 'Feast of Winter Veil 2026 (Presents Open Dec 25!): Forever Gifts, Cosmetic Hats & Transmog Sets',
     category: 'World & Events',
-    source: 'Wowhead Forever Event #141 & Patch 1.60.1 DB (updated Dec 14, 2026)',
+    source: 'Blizzard Dec 17–18 Holiday Hotfixes · Wowhead Forever Event #141 & Build 1.60.1.71619 (Dec 25, 2026)',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_holiday_christmas_present_01.jpg',
-    summary: 'Everything confirmed in WoW Forever Build 1.60.1.71346 for Feast of Winter Veil (Dec 15, 2026 – Jan 2, 2027): new Winter Veil Gift quest, updated cookies, Dec 25 presents, and 4 Festive Transmog sets.',
-    content: `### Overview: Feast of Winter Veil in WoW Forever
+    summary: 'Feast of Winter Veil is LIVE (Dec 15, 2026 – Jan 2, 2027) and presents under the trees in Ironforge & Orgrimmar open TODAY (December 25)! Updated for Dec 17 Cosmetic Red/Green Winter Hats and Dec 18 Winter Wonderform fix.',
+    content: `### Overview: Feast of Winter Veil — Presents Open Today (Dec 25)!
 
-**Feast of Winter Veil** (\`event=141\`) runs from **Tuesday, December 15, 2026 (06:00 Realm Time) through January 2, 2027** (with wrapped presents opening under the trees in Ironforge and Orgrimmar starting **December 25**). It is tagged in **Patch 1.60.1** with both classic holiday favorites and new Forever-specific seasonal items & transmog sets.
+**Feast of Winter Veil** (\`event=141\`) is **LIVE NOW** (**December 15, 2026 – January 2, 2027**), and the **wrapped holiday presents under the trees in Ironforge and Orgrimmar unlocked TODAY, December 25!** Log in on every character before January 2 to unwrap your seasonal gifts.
 
 ---
 
-### Confirmed New & Updated in Forever (Patch 1.60.1)
+### Confirmed New & Updated in Forever (Build 1.60.1.71619 + Dec 17–18 Hotfixes)
 
 | Entry | ID | Notes |
 |---|---|---|
 | 🆕 **A Winter Veil Gift** (Quest) | ${q(99145, 'A Winter Veil Gift')} | Level 1 seasonal quest added in Patch 1.60.1 (non-shareable, both factions) |
 | 🆕 **A Winter Veil Gift** (Item) | ${it(286210, 'A Winter Veil Gift')} | BoP gift container rewarded by quest \`99145\` (*Right Click to Open*) |
+| 🎩 **Cosmetic Winter Hats (Dec 17)** | ${it(21524, 'Red Winter Hat')} & ${it(21525, 'Green Winter Hat')} | **Hotfixed Dec 17:** Converted from Cloth to **Cosmetic** so ALL classes (Plate/Mail/Leather/Cloth) can wear & transmog them! |
+| ❄️ **Winter Wonderform (Dec 18)** | Powderfuse Port Goblins | **Hotfixed Dec 18:** Powderfuse Port goblins fixed the *Winter Wonderform* so players can transform into winter helpers again. |
 | 🔄 **Winter Veil Cookie** | ${it(21254, 'Winter Veil Cookie')} | Updated & reworded in Forever (Item Level 55 Food/Drink) |
 | 🆕 **Festive Red Winter Veil Set** | Transmog \`12847\` & \`12848\` | Full set + Shorts variant (vendor-purchased cosmetic transmog) |
 | 🆕 **Festive Green Winter Veil Set** | Transmog \`12849\` & \`12850\` | Full set + Shorts variant (vendor-purchased cosmetic transmog) |
 
 ---
 
-### Classic Winter Veil Staples Active in Forever
-- **Greatfather Winter** in Ironforge (The Commons) & Orgrimmar (Valley of Strength) — classic seasonal questline (\`7061\`, \`7042\`, \`7063\`, \`6963\`) including **Treats for Greatfather Winter** (Level 10), **Stolen Winter Veil Treats** / **You're a Mean One...** (Level 30, Abominable Greench in Alterac Mountains), and rescuing **Metzen the Reindeer** (Level 40).
+### Classic Winter Veil Staples & Dec 25 Presents Active in Forever
+- **December 25 Presents Under the Tree:** Unwrap *Gently Shaken Gift*, *Carefully Wrapped Present*, and level-tiered holiday boxes beneath the trees in Ironforge (The Commons) and Orgrimmar (Valley of Strength) from **December 25 through January 2**.
+- **Greatfather Winter Quests:** Classic seasonal questline (\`7061\`, \`7042\`, \`7063\`, \`6963\`) including **Treats for Greatfather Winter** (Level 10), **You're a Mean One...** (Level 30, Abominable Greench in Alterac Mountains), and rescuing **Metzen the Reindeer** (Level 40). *(Dec 17 fix: Winter Revelers no longer transform into non-festive humans on death or spread cheer while dead.)*
 - **Holiday Buff Foods & Drinks:** ${it(21241, 'Winter Veil Eggnog')}, ${it(21235, 'Winter Veil Roast')}, and ${it(17735, 'The Feast of Winter Veil')} remain active.
-- **Gold Tip:** Stockpile **Small Eggs** and **Ice Cold Milk** early before Greatfather Winter opens on Dec 15 — Gingerbread Cookie quest demand spikes every year!
 
-📦 Sources: Wowhead Forever Event #141 & Patch 1.60.1 database entries verified December 14, 2026.`
+📦 Sources: Blizzard Dec 17–18 Hotfixes, Wowhead Forever Event #141 & Build 1.60.1.71619 verified December 25, 2026.`
   };
 
   const HARDCORE_PREP = {
     id: 'guide-hardcore-launch-prep',
-    title: 'WoW Forever Hardcore Launch Prep: Survival Tiers, Camping & Safe Upgrades',
+    title: 'WoW Forever Hardcore Launch Prep (Feb 4, 2027): Official Rules, Self-Found & Survival Tiers',
     category: 'Leveling & Speed',
-    source: 'Blizzard Forever Rulesets Overview · this site\'s 1–60 Weapon & Camping databases',
+    source: 'Blizzard Dec 15–16 Patch 1.60.2 PTR Announcement · this site\'s 1–60 Weapon & Camping databases',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/ability_fiegndead.jpg',
-    summary: 'Get ready for WoW Forever\'s Hardcore ruleset (slated for Winter 2026/2027): safest classes including Undead Paladin, Forever-exclusive survival tools, Camping Hub perks, and weapon power spikes.',
-    content: `### Overview: Hardcore Comes to WoW Forever This Winter
+    summary: 'Hardcore launches globally February 4, 2027 (3:00 PM PST) — playable NOW on the Patch 1.60.2 PTR! Official rules (Permadeath, Self-Found, Free Mortal Transfers, 12 Hardcore Legacy Points, the Undying / the Lone Survivor titles) plus safest classes & Forever survival tools.',
+    content: `### Overview: Hardcore Launches Globally February 4, 2027 (1.60.2 PTR LIVE NOW!)
 
-Blizzard confirmed the **Hardcore ruleset** arrives later this winter alongside the existing PvP, PvE, RP, and RP-PvP megarealms. Because WoW Forever fundamentally overhauls talents, camping, crafting, and class utility, **Forever Hardcore plays very differently from 2019 Classic Hardcore**.
+Blizzard officially opened the **Patch 1.60.2 PTR** on **December 15–16, 2026** and locked in the worldwide launch of the **WoW Forever Hardcore ruleset** for **Thursday, February 4, 2027 at 3:00 PM PST**! You can test it right now via the Battle.net Launcher under *PTR (WoW: Forever)*.
+
+| Official Hardcore Feature | Confirmed Rules (Patch 1.60.2 PTR) |
+|---|---|
+| **Global Launch** | **February 4, 2027 at 3:00 PM PST** |
+| **Permadeath & Safety Net** | Permanent death (no resurrections). Fallen characters receive a **Free Mortal Transfer** to non-Hardcore megarealms. |
+| **Self-Found Mode** | Optional character-creation toggle disabling **trading, Auction House, and player mail** (drops, vendors, and self-crafting only). |
+| **Hardcore Legacy Track** | Isolated one-way track adding **12 Hardcore-only Legacy Point achievements** (level milestones up to 50 + solo elite challenges). |
+| **Level 60 Titles** | **the Undying** (Hardcore 60) and **the Lone Survivor** (Self-Found Hardcore 60). |
+| **Classic HC Guardrails** | **24-hour sub-60 dungeon lockouts**, disabled Battlegrounds, anti-kiting mob leashing, no Bubble-Hearth escapes, and **Mak'gora (Duel to the Death)**. |
 
 ---
 
@@ -789,21 +804,21 @@ Blizzard confirmed the **Hardcore ruleset** arrives later this winter alongside 
 
 | Tier | Classes | Why They Shine in Forever Hardcore |
 |---|---|---|
-| **S-Tier (Safest)** | **Paladin** (Alliance & **Horde Undead**!), **Hunter**, **Mage** | **Undead Paladin** gives Horde a plate/bubble/Lay on Hands powerhouse with Forsaken Charger; Hunters keep pet tanking + Feign Death even after Dec 4 burst tuning; Frost Mage keeps Blink, Ice Block, and Nova control. |
-| **A-Tier (High Control)** | **Priest**, **Warlock**, **Druid** | Wand + PW:Shield consistency for Priests; Voidwalker + buffed Dec 8 Healthstones (+25%!) for Warlocks; Druid Bear/Cat versatility + Travel Form + Roots. |
-| **B-Tier (Skill-Based)** | **Rogue**, **Shaman** | Rogue Vanish/Evasion/Sprint save lives (watch poison/bleed breaks); Shaman gains Dwarf Shaman on Alliance, strong self-healing, and Earthbind/Stoneclaw escape totems. |
-| **C-Tier (Challenge)** | **Warrior** | Baseline **Victory Rush** in Forever makes Warrior leveling *dramatically* smoother than 2019 Classic, but zero hard reset means weapon upgrades & potions remain mandatory. |
+| **S-Tier (Safest)** | **Paladin** (Alliance & **Horde Undead**!), **Hunter**, **Mage** | **Undead Paladin** gives Horde a plate/bubble/Lay on Hands powerhouse with Forsaken Charger (remember: no Bubble-Hearth in HC!); Hunters keep pet tanking + Feign Death + Build 71619 creature-type pet scaling; Frost Mage keeps Blink, Ice Block, and Nova control (and Arcane/Fire just gained +9%–19% buffs Dec 22!). |
+| **A-Tier (High Control)** | **Priest**, **Warlock**, **Druid** | Wand + buffed *Soul Warding* (60% cheaper PW:S!) consistency for Priests; Voidwalker + buffed Dec 8 Healthstones (+25%!) for Warlocks; Druid Bear/Cat versatility + Travel Form + Roots. |
+| **B-Tier (Skill-Based)** | **Rogue**, **Shaman** | Rogue Vanish/Evasion/Sprint save lives (watch poison/bleed breaks); Shaman gains Dwarf Shaman on Alliance, strong self-healing (*Riptide* 8s CD!), and Earthbind/Stoneclaw escape totems. |
+| **C-Tier (Challenge)** | **Warrior** | Baseline **Victory Rush** plus Dec 15 *Spearing Strike* (+15 Rage) & *Mortal Strike* (150%) make Warrior leveling far smoother than 2019 Classic, but zero hard reset means weapon upgrades & potions remain mandatory. |
 
 ---
 
 ### 5 Forever-Only Hardcore Survival Advantages
-1. **Use the Camping Hub Everywhere:** Deploy Campfires & Sleeping Bags for sustained HP/MP regen and rested XP without risking dangerous inn runs — see the [Camping Hub](#camping) and ${g('guide-camping-master', 'Camping Master Guide')}.
-2. **Don't Skip Forever's New Early Dungeons (Carefully!):** *Hall of Thanes* (14+), *Ruins of Lordaeron* (18+), *Excavation Site: Wetlands* (29+), and *City of Dalaran* (31+) drop massive blue weapon upgrades — over-level by 2–3 levels before entering! Use our [1–60 Weapon Paths](#weapons) filtered by safe quest/vendor/crafted picks.
+1. **Use the Camping Hub Everywhere (Buffed Dec 18!):** Deploy Campfires & Sleeping Bags for sustained HP/MP regen and rested XP without risking dangerous inn runs — and as of **Dec 18**, Camping buffs **no longer wipe** when overlapped by class buffs (they pause and resume!). See the [Camping Hub](#camping) and ${g('guide-camping-master', 'Camping Master Guide')}.
+2. **Respect the 24-Hour Sub-60 Dungeon Lockout:** *Hall of Thanes* (14+), *Ruins of Lordaeron* (18+), *Excavation Site: Wetlands* (29+), and *City of Dalaran* (31+) drop huge blue weapons — over-level by 2–3 levels before entering! Use our [1–60 Weapon Paths](#weapons) filtered by safe quest/vendor/crafted picks (especially crucial for **Self-Found** runs).
 3. **Engineering + Alchemy / First Aid:** Target Dummies, Grenades, **Major Discolored Healing Potion** (buffed +25% Dec 1), and **Surgical Tourniquet / Powerful Poultice** (clears bleeds/diseases out of combat) are lifesavers.
 4. **Skyborne Caution:** *Walk on Air* (10s glide, 90s CD) is an incredible fall-damage lifesaver on Zephras Isle and high cliffs — keybind it on Level 1!
-5. **Account-Wide Legacy Tree Check:** Plan your leveling route around safe green/yellow quests and rare-elite awareness using our [World Atlas & Rare Map](#atlas) so you never accidentally patrol into a new Forever elite rare.
+5. **Account-Wide Legacy Tree & Rare Awareness:** Check the [World Atlas & Rare Map](#atlas) before entering new zones so you never patrol into a custom Forever elite rare, and plan around the **12 Hardcore-only Legacy Point achievements**.
 
-📦 Sources: Blizzard WoW Forever ruleset roadmap, Build 1.60.1.71346 class/consumable tuning, and this site's 1–60 progression engine.`
+📦 Sources: Blizzard Dec 15–16 Patch 1.60.2 PTR & Hardcore Launch Announcement, Build 1.60.1.71619 class/consumable tuning, and this site's 1–60 progression engine.`
   };
 
   const GUIDES = [ONYXIA, CHECKLIST, HYJAL_RAIDS, ONYXIA_FIGHT, CONSUMABLES, DARKMOON, TALDRAMIR, REALS_REP, WINTER_VEIL, HARDCORE_PREP];

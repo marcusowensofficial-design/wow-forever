@@ -4,11 +4,11 @@
  */
 if (typeof window !== 'undefined') {
   window.WOW_BIS_METADATA_60 = {
-  "version": "1.60.1.71346",
+  "version": "1.60.1.71619",
   "level": 60,
   "title": "Level 60 Raid BiS & Pre-Raid BiS (Wowhead 1-to-1)",
-  "phase": "Tier 1 Raids Live — Verbatim Wowhead Gear Planners (Dec 11, 2026)",
-  "lastUpdated": "2026-12-12",
+  "phase": "Tier 1 Raids Live · Post-Dec 14–22 Tuning & Build 1.60.1.71619",
+  "lastUpdated": "2026-12-25",
   "source": "Wowhead Forever Class BiS Gear Planners & Per-Slot Alternatives (1-to-1 Verbatim)",
   "sourceUrl": "https://www.wowhead.com/forever/guides/classes",
   "stats": {

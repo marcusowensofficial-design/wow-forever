@@ -16,8 +16,8 @@
     eyebrow: '🏔️ 20-PLAYER ENDGAME RAID',
     entrancesTitle: '🗺️ Hyjal Summit Access & Quartermaster',
     title: 'Hyjal Summit (20-Player) — Complete 13-Boss & Role Guide',
-    asOf: 'December 14, 2026 · Patch 1.60.1 (Post-Dec 10–11 Tuning + Dec 14 Raid Loot Overhaul)',
-    statusNote: 'All 13 bosses are LIVE with no attunement required (Level 60). Defeat Bandalar first to unlock the Verdant Labyrinth, Southern Peaks, The Undergrove, Frozen Summit, and Inner Summit wings leading to The Wild King.',
+    asOf: 'December 25, 2026 · Build 1.60.1.71619 (Post-Dec 16 Raid Nerfs · Big Bauble Bag Fix · Dec 14 Loot Overhaul)',
+    statusNote: 'All 13 bosses are LIVE with no attunement required (Level 60). Defeat Bandalar first to unlock all wings leading to The Wild King — whose capstone quest "The Wild King Must Die" now rewards the 22-slot Big Bauble Bag (retroactive via Rix Xizzix in Booty Bay!).',
     quickFacts: [
       { label: 'Raid Size', value: '20 Players · Level 60', tone: 'gold' },
       { label: 'Live Bosses', value: '13 / 13 Open Now', tone: 'emerald' },
@@ -46,9 +46,9 @@
         text: '**World Buffs are stripped on zone-in.** Bring **1-hr Stat Elixirs** (Dec 11 buff) and **Hyjal Flasks**. **Nature Resistance** aura/totem + Greater Nature Protection Potions carry *Bandalar*, *Ancient of Decay*, *Nythus*, and *The Wild King*; **Frost/Arcane Res** helps *Anara Chillwind*.'
       },
       {
-        title: 'Dec 10–11 Tuning & Dec 14 Loot Overhaul (LIVE)',
+        title: 'Dec 14–17 Nerfs, Loot Overhaul & 22-Slot Bag (LIVE)',
         tone: 'violet',
-        text: 'Raid-wide **-25% melee damage** plus targeted nerfs to *Bandalar*, *Ancient of Decay*, *Old Gloomlurker*, *Gharalis*, *Anara Chillwind* (Dec 11 Round 2: -35% Singularity/Starfall), *Elder Minderel*, and *The Wild King*. **Dec 14 Loot Overhaul NOW LIVE:** 159 Hyjal Summit drops + all 18 Tier 1 sets upgraded — early/mid armor to **iLvl 68**, weapons/shields/mid-late gear to **iLvl 70**, and end-boss drops (*Council of Thorns*, *Nythus*, *The Wild King*) up to **iLvl 72**!'
+        text: '**Dec 16 Sweeping Nerfs LIVE:** Trash **-15% HP / -10% melee**, *Bandalar* **-30% melee / -40% Thorns**, *Vaelorian* **-40% HP / -20% melee**, *Old Gloomlurker* **-30% melee**, *Kathris* **-20% HP / -80% Fragmented Soul**, and *The Wild King* **-40% HP / -30% melee / -60% Dreamfall** (clarified Dec 17). **Dec 15 Quest Fix:** *"The Wild King Must Die"* awards **Big Bauble Bag (22-slot)** (claim retroactively from *Rix Xizzix*, Booty Bay `/way 28.4 75.8`). **Dec 14 Loot Overhaul:** 159 drops + all 18 T1 sets upgraded to **iLvl 68–72**!'
       }
     ],
     recommendedOrder: [
@@ -80,7 +80,7 @@
         shard: 'Unlocks All Hyjal Wings · 19 Drops',
         damageProfile: 'Nature AoE (Heaven\'s Wrath & Roots) · Frontal Wild Slash · Thorns Aura · Treant Cleave',
         overall: [
-          '**Mandatory First Kill:** Defeating Bandalar opens the upper and underground Hyjal Summit wings. Dec 10 hotfix cut Boss & Treants HP by **-20%** and Thorns Aura by **-15%**.',
+          '**Mandatory First Kill:** Defeating Bandalar opens the upper and underground Hyjal Summit wings. Dec 10 cut Boss/Treant HP **-20%** & Thorns **-15%**; **Dec 16 further cut melee damage -30% and Thorns Aura -40%**.',
           '**Face Away for Wild Slash:** *Wild Slash* is a lethal frontal Nature cone—**only the active tank stands in front of Bandalar**.',
           '**Scatter 10+ Yards for Heaven\'s Wrath:** Players debuffed with *Heaven\'s Wrath* explode in a 10-yard lightning blast on expiration—run immediately into empty space away from teammates.',
           '**Stack & Cleave Treants (Force of Nature):** Off-tank snaps all 7 Treants onto Bandalar\'s flank so melee/casters cleave them down cleanly before the next wave.'
@@ -577,10 +577,10 @@
         difficulty: '5 / 5',
         comp: '2 Tanks · 5 Healers · 13 DPS',
         killTime: '7 – 9 mins',
-        shard: 'Drops Tier 1 Chest Tokens + Completes Legendary Staff Taldramir',
-        damageProfile: 'Dreamfall Raid DoT (-10% Dec 10) · Dire Laceration (-50% Healing) · Wild Spirits (60%) · Assimilation Pools (45%)',
+        shard: 'Drops Tier 1 Chest Tokens + Completes Taldramir + Big Bauble Bag (22-Slot Quest!)',
+        damageProfile: 'Dreamfall Raid DoT (-60% Dec 16) · Dire Laceration (-50% Healing) · Wild Spirits (60%) · Assimilation Pools (45%)',
         overall: [
-          '**8-Minute Endurance Finale:** Bring **Nature Resistance** aura/totems, Greater Nature Protection Potions, and mana runes—Valdrus shifts through Wild God forms before his **45% Wild Form** burn.',
+          '**Endurance Finale (Nerfed Dec 16 — Clarified Dec 17):** Health cut **-40%**, melee damage **-30%**, and *Dreamfall* damage **-60%**! Bring **Nature Resistance** aura/totems, Greater Nature Protection Potions, and mana runes — plus grab *"The Wild King Must Die"* from Jereman for the **22-slot Big Bauble Bag** (retroactive via Rix Xizzix in Booty Bay!).',
           '**Swap EVERY Dire Laceration:** Heavy tank bleed cutting healing received by **-50%** + 10-yard splash—off-tank taunts on every application; tanks stay 10+ yards from melee.',
           '**Shapeshift Phases:** **Spider Form** = stack & AoE-cleave ~5 *Silken Tomb* webs; **Thunder Lizard Form** = brace for physical charges; **Raven Form** = Fear Ward / Tremor Totem against fears.',
           '**60% Wild Spirits & 45% Assimilation Pools:** From 60%, **nuke fixating Wild Spirits before they touch their target** (instant raid-wipe explosion!). At 45% Wild Form, **NEVER stand in green Assimilation pools**—standing in them **heals The Wild King**!'
@@ -832,9 +832,9 @@
     structuredRaidKey: 'hyjal-summit',
     title: 'Hyjal Summit (20-Man) Boss Guide: All 13 Encounters, Roles & Raid Lead Macros',
     category: 'Dungeons & Raids',
-    source: 'Tier 1 Live Tuning · Method.gg · Warcraft Tavern · Conquest Capped (Dec 13, 2026)',
+    source: 'Blizzard Dec 10–17 Hotfixes · Method.gg · Warcraft Tavern · Conquest Capped (Dec 25, 2026)',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_misc_branch_01.jpg',
-    summary: 'Complete color-coded 20-player walkthrough for all 13 live Hyjal Summit bosses (Bandalar through The Wild King, post-Dec 10–11 hotfixes): role-by-role Tank/Healer/Melee/Ranged duties, wipe diagnostics, Tier 1 token & Taldramir milestones, and ready-to-paste Raid Leader /rw macros.',
+    summary: 'Complete color-coded 20-player walkthrough for all 13 live Hyjal Summit bosses (post-Dec 16 nerfs & Big Bauble Bag 22-slot quest reward): Tank/Healer/Melee/Ranged duties, wipe diagnostics, Tier 1 token & Taldramir milestones, and ready-to-paste /rw macros.',
     content: contentMarkdown
   };
 

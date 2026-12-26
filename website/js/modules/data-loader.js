@@ -6,13 +6,13 @@
 (function () {
   'use strict';
 
-  const CACHE_VERSION = '1.60.1-71346.1211b';
+  const CACHE_VERSION = '1.60.1-71619.1225a';
   // Per-file content hashes for the lazy bundles, written by scripts/stamp-data-versions.mjs.
   // A bundle is only re-downloaded when its own content changes, not on every CACHE_VERSION bump.
   // FILE_VERSIONS:BEGIN
   const FILE_VERSIONS = {
     "js/data/bis-data.js": "949bb94bf8",
-    "js/data/bis-enhancements-data.js": "613652f4d5",
+    "js/data/bis-enhancements-data.js": "6f267019e2",
     "js/data/bis-t1-data.js": "5e5f07ce89",
     "js/data/changes-data.js": "a0abcef45f",
     "js/data/class-progression-data.js": "4ae001c8c9",

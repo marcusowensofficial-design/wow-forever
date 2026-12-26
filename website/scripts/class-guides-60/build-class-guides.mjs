@@ -18,7 +18,7 @@ import { CLASSES } from './curated.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = path.join(ROOT, 'js', 'data', 'class-guides-60-data.js');
-const BUILD_DATE = 'December 12, 2026';
+const BUILD_DATE = 'December 25, 2026';
 
 // Some deep-dive files use the bare global WOW_FOREVER_DATA (as in the browser, where window is the global).
 const FOREVER = {};

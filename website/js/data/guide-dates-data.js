@@ -9,55 +9,57 @@
   'use strict';
   if (typeof window === 'undefined') return;
   const DATES = {
-    '2026-12-14': [
-      'guide-t1-raid-dps-meta-analysis',
-      'guide-tier1-barrow-deeps-hyjal-prep',
-      'guide-hyjal-summit-boss-guide',
+    '2026-12-25': [
       'guide-barrow-deeps-boss-guide',
+      'guide-hyjal-summit-boss-guide',
+      'guide-tier1-barrow-deeps-hyjal-prep',
+      'guide-t1-raid-dps-meta-analysis',
+      'guide-winter-veil-forever',
+      'guide-hardcore-launch-prep',
+      'guide-world-buffs-stacking-rules',
+      'guide-onyxia-encounter',
+      'guide-darkmoon-faire-decks',
+      'guide-class-mounts-epic-quests',
+      'guide-class-mage-60',
+      'guide-class-warrior-60',
+      'guide-class-paladin-60',
+      'guide-class-priest-60',
+      'guide-class-shaman-60',
+      'guide-class-hunter-60',
+      'guide-class-rogue-60',
+      'guide-class-warlock-60',
+      'guide-class-druid-60',
+      'guide-riding-first-mount',
+      'guide-bags-storage',
+      'guide-shendralar-reputation'
+    ],
+    '2026-12-14': [
       'guide-dawn-waker-secret'
     ],
     '2026-12-13': [
       'guide-zephras-isle-zone',
       'guide-pvp-battlegrounds-hub',
-      'guide-world-buffs-stacking-rules',
-      'guide-class-mounts-epic-quests',
       'guide-forever-reputations-farming',
       'guide-world-bosses-resistance-prep'
     ],
     '2026-12-12': [
       'guide-tier1-raid-consumables',
-      'guide-undermine-reals-rep-priority',
-      'guide-class-mage-60',
-      'guide-class-paladin-60',
-      'guide-class-priest-60',
-      'guide-class-shaman-60',
-      'guide-class-warlock-60',
-      'guide-class-warrior-60'
+      'guide-undermine-reals-rep-priority'
     ],
     '2026-12-11': [
       'guide-level-60-checklist',
       'guide-onyxia-attunement',
-      'guide-onyxia-encounter',
-      'guide-darkmoon-faire-decks',
-      'guide-taldramir-legendary',
-      'guide-winter-veil-forever',
-      'guide-hardcore-launch-prep',
-      'guide-class-druid-60',
-      'guide-class-hunter-60',
-      'guide-class-rogue-60'
+      'guide-taldramir-legendary'
     ],
     '2026-12-08': [
       'guide-craftsmans-writs'
     ],
     '2026-11-24': [
       'guide-alcaz-prison',
-      'guide-bags-storage',
       'guide-blackmaw-hold',
       'guide-kroldok-stronghold',
-      'guide-riding-first-mount',
       'guide-secret-toys',
       'guide-shapers-terrace',
-      'guide-shendralar-reputation',
       'guide-sunken-temple-class-quests',
       'guide-the-drowned-city',
       'guide-weapon-skills-trainers'

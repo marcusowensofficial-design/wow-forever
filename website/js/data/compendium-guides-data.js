@@ -106,9 +106,9 @@ Set off the coast of Dustwallow Marsh, **Darkspear Islands** is WoW Forever's fl
     raid: true,
     category: 'Dungeons & Raids',
     title: 'World Buffs, Camping Buffs & Raid Stacking Rules (WoW Forever Reference)',
-    source: 'Blizzard Dec 9–11 Hotfixes · camping-matrix-data.js · consumables-data.js',
+    source: 'Blizzard Dec 9–18 Hotfixes & Patch 1.60.2 PTR · camping-matrix-data.js · consumables-data.js',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/spell_holy_mindvision.jpg',
-    summary: 'Exact stacking rules in WoW Forever: why World Buffs are disabled inside Tier 1 raids, the complete Camping Object vs Class Buff mutual-exclusion table, 1-hour Elixir changes, and Raid Buff/Debuff coverage.',
+    summary: 'Exact stacking rules in WoW Forever: why World Buffs are disabled inside Tier 1 raids, the Dec 18 Camping Buff pause/resume QoL overhaul, complete Camping vs Class Buff exclusion table, 1-hour Elixirs, and 1.60.2 PTR Sundered Armor preview.',
     content: `### 1. World Buffs in WoW Forever: Disabled Inside Raids
 
 Unlike 2019 Classic Era, **WoW Forever removes the World Buff meta from raiding**:
@@ -122,6 +122,9 @@ Unlike 2019 Classic Era, **WoW Forever removes the World Buff meta from raiding*
 ### 2. Camping Buffs vs. Class Buffs (Exact Mutual-Exclusion Matrix)
 
 WoW Forever's **Camping** profession objects let small groups and 10-man raids cover missing class buffs—**they DO NOT stack with their matching class buff** (verified from \`camping-matrix-data.js\`):
+
+- **✅ Dec 18 Quality-of-Life Overhaul (LIVE):** Camping buffs are **no longer wiped/lost** when you receive an overlapping class buff! Instead, the Camping buff dynamically shifts to **0 value** while the stronger non-camping buff is active and **automatically resumes its full effect** once the class buff expires or is canceled.
+- **🔧 Dec 17 Camp Chair Fix:** *Leader of the Pack* and *Moonkin Aura* no longer improperly stack with the *Camp Chair* camping buff.
 
 | Camp Object | Profession | Level 60 Benefit (Sit 1 Min) | Mutually Exclusive With (Does NOT Stack) |
 |---|---|---|---|
@@ -158,6 +161,7 @@ Because WoW Forever includes **Horde Undead Paladins** and **Alliance Dwarf Sham
 
 - **Core Raid Buffs (Must Cover via Class OR Camp):** Power Word: Fortitude, Mark of the Wild, Arcane Intellect, Divine Spirit, Blessing of Kings, Blessing of Might/Salvation/Wisdom, Windfury / Strength of Earth / Grace of Air / Mana Spring Totems, Battle Shout, Trueshot Aura, Leader of the Pack / Moonkin Aura.
 - **Core Raid Debuffs:** Sunder Armor (5 stacks) + Faerie Fire + Curse of Recklessness (armor zeroing), Curse of the Elements / Curse of Shadow, Improved Scorch / Winter's Chill / Shadow Weaving, Judgement of Wisdom / Light, Demoralizing Shout + Thunder Clap (boss attack mitigation).
+  - **🔮 Patch 1.60.2 PTR Preview — Unified "Sundered Armor":** On the 1.60.2 PTR, Warrior *Sunder Armor* and Rogue *Expose Armor* are merged into one shared 5-stack debuff (**Sundered Armor**), permanently ending Classic Warrior/Rogue armor-debuff overwrites!
 - **Resistance Coverage:** **Nature Resistance Totem / Aspect of the Wild** (mandatory for Hyjal Summit), **Frost Resistance Aura / Totem** (Barrow Deeps Well of Sorrow & Anara Chillwind), **Fire Resistance Aura / Totem** (Onyxia's Lair), **Shadow Protection** (Priest buff for Kathris & Barrow Deeps).
 
 💡 Plan your exact 10m/20m roster coverage in the [Raid Comp Builder](#tracker) and review boss-specific consumables in ${g('guide-tier1-raid-consumables', 'Tier 1 Raid Consumables')}.`
@@ -187,7 +191,7 @@ In WoW Forever, **Paladin is a true dual-faction class**—**Horde Undead Paladi
 
 | Stage | Objective / Location | Key Materials & Tips |
 |---|---|---|
-| **Level 40 Free Mount** | Train **Summon Warhorse** / **Summon Forsaken Warhorse** at your Paladin trainer | Zero mount gold required at Level 40—saves ~100g immediately! |
+| **Level 40 Free Mount** | Train **Summon Warhorse** / **Summon Forsaken Warhorse** at your Paladin trainer | Zero mount gold required at Level 40—saves ~100g immediately! *(Dec 18 hotfix: missed Apprentice Riding can be claimed free from Lord Grayson Shadowbreaker or Danitha Morr!)* |
 | **Step 1: Initiation (60)** | Speak to your Paladin Master (**Lord Grayson Shadowbreaker** in Stormwind Cathedral for Alliance; **Undercity Royal Quarter / Tirisfal Paladin Master** for Horde Undead Paladins) | Requires Level 60 + Level 40 Warhorse learned |
 | **Step 2: Sanctified Materials** | Gather **6 Arcanite Bars**, **40 Runecloth**, **10 Arthas' Tears**, **5 Stratholme Holy Water** (crates in Stratholme), **1 Azerothian Diamond**, **1 Pristine Black Diamond**, plus vendor-purchased **Arcanite Barding** & **Manna-Enriched Horse Feed** | Buy **Stratholme Holy Water** while farming Undead Strat for Pre-BiS; craft/buy Arcanite Bars early |
 | **Step 3: Dire Maul West** | Clear to **Tendris Warpwood** / **Immol'thar** area to cleanse the **Arcanite Barding** and recover the **Ancient Equine Spirit** blessing | Bring a standard 5-man Dire Maul West group |
@@ -199,7 +203,7 @@ In WoW Forever, **Paladin is a true dual-faction class**—**Horde Undead Paladi
 
 ### 2. Warlock Epic Mount: **Dreadsteed of Xoroth** (Level 60)
 
-Starts with **Mor'zul Bloodbringer** at Altar of Storms in Burning Steppes (open to both Alliance and Horde Warlocks):
+Starts with **Mor'zul Bloodbringer** at Altar of Storms in Burning Steppes (open to both Alliance and Horde Warlocks; *Dec 18 hotfix: Warlocks who missed free Apprentice Riding at 40 can claim it from Zevrost or Ursula Deline!*):
 
 1. **Rage of Blood & Bell/Wheel/Candle Setup:** Farm **30 Raging Beast's Blood** in Winterspring, then travel to **Jaedenar (Felwood)** to negotiate with **Lord Banehollow** (buy *Shadowy Potion* disguise from **Gorzeeki Wildeyes** so Shadow Council mobs stay friendly).
 2. **Materials Checklist:** **35 Black Dragonscales**, **6 Large Brilliant Shards**, **25 Dark Iron Ore**, **3 Arcanite Bars**, **10 Elixirs of Shadow Power**, plus **250g** for the three reusable ritual items (**Bell of Dethmoora**, **Wheel of the Black March**, **Doomsday Candle**).
@@ -300,11 +304,22 @@ Client faction tables also track **Emerald Wardens**, **Bolder'ok Clan** (Horde)
     pinLabel: 'DPS Meta',
     raid: true,
     category: 'Dungeons & Raids',
-    title: 'The Rogue Monopoly & The Frost Abyss: Reading Week 1 Barrow Deeps Raid Logs (Dec 14, 2026)',
-    source: 'WoW Forever Compendium Editorial · Warcraft Logs Forever (Dec 14, 2026) · MythicSim',
+    title: 'The Rogue Monopoly & The Frost Abyss: Tier 1 Raid DPS Meta (Updated Dec 25, 2026)',
+    source: 'WoW Forever Compendium Editorial · Warcraft Logs Forever (Dec 14–25, 2026) · MythicSim',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_misc_spyglass_03.jpg',
-    summary: 'Deep-dive editorial on Week 1 Barrow Deeps Warcraft Logs (Dec 14, 2026): why all three Rogue specs rule the top 4, why Mages are freezing in the bottom 5, 5 log traps players misread, Sims vs. Live reality, and our prioritized class buff wishlist.',
-    content: `### Editorial Overview: Week 1 Reality Check (December 14, 2026)
+    summary: 'Deep-dive editorial on Tier 1 Warcraft Logs with a December 25 Week 2–3 follow-up: Arms Warrior surging after Dec 15 buffs, Arcane/Fire Mage receiving +9%–19% buffs Dec 22–23, Subtlety Rogue still #1, and Vord\'anaar Prison + Umbrinoth now unlocked.',
+    content: `### 📌 Week 2–3 Follow-Up Addendum (Updated December 25, 2026)
+
+In the 11 days since our Week 1 snapshot below, **raid log volume on Warcraft Logs tripled** across both **Barrow Deeps** and **Hyjal Summit** — and two major tuning passes validated our exact watchlist:
+
+- **⚔️ Arms Warrior Surged Immediately (Dec 15 Buffs LIVE):** Our Week 1 prediction hit the bullseye — Dec 15's **Mortal Strike (150%)** + **Spearing Strike (+15 Rage)** buffs combined with Dec 14 iLvl 70 weapons vaulted **Arms Warrior** sharply up Week 2 meters, overtaking Fury in multiple 95th-percentile brackets!
+- **✨🔥 Arcane & Fire Mages Got Their Buffs (Dec 22–23 LIVE):** Blizzard deployed **+9% to +19% base damage buffs** across 7 Arcane & Fire spells (**Arcane Wrath +19%**, **Arcane Blast +14%**, **Arcane Missiles +13%**, **Fireball +13%**, **Scorch +12%**, **Pyroblast +11%**, **Fire Blast +9%**), plus *Arcanum of Rapidity* gained **+1% Spell Haste**! **Frost Mage** received no changes yet and remains on watch for Blizzard's **January 2027** tuning pass.
+- **🗡️ Subtlety Rogue Still Rules #1, Affliction Climbed:** Even after Week 2–3 gear & tuning, **Subtlety Rogue** holds the clear #1 spot across Hyjal Summit & Barrow Deeps, **Affliction Warlock** climbed further, and **Survival Hunter** remains rock-solid in upper-mid tiers.
+- **🔥 Vord'anaar Prison & Unnerfed Umbrinoth Open:** Raiders unlocked Bosses 6–8 and discovered secret 9th boss **Umbrinoth** (explicitly excluded from Dec 16 raid nerfs; ~5,500 raid DPS / 8:30 berserk check).
+
+---
+
+### Editorial Overview: Week 1 Reality Check (December 14, 2026)
 
 Five days after **The Barrow Deeps (10-player)**, **Hyjal Summit (20-player)**, and **Onyxia's Lair (40-player)** swung open on December 9, we finally have enough public combat logs on [Warcraft Logs Forever](https://www.warcraftlogs.com/forever/) to separate pre-launch spreadsheet hype from live raid reality.
 

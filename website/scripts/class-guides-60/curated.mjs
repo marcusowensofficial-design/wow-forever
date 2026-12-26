@@ -20,10 +20,10 @@ export const CLASSES = {
     ],
     onyxia: 'Fury and Arms warriors are rage-starved without incoming damage; save Bloodrage and Berserker Rage for the pull. Tanks should stack fire resistance for the breath phases.',
     tier1Update: [
-      '**Tier 1 Sets (Harbinger Token — Loren Ravenlock):** *Battlegear of Glory* (Arms/Fury, gained **second 4pc bonus +24 AP** on Dec 10) and *Battleplate of Glory* (Protection). Always keep **Lionheart Helm** as your 1 flex off-piece slot for 5/6 DPS Tier 1.',
-      '**Dec 15 Class Tuning Incoming (Announced Dec 12):** **Arms** *Spearing Strike* now **generates 15 Rage** (was 15 cost) & deals bonus dmg vs Physical absorbs, *Mortal Strike* buffed to **150% weapon dmg** (was 100%); **Fury** *Enrage* grants 100% +5–25% dmg on crit plus 30% +2–10% on hit (weaker won\'t overwrite crit proc unless <3s left); **Protection** *Iron Will* condensed to a **3-point talent** (5/10/15%).',
-      '**Dec 7–10 Raid Meta:** Tank survival buffs and Barrow Deeps / Hyjal Summit -25% melee damage nerf (Dec 10) let Prot Warriors gear more threat/hit; Onyxia enrage extended to 12 minutes.',
-      '**Chase Raid Drops & Decks:** *Vis\'kag the Bloodletter* / *Deathbringer* / *Onyxia Tooth Pendant* (Onyxia), *Wyr\'raendor* & *Bulwark of Lost Seasons* (Ancient of Decay), *Warden\'s Signet of Ferocity* (Watchers Exalted), and **Darkmoon Card: Maelstrom / Heroism** (live Dec 9).'
+      '**Tier 1 Sets (Harbinger Token — Loren Ravenlock):** *Battlegear of Glory* (Arms/Fury, gained **second 4pc bonus +24 AP** on Dec 10; buffed to **iLvl 68–72** Dec 14) and *Battleplate of Glory* (Protection). Always keep **Lionheart Helm** as your 1 flex off-piece slot for 5/6 DPS Tier 1.',
+      '**Dec 15–18 Class Tuning NOW LIVE:** **Arms** *Spearing Strike* **generates 15 Rage** & deals bonus dmg vs Physical absorbs and *Mortal Strike* deals **150% weapon dmg** (vaulting Arms up Week 2 logs!); **Fury** *Enrage* grants 100% +5–25% dmg on crit + 30% +2–10% on hit (crit bug fixed Dec 16); **Protection** *Iron Will* condensed to **3 points** (5/10/15%, proc bug fixed Dec 18).',
+      '**Patch 1.60.2 PTR Preview — Sundered Armor:** Warrior *Sunder Armor* and Rogue *Expose Armor* merge into one shared 5-stack **Sundered Armor** debuff on the 1.60.2 PTR, eliminating Warrior/Rogue raid armor conflicts!',
+      '**Chase Raid Drops & Decks:** *Vis\'kag* / *Deathbringer* (iLvl 70 Dec 14, Onyxia), *Wyr\'raendor* (67.0 DPS) & *Bulwark of Lost Seasons* (Ancient of Decay), *Armplates of Dominion* (iLvl 75, Secret Boss Umbrinoth), *Warden\'s Signet of Ferocity* (Watchers Exalted), and **Darkmoon Card: Maelstrom**.'
     ]
   },
   paladin: {
@@ -38,10 +38,10 @@ export const CLASSES = {
     ],
     onyxia: 'Put a paladin with **Fire Resistance Aura** in each melee group for the breath phases.',
     tier1Update: [
-      '**Tier 1 Sets (Sentinel Token — Loren Ravenlock):** *Justice Armor* (Holy), *Justice Battleplate* (Protection), and *Justice Battlegear* (Retribution — gained **second 4pc bonus +24 AP** on Dec 10; keep **Lionheart Helm** as your 1 flex off-piece).',
-      '**Dec 15 Holy Paladin Buffs Incoming (Announced Dec 12):** *Holy Shock* base healing **+100%**, *Oath of Light* **0 Mana** with max-level bonuses raised to **600** Holy Shock (+74%) and **350** Flash of Light (+100%), *Infusion of Light* loses charges (-1s Holy Light cast for full 15s), *Illumination* refunds **70% mana** (was 50%), and *Light\'s Vigil* mana cost **-20%**.',
-      '**Dec 4–10 Tuning:** Major Dec 7 buffs to **Holy & Protection Paladins** (plus Dec 3 Retribution *Eye for an Eye* / *Sanctified Judgements* fixes) and Dec 8 **Undead Touch of the Grave** rebalance for Horde Paladins.',
-      '**Chase Raid Drops & Decks:** *Matron\'s Call* (Onyxia), *Hexcalibur* (Well of Sorrow), *Libram of the Wild Sky* (Sylvestris Dusksong), *Bulwark of Lost Seasons* (Ancient of Decay), and **Darkmoon Card: Blue Dragon** (Holy) / **Maelstrom** (Ret).'
+      '**Tier 1 Sets (Sentinel Token — Loren Ravenlock):** *Justice Armor* (Holy), *Justice Battleplate* (Protection), and *Justice Battlegear* (Retribution — **2× 4pc +24 AP** Dec 10; all T1 sets buffed to **iLvl 68–72** Dec 14; keep **Lionheart Helm** as flex off-piece).',
+      '**Dec 15 Holy Paladin Buffs NOW LIVE:** *Holy Shock* base healing **+100%**, *Oath of Light* **0 Mana** with max-level bonuses **600** Holy Shock (+74%) and **350** Flash of Light (+100%), *Infusion of Light* no charges (-1s Holy Light cast for full 15s), *Illumination* refunds **70% mana**, and *Light\'s Vigil* mana cost **-20%**.',
+      '**Dec 18 Mount & Riding Fix:** Paladins who missed free Apprentice Riding on their level 40 class mount quest can now claim it via dialogue from *Lord Grayson Shadowbreaker* or *Danitha Morr*.',
+      '**Chase Raid Drops & Decks:** *Matron\'s Call* (+184 Heal, Onyxia), *Hexcalibur* (iLvl 70, 67.1 DPS, +13 Holy SP, Well of Sorrow), *Umbrinoth\'s Heart* & *Armplates of Dominion* (Secret Boss Umbrinoth), *Libram of the Wild Sky*, and **Darkmoon Card: Blue Dragon** / **Maelstrom**.'
     ]
   },
   hunter: {
@@ -56,8 +56,9 @@ export const CLASSES = {
     ],
     onyxia: 'Ranged damage is safe during the air phase. Keep pets away from the breath and the whelp spawns.',
     tier1Update: [
-      '**Dec 4–10 Tuning (Important!):** Broad PvE/PvP burst rebalance — *Strider Kick* shares CD with *Aimed Shot* / *Multi-Shot*, *Arcane Shot* -30%, *Hunter\'s Mark* & *Trueshot Aura* 90 RAP, *Lone Wolf* 15%, *Volley* 30s CD, *Summon Hawk* -25%, and pet auto-attack penalty eased from -20% to **-17%** (Dec 10). Explosive/Frost Trap stacking fixed Dec 10; *Potion of Beast Slaying* Ranged AP fixed Dec 7.',
-      '**Tier 1 Set (Warden Token — Loren Ravenlock):** *Wildstalker Armor* (5pc updated Dec 9; gained **second 4pc bonus +24 AP** & *Wildstalker\'s Spaulders* +1% Crit on Dec 10).',
+      '**Dec 18–23 Build 71619 Pet & Ranged Fixes (LIVE):** Hunter pets & *Summon Hawk* now inherit master **creature-type Attack Power** across all 8 creature types (*Beast, Dragonkin, Demon, Elemental, Giant, Undead, Humanoid, Mechanical*), and creature-specific AP set bonuses now apply to **Ranged AP** (Dec 18)! *Sniper Shot* shares cooldown across ranks and *Volley* enforces line-of-sight.',
+      '**Dec 4–10 Baseline Tuning:** *Strider Kick* shares CD with *Aimed Shot* / *Multi-Shot*, *Arcane Shot* -30%, *Hunter\'s Mark* & *Trueshot Aura* 90 RAP, *Lone Wolf* 15%, *Volley* 30s CD, *Summon Hawk* -25%, pet auto-attack penalty eased to **-17%**.',
+      '**Tier 1 Set (Warden Token — Loren Ravenlock):** *Wildstalker Armor* (buffed to **iLvl 68–72** Dec 14; **2× 4pc +24 AP**).',
       '**Chase Raid Drops:** *Featherstorm Longbow* (Sylvestris Dusksong), *Crystalstring Hornbow* (Chillhowl), *Dreampiercer* (Bandalar), *Tome of Tranquilizing Shot* (Tracker Stillwind), and *Warden\'s Signet of Ferocity* (Watchers Exalted).'
     ]
   },
@@ -73,9 +74,10 @@ export const CLASSES = {
     ],
     onyxia: 'Stand behind Onyxia on the ground phases and save Vanish for threat spikes after the landing.',
     tier1Update: [
-      '**Dec 4–10 Tuning:** Major Dec 7 **Rogue DPS buffs** plus Dec 3 *Relentless Strikes* and *Preparation + Shank* fixes make Combat & Assassination top-tier melee performers in Barrow Deeps and Hyjal Summit.',
-      '**Tier 1 Set (Sentinel Token — Loren Ravenlock):** *Grimstitch Armor* gained a **second 4pc bonus (+24 AP)** on Dec 10. Run 5/6 pieces with Shoulder as your flex off-piece.',
-      '**Chase Raid Drops & Decks:** *Vis\'kag the Bloodletter* & *Deceit* (Onyxia), *Rumination* (Time-Lost Battalion), *Dragonslayer\'s Javelin* (Onyxia), *Warden\'s Signet of Ferocity* (Watchers Exalted), and **Darkmoon Card: Maelstrom** (live Dec 9).'
+      '**Week 1–2 Tier 1 Meta King:** **Subtlety** leads overall DPS across both Barrow Deeps and Hyjal Summit in Warcraft Logs, with **Assassination** and **Combat** close behind in a zero-World-Buff raid environment.',
+      '**Patch 1.60.2 PTR Preview — Sundered Armor:** Rogue *Expose Armor* and Warrior *Sunder Armor* merge into one shared 5-stack **Sundered Armor** debuff on the 1.60.2 PTR — no more clashing with Warriors on boss armor shred!',
+      '**Tier 1 Set (Sentinel Token — Loren Ravenlock):** *Grimstitch Armor* buffed to **iLvl 68–72** (Dec 14) with **2× 4pc (+24 AP)**; run 5/6 pieces with Shoulder as flex off-piece.',
+      '**Chase Raid Drops & Decks:** *Vis\'kag* & *Deceit* (iLvl 70 Dec 14, Onyxia), *Rumination* (Time-Lost Battalion), *Sonya\'s Darkened Glaive* / *Quel\'Shalla* (Barrow Deeps), *Warden\'s Signet of Ferocity*, and **Darkmoon Card: Maelstrom**.'
     ]
   },
   priest: {
@@ -90,10 +92,9 @@ export const CLASSES = {
     ],
     onyxia: 'Onyxia\'s fear is the biggest danger for tanks: keep anti-fear tools ready and assign tank healers in advance.',
     tier1Update: [
-      '**Dec 11–15 Tuning:** **Incoming Dec 15:** *Soul Warding* PW:S mana discount **15% → 60%**, *Penance* base healing **+100%**, and *Power Infusion* always self-applies + buffs *Power Word: Shield*. **Live Dec 11:** Lower-rank *Power Word: Shield* (R1–9) buffed +7% to +30% for leveling (R10 unchanged).',
-      '**Dec 4–10 Tuning:** Huge Dec 7 **Shadow Priest buffs** and a **Dec 9 rework to Shadow Priest Tier 1 5-piece** (*Raiments of Conviction*), plus a **second 4pc bonus (+14 Spell Power)** on Dec 10!',
-      '**Tier 1 Sets (Sentinel Token — Loren Ravenlock):** *Vestments of Conviction* (Holy/Disc) and *Raiments of Conviction* (Shadow).',
-      '**Healer Legendary Chase:** Priests can wield [**Taldramir, the Whispering Wood**](#guides/guide-taldramir-legendary) (Stage 1 drops from *Nythus the Dreambound* in Hyjal Summit; +176 Healing + 720-heal Wisp proc). Pair with **Darkmoon Card: Blue Dragon** (live Dec 9).'
+      '**Dec 15 Discipline & Holy Priest Buffs NOW LIVE:** *Soul Warding* PW:S mana discount **15% → 60%**, *Penance* base healing **+100%**, and *Power Infusion* always self-applies + buffs *Power Word: Shield*! Plus Dec 22–23 *Arcanum of Rapidity* now grants **+1% Spell Haste**.',
+      '**Dec 14 Loot & Dec 9–10 Shadow Tuning:** *Vestments of Conviction* (Holy/Disc) and *Raiments of Conviction* (Shadow — 5pc rework + **2× 4pc +14 SP**) upgraded to **iLvl 68–72** on Dec 14.',
+      '**Healer Legendary Chase:** Priests can wield [**Taldramir, the Whispering Wood**](#guides/guide-taldramir-legendary) (Stage 1 drops from *Nythus the Dreambound* in Hyjal Summit; +176 Healing + 720-heal Wisp proc). Pair with *Umbrinoth\'s Heart* (Secret Boss Umbrinoth) and **Darkmoon Card: Blue Dragon**.'
     ]
   },
   shaman: {
@@ -108,10 +109,9 @@ export const CLASSES = {
     ],
     onyxia: 'Drop **Fire Resistance Totem** and **Tremor Totem** for melee and tank groups during the ground phases.',
     tier1Update: [
-      '**Dec 15 Restoration Shaman Buffs Incoming (Announced Dec 12):** *Riptide* **8s CD** (was 12s), **20% SP/tick** (was 10%), initial tick on cast, and **50% Chain Heal bonus** (was 25%); *Purification* also cuts *Healing Wave* & *Chain Heal* cast time by **0.1–0.5s**; *Tidal Focus* doubled to **2–10%**; *Mana Tide Totem* **+25% mana**.',
-      '**Dec 4–10 Tuning:** Major Dec 7 buffs to **Elemental & Enhancement Shaman** put both DPS specs firmly in raid contention alongside Restoration.',
-      '**Tier 1 Sets (Harbinger Token — Loren Ravenlock):** *The Spiritcaller* (Resto), *The Spiritcaller\'s Rage* (Enhancement — **2× 4pc +24 AP** Dec 10), and *The Spiritcaller\'s Storm* (Elemental — **2× 4pc +14 SP** Dec 10).',
-      '**Legendary & Relics:** Restoration Shamans are eligible for [**Taldramir, the Whispering Wood**](#guides/guide-taldramir-legendary) (Hyjal Summit). Chase *Totem of Elders* (Elder Tangleclaw) and *Totem of The Undergrove* (Gharalis the Abyssal).'
+      '**Dec 15 Restoration Shaman Buffs NOW LIVE:** *Riptide* **8s CD** (was 12s), **20% SP/tick** (was 10%), initial tick on cast, and **50% Chain Heal bonus** (was 25%); *Purification* cuts *Healing Wave* & *Chain Heal* cast time by **0.1–0.5s**; *Tidal Focus* doubled to **2–10%**; *Mana Tide Totem* **+25% mana**.',
+      '**Dec 14 Loot & Caster Enchant Update:** All three T1 sets (*The Spiritcaller*, *Rage*, *Storm*) upgraded to **iLvl 68–72** Dec 14; *Arcanum of Rapidity* now grants **+1% Attack & Spell Haste** (Build 71619)!',
+      '**Legendary & Chase Drops:** Restoration Shamans can wield [**Taldramir, the Whispering Wood**](#guides/guide-taldramir-legendary) (Hyjal Summit). Chase *Umbrinoth\'s Heart*, *Legionmaster\'s Handgrips* (Secret Boss Umbrinoth), *Totem of Elders* (Elder Tangleclaw), and *Totem of The Undergrove* (Gharalis).'
     ]
   },
   mage: {
@@ -126,10 +126,10 @@ export const CLASSES = {
     ],
     onyxia: 'Watch your threat when Onyxia lands again, and save Ice Block for a Deep Breath you cannot dodge.',
     tier1Update: [
-      '**Dec 11 Hotfixes:** Lower-rank *Ice Barrier* (R1–3), *Mana Shield* (R1–5), and *Fire/Frost Ward* (R1–4) buffed +8% to +30% for leveling (max ranks unchanged). Unannounced Frost fix: lower-rank *Frostbolt* with shorter base cast times has reduced *Winter\'s Chill* proc chance.',
-      '**Tier 1 Set (Warden Token — Loren Ravenlock):** *Manaflare Regalia* gained a **second 4pc bonus (+14 Spell Power)** on Dec 10, while 5pc cuts *Arcane Power* CD by 60s, extends *Combustion* to 4 crits, and adds +5% *Fingers of Frost* proc chance.',
-      '**Chase Raid Drops & Decks:** *Key to the Kingdom* & *Sapphiron Drape* (Onyxia), *Prism of Duality* & *Wand of Pale Light* (Anara Chillwind), *The Hanging Thread* (Khalith), *Warden\'s Signet of Brilliance* (Watchers Exalted), and **Darkmoon Card: Blue Dragon** for Arcane mana sustain.',
-      '**Guardians of Hyjal Tip:** Hit Revered for **Rousing Seed Pod** (`item=274379`) to equip 2 Artisan\'s Tier crafted items simultaneously.'
+      '**Dec 21–23 Arcane & Fire Mage Buffs NOW LIVE (+9% to +19%!):** *Arcane Wrath* **+19%**, *Arcane Blast* **+14%**, *Arcane Missiles* **+13%**, *Fireball* (non-periodic) **+13%**, *Scorch* **+12%**, *Pyroblast* (non-periodic) **+11%**, and *Fire Blast* **+9%**! *(Frost received no changes yet — Blizzard will re-evaluate in January 2027.)*',
+      '**Dec 17–23 Fixes & Spell Haste Enchant:** *Arcane Wrath* & *Counterspell* now benefit from *Arcane Subtlety* (and *Arcane Wrath* from Gnome *Eureka!*, Dec 17); *Blizzard* enforces line-of-sight (Build 71619); **Arcanum of Rapidity** now grants **+1% Spell Haste**!',
+      '**Tier 1 Set (Warden Token — Loren Ravenlock):** *Manaflare Regalia* buffed to **iLvl 68–72** (Dec 14) with **2× 4pc (+14 SP)**; 5pc cuts *Arcane Power* CD by 60s, extends *Combustion* to 4 crits, and adds +5% *Fingers of Frost* proc chance.',
+      '**Chase Raid Drops & Hyjal Tip:** *Key to the Kingdom* (+98 SP / +1% Crit, Onyxia), *Deepburn Mantle* (Secret Boss Umbrinoth), *Prism of Duality* (Anara), *Warden\'s Signet of Brilliance* (Watchers Exalted), **Darkmoon Card: Blue Dragon**, and **Rousing Seed Pod** (Hyjal Revered) for 2 Artisan\'s Tier crafts.'
     ]
   },
   warlock: {
@@ -144,9 +144,9 @@ export const CLASSES = {
     ],
     onyxia: 'Soulstone a healer before the pull, and keep Healthstones handy for the breath phases.',
     tier1Update: [
-      '**Dec 8–11 Tuning:** **Healthstones received a +25% buff** on Dec 8, pet auto-attack nerf softened to **-17%** (Dec 10), and lower-rank *Drain Life* (R1–4 +20%, R5 +9%) buffed for leveling on Dec 11 (R6 unchanged).',
-      '**Tier 1 Set (Harbinger Token — Loren Ravenlock):** *Demonheart Raiment* gained a **second 4pc bonus (+14 Spell Power)** on Dec 10; run 5/6 pieces with Feet or Chest as your flex off-piece.',
-      '**Chase Raid Drops:** *Soulrip Staff* (Kathris), *Gallowsbough* & *The Hanging Thread* (Khalith), *Key to the Kingdom* (Onyxia), *Prism of Duality* (Anara Chillwind), and *Warden\'s Signet of Brilliance* (Watchers Exalted).'
+      '**Dec 17–23 Build 71619 Demon Scaling & Fixes (LIVE):** Warlock demons now inherit master **creature-type Attack Power & Spell Damage** across all 8 creature types (e.g., *Blessed Wizard Oil* vs Undead)! Dec 17 fixed *Rain of Fire* channel erroneously scaling with Haste; Dec 18 added free Level 40 Apprentice Riding recovery at *Zevrost* & *Ursula Deline*; **Arcanum of Rapidity** now gives **+1% Spell Haste**!',
+      '**Tier 1 Meta & Set:** **Affliction** sits near the top of caster DPS across Barrow Deeps & Hyjal Summit. *Demonheart Raiment* upgraded to **iLvl 68–72** (Dec 14) with **2× 4pc (+14 SP)**.',
+      '**Chase Raid Drops:** *Soulrip Staff* (Kathris), *Key to the Kingdom* (+98 SP / +1% Crit, Onyxia), *Deepburn Mantle* & *Legwraps of Gathering Flame* (Secret Boss Umbrinoth), *Prism of Duality* (Anara), and *Warden\'s Signet of Brilliance* (Watchers Exalted).'
     ]
   },
   druid: {
@@ -161,9 +161,9 @@ export const CLASSES = {
     ],
     onyxia: 'Save **Rebirth** for a tank or main healer, and Innervate your healers during the long air phase.',
     tier1Update: [
-      '**Dec 4–10 Tuning:** **Bear Druid tank survival buffed** Dec 7 (alongside -25% Barrow Deeps/Hyjal enemy melee damage Dec 10). Note: *Plated Armorfish* (+150 armor) no longer multiplies in Bear/Dire Bear Form since Dec 1.',
-      '**Tier 1 Sets (Warden Token — Loren Ravenlock):** Four dedicated sets — *Grovekeeper Raiment* (Resto), *Grovekeeper Rage* (Bear), *Grovekeeper Eclipse* (Balance — 5pc updated Dec 9 + **2× 4pc +14 SP** Dec 10), and *Grovekeeper Ferocity* (Cat — **2× 4pc +24 AP** Dec 10).',
-      '**Legendary & Chase Drops:** Resto Druids can forge [**Taldramir, the Whispering Wood**](#guides/guide-taldramir-legendary) (Hyjal Summit). Feral & Balance chase *Sorlandris, Branch of a Thousand Shapes* (The Wild King) and *Ring of Feral Hunger* (Barrow Deeps trash).'
+      '**Dec 14–23 Tuning & Fixes:** All four *Grovekeeper* T1 sets upgraded to **iLvl 68–72** on Dec 14; Dec 17 fixed *Leader of the Pack* and *Moonkin Aura* improperly stacking with *Camp Chair*; **Arcanum of Rapidity** now gives **+1% Attack & Spell Haste** (great for Balance/Resto/Feral)!',
+      '**Tier 1 Sets (Warden Token — Loren Ravenlock):** Four dedicated sets — *Grovekeeper Raiment* (Resto), *Grovekeeper Rage* (Bear), *Grovekeeper Eclipse* (Balance — **2× 4pc +14 SP**), and *Grovekeeper Ferocity* (Cat — **2× 4pc +24 AP**).',
+      '**Legendary & Chase Drops:** Resto Druids can forge [**Taldramir, the Whispering Wood**](#guides/guide-taldramir-legendary) (Hyjal Summit) and chase *Umbrinoth\'s Heart* (Secret Boss Umbrinoth). Feral & Balance chase *Sorlandris* (iLvl 70, 67.2 DPS, The Wild King) and *Ring of Feral Hunger*.'
     ]
   }
 };

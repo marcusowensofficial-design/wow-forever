@@ -75,8 +75,8 @@
     "id": 18329,
     "type": "Item / Kit",
     "name": "Arcanum of Rapidity",
-    "stats": "Attack Speed +1%",
-    "source": "where it comes from isn't known yet",
+    "stats": "Attack & Spell Haste +1% (Dec 22–23 Hotfix)",
+    "source": "Shen'dralar Libram of Rapidity turn-in (Dire Maul Athenaeum)",
     "tag": "f"
   },
   "i18330": {
