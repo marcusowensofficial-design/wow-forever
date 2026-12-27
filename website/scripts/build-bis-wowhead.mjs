@@ -31,6 +31,8 @@ const WH_ALTS = fs.existsSync(WH_ALTS_FILE) ? JSON.parse(fs.readFileSync(WH_ALTS
 const OLD_SRC = fs.existsSync(OLD_SRC_FILE) ? JSON.parse(fs.readFileSync(OLD_SRC_FILE, 'utf8')) : { items: {} };
 const DEC14_FILE = path.join(ROOT, 'data', 'scraped', 'raid-items-dec14.json');
 const DEC14_ITEMS = fs.existsSync(DEC14_FILE) ? (JSON.parse(fs.readFileSync(DEC14_FILE, 'utf8')).items || {}) : {};
+const WH_TIPS_FILE = path.join(ROOT, 'data', 'scraped', 'wowhead-bis-tooltips.json');
+const WH_TIPS = fs.existsSync(WH_TIPS_FILE) ? (JSON.parse(fs.readFileSync(WH_TIPS_FILE, 'utf8')).items || {}) : {};
 
 // Global icon index across all Wowhead verbatim planner slots + local raids/reals/reps/old tooltips
 const extraIconById = new Map();
@@ -394,13 +396,25 @@ function classifyTab(tabName, slots, isPlaceholder) {
   const n = String(tabName || '').toLowerCase();
   const hasRaidGear = (slots || []).some(sl => sl[1] >= 278000 || raidSourceById.has(sl[1]));
   if (isPlaceholder && /raid/.test(n)) return { kind: 'raid', label: 'Raid BiS (Wowhead WIP)' };
-  if (/^raid\b|tier 1|phase 1 bis|true bis|alternative bis/.test(n) && (hasRaidGear || /raid|tier 1/.test(n))) {
-    const clean = /^best in slot gear/i.test(tabName) ? 'Raid BiS' : tabName;
-    return { kind: 'raid', label: clean };
-  }
-  if (/budget|approachable|low effort|realistic/.test(n)) {
+
+  // Explicit Budget / Realistic / Approachable Pre-Raid tabs
+  if (/budget|approachable|low effort|realistic|max mana/.test(n)) {
     return { kind: 'budget', label: tabName };
   }
+
+  // Explicit Pre-Raid / Pre-BiS tabs (must check BEFORE generic "bis" / "best in slot"!)
+  if (/pre[\s-]?raid|pre[\s-]?bis/.test(n)) {
+    const clean = /^pre-raid best in slot gear/i.test(tabName) ? 'Pre-Raid BiS' : tabName;
+    return { kind: 'preraid', label: clean };
+  }
+
+  // Raid BiS tabs: explicit raid/T1/P1 keywords OR any BiS/spec-variant tab equipped with Tier 1 raid gear
+  const hasRaidTitle = /\braid\b|tier 1|phase 1|\bp1\b|true bis|alternative bis|active bis|5pc|best in slot\s*\(|^best in slot$/.test(n);
+  if (hasRaidTitle || hasRaidGear) {
+    const clean = /^(?:raid )?best in slot gear\b/i.test(tabName) ? 'Raid BiS' : tabName;
+    return { kind: 'raid', label: clean };
+  }
+
   const clean = /^best in slot gear|^pre-raid best in slot gear/i.test(tabName) ? 'Pre-Raid BiS' : tabName;
   return { kind: 'preraid', label: clean };
 }
@@ -430,21 +444,24 @@ function buildItem(slotEntry, rank, opts = {}) {
   const db = dbById.get(id);
   const old = OLD_SRC.items[id];
   const live14 = DEC14_ITEMS[String(id)];
+  const whTip = WH_TIPS[String(id)];
   const oldLines = old?.tt?.html ? tooltipLines(old.tt.html) : [];
-  const icon = resolveIcon(id, live14?.icon || iconSlug, opts.slotGroup);
+  const icon = resolveIcon(id, live14?.icon || whTip?.icon || iconSlug, opts.slotGroup);
   const enchantText = (enchants || []).map(e => (e.name || '').replace(/^Enchant\s+/i, '').replace(/\s*-\s*/, ' ')).filter(Boolean).join(', ');
-  const ilvl = live14?.ilvl || db?.ilvl || (srcInfo.avail === 'raid' ? 65 : (quality === 4 ? 60 : 58));
-  const stats = live14?.stats || db?.stats || (srcInfo.avail === 'raid' ? `iLvl ${ilvl} Tier 1 Raid` : '');
+  const ilvl = live14?.ilvl || whTip?.ilvl || db?.ilvl || (srcInfo.avail === 'raid' ? 65 : (quality === 4 ? 60 : 58));
+  const stats = live14?.stats || whTip?.stats || db?.stats || (srcInfo.avail === 'raid' ? `iLvl ${ilvl} Tier 1 Raid` : '');
   const lines = (live14?.lines && live14.lines.length)
     ? live14.lines
-    : (oldLines.length ? oldLines : [live14?.name || name, `Item Level ${ilvl}`, stats || srcInfo.source].filter(Boolean));
+    : ((whTip?.lines && whTip.lines.length)
+      ? whTip.lines
+      : (oldLines.length ? oldLines : [live14?.name || whTip?.name || name, `Item Level ${ilvl}`, stats || srcInfo.source].filter(Boolean)));
 
   return {
     rank,
-    quality: `q${Math.max(1, Math.min(5, quality || 3))}`,
+    quality: `q${Math.max(1, Math.min(5, quality || whTip?.quality || 3))}`,
     itemId: String(id),
     tipId: String(id),
-    name: live14?.name || name,
+    name: live14?.name || whTip?.name || name,
     icon,
     side: 'both',
     source: srcInfo.source,
@@ -454,7 +471,7 @@ function buildItem(slotEntry, rank, opts = {}) {
     altLabel: cleanAltLabel(opts.altLabel || ''),
     stats,
     ilvl,
-    reqLevel: live14?.reqLevel || db?.reqLevel || 60,
+    reqLevel: live14?.reqLevel || whTip?.reqLevel || db?.reqLevel || 60,
     lines,
     enchant: enchantText,
     mats: ''
@@ -632,11 +649,11 @@ for (const [classId] of CLASSES) {
 }
 
 const meta = {
-  version: '1.60.1.71346',
+  version: '1.60.1.71619',
   level: 60,
   title: 'Level 60 Raid BiS & Pre-Raid BiS (Wowhead 1-to-1)',
-  phase: 'Tier 1 Raids Live — Verbatim Wowhead Gear Planners (Dec 11, 2026)',
-  lastUpdated: '2026-12-12',
+  phase: 'Tier 1 Raids Live · Post-Dec 14 Overhaul & Umbrinoth (Dec 27, 2026)',
+  lastUpdated: WH.collectedAt || '2026-12-27',
   source: 'Wowhead Forever Class BiS Gear Planners & Per-Slot Alternatives (1-to-1 Verbatim)',
   sourceUrl: 'https://www.wowhead.com/forever/guides/classes',
   stats
@@ -644,7 +661,7 @@ const meta = {
 
 const banner = `/**
  * World of Warcraft: Forever - Level 60 Raid BiS, Pre-Raid BiS & Budget BiS (1-to-1 Wowhead Verbatim)
- * GENERATED by scripts/build-bis-wowhead.mjs from data/scraped/wowhead-bis-verbatim.json (Dec 11, 2026).
+ * GENERATED by scripts/build-bis-wowhead.mjs from data/scraped/wowhead-bis-verbatim.json (${WH.collectedAt || '2026-12-27'}).
  */
 `;
 fs.writeFileSync(OUT_60, `${banner}if (typeof window !== 'undefined') {\n  window.WOW_BIS_METADATA_60 = ${JSON.stringify(meta, null, 2)};\n  window.WOW_BIS_DATA_60 = ${JSON.stringify(data)};\n}\n`);

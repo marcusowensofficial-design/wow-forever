@@ -13,7 +13,7 @@
   const FILE_VERSIONS = {
     "js/data/bis-data.js": "949bb94bf8",
     "js/data/bis-enhancements-data.js": "6f267019e2",
-    "js/data/bis-t1-data.js": "a2e00f96eb",
+    "js/data/bis-t1-data.js": "336cc711a8",
     "js/data/changes-data.js": "410dd5e9df",
     "js/data/class-progression-data.js": "4ae001c8c9",
     "js/data/forever-instances-data.js": "49bfc9a573",
