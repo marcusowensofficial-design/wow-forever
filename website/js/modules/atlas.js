@@ -385,8 +385,7 @@ function renderPvPSchedule() {
   const battlegrounds = pvp.battlegrounds || [];
 
   tbody.innerHTML = ranks.map(r => {
-    const levelReq = r.rank <= 3 ? 'Level 10+' : (r.rank === 4 ? 'Level 30' : (r.rank <= 6 ? 'Level 40+' : (r.rank <= 10 ? 'Level 50+' : 'Level 60')));
-    const isBetaUnlocked = r.rank <= 4;
+    const levelReq = r.rank <= 3 ? 'Level 10+' : (r.rank === 4 ? 'Level 30+' : (r.rank <= 6 ? 'Level 40+' : (r.rank <= 10 ? 'Level 50+' : 'Level 60')));
     return `
       <tr>
         <td><span class="pvp-rank-pill">Rank ${r.rank}</span></td>
@@ -394,8 +393,8 @@ function renderPvPSchedule() {
         <td><span class="pvp-horde-title">${escapeHtml(r.titleH)}</span></td>
         <td><strong>${r.rpNeeded.toLocaleString()} RP</strong></td>
         <td>
-          <span style="color: ${isBetaUnlocked ? '#34d399' : '#94a3b8'}; font-weight: 600;">
-            ${levelReq} ${isBetaUnlocked ? (r.rank === 4 ? '✓ Phase 2 Cap' : '✓ Active') : '🔒 Launch'}
+          <span style="color: #34d399; font-weight: 600;">
+            ${levelReq} ✓ Active
           </span>
         </td>
         <td><span style="color: #cbd5e1;">${escapeHtml(r.unlock)}</span></td>

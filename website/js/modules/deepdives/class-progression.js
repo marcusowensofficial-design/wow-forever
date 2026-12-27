@@ -66,7 +66,7 @@
             <h3><span>📖</span> 1–60 Class Spellbook & Ability Ranks</h3>
             <p>Every ability, spell rank, and passive trained from your Class Trainer from Level 1 to 60 in WoW Forever.</p>
           </div>
-          <div class="progression-header-badge">Build 1.60.1.71037 Verified</div>
+          <div class="progression-header-badge">Build 1.60.1.71619 Verified</div>
         </div>
 
         <!-- Controls Bar -->

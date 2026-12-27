@@ -711,7 +711,7 @@ function renderFloatingTooltip(card, e, tooltip) {
   }
 
   if (isForeverDiscovery) {
-    const liveBuild = window.WOW_FOREVER_DATA?.metadata?.clientBuild || '1.60.1.71037';
+    const liveBuild = window.WOW_FOREVER_DATA?.metadata?.clientBuild || '1.60.1.71619';
     html += `<div class="wow-tip-source" style="color: #c084fc; font-weight: 700; border-top-color: #a855f7;">🏰 New in WoW Forever (Live Build ${escapeHtml(liveBuild)})</div>`;
   }
 

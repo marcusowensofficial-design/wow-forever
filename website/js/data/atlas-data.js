@@ -1240,7 +1240,7 @@ window.WOW_ATLAS_DATA = {
         "rpNeeded": 1200,
         "rpTotal": 3900,
         "earliestWeek": 2,
-        "unlock": "Premier Master Sergeant's Insignia (Phase 2 Cap)"
+        "unlock": "Premier Master Sergeant's Insignia"
       },
       {
         "rank": 5,

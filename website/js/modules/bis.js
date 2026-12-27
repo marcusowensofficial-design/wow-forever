@@ -472,7 +472,7 @@ function renderBiSApp() {
           </p>
           <div class="bis-tip-item">
             <span>🛡️</span>
-            <div><strong>Live Build 1.60.1.71346:</strong> Full ranked listings with all drop sources and crafting recipes extracted directly.</div>
+            <div><strong>Live Build 1.60.1.71619:</strong> Full ranked listings with all drop sources and crafting recipes extracted directly.</div>
           </div>
         </div>
         `}

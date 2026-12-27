@@ -136,7 +136,7 @@
           <div><span class="bis-avail-num raid">${count('raid')}</span><span>Tier 1 Raid (Live)</span></div>
           <div><span class="bis-avail-num unavailable">${count('unavailable')}</span><span>Not in Forever</span></div>
         </div>
-        <p class="bis-stat-disclaimer">${spec.isWowheadVerbatim ? `1-to-1 verbatim Wowhead "${escapeHtml(spec.activeSetName || 'BiS')}" set (Build 1.60.1.71346).` : (spec.tier === 't1' ? 'Tier 1 Raid Target set (Wowhead Raid BiS tab still WIP for this spec). Build 1.60.1.71346.' : 'Level 60 pre-raid list verified for Build 1.60.1.71346.')}</p>
+        <p class="bis-stat-disclaimer">${spec.isWowheadVerbatim ? `1-to-1 verbatim Wowhead "${escapeHtml(spec.activeSetName || 'BiS')}" set (Build 1.60.1.71619).` : (spec.tier === 't1' ? 'Tier 1 Raid Target set (Dec 14 Overhaul + Umbrinoth iLvl 72–75 · Build 1.60.1.71619).' : 'Level 60 pre-raid list verified for Build 1.60.1.71619.')}</p>
       </div>
 
       <div class="bis-talents-card">

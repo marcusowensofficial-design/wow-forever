@@ -37,9 +37,9 @@
       return `
         <div class="beta-builds-wrapper">
           <div class="beta-builds-header-callout">
-            <h3 style="color: #fff; font-size: 1.3rem;">⚡ Level 20 & 30 Closed Beta Spec Builds</h3>
+            <h3 style="color: #fff; font-size: 1.3rem;">⚡ Level 20 &amp; 30 Midway Spec Builds</h3>
             <p style="color: #cbd5e1; font-size: 0.95rem; margin-top: 0.4rem;">
-              Theorycrafted talent builds and dungeon rotations for this class are currently being compiled from closed beta testing.
+              Midway leveling talent builds and dungeon rotations for this class are available in the interactive Talent Calculator.
             </p>
           </div>
         </div>

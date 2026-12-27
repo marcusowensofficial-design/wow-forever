@@ -115,7 +115,7 @@
   function renderMountCard(m) {
     const sideIcon = m.faction === 'Horde' ? '🦅' : (m.faction === 'Alliance' ? '🦁' : '🕊️');
     const sideColor = m.faction === 'Horde' ? '#ef4444' : (m.faction === 'Alliance' ? '#3b82f6' : '#94a3b8');
-    const displayImg = m.image || 'images/mounts/brown-horse.webp';
+    const displayImg = m.image || 'images/mounts/10426.webp';
 
     return `
       <div class="collection-item-card" style="background:#0f172a;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:0.9rem;display:flex;flex-direction:column;justify-content:space-between;gap:0.75rem;transition:border-color 0.15s ease,transform 0.15s ease;">
