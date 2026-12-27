@@ -73,8 +73,8 @@
       name: 'Fire Resistance',
       icon: '🔥',
       color: '#f97316',
-      raidUse: "Onyxia's Lair (40m) · Future Molten Core / BWL",
-      targetNote: 'Onyxia Tanks: 150–200+ FR buffed (Onyxia Scale Cloak + Drakefire Amulet + Dark Iron/Enchants). DPS/Healers: Onyxia Scale Cloak + Greater Fire Protection Potion.',
+      raidUse: "The Barrow Deeps (Secret Boss #9 Umbrinoth) · Onyxia's Lair (40m)",
+      targetNote: 'Umbrinoth (Unnerfed Dec 16): Fire Res Aura/Totem + GFPP & Tank FR pieces cut relentless Rain of Chaos & Infernal Slash spikes. Onyxia Tanks: 150–200+ FR buffed (Onyxia Scale Cloak + Drakefire Amulet + Dark Iron/Enchants).',
       auraBuff: 'Fire Resistance Aura / Totem (+60 FR) · Mark of the Wild (+20/+27 All Res)',
       potion: { id: 13457, name: 'Greater Fire Protection Potion', icon: 'inv_potion_24', note: 'Absorbs 1,950–3,250 Fire dmg (pre-pot 2 min before pull!)' },
       enchants: [
@@ -219,22 +219,22 @@
     raid: true,
     category: 'Dungeons & Raids',
     title: 'World Bosses & Raid Resistance Prep: Fire, Nature, Frost, Shadow & Arcane Gear Guide',
-    source: 'item-database-data.js · Tier 1 Live Tuning (Dec 11 Hotfixes) · Classic World Boss Compendium',
+    source: 'item-database-data.js · Tier 1 Live Tuning (Build 1.60.1.71619 · Post-Dec 16 Nerfs & Umbrinoth) · Classic World Boss Compendium',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_potion_22.jpg',
-    summary: 'Complete Raid Resistance gearing & World Boss playbook: Fire Res (Onyxia), Nature Res (Hyjal Summit & Nightmare Dragons), Frost/Arcane Res (Barrow Deeps Well of Sorrow & Anara Chillwind post-Dec 11), Shadow Res (Kathris & Kazzak), plus interactive Codex Resistance Lookup.',
+    summary: 'Complete Raid Resistance gearing & World Boss playbook: Fire Res (Secret Boss Umbrinoth & Onyxia), Nature Res (Hyjal Summit & Nightmare Dragons), Frost/Arcane Res (Well of Sorrow & Anara Chillwind), Shadow Res (Kathris & Kazzak), plus interactive Codex Resistance Lookup.',
     content: `### Overview: Why Resistance Gear Matters in WoW Forever
 
-Because **World Buffs are disabled inside raids**, survival and healer mana efficiency are king in Tier 1 progression—especially after the **December 11 Round 2 hotfix** made **Anara Chillwind's** *Singularity*, *Starfall*, and *Lunar Venting* resistable!
+Because **World Buffs are disabled inside raids**, survival and healer mana efficiency are king in Tier 1 progression—especially for **Secret Boss #9 Umbrinoth** (explicitly excluded from the **December 16** raid nerfs, where *Rain of Chaos* punishes raids without Fire Resistance) and **Anara Chillwind** (whose *Singularity*, *Starfall*, and *Lunar Venting* became resistable in Dec 11 tuning)!
 
 💡 **Interactive Tool:** Open the **[Tier 1 Raids → 🛡️ World Bosses & Resistance Gear](#codex/raids)** explorer to filter verified Fire, Nature, Frost, Shadow, and Arcane pieces by slot and armor type, or check your live 5-school totals on the **[BiS Paper-Doll](#bis)**!
 
 ---
 
-### Tier 1 Raid Resistance Matrix (Patch 1.60.1)
+### Tier 1 Raid Resistance Matrix (Build 1.60.1.71619)
 
 | School | Primary Encounters | Aura / Totem (+60) | Key Protection Potion | Target Prep |
 |---|---|---|---|---|
-| **🔥 Fire** | **Onyxia's Lair** (40m) | Fire Resistance Aura / Totem | [Greater Fire Protection Potion](https://www.wowhead.com/forever/item=13457) | Tanks: 150–200+ FR buffed ([Drakefire Amulet](https://www.wowhead.com/forever/item=16309), [Onyxia Scale Cloak](https://www.wowhead.com/forever/item=15138), [Dark Iron Helm](https://www.wowhead.com/forever/item=19148) / [Dark Iron Leggings](https://www.wowhead.com/forever/item=17013)); Raid: Cloak + GFPP |
+| **🔥 Fire** | **The Barrow Deeps** (*Secret Boss #9 Umbrinoth* — unnerfed Dec 16!) · **Onyxia's Lair** (40m) | Fire Resistance Aura / Totem | [Greater Fire Protection Potion](https://www.wowhead.com/forever/item=13457) | Umbrinoth: FR Aura/Totem + GFPP + Tank FR swaps for *Rain of Chaos* & *Infernal Slash*. Onyxia Tanks: 150–200+ FR buffed ([Drakefire Amulet](https://www.wowhead.com/forever/item=16309), [Onyxia Scale Cloak](https://www.wowhead.com/forever/item=15138), [Dark Iron Helm](https://www.wowhead.com/forever/item=19148) / [Dark Iron Leggings](https://www.wowhead.com/forever/item=17013)) |
 | **🌿 Nature** | **Hyjal Summit** (*Bandalar*, *Ancient of Decay*, *Nythus*, *The Wild King*) · **Dragons of Nightmare** | Nature Resistance Totem / Aspect of the Wild | [Greater Nature Protection Potion](https://www.wowhead.com/forever/item=13458) | Raid Aura/Totem mandatory; Maraudon farmable [Heart of Noxxion](https://www.wowhead.com/forever/item=17744), [Grovekeeper's Drape](https://www.wowhead.com/forever/item=17739), [Chloromesh Girdle](https://www.wowhead.com/forever/item=17750) + GNPP |
 | **❄️ Frost** | **The Barrow Deeps** (*Chillhowl*, *Well of Sorrow*) · **Hyjal Summit** (*Anara Chillwind*) | Frost Resistance Aura / Totem | [Greater Frost Protection Potion](https://www.wowhead.com/forever/item=13456) | Tanks & squishy DPS: Aura/Totem + [Icy Cloak](https://www.wowhead.com/forever/item=4327) / [Frigid Ring](https://www.wowhead.com/forever/item=18679) + GFrPP softens *Hydraulic Press* & *Starfall* |
 | **🟣 Shadow** | **Hyjal Summit** (*Kathris*) · **Barrow Deeps** (*Vord'anaar*) · **Lord Kazzak** | Shadow Protection / Shadow Resistance Aura | [Greater Shadow Protection Potion](https://www.wowhead.com/forever/item=13459) | Priest Shadow Protection + [Juno's Shadow](https://www.wowhead.com/forever/item=17061) / [Demon's Blood](https://www.wowhead.com/forever/item=10779) + GSPP |

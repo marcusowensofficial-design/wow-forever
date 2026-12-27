@@ -190,7 +190,7 @@ Every trainer, the Honored discount and the free first mount: ${g('guide-riding-
 - Reaching **60** awards your third class Legacy milestone (after 25 and 45).
 - **Dungeons:** clear 6, 10 and then 17 different dungeons for the Novice, Experienced and Master Spelunker challenges. Since the Nov 13 hotfix, Balnazzar in Stratholme counts.
 - **Professions:** crafting professions award Legacy points at 150, 225 and 300.
-- **Raids:** Onyxia and the Tier 1 raid bosses have their own challenges from December 9.
+- **Raids:** Onyxia, Hyjal Summit, and Barrow Deeps each have live Season 1 Conqueror challenges (plus 12 separate Hardcore Legacy Points arriving Feb 4, 2027).
 
 See the ${g('guide-legacy-talents', 'Legacy System guide')} for the perk trees.
 

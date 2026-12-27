@@ -23,7 +23,7 @@ const WOW_FOREVER_DATA = {
     "currentBetaCap": 60,
     "preloadSize": "~50 GB (Battle.net)",
     "legacyPointsAtLaunch": 16,
-    "lastUpdated": "December 25, 2026"
+    "lastUpdated": "December 27, 2026"
   },
   "betaSchedule": {
     "totalDays": 37,
@@ -115,7 +115,7 @@ const WOW_FOREVER_DATA = {
       "heroTitle": "WoW Forever is LIVE!",
       "heroBadge": "Realms Online",
       "headline": "World of Warcraft: Forever is Officially Live!",
-      "subline": "The gates of Azeroth have swung open! Level to 60, gear up through 29 revamped dungeons, and prepare for Tier 1 Raids.",
+      "subline": "The gates of Azeroth have swung open! Level to 60, gear up through 10 new Forever dungeons (35 dungeon wings), and prepare for Tier 1 Raids.",
       "milestonesTitle": "Launch Progression & Milestones",
       "squadBracket": "Live Realm Progression (Level 60)"
     },

@@ -9,6 +9,11 @@
   'use strict';
   if (typeof window === 'undefined') return;
   const DATES = {
+    '2026-12-27': [
+      'guide-gold-making-60',
+      'guide-world-bosses-resistance-prep',
+      'guide-zone-mount-hyjal'
+    ],
     '2026-12-26': [
       'guide-quelshalla-umbrinoth-secret',
       'guide-crafted-tier1-artisans-tier'
@@ -43,8 +48,7 @@
     '2026-12-13': [
       'guide-zephras-isle-zone',
       'guide-pvp-battlegrounds-hub',
-      'guide-forever-reputations-farming',
-      'guide-world-bosses-resistance-prep'
+      'guide-forever-reputations-farming'
     ],
     '2026-12-12': [
       'guide-tier1-raid-consumables',
@@ -83,8 +87,6 @@
       'guide-dungeon-uldaman',
       'guide-dungeon-upper-blackrock-spire',
       'guide-dungeon-zul-farrak',
-      'guide-gold-making-60',
-      'guide-zone-mount-hyjal',
       'guide-zone-riverglades',
       'guide-zone-shendralas'
     ],

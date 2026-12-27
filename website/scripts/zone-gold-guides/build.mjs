@@ -235,7 +235,7 @@ function mountHyjal() {
     .sort((a, b) => a.level - b.level || a.faction.localeCompare(b.faction) || a.name.localeCompare(b.name));
   const out = [];
   out.push('### Overview: Mount Hyjal', '');
-  out.push('The endgame leveling zone of WoW Forever: the night elves\' sacred mountain, recovering after Archimonde\'s defeat. Blizzard describes emerging factions and a land to help rebuild; the zone also holds the entrances to the **Hyjal Summit** (20-player) and **Barrow Deeps** (10-player) raids opening on December 9.', '');
+  out.push('The endgame leveling zone of WoW Forever: the night elves\' sacred mountain, recovering after Archimonde\'s defeat. Blizzard describes emerging factions and a land to help rebuild; the zone also holds the entrances to the live **Hyjal Summit** (20-player) and **Barrow Deeps** (10-player · 9 bosses incl. Secret Boss Umbrinoth) Tier 1 raids.', '');
   out.push('| Parameter | Zone Profile |', '|---|---|');
   out.push('| **Levels** | 55–60 (Group Finder); quests run 56–60, so arrive around 57 |');
   out.push('| **Getting there** | Winterspring: fly to Everlook, ride south into Darkwhisper Gorge, and follow the road west into the mountain. No attunement reported |');
@@ -299,7 +299,7 @@ function goldGuide() {
   };
   const out = [];
   out.push('### Overview: Gold at Level 60', '');
-  out.push('Level 60 is where gold matters most: Journeyman Riding costs about **1,000 gold** (plus about 200 for a swift mount), and raids open on December 9 with a week of flasks, elixirs and repairs to pay for.', '');
+  out.push('Level 60 is where gold matters most: Journeyman Riding costs about **1,000 gold** (plus about 200 for a swift mount), and live Tier 1 raids (Barrow Deeps, Hyjal Summit & Onyxia) bring weekly flasks, elixirs, resistance potions, and repairs to pay for.', '');
   out.push(`📦 Prices below are 14-day medians from one Auction House scan (${realm}, ${scanDate}), with at least 10 listed. Your realm will differ; use them to see what sells, not as exact prices.`, '');
   out.push('---', '', '### 1. Quests Still Pay', '');
   out.push('- At level 60, finished quests **no longer turn XP into gold**. Since the Nov 10 hotfix, most **level 48+ quests reward gold** directly instead.');
@@ -307,11 +307,12 @@ function goldGuide() {
   out.push(`- ${g('guide-zone-mount-hyjal', 'Mount Hyjal')} and the classic level 55–60 zones have the most quests left at 60.`, '');
   out.push('---', '', '### 2. Gathering: What Sells', '');
   out.push('#### Herbs', '', ...table(['trade:herb']), '');
+  out.push('💡 **Dec 17–18 Herbalism Hotfix:** High-level herb nodes now yield increased herbs with a bonus chance to drop **Black Lotus** directly from high-level nodes — making open-world herbalism routes far more consistent.', '');
   out.push('#### Leather, cloth & metal', '', ...table(['trade:leather', 'trade:cloth', 'trade:metal'], 8), '');
   out.push('#### Elemental & enchanting materials', '', ...table(['trade:elemental', 'trade:enchanting'], 8), '');
   out.push('💡 Disenchanting the green and blue items from your level 55–60 dungeon runs is often worth more than vendoring them.', '');
-  out.push('---', '', '### 3. Crafting for Raid Week', '');
-  out.push('Demand spikes before December 9. These consumables already sell well:', '', ...table(['consumable:potion', 'consumable:food', 'consumable:scroll'], 8), '');
+  out.push('---', '', '### 3. Crafting for Raid Night', '');
+  out.push('Tier 1 raid-night demand stays strong across flasks, elixirs, and resistance potions (especially Fire Res for Umbrinoth & Nature Res for Hyjal). These consumables sell well:', '', ...table(['consumable:potion', 'consumable:food', 'consumable:scroll'], 8), '');
   out.push('---', '', '### 4. Vendor Flips', '');
   const flips = (M.vendorFlips || []).filter(f => f.qty >= 3).slice(0, 5);
   out.push('Some items on the Auction House sell for less than a vendor pays. Buy them and sell them to any vendor:', '');
