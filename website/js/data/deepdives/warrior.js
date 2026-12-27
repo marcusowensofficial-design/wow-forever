@@ -110,10 +110,10 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
       },
       {
         title: "Level 40 Recklessness Progression",
-        status: "demo",
-        statusLabel: "🎙️ Sodapoppin Demo Finding",
+        status: "verified",
+        statusLabel: "Live Class Trainer",
         badge: "Skill Progression",
-        desc: "The level-38 character did not yet have Recklessness; the presenter confirmed it is trained at level 40 from class trainers alongside other major capstones."
+        desc: "Recklessness is trained at Level 40 from Warrior class trainers alongside major mid-game capstones."
       },
       {
         title: "Native Cooldown Manager: Warrior Essentials",
@@ -515,7 +515,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
       }
     ],
     betaBuilds: {
-      season: "Closed Beta Phase 2",
+      season: "Season 1 · Live (Build 1.60.1.71619)",
       levelCap: 30,
       talentPointsTotal: 21,
       legacyPointsNotice: "Legacy Milestones allow up to +5 additional points at Level 30 (26 total points).",

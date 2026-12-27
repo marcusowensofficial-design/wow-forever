@@ -41,8 +41,10 @@ for (const raid of raidsData.raids) {
   }
 }
 
-// Verified special Tier 1 era endgame items (Watchers Exalted rings, Darkmoon Decks Dec 9, Taldramir Legendary)
+// Verified special Tier 1 era endgame items (Umbrinoth iLvl 72–75 drops, Watchers Exalted rings, Darkmoon Decks, Taldramir Legendary)
 const SPECIAL_T1_ITEMS = {
+  278685: { name: 'Armplates of Dominion', quality: 4, ilvl: 75, icon: 'inv_bracer_17', source: 'Umbrinoth (Secret 9th Boss, Barrow Deeps 10m · Rare Chase Drop)', cat: 'raid', stats: '370 Armor · +23 Str · +10 Sta · Reduces chance to be Dodged or Parried' },
+  278913: { name: "Umbrinoth's Heart", quality: 4, ilvl: 72, icon: 'inv_jewelry_necklace_19', source: 'Umbrinoth (Secret 9th Boss, Barrow Deeps 10m)', cat: 'raid', stats: '+12 Sta · +10 Int · +11 Spi · +Spell Damage & Healing' },
   266153: { name: 'Taldramir, the Whispering Wood', quality: 5, ilvl: 65, icon: 'inv_staff_30', source: 'Healer Legendary Quest Chain (Nythus → The Wild King, Hyjal Summit)', cat: 'raid', stats: '+10 Sta · +38 Int · +15 Spi · +176 Heal / +58 SP · Wisp 720 HoT (<20% instant flourish)' },
   275981: { name: "Warden's Signet of Ferocity", quality: 4, ilvl: 68, icon: 'inv_jewelry_ring_25', source: 'The Watchers — Exalted (Nelanna Keeneye, Winterspring /way 52.8 40.4)', cat: 'vendor', stats: '+14 Sta · +1% Hit · +34 AP' },
   275982: { name: "Warden's Signet of Brilliance", quality: 4, ilvl: 68, icon: 'inv_jewelry_ring_25', source: 'The Watchers — Exalted (Nelanna Keeneye, Winterspring /way 52.8 40.4)', cat: 'vendor', stats: '+1% Spell Crit · Spell Power (Exalted Watchers Ring)' },
@@ -57,13 +59,13 @@ const SPECIAL_T1_ITEMS = {
 // Map each of the 28 specs to its Tier 1 Set ID + flex-slot override (the 1 slot kept as off-piece out of 6 T1 pieces)
 // + stat-verified post-Dec-14 Tier 1 raid chase upgrades (re-audited after the Dec 14 375-item overhaul)
 const SPEC_T1_CONFIG = {
-  'warrior/arms': { setId: 2102, flexSlot: 'head', upgrades: { neck: 278475, back: 278412, wrist: 278549, waist: 278303, finger1: 275981, finger2: 278311, trinket1: 19289, trinket2: 278939, mainHand: 278217 } },
-  'warrior/fury': { setId: 2102, flexSlot: 'head', upgrades: { neck: 18404, back: 18204, wrist: 278549, waist: 278303, finger1: 275981, finger2: 278311, trinket1: 19289, trinket2: 278939, mainHand: 17075, offHand: 17068 } },
-  'warrior/protection': { setId: 2103, flexSlot: 'hands', upgrades: { neck: 278538, back: 278550, wrist: 278445, waist: 278513, finger1: 275984, finger2: 18813, trinket1: 278208, trinket2: 19287, mainHand: 278218, offHand: 278216 } },
+  'warrior/arms': { setId: 2102, flexSlot: 'head', upgrades: { neck: 278475, back: 278412, wrist: 278685, waist: 278303, finger1: 275981, finger2: 278311, trinket1: 19289, trinket2: 278939, mainHand: 278217 } },
+  'warrior/fury': { setId: 2102, flexSlot: 'head', upgrades: { neck: 18404, back: 18204, wrist: 278685, waist: 278303, finger1: 275981, finger2: 278311, trinket1: 19289, trinket2: 278939, mainHand: 17075, offHand: 17068 } },
+  'warrior/protection': { setId: 2103, flexSlot: 'hands', upgrades: { neck: 278538, back: 278550, wrist: 278685, waist: 278513, finger1: 275984, finger2: 18813, trinket1: 278208, trinket2: 19287, mainHand: 278218, offHand: 278216 } },
 
-  'paladin/holy': { setId: 2107, flexSlot: 'feet', upgrades: { neck: 278453, back: 278317, wrist: 278657, finger1: 278498, finger2: 280213, trinket1: 19288, trinket2: 17064, mainHand: 278551, ranged: 278278 } },
+  'paladin/holy': { setId: 2107, flexSlot: 'feet', upgrades: { neck: 278913, back: 278317, wrist: 278657, finger1: 278498, finger2: 280213, trinket1: 19288, trinket2: 17064, mainHand: 278551, ranged: 278278 } },
   'paladin/protection': { setId: 2108, flexSlot: 'feet', upgrades: { neck: 278538, back: 278550, wrist: 278445, waist: 278424, finger1: 278927, finger2: 18813, trinket1: 278208, trinket2: 19287, mainHand: 278221, offHand: 278216, ranged: 278278 } },
-  'paladin/retribution': { setId: 2106, flexSlot: 'head', upgrades: { neck: 278475, back: 278412, wrist: 278549, waist: 278303, finger1: 275981, finger2: 278311, trinket1: 19289, trinket2: 278939, mainHand: 278661, ranged: 278278 } },
+  'paladin/retribution': { setId: 2106, flexSlot: 'head', upgrades: { neck: 278475, back: 278412, wrist: 278685, waist: 278303, finger1: 275981, finger2: 278311, trinket1: 19289, trinket2: 278939, mainHand: 278661, ranged: 278278 } },
 
   'hunter/beast-mastery': { setId: 2101, flexSlot: 'feet', upgrades: { neck: 278298, back: 278962, wrist: 278473, waist: 278256, finger1: 275981, finger2: 278433, trinket1: 278487, trinket2: 278939, mainHand: 278614, ranged: 278219 } },
   'hunter/marksmanship': { setId: 2101, flexSlot: 'feet', upgrades: { neck: 278298, back: 278962, wrist: 278473, waist: 278256, finger1: 275981, finger2: 278433, trinket1: 278487, trinket2: 278939, mainHand: 278614, ranged: 278219 } },
@@ -73,26 +75,26 @@ const SPEC_T1_CONFIG = {
   'rogue/combat': { setId: 2099, flexSlot: 'shoulder', upgrades: { neck: 18404, back: 18204, wrist: 278435, waist: 278308, finger1: 275981, finger2: 278426, trinket1: 19289, trinket2: 278939, mainHand: 17075, offHand: 278224, ranged: 228165 } },
   'rogue/subtlety': { setId: 2099, flexSlot: 'shoulder', upgrades: { neck: 18404, back: 18204, wrist: 278435, waist: 278308, finger1: 275981, finger2: 278426, trinket1: 19289, trinket2: 278939, mainHand: 278461, offHand: 228162, ranged: 228165 } },
 
-  'priest/discipline': { setId: 2104, flexSlot: 'feet', upgrades: { neck: 278453, back: 278317, wrist: 278505, waist: 278272, finger1: 278498, finger2: 280213, trinket1: 19288, trinket2: 17064, mainHand: 266153, ranged: 278667 } },
-  'priest/holy': { setId: 2104, flexSlot: 'feet', upgrades: { neck: 278453, back: 278317, wrist: 278505, waist: 278272, finger1: 278498, finger2: 280213, trinket1: 19288, trinket2: 17064, mainHand: 266153, ranged: 278667 } },
-  'priest/shadow': { setId: 2105, flexSlot: 'feet', upgrades: { neck: 278546, back: 17078, wrist: 278210, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 278229, ranged: 278226 } },
+  'priest/discipline': { setId: 2104, flexSlot: 'feet', upgrades: { neck: 278913, back: 278317, wrist: 278505, waist: 278272, finger1: 278498, finger2: 280213, trinket1: 19288, trinket2: 17064, mainHand: 266153, ranged: 278667 } },
+  'priest/holy': { setId: 2104, flexSlot: 'feet', upgrades: { neck: 278913, back: 278317, wrist: 278505, waist: 278272, finger1: 278498, finger2: 280213, trinket1: 19288, trinket2: 17064, mainHand: 266153, ranged: 278667 } },
+  'priest/shadow': { setId: 2105, flexSlot: 'feet', upgrades: { neck: 278913, back: 17078, wrist: 278210, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 278229, ranged: 278226 } },
 
-  'shaman/elemental': { setId: 2111, flexSlot: 'feet', upgrades: { neck: 278546, back: 278539, wrist: 279494, waist: 279489, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 278209, offHand: 278658, ranged: 278440 } },
+  'shaman/elemental': { setId: 2111, flexSlot: 'feet', upgrades: { neck: 278913, back: 278539, wrist: 279494, waist: 279489, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 278209, offHand: 278658, ranged: 278440 } },
   'shaman/enhancement': { setId: 2110, flexSlot: 'shoulder', upgrades: { neck: 278475, back: 18204, wrist: 278473, waist: 279497, finger1: 275981, finger2: 278433, trinket1: 19289, trinket2: 278939, mainHand: 278669, ranged: 278963 } },
-  'shaman/restoration': { setId: 2109, flexSlot: 'feet', upgrades: { neck: 278453, back: 278317, wrist: 278257, waist: 278295, finger1: 278498, finger2: 280213, trinket1: 19288, trinket2: 17064, mainHand: 266153, ranged: 278963 } },
+  'shaman/restoration': { setId: 2109, flexSlot: 'feet', upgrades: { neck: 278913, back: 278317, wrist: 278257, waist: 278295, finger1: 278498, finger2: 280213, trinket1: 19288, trinket2: 17064, mainHand: 266153, ranged: 278963 } },
 
-  'mage/arcane': { setId: 2098, flexSlot: 'feet', upgrades: { neck: 278546, back: 278539, wrist: 278210, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 19288, mainHand: 228166, ranged: 278305 } },
-  'mage/fire': { setId: 2098, flexSlot: 'feet', upgrades: { neck: 278546, back: 17078, wrist: 279047, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 278229, ranged: 278305 } },
-  'mage/frost': { setId: 2098, flexSlot: 'feet', upgrades: { neck: 278546, back: 17078, wrist: 278928, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 228166, ranged: 278305 } },
+  'mage/arcane': { setId: 2098, flexSlot: 'feet', upgrades: { neck: 278913, back: 278539, wrist: 278210, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 19288, mainHand: 228166, ranged: 278305 } },
+  'mage/fire': { setId: 2098, flexSlot: 'feet', upgrades: { neck: 278913, back: 17078, wrist: 279047, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 278229, ranged: 278305 } },
+  'mage/frost': { setId: 2098, flexSlot: 'feet', upgrades: { neck: 278913, back: 17078, wrist: 278928, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 228166, ranged: 278305 } },
 
-  'warlock/affliction': { setId: 2100, flexSlot: 'feet', upgrades: { neck: 278546, back: 278539, wrist: 278210, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 278229, ranged: 278226 } },
-  'warlock/demonology': { setId: 2100, flexSlot: 'feet', upgrades: { neck: 278546, back: 278539, wrist: 278210, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 228166, ranged: 278226 } },
-  'warlock/destruction': { setId: 2100, flexSlot: 'feet', upgrades: { neck: 278546, back: 17078, wrist: 279047, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 278229, ranged: 278226 } },
+  'warlock/affliction': { setId: 2100, flexSlot: 'feet', upgrades: { neck: 278913, back: 278539, wrist: 278210, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 278229, ranged: 278226 } },
+  'warlock/demonology': { setId: 2100, flexSlot: 'feet', upgrades: { neck: 278913, back: 278539, wrist: 278210, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 228166, ranged: 278226 } },
+  'warlock/destruction': { setId: 2100, flexSlot: 'feet', upgrades: { neck: 278913, back: 17078, wrist: 279047, waist: 278659, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 278229, ranged: 278226 } },
 
-  'druid/balance': { setId: 2114, flexSlot: 'feet', upgrades: { neck: 278546, back: 278539, wrist: 278542, waist: 278204, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 228166 } },
+  'druid/balance': { setId: 2114, flexSlot: 'feet', upgrades: { neck: 278913, back: 278539, wrist: 278542, waist: 278204, finger1: 275982, finger2: 278395, trinket1: 278304, trinket2: 291869, mainHand: 228166 } },
   'druid/feral': { setId: 2115, flexSlot: 'head', upgrades: { neck: 18404, back: 18204, wrist: 278435, waist: 278308, finger1: 275981, finger2: 278426, trinket1: 19289, trinket2: 278939, mainHand: 278477 } },
   'druid/feral-tank': { setId: 2113, flexSlot: 'feet', upgrades: { neck: 278538, back: 278550, wrist: 278300, waist: 278497, finger1: 275984, finger2: 278506, trinket1: 278208, trinket2: 19287, mainHand: 278477 } },
-  'druid/restoration': { setId: 2112, flexSlot: 'feet', upgrades: { neck: 278453, back: 278317, wrist: 278250, waist: 279514, finger1: 278498, finger2: 280213, trinket1: 19288, trinket2: 17064, mainHand: 266153 } }
+  'druid/restoration': { setId: 2112, flexSlot: 'feet', upgrades: { neck: 278913, back: 278317, wrist: 278250, waist: 279514, finger1: 278498, finger2: 280213, trinket1: 19288, trinket2: 17064, mainHand: 266153 } }
 };
 
 const T1_SLOT_TOKEN_SOURCE = {
@@ -288,9 +290,9 @@ for (const cls of bis60.classes) {
       level: 60,
       tier: 't1',
       status: 'listed',
-      sourceUpdated: '2026-12-14',
+      sourceUpdated: '2026-12-27',
       description: t1Set
-        ? `Tier 1 Raid target (${t1Set.name} 5/6 + ${cfg.flexSlot.toUpperCase()} flex off-piece${t1Set.hasDouble4pc ? ' · Dec 10 2× 4pc Bonus' : ''} · Dec 14 iLvl 68–72 Overhaul). Combines live Barrow Deeps (10m), Hyjal Summit (20m), Onyxia (40m), Watchers Exalted Signets, and Darkmoon Decks with Pre-Raid fallbacks ranked below each slot.`
+        ? `Tier 1 Raid target (${t1Set.name} 5/6 + ${cfg.flexSlot.toUpperCase()} flex off-piece${t1Set.hasDouble4pc ? ' · Dec 10 2× 4pc Bonus' : ''} · Dec 14 Overhaul + Umbrinoth iLvl 72–75). Combines live Barrow Deeps (incl. Secret Boss Umbrinoth), Hyjal Summit (20m), Onyxia (40m), Watchers Exalted Signets, and Darkmoon Decks with Pre-Raid fallbacks ranked below each slot.`
         : preSpec.description,
       tier1SetName: t1Set ? t1Set.name : '',
       tier1FlexSlot: cfg ? cfg.flexSlot : '',
@@ -301,20 +303,20 @@ for (const cls of bis60.classes) {
 }
 
 const meta = {
-  version: '1.60.1.71346 (Dec 14 Loot Overhaul)',
+  version: '1.60.1.71619 (Dec 14 Overhaul + Umbrinoth iLvl 72–75)',
   level: 60,
   tier: 't1',
   title: 'Level 60 Tier 1 Raid BiS & Upgrade Targets',
-  phase: 'Tier 1 Raids Live · Dec 14 Loot Overhaul (iLvl 68–72)',
-  lastUpdated: '2026-12-14',
-  source: 'WoW Forever Dec 14 Raid Loot Overhaul (375+ Buffed Tier 1 Sets & Boss Drops, Watchers Exalted & Darkmoon Decks)',
+  phase: 'Tier 1 Raids Live · Umbrinoth Unlocked (iLvl 68–75)',
+  lastUpdated: '2026-12-27',
+  source: 'WoW Forever Build 1.60.1.71619 (Dec 14 Loot Overhaul + Secret Boss Umbrinoth iLvl 72–75 Drops, Watchers Exalted & Darkmoon Decks)',
   sourceUrl: 'https://www.wowhead.com/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226',
   stats: { specs: 28, listed: 28, pending: 0, partial: 0, raidUpgrades: totalUpgrades }
 };
 
 const banner = `/**
  * World of Warcraft: Forever - Level 60 Tier 1 Raid BiS & Upgrade Target Lists
- * GENERATED by scripts/build-bis-t1.mjs (December 14, 2026 Raid Loot Overhaul — iLvl 68–72)
+ * GENERATED by scripts/build-bis-t1.mjs (Build 1.60.1.71619 — Dec 14 Loot Overhaul + Secret Boss Umbrinoth iLvl 72–75)
  * Lazy-loaded via js/modules/data-loader.js ('bisT1').
  */
 `;

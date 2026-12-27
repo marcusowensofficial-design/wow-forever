@@ -340,11 +340,11 @@ function renderCampBuilder() {
       ${activeExclusions.length > 0 ? `
         <div class="builder-exclusion-alert">
           <strong style="display: flex; align-items: center; gap: 0.4rem; color: #fbbf24; font-size: 0.82rem; margin-bottom: 0.3rem;">
-            <span>⚠️</span> Mutual Exclusion &amp; Raid Buff Conflicts:
+            <span>⚠️</span> Mutual Exclusion &amp; Raid Buff Overlaps (Dec 18 Pause Rule):
           </strong>
           <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.78rem; color: #cbd5e1; line-height: 1.45;">
             ${activeExclusions.map(e => `
-              <li><strong>${escapeHtml(e.name)}</strong> does not stack with raid buff: <span style="color: #fef08a;">${escapeHtml(e.conflictsWith)}</span></li>
+              <li><strong>${escapeHtml(e.name)}</strong> does not stack with <span style="color: #fef08a;">${escapeHtml(e.conflictsWith)}</span> — pauses at 0 value while active and resumes automatically when the class buff fades.</li>
             `).join('')}
           </ul>
         </div>

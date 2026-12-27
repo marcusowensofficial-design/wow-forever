@@ -82,17 +82,17 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
       },
       {
         title: "Shadow Word: Death Progression",
-        status: "demo",
-        statusLabel: "🎙️ Sodapoppin Demo Finding",
+        status: "verified",
+        statusLabel: "Live Class Trainer",
         badge: "Skill Progression",
-        desc: "The level-38 character did not yet have Shadow Word: Death; trainer tooltips indicate it becomes available at level 40 or later in progression."
+        desc: "Shadow Word: Death unlocks at Level 40 from Priest class trainers, providing instant execute-range burst and Shadow PvP/raid finishing power."
       },
       {
-        title: "No Mind Sear in Demo Build",
-        status: "demo",
-        statusLabel: "🎙️ Sodapoppin Demo Finding",
+        title: "Shadow AoE Profile (No Mind Sear)",
+        status: "verified",
+        statusLabel: "Live Kit Audit",
         badge: "AoE Audit",
-        desc: "The level-38 build does not feature Mind Sear or a dedicated Shadow AoE channel; Shadow Priests rely on multi-dotting and Holy Nova for area damage."
+        desc: "Shadow Priests in WoW Forever do not have Mind Sear; AoE damage centers on multi-dotting Shadow Word: Pain and weaving Holy Nova."
       },
       {
         title: "Native Cooldown Manager: Priest Essentials",
@@ -518,7 +518,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
       }
     ],
     betaBuilds: {
-      season: "Closed Beta Phase 2",
+      season: "Season 1 · Live (Build 1.60.1.71619)",
       levelCap: 30,
       talentPointsTotal: 21,
       legacyPointsNotice: "Legacy Milestones allow up to +5 additional points at Level 30 (26 total points).",

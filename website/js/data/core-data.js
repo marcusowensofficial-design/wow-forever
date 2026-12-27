@@ -121,12 +121,12 @@ const WOW_FOREVER_DATA = {
     },
     "raids": {
       "key": "raids",
-      "topPill": "🔥 Tier 1 Raids Active: Barrow Deeps • Hyjal • Onyxia",
-      "tickerDuration": "Tier 1 Raid Progression Live",
+      "topPill": "🔥 Tier 1 Raids Live (Umbrinoth Unlocked) • Hardcore PTR Active (Feb 4)",
+      "tickerDuration": "Tier 1 Raids Live · Build 1.60.1.71619",
       "heroTitle": "Tier 1 Raids: OPEN NOW",
       "heroBadge": "Raids Active",
-      "headline": "Tier 1 Raid Tier Unlocked: Barrow Deeps & Hyjal Summit",
-      "subline": "The war for Azeroth reaches its crescendo. Enter Barrow Deeps (10m), Hyjal Summit (20m), and Onyxia's Lair (40m) without World Buffs.",
+      "headline": "Tier 1 Raids Unlocked: Barrow Deeps (9), Hyjal Summit (13) & Onyxia",
+      "subline": "Barrow Deeps (incl. Vord'anaar Prison & Secret Boss Umbrinoth), Hyjal Summit, and Onyxia's Lair are live with Dec 16 nerfs. Patch 1.60.2 Hardcore PTR is open ahead of Feb 4, 2027.",
       "milestonesTitle": "Tier 1 Raid Milestones & Attunements",
       "squadBracket": "Tier 1 Raid Progression (T1 Ready)"
     }

@@ -510,7 +510,7 @@ if (typeof window !== 'undefined' && window.WOW_FOREVER_DATA) {
     }
   ],
   "betaBuilds": {
-    "season": "Closed Beta Phase 2",
+    "season": "Season 1 · Live (Build 1.60.1.71619)",
     "levelCap": 30,
     "talentPointsTotal": 21,
     "legacyPointsNotice": "Legacy Milestones allow up to +5 additional points at Level 30 (26 total points).",

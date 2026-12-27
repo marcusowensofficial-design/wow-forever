@@ -249,7 +249,7 @@
   let profiles = {};
   let completedChallenges = {};
   let completedHcChallenges = {};
-  let simCapActive = false; // false = 16 launch, true = 65 season
+  let simCapActive = true; // true = 65 Season 1 live cap, false = 16 starter cap
   let progressionMode = 'sandbox'; // 'sandbox' vs 'earned'
 
   // Helper: safe local storage load
@@ -425,14 +425,15 @@
       };
     }
 
-    // Toggle 16 vs 65 Cap
+    // Toggle 65 Season 1 vs 16 Starter Cap
     const simBtn = document.getElementById('toggle-sim-cap-btn');
     if (simBtn) {
+      simBtn.textContent = simCapActive ? 'Switch to 16 Starter Cap' : 'Switch to 65 Season 1 Cap';
       simBtn.onclick = () => {
         simCapActive = !simCapActive;
-        simBtn.textContent = simCapActive ? 'Switch to 16 Launch Points' : 'Simulate 65 Cap';
+        simBtn.textContent = simCapActive ? 'Switch to 16 Starter Cap' : 'Switch to 65 Season 1 Cap';
         renderLegacyCalculator();
-        showToast(simCapActive ? 'Simulating Season 1 (65 Cap)' : 'Returned to 16 Launch Points');
+        showToast(simCapActive ? 'Switched to Season 1 (65 Cap)' : 'Switched to 16 Starter Points Cap');
       };
     }
 
@@ -510,7 +511,7 @@
     if (pointsCounter) {
       const modeLabel = progressionMode === 'earned'
         ? `(${earnedPoints} Earned / ${totalAllowed} Spendable)`
-        : simCapActive ? '(Simulating 65 Cap)' : '(16 Launch Cap)';
+        : simCapActive ? '(Season 1 · 65 Cap)' : '(16 Starter Cap)';
       pointsCounter.textContent = `${remaining} / ${totalAllowed} Points Remaining ${modeLabel}`;
       pointsCounter.style.color = remaining === 0 ? '#ef4444' : '#10b981';
     }

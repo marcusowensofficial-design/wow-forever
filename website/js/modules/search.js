@@ -409,10 +409,10 @@ function buildSearchIndex() {
   ];
   deepDiveClasses.forEach(c => {
     searchIndex.push({
-      title: `${c.name}: Level 30 Talent Builds & Rotation`,
+      title: `${c.name}: Class Deep Dive, Builds & Rotation`,
       category: 'Class Deep Dive',
       icon: c.icon,
-      desc: `21 talent points cap, 8s rotational strikes, combat priorities, and dungeon pre-BiS targets.`,
+      desc: `WoW Forever ${c.name} talent builds, new spells, combat priorities, and 1–60 progression roadmap.`,
       tab: 'deepdives',
       targetId: 'tab-deepdives',
       deepDiveClass: c.id
