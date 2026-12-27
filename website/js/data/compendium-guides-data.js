@@ -576,7 +576,170 @@ Blizzard **explicitly excluded Umbrinoth from the December 16 raid nerfs** (Worl
 💡 **Bonus Cross-Secret Synergy:** **Quel'Shalla** also works as a valid dual-channel blade alongside *Eluvi'ana* during the 40-player **Altairus** finale of the ${g('guide-dawn-waker-secret', 'Dawn Waker Secret (Eluvi\'tor)')}!`
   };
 
-  const GUIDES = [QUELSHALLA_GUIDE, ARTISANS_TIER_GUIDE, DPS_META_EDITORIAL, PVP_PLAYBOOK, BUFF_STACKING, CLASS_MOUNTS_QUESTS, FOREVER_REPS];
+  const TIER05_GUIDE = {
+    id: 'guide-tier05-dungeon-set-2',
+    category: 'Dungeons & Raids',
+    title: 'Tier 0.5 (Dungeon Set 2) Questline Walkthrough: An Earnest Proposition → Lord Valthalak',
+    source: 'WoW Forever Season 1 Live (Build 1.60.1.71619) · Legacy Challenge Tracker · BiS Item Database',
+    icon: 'https://render.worldofwarcraft.com/us/icons/56/inv_boots_plate_03.jpg',
+    summary: 'Complete 4-phase walkthrough for the Tier 0.5 Dungeon Set 2 upgrade chain (worth 1 Season 1 Legacy Point + pre-raid BiS pieces like Boots of Heroism & Darkmantle 4pc): every dungeon boss, 45-minute Baron Strat route, full materials shopping list, and Lord Valthalak tactics.',
+    content: `### Why Run Tier 0.5 (Dungeon Set 2) in WoW Forever?
+
+Even with Tier 1 raids open, the **Tier 0.5 (Dungeon Set 2)** upgrade chain remains one of the highest-value Level 60 projects for mains and alts:
+
+1. **Season 1 Legacy Point:** Completing **"Saving the Best for Last"** (defeating **Lord Valthalak** in UBRS) unlocks the **"Lord Valthalak Laid to Rest"** account-wide Legacy Challenge (**+1 Legacy Point** toward your 65-point cap — track it on the **[Legacy Tab](#legacy)**).
+2. **Pre-Raid & Flex-Slot BiS Gear:** Multiple upgraded pieces rival early raid loot — including ${it(21995, 'Boots of Heroism')}, ${it(21997, 'Breastplate of Heroism')}, ${it(21998, 'Gauntlets of Heroism')}, ${it(21999, 'Helm of Heroism')}, and the iconic Rogue 4-piece **Darkmantle** energy proc (${it(22003, 'Darkmantle Boots')}, ${it(22006, 'Darkmantle Gloves')}, ${it(22005, 'Darkmantle Cap')}, ${it(22009, 'Darkmantle Tunic')}).
+3. **Permanent UBRS Summon Tool:** The final **Brazier of Beckoning** stays in your bags forever, letting you summon Lord Valthalak and hidden dungeon bosses for guildmates and alts.
+
+---
+
+### Full Materials Shopping Checklist (Buy Before Starting)
+
+Check live prices in the **[Item Database Market](#database)** before buying — crafting materials fluctuate heavily after raid resets:
+
+| Phase | Required Materials & Gold |
+|---|---|
+| **Phase 1 (Bracers)** | Tier 0 Bracers + **20g** + 15 Silithus Venom Samples (or Twilight drops) |
+| **Phase 2 (Gloves & Belt)** | Tier 0 Gloves & Belt + **1×** ${it(16006, 'Delicate Arcanite Converter')}, **4×** ${it(9061, 'Goblin Rocket Fuel')}, **3×** ${it(11371, 'Dark Iron Bar')}, **20×** Enchanted Leather / **4×** ${it(14342, 'Mooncloth')} / **4×** ${it(15407, 'Cured Rugged Hide')} (varies by armor class) |
+| **Phase 3 (Boots, Legs & Shoulders)** | Tier 0 Boots, Legs & Shoulders + **45-Minute Stratholme Undead** timed clear + **1×** ${it(13512, 'Flask of Supreme Power')} (or 1× Flask of the Titans / Distilled Wisdom — cheapest AH flask works!) + **40g** |
+| **Phase 4 (Chest & Helm)** | Tier 0 Chest & Helm + **3×** ${it(12360, 'Arcanite Bar')} + **1×** ${it(13457, 'Greater Fire Protection Potion')} (recommended for Lord Valthalak) + **120g** |
+
+---
+
+### Step-by-Step 4-Phase Walkthrough
+
+#### Phase 1: An Earnest Proposition (Bracers)
+- **Start NPC:** **Deliana** (Ironforge — Hall of Explorers, Alliance) or **Mokvar** (Orgrimmar — Valley of Wisdom near Thrall, Horde).
+- Hand over your **Tier 0 Bracers** + **20g**, then travel to **Silithus** to collect **15 Blood Samples** from hive silithids (easy solo/duo farm) and return for your upgraded **Tier 0.5 Bracers**.
+
+#### Phase 2: The Ectoplasmic Distiller (Gloves & Belt)
+- **Mux Manascrambler** in Gadgetzan (Tanaris) tasks you with building an **Ectoplasmic Distiller** using ${it(16006, 'Delicate Arcanite Converter')} and ${it(9061, 'Goblin Rocket Fuel')}.
+- Collect **12 Ectoplasm** each from **Silithus** (ghosts near Southwind Village), **Eastern Plaguelands** (Darrowshire / Corin's Crossing), and **Winterspring** (Lake Kel'Theril) by dropping the distiller next to ghost corpses before looting.
+- Turn in **Magma Core** (BRD — Incendius / Fire Elementals) and your class-specific crafting reagents to receive your upgraded **Tier 0.5 Gloves & Belt** plus the **Extra-Dimensional Ghost Revealer**.
+
+#### Phase 3: Dead Man's Plea — 45-Minute Stratholme & Arena (Boots, Legs & Shoulders)
+1. **45-Minute Baron Rivendare Run (${g('guide-dungeon-stratholme', 'Stratholme Guide')}):** The timer starts the instant you open the **Service Gate** in Stratholme Undead! Bring a clean 5-man group (skip optional trash, pull fast through the 3 ziggurats, pop cooldowns on Ramstein & Baron Rivendare) and rescue **Ysida Harmon** in the cage before 45:00 expires.
+2. **Blackrock Depths Arena Challenge:** Use the **Banner of Provocation** inside the Ring of Law to summon **Theldren** and his 4 random arena gladiator allies. CC healers/casters first and burn Theldren down.
+3. **Summon Left & Right Pieces:** Use your **Brazier of Beckoning** to defeat **Mor Grayhoof** (LBRS), **Isalien** (Dire Maul East), **Jarien & Sothos** (Stratholme Live), and **Kormok** (Scholomance) as directed by your faction chain.
+4. Upgrade your **Tier 0.5 Boots, Legs, and Shoulders**!
+
+#### Phase 4: Saving the Best for Last — Lord Valthalak (Chest & Helm)
+1. Collect **40 Ogre Warbeads / Dungeon Drops** and forge the complete **Brazier of Beckoning** from **Bodley** inside Blackrock Mountain (use your *Extra-Dimensional Ghost Revealer* near the UBRS balcony to see him!).
+2. Enter **Upper Blackrock Spire (${g('guide-dungeon-upper-blackrock-spire', 'UBRS Guide')})**, clear **The Beast's** room, and summon **Lord Valthalak** on the embers.
+3. **Lord Valthalak Quick Tactics:**
+   - **Spectral Assassins (40% & 15%):** Hard-swap immediately to spawning ghosts—if they reach a player, they explode for heavy Shadow damage.
+   - **Shadow Wrath & Fire Nova:** Keep Fire/Shadow resistance aura/totem up and pre-pot ${it(13457, 'Greater Fire Protection Potion')} on squishy DPS/healers.
+   - **At 15% HP:** Valthalak spawns a **Staff of Beckoning** healing add — interrupt/nuke it fast, then finish the boss.
+4. Return to **Deliana / Mokvar** to claim your **Tier 0.5 Chest & Helm** and unlock your **Season 1 Legacy Point**!
+
+🔗 **Next Step:** Pair your fresh Tier 0.5 pieces with ${g('guide-undermine-reals-rep-priority', 'Undermine Reals & Reputation Priority')} and ${g('guide-tier1-barrow-deeps-hyjal-prep', 'Tier 1 Raid Prep')}.`
+  };
+
+  const HC_SURVIVAL_GUIDE = {
+    id: 'guide-hardcore-self-found-survival',
+    category: 'Leveling & Quests',
+    title: 'Hardcore Self-Found & Forever Danger-Zone Survival Guide (Feb 4, 2027)',
+    source: 'Patch 1.60.2 PTR Testing · WoW Forever Dungeon & Zone Audits · Hardcore Legacy Checklist',
+    icon: 'https://render.worldofwarcraft.com/us/icons/56/spell_shadow_deathscream.jpg',
+    summary: 'Survival playbook for WoW Forever Hardcore & Self-Found (launching Feb 4, 2027): best Self-Found profession pairs per class, mandatory escape consumables, deadliest Forever-specific dungeon & zone traps, and strategies for all 5 Solo Elite Hardcore Legacy Trials.',
+    content: `### Hardcore & Self-Found Launch Overview (February 4, 2027 · 3:00 PM PST)
+
+Ahead of the **Patch 1.60.2 Hardcore Ruleset** launch (track the live countdown on the **[Operations Hub](#overview)** and check off all 12 Hardcore-only points in the **[Legacy Tab](#legacy)**), surviving to Level 60 on WoW Forever comes with a twist: **10 brand-new Forever dungeons and revamped zones** contain mechanics that Classic veterans have never faced on one life!
+
+For core rules, titles (**the Undying** / **the Lone Survivor**), and Free Mortal Transfers, see ${g('guide-hardcore-launch-prep', 'WoW Forever Hardcore Launch Prep')}.
+
+---
+
+### 1. Best Self-Found Profession Pairs (No AH · No Trade · No Mail)
+
+On **Self-Found** (required for *No One to Rely On* at Lv 30, *Alone Against Death* at Lv 60, and the title **the Lone Survivor**), you cannot buy gear, potions, or bags from other players:
+
+| Role / Class | #1 Self-Found Combo | Why It Wins on One Life |
+|---|---|---|
+| **Warrior · Paladin · Rogue · Shaman** | **Mining + Engineering** | ${it(4366, 'Target Dummy')}, ${it(4392, 'Advanced Target Dummy')}, and ${it(16023, 'Masterwork Target Dummy')} are the single strongest wipe-prevention tools in Classic. Plus Iron Grenades (AoE stun) and early goggles. |
+| **Mage · Warlock · Priest** | **Tailoring + Enchanting** *(early)* → **Herbalism + Alchemy** *(mid/late)* | Craft your own bags & **Greater Magic Wand** early, or start **Herbalism + Alchemy** from Level 1 for unlimited ${it(2459, 'Swiftness Potion')}, ${it(1710, 'Greater Healing Potion')}, and ${it(5634, 'Free Action Potion')}. |
+| **Hunter · Druid** | **Skinning + Leatherworking** *(or Mining + Engineering)* | Self-sufficient armor kits, steady vendor gold for Level 40 riding, or Engineering dummies + bombs to bail out bad pet/pull moments. |
+| **Every Class (Mandatory Secondaries)** | **First Aid + Cooking + Camping** | Keep Bandages maxed, always cook Well Fed food, and grab ${it(211527, 'Cozy Sleeping Bag')} early for extra rested XP and safer leveling pace! |
+
+---
+
+### 2. Mandatory Hardcore Escape Kit (Never Leave Town Without These)
+
+- **Aggro Drop:** ${it(4366, 'Target Dummy')} / ${it(4392, 'Advanced Target Dummy')} / ${it(16023, 'Masterwork Target Dummy')} — drops combat leash and absorbs lethal hits while you run.
+- **Sprint Escape:** ${it(2459, 'Swiftness Potion')} (+50% run speed for 15s) and ${it(2820, 'Nifty Stopwatch')} (Badlands quest reward — 40% sprint for 10s, **does NOT share cooldown with potions!**).
+- **Emergency Immunity:** ${it(3387, 'Limited Invulnerability Potion')} (6s physical immunity — stops melee bursts & fall damage) and **Alliance-only** ${it(5816, 'Light of Elune')} (Ashenvale quest — macro with Hearthstone for a 1-time guaranteed escape!).
+- **CC & Debuff Breakers:** ${it(5634, 'Free Action Potion')}, ${it(9030, 'Restorative Potion')}, and ${it(10418, 'Glimmering Mithril Insignia')} (Blacksmithing anti-fear trinket).
+- **HP Buffers:** ${it(250334, 'Elixir of Fortitude')}, ${it(1710, 'Greater Healing Potion')}, and ${it(13446, 'Major Healing Potion')} bound to an instant panic hotkey.
+
+---
+
+### 3. Deadliest WoW Forever-Specific Traps (Read Before Pulling!)
+
+Classic veterans know about Stitches, Son of Arugal, and Elevator Boss — here are the **WoW Forever-original** killers that claim Hardcore characters:
+
+1. **${g('guide-hall-of-thanes', 'Hall of Thanes (Lv 13–20)')}:** **Plunder** patrols the hallway and uses a heavy **Knock Away** that punts tanks straight into unpulled packs; **Durgen Dirgehammer** casts an 8-second AoE **Fear** that sends groups into Dark Iron Looters. *Rule: clear every room behind you and tank backs to walls!*
+2. **${g('guide-ruins-of-lordaeron', 'Ruins of Lordaeron (Lv 15–22)')}:** **The Baron's Knockout** chunks ~50% of a tank's HP in one hit plus a stun — entering below 85% HP is an instant death. **The Abandoned** spawns via a 4-wave ambush in Market Square; pull back and stun *Life Drain*.
+3. **${g('guide-excavation-site', 'Excavation Site: Wetlands (Lv 27–34)')}:** Dense Dark Iron patrol overlaps and caster bursts — never chain-pull around blind corners in the dig tunnels.
+4. **${g('guide-city-of-dalaran', 'City of Dalaran (Lv 26–32)')}:** High spell burst from Violet Citadel/Underbelly casters; bring interrupts, Magic dispels, and line-of-sight pulls.
+5. **${g('guide-zone-mount-hyjal', 'Mount Hyjal — Darkwhisper Gorge Entrance (Lv 55–60)')}:** Level 57–58 Hederine slayers, **Lady Hederine (Lv 61)**, and patrolling elites guard the road in from Winterspring — **NEVER ride solo through Darkwhisper Gorge at 55–57**; bring a group or stealth/invis!
+6. **${g('guide-shapers-terrace', "The Shaper's Terrace (Lv 55–60)")}:** Devilsaurs cast a 5-second AoE Fear, Ravasaurs stack lethal bleeds, and **Direhorn Matriarch** stacks *Puncture* (+10% dmg taken/stack) and charges players over 10 yds away.
+
+---
+
+### 4. Tips for the 5 Hardcore Solo Elite Legacy Trials
+
+The 12 Hardcore Legacy Points include **5 Solo Elite / Boss Trials** (1 pt per level bracket, must be killed **ungrouped before outleveling the bracket**):
+
+- **Over-Prep Every Pull:** Walk in with full **Camping buffs** (Dec 18 fix: they pause cleanly if overlapped!), ${it(250334, 'Elixir of Fortitude')}, Food buff, Sharpening Stone/Wizard Oil, and a fresh **Target Dummy** off cooldown.
+- **Clear Surrounding Patrols First:** 90% of solo elite deaths happen from a respawn or patrol add rather than the elite itself — clear a 40-yard perimeter and check timers before engaging.
+- **Know Your Reset Line:** Before pulling, identify your exact sprint path (or reset rock/water jump) and keep ${it(2459, 'Swiftness Potion')} + ${it(10720, 'Gnomish Net-o-Matic Projector')} / slows ready if a resist streak hits.`
+  };
+
+  const PATCH_1602_HUB = {
+    id: 'guide-patch-1602-ptr-hub',
+    category: 'Dungeons & Raids',
+    title: 'Patch 1.60.2 PTR Hub & Early 2027 Roadmap Tracker (Hardcore · Sundered Armor · Mounts)',
+    source: 'Patch 1.60.2 PTR (Opened Dec 15–16, 2026) · Kaivax Dec 19 Developer Letter · Live Client Datamining',
+    icon: 'https://render.worldofwarcraft.com/us/icons/56/ability_warrior_sunder.jpg',
+    summary: 'Living Patch 1.60.2 PTR tracker: Hardcore Ruleset launch (Feb 4, 2027), Self-Found & Free Mortal Transfers, unified Sundered Armor debuff rework for Warriors & Rogues, Skyborne SD/HD model updates, datamined mounts, and Blizzard\'s January 2027 roadmap preview.',
+    content: `### Patch 1.60.2 Status Overview (As of December 27, 2026)
+
+- **Live Realms:** Running **Build 1.60.1.71619** (Dec 15–23 hotfixes, Tier 1 raid nerfs, Vord'anaar Prison + Secret Boss Umbrinoth, Dec 22 Arcane/Fire Mage buffs, Winter Veil through Jan 2).
+- **Public Test Realm (PTR):** **Patch 1.60.2 PTR** opened **December 15–16, 2026** with **Hardcore Ruleset** testing active right now.
+- **Confirmed Release Date:** **Thursday, February 4, 2027 at 3:00 PM PST** (live countdown on the **[Operations Hub](#overview)**).
+
+---
+
+### 1. Confirmed Patch 1.60.2 Headline Features
+
+| Feature | Confirmed PTR Details |
+|---|---|
+| **💀 Hardcore Ruleset** | Dedicated permadeath megarealm (one life, no resurrections). Includes optional **Self-Found** toggle (no AH, trade, or mail) and **Free Mortal Transfers** to standard Normal realms if you die. Full guide: ${g('guide-hardcore-launch-prep', 'Hardcore Launch Prep')}. |
+| **🏆 12 Hardcore Legacy Points** | Separate from the standard 65-point Season 1 pool: **5 Level Milestones** (Lv 10/20/30/40/50), **2 Self-Found Milestones** (Lv 30 & Lv 60), and **5 Solo Elite Trials**, plus Lv 60 titles **the Undying** & **the Lone Survivor**. Track all 12 in the **[Legacy Tab](#legacy)**! |
+| **🛡️ Unified "Sundered Armor" Debuff** | **Sunder Armor** (Warrior) and **Expose Armor** (Rogue) no longer conflict or require awkward overwrite rules — both apply and refresh a single shared **Sundered Armor** debuff stacking up to **5 times**! Major raid QoL win for physical DPS comps. |
+| **🧝 Skyborne SD & HD Model Updates** | PTR client quietly added updated **Skyborne SD character models** alongside HD polish for players using Classic visual settings or Classic Purist mode. |
+| **🐓 Datamined New Mounts** | **Golden Rooster** and **Golden Sea Turtle** mounts spotted in 1.60.2 PTR strings (acquisition methods not yet confirmed by Blizzard). |
+
+---
+
+### 2. What "Sundered Armor" Changes for Tier 1 Raids
+
+Currently on live **1.60.1**, Warriors and Rogues have to carefully coordinate *Sunder Armor* vs *Improved Expose Armor* so tanks don't lose threat-building Sunder casts. In **Patch 1.60.2**:
+- Warriors and Rogues contribute to the **same 5-stack Sundered Armor debuff**, letting tanks open immediately while Rogues help maintain armor shred without blocking Sunder Armor refreshes.
+- Expect faster armor-shred ramp on short 10-man **Barrow Deeps** bosses and cleaner physical DPS uptimes on **Umbrinoth's** strict 8:30 berserk check.
+
+---
+
+### 3. Blizzard's December 19 Letter & January 2027 Roadmap
+
+On **December 19, 2026**, Community Manager **Kaivax** posted an end-of-year update from the WoW Forever team with two key takeaways:
+1. **Steadier Tuning Cadence:** The rapid-fire launch hotfix cadence (600+ item buffs, sweeping raid retunes, and weekly class passes) will slow down into steadier, more predictable patches now that early gearing has stabilized.
+2. **January 2027 Roadmap Reveal:** Blizzard promised a full preview of **2027 content plans, systems, and class follow-ups** (with players closely watching **Frost Mage** after Dec 22's Arcane/Fire buffs, plus post-Tier 1 raid cadence and Season 1 progression).
+
+📌 **Bookmark this page:** We will update this tracker the day Blizzard drops the January 2027 roadmap and each new 1.60.2 PTR build!`
+  };
+
+  const GUIDES = [PATCH_1602_HUB, HC_SURVIVAL_GUIDE, TIER05_GUIDE, QUELSHALLA_GUIDE, ARTISANS_TIER_GUIDE, DPS_META_EDITORIAL, PVP_PLAYBOOK, BUFF_STACKING, CLASS_MOUNTS_QUESTS, FOREVER_REPS];
   const ids = new Set(GUIDES.map(x => x.id));
   window.WOW_COMPENDIUM_GUIDES = GUIDES;
   if (window.WOW_TOOLS_DATA) {

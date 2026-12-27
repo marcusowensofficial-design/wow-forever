@@ -10,6 +10,9 @@
   if (typeof window === 'undefined') return;
   const DATES = {
     '2026-12-27': [
+      'guide-patch-1602-ptr-hub',
+      'guide-hardcore-self-found-survival',
+      'guide-tier05-dungeon-set-2',
       'guide-gold-making-60',
       'guide-world-bosses-resistance-prep',
       'guide-zone-mount-hyjal'
