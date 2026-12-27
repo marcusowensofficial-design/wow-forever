@@ -343,7 +343,7 @@ function FDJ.GetItemStatsSummary(itemID, link, fallbackTip)
                 for idx = 2, #data.lines do
                     local line = data.lines[idx]
                     local text = line and line.leftText
-                    if type(text) == "string" and text ~= "" then
+                    if not (FDJ.IsSecret and FDJ.IsSecret(text)) and type(text) == "string" and text ~= "" then
                         table.insert(tooltipLines, text)
                     end
                 end
@@ -359,7 +359,7 @@ function FDJ.GetItemStatsSummary(itemID, link, fallbackTip)
                 for idx = 2, 12 do
                     local line = _G["ForeverDungeonJournalQualityScanTooltipTextLeft" .. idx]
                     local text = line and line.GetText and line:GetText()
-                    if type(text) == "string" and text ~= "" then
+                    if not (FDJ.IsSecret and FDJ.IsSecret(text)) and type(text) == "string" and text ~= "" then
                         table.insert(tooltipLines, text)
                     end
                 end
@@ -586,7 +586,7 @@ function FDJ.AddUnseenItemHint(tooltip)
     if not tooltip or not tooltip.GetName or not tooltip:GetName() then return false end
     local first = _G[tooltip:GetName() .. "TextLeft1"]
     local text = first and first:IsShown() and first:GetText()
-    if not text then return false end
+    if not text or (FDJ.IsSecret and FDJ.IsSecret(text)) or type(text) ~= "string" then return false end
     if text ~= (RETRIEVING_ITEM_INFO or "Retrieving item information") and text ~= "Retrieving item information" then return false end
     tooltip:AddLine(" ")
     tooltip:AddLine(L("ITEM_UNSEEN_TITLE"), 1.00, 0.82, 0.10)

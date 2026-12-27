@@ -53,56 +53,58 @@ local function ScanEncounterJournal()
             pcall(EJ_SelectTier, tier)
         end
 
-        for instanceIndex = 1, 200 do
-            local okInstance, instanceID, instanceName = pcall(EJ_GetInstanceByIndex, instanceIndex, false)
-            if not okInstance or not instanceID then
-                break
-            end
+        for _, isRaid in ipairs({ false, true }) do
+            for instanceIndex = 1, 200 do
+                local okInstance, instanceID, instanceName = pcall(EJ_GetInstanceByIndex, instanceIndex, isRaid)
+                if not okInstance or not instanceID then
+                    break
+                end
 
-            local dungeonName = FDJ.NormalizeDungeonName and FDJ.NormalizeDungeonName(instanceName)
-            if dungeonName and FDJ.DB and FDJ.DB[dungeonName] then
-                pcall(EJ_SelectInstance, instanceID)
+                local dungeonName = FDJ.NormalizeDungeonName and FDJ.NormalizeDungeonName(instanceName)
+                if dungeonName and FDJ.DB and FDJ.DB[dungeonName] then
+                    pcall(EJ_SelectInstance, instanceID)
 
-                local cache = FDJ.journalCache[dungeonName] or {
-                    instanceID = instanceID,
-                    encounters = {},
-                }
-                FDJ.journalCache[dungeonName] = cache
+                    local cache = FDJ.journalCache[dungeonName] or {
+                        instanceID = instanceID,
+                        encounters = {},
+                    }
+                    FDJ.journalCache[dungeonName] = cache
 
-                for encounterIndex = 1, 40 do
-                    local okEncounter, encounterName, encounterDescription, encounterID =
-                        pcall(EJ_GetEncounterInfoByIndex, encounterIndex, instanceID)
+                    for encounterIndex = 1, 40 do
+                        local okEncounter, encounterName, encounterDescription, encounterID =
+                            pcall(EJ_GetEncounterInfoByIndex, encounterIndex, instanceID)
 
-                    if (not okEncounter) or not encounterName or not encounterID then
-                        okEncounter, encounterName, encounterDescription, encounterID =
-                            pcall(EJ_GetEncounterInfoByIndex, encounterIndex)
-                    end
-
-                    if (not okEncounter) or not encounterName or not encounterID then
-                        break
-                    end
-
-                    local okCreature, creatureID, creatureName, creatureDescription, displayInfo, iconImage, uiModelSceneID = pcall(EJ_GetCreatureInfo, 1, encounterID)
-
-                    if okCreature then
-                        local data = {
-                            encounterID = encounterID,
-                            name = encounterName,
-                            description = encounterDescription,
-                            creatureID = creatureID,
-                            creatureName = creatureName,
-                            creatureDescription = creatureDescription,
-                            displayInfo = displayInfo,
-                            iconImage = iconImage,
-                            uiModelSceneID = uiModelSceneID,
-                        }
-
-                        if type(encounterName) == "string" and encounterName ~= "" then
-                            cache.encounters[encounterName:lower()] = data
+                        if (not okEncounter) or not encounterName or not encounterID then
+                            okEncounter, encounterName, encounterDescription, encounterID =
+                                pcall(EJ_GetEncounterInfoByIndex, encounterIndex)
                         end
 
-                        if type(creatureName) == "string" and creatureName ~= "" then
-                            cache.encounters[creatureName:lower()] = data
+                        if (not okEncounter) or not encounterName or not encounterID then
+                            break
+                        end
+
+                        local okCreature, creatureID, creatureName, creatureDescription, displayInfo, iconImage, uiModelSceneID = pcall(EJ_GetCreatureInfo, 1, encounterID)
+
+                        if okCreature then
+                            local data = {
+                                encounterID = encounterID,
+                                name = encounterName,
+                                description = encounterDescription,
+                                creatureID = creatureID,
+                                creatureName = creatureName,
+                                creatureDescription = creatureDescription,
+                                displayInfo = displayInfo,
+                                iconImage = iconImage,
+                                uiModelSceneID = uiModelSceneID,
+                            }
+
+                            if type(encounterName) == "string" and encounterName ~= "" then
+                                cache.encounters[encounterName:lower()] = data
+                            end
+
+                            if type(creatureName) == "string" and creatureName ~= "" then
+                                cache.encounters[creatureName:lower()] = data
+                            end
                         end
                     end
                 end
@@ -177,13 +179,13 @@ local function StartNextPortraitResolve()
     local npcID = table.remove(FDJ.portraitResolveQueue, 1)
     if not npcID then return end
 
-    local model = FDJ.portraitModels[npcID]
+    local model = FDJ.portraitModel
     if not model then
         model = CreateFrame("PlayerModel", nil, UIParent)
         model:SetSize(1, 1)
         model:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
         model:SetAlpha(0)
-        FDJ.portraitModels[npcID] = model
+        FDJ.portraitModel = model
     end
 
     FDJ.portraitResolveSerial = FDJ.portraitResolveSerial + 1
@@ -266,6 +268,11 @@ end
 
 function FDJ.ResetPortraitResolver()
     FDJ.portraitResolveSerial = FDJ.portraitResolveSerial + 1
+    if FDJ.portraitModel then
+        FDJ.portraitModel:SetScript("OnModelLoaded", nil)
+        if FDJ.portraitModel.ClearModel then pcall(FDJ.portraitModel.ClearModel, FDJ.portraitModel) end
+        FDJ.portraitModel:Hide()
+    end
     for _, model in pairs(FDJ.portraitModels) do
         model:SetScript("OnModelLoaded", nil)
         if model.ClearModel then pcall(model.ClearModel, model) end
@@ -382,7 +389,8 @@ function FDJ.PrewarmBossPortraits()
         prewarmTexture:SetSize(1, 1)
         prewarmTexture:Hide()
     end
-    for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+    local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or FDJ.ORDER or {}
+    for _, dungeonName in ipairs(allInstances) do
         local dungeon = FDJ.DB and FDJ.DB[dungeonName]
         for _, boss in ipairs((dungeon and dungeon.bosses) or {}) do
             if not boss.trash then

@@ -166,7 +166,8 @@ local function SortedFavourites()
     end
 
     local dungeonOrder = {}
-    for index, dungeonName in ipairs(FDJ.ORDER or {}) do
+    local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or FDJ.ORDER or {}
+    for index, dungeonName in ipairs(allInstances) do
         dungeonOrder[dungeonName] = index
     end
 
@@ -816,6 +817,8 @@ end
 FDJ.RefreshFavouritesWindow = RefreshWindow
 
 function FDJ.ToggleFavouritesWindow(frame)
+    frame = frame or FDJ.frame or _G.ForeverDungeonJournalFrame
+    if not frame then return end
     local win = frame.favouritesWindow or CreateWindow(frame)
     if win:IsShown() then
         win:Hide()

@@ -4,6 +4,8 @@ local UI = {}
 ET.UI = UI
 
 local function IsSecret(v)
+    if v == nil then return false end
+    if canaccessvalue and not canaccessvalue(v) then return true end
     return (issecretvalue and issecretvalue(v)) == true
 end
 
@@ -112,16 +114,19 @@ function UI:Initialize()
     f:RegisterForDrag("LeftButton")
     f:SetScript("OnDragStart", function(self)
         if not ET.db.locked and not (InCombatLockdown and InCombatLockdown()) then
+            self._isMoving = true
             self:StartMoving()
         end
     end)
     f:SetScript("OnDragStop", function(self)
+        if not self._isMoving then return end
+        self._isMoving = false
         self:StopMovingOrSizing()
         local point, _, relPoint, x, y = self:GetPoint()
-        ET.db.point = point
-        ET.db.relPoint = relPoint
-        ET.db.x = math.floor(x + 0.5)
-        ET.db.y = math.floor(y + 0.5)
+        ET.db.point = point or "CENTER"
+        ET.db.relPoint = relPoint or "CENTER"
+        ET.db.x = math.floor((x or 0) + 0.5)
+        ET.db.y = math.floor((y or 0) + 0.5)
     end)
 
     ----------------------------------------------------------------------------
@@ -226,17 +231,19 @@ function UI:Initialize()
     sealIconFrame:RegisterForDrag("LeftButton")
     sealIconFrame:SetScript("OnDragStart", function()
         if not ET.db.locked and not (InCombatLockdown and InCombatLockdown()) and UI.frame then
+            UI.frame._isMoving = true
             UI.frame:StartMoving()
         end
     end)
     sealIconFrame:SetScript("OnDragStop", function()
-        if UI.frame then
+        if UI.frame and UI.frame._isMoving then
+            UI.frame._isMoving = false
             UI.frame:StopMovingOrSizing()
             local point, _, relPoint, x, y = UI.frame:GetPoint()
-            ET.db.point = point
-            ET.db.relPoint = relPoint
-            ET.db.x = math.floor(x + 0.5)
-            ET.db.y = math.floor(y + 0.5)
+            ET.db.point = point or "CENTER"
+            ET.db.relPoint = relPoint or "CENTER"
+            ET.db.x = math.floor((x or 0) + 0.5)
+            ET.db.y = math.floor((y or 0) + 0.5)
         end
     end)
 
@@ -327,17 +334,19 @@ function UI:Initialize()
     swingIconFrame:RegisterForDrag("LeftButton")
     swingIconFrame:SetScript("OnDragStart", function()
         if not ET.db.locked and not (InCombatLockdown and InCombatLockdown()) and UI.frame then
+            UI.frame._isMoving = true
             UI.frame:StartMoving()
         end
     end)
     swingIconFrame:SetScript("OnDragStop", function()
-        if UI.frame then
+        if UI.frame and UI.frame._isMoving then
+            UI.frame._isMoving = false
             UI.frame:StopMovingOrSizing()
             local point, _, relPoint, x, y = UI.frame:GetPoint()
-            ET.db.point = point
-            ET.db.relPoint = relPoint
-            ET.db.x = math.floor(x + 0.5)
-            ET.db.y = math.floor(y + 0.5)
+            ET.db.point = point or "CENTER"
+            ET.db.relPoint = relPoint or "CENTER"
+            ET.db.x = math.floor((x or 0) + 0.5)
+            ET.db.y = math.floor((y or 0) + 0.5)
         end
     end)
 
@@ -740,13 +749,16 @@ function UI:Initialize()
                 f.targetDebuffBar.spark:Show()
             end
             f.debuffText:SetFormattedText("|cffffffff%s:|r |cffffffff%.1fs|r", judg.name, rem)
-        elseif judg and judg.expirationTime then
+        elseif judg and (not judg.expirationTime or judg.expirationTime == 0) then
             f.targetDebuffBar:SetMinMaxValues(0, 10)
             f.targetDebuffBar:SetValue(10)
             f.targetDebuffBar:SetStatusBarColor(barCol[1], barCol[2], barCol[3], barCol[4] or 1.0)
             f.debuffText:SetFormattedText("|cffffffff%s: Active|r", judg.name)
             if f.targetDebuffBar.spark then f.targetDebuffBar.spark:Hide() end
         else
+            if judg and judg.expirationTime and not IsSecret(judg.expirationTime) and judg.expirationTime <= now then
+                ET.state.targetJudgement = nil
+            end
             f.targetDebuffBar:SetValue(0)
             if f.targetDebuffBar.spark then f.targetDebuffBar.spark:Hide() end
             if UnitExists("target") and UnitCanAttack("player", "target") then
@@ -1001,8 +1013,16 @@ local function CreateStyledButton(parent, text, width, height, textColor)
         self:SetBackdropBorderColor(1.0, 0.84, 0.20, 1.0)
     end)
     btn:SetScript("OnLeave", function(self)
-        self:SetBackdropColor(0.10, 0.10, 0.14, 0.95)
-        self:SetBackdropBorderColor(0.30, 0.28, 0.22, 0.85)
+        if self.isActive then
+            self:SetBackdropColor(0.12, 0.22, 0.15, 0.95)
+            self:SetBackdropBorderColor(0.20, 1.0, 0.45, 1.0)
+        elseif self.isToggleActive then
+            self:SetBackdropColor(0.10, 0.10, 0.14, 0.95)
+            self:SetBackdropBorderColor(0.20, 1.0, 0.45, 0.8)
+        else
+            self:SetBackdropColor(0.10, 0.10, 0.14, 0.95)
+            self:SetBackdropBorderColor(0.30, 0.28, 0.22, 0.85)
+        end
     end)
 
     return btn
@@ -1040,6 +1060,7 @@ function UI:UpdateOptionsPanel()
 
     if opt.toggleSwingBtn and opt.toggleSwingBtn.text then
         local showSwing = (ET.db and ET.db.showSwingTimer ~= false)
+        opt.toggleSwingBtn.isToggleActive = showSwing
         if showSwing then
             opt.toggleSwingBtn.text:SetText("|cff00ff7fSwing Timer: Shown|r")
             opt.toggleSwingBtn:SetBackdropBorderColor(0.20, 1.0, 0.45, 0.8)
@@ -1060,6 +1081,7 @@ function UI:UpdateOptionsPanel()
 
     if opt.toggleEchoBtn and opt.toggleEchoBtn.text then
         local showEcho = (ET.db and ET.db.showEchoBadge ~= false)
+        opt.toggleEchoBtn.isToggleActive = showEcho
         if showEcho then
             opt.toggleEchoBtn.text:SetText("|cff00ff7fEcho Badge: Shown|r")
             opt.toggleEchoBtn:SetBackdropBorderColor(0.20, 1.0, 0.45, 0.8)
@@ -1071,6 +1093,7 @@ function UI:UpdateOptionsPanel()
 
     if opt.toggleHeaderBtn and opt.toggleHeaderBtn.text then
         local hideHeader = (ET.db and ET.db.hideHeader == true)
+        opt.toggleHeaderBtn.isToggleActive = not hideHeader
         if hideHeader then
             opt.toggleHeaderBtn.text:SetText("|cff888888Top Bar: Hidden|r")
             opt.toggleHeaderBtn:SetBackdropBorderColor(0.25, 0.22, 0.18, 0.85)
@@ -1460,6 +1483,7 @@ function UI:CreateOptionsPanel()
                 isActive = true
             end
 
+            btn.isActive = isActive
             if isActive then
                 btn:SetBackdropBorderColor(0.20, 1.0, 0.45, 1.0)
                 btn:SetBackdropColor(0.12, 0.22, 0.15, 0.95)
@@ -1629,7 +1653,7 @@ function UI:UpdateCooldowns()
     local hs = ET.state.holyStrikeCD
     if f.strikeCooldown then
         local spellID = (ET.GetActiveHolyStrikeID and ET.GetActiveHolyStrikeID()) or 678
-        local durObj = (C_Spell and C_Spell.GetSpellCooldownDuration and C_Spell.GetSpellCooldownDuration(spellID))
+        local durObj = (C_Spell and C_Spell.GetSpellCooldownDuration and C_Spell.GetSpellCooldownDuration(spellID, true))
         if durObj and f.strikeCooldown.SetCooldownFromDurationObject then
             pcall(f.strikeCooldown.SetCooldownFromDurationObject, f.strikeCooldown, durObj)
         elseif hs and hs.expirationTime and not IsSecret(hs.expirationTime) and hs.expirationTime > now then
@@ -1645,7 +1669,7 @@ function UI:UpdateCooldowns()
     -- 2. Judgement Cooldown Sweep
     local jcd = ET.state.judgementCD
     if f.judgCooldown then
-        local durObj = (C_Spell and C_Spell.GetSpellCooldownDuration and C_Spell.GetSpellCooldownDuration(20271))
+        local durObj = (C_Spell and C_Spell.GetSpellCooldownDuration and C_Spell.GetSpellCooldownDuration(20271, true))
         if durObj and f.judgCooldown.SetCooldownFromDurationObject then
             pcall(f.judgCooldown.SetCooldownFromDurationObject, f.judgCooldown, durObj)
         elseif jcd and jcd.expirationTime and not IsSecret(jcd.expirationTime) and jcd.expirationTime > now then

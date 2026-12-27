@@ -482,7 +482,7 @@ check('Site Lifecycle engine module & date boundary transitions', () => {
 
 check('Addon Suite single-TOC 16001 compliance and metadata', () => {
   const addonsDir = path.resolve(ROOT, '..', 'addons');
-  const inHouse = ['ForeverPlates', 'Foreverplatescastbars', 'ForeverLiquid', 'ForeverDungeonJournal', 'ForeverBlessings', 'EchoTwist'];
+  const inHouse = ['ForeverPlates', 'Foreverplatescastbars', 'ForeverLiquid', 'ForeverDungeonJournal', 'ForeverBlessings', 'EchoTwist', 'ForeverMarket', 'ForeverScribe'];
 
   for (const name of inHouse) {
     const dir = path.join(addonsDir, name);
@@ -527,8 +527,14 @@ check('Addon spotlight cards in index.html have live download links and synced v
   if (indexHtml.includes('Available for download soon')) {
     throw new Error('Found stale "Available for download soon" badge in index.html');
   }
+  const addonsDir = path.resolve(ROOT, '..', 'addons');
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'downloads', 'manifest.json'), 'utf8'));
   for (const addon of manifest.addons) {
+    const tocPath = path.join(addonsDir, addon.name, `${addon.name}.toc`);
+    const tocVer = (fs.readFileSync(tocPath, 'utf8').match(/##\s*Version:\s*([^\r\n]+)/i) || [])[1]?.trim().replace(/^v/i, '');
+    if (tocVer && tocVer !== addon.version) {
+      throw new Error(`manifest.json stale for ${addon.name}: manifest has v${addon.version}, TOC has v${tocVer}`);
+    }
     if (!indexHtml.includes(addon.downloadPath)) {
       throw new Error(`index.html missing download link for ${addon.downloadPath}`);
     }

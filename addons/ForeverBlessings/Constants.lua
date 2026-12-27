@@ -52,6 +52,8 @@ FB.BLESSINGS = {
         icon = 135995, -- Spell_Magic_MageArmor / Kings icon
         spellId = 20217, -- Baseline level 20 in WoW Forever
         greaterId = 25898,
+        spellIds = { 20217 },
+        greaterIds = { 25898 },
         shortCode = "K",
         color = { 1.0, 0.82, 0.0 },
     },
@@ -61,6 +63,8 @@ FB.BLESSINGS = {
         icon = 135906, -- Spell_Holy_FistOfJustice
         spellId = 19740,
         greaterId = 25782,
+        spellIds = { 19740, 19834, 19835, 19836, 19837, 19838, 25291 },
+        greaterIds = { 25782, 25916 },
         shortCode = "M",
         color = { 0.95, 0.45, 0.15 },
     },
@@ -70,6 +74,8 @@ FB.BLESSINGS = {
         icon = 135970, -- Spell_Holy_SealOfWisdom
         spellId = 19742,
         greaterId = 25894,
+        spellIds = { 19742, 19850, 19852, 19853, 19854, 25290 },
+        greaterIds = { 25894, 25918 },
         shortCode = "W",
         color = { 0.25, 0.75, 1.0 },
     },
@@ -79,6 +85,8 @@ FB.BLESSINGS = {
         icon = 135967, -- Spell_Holy_SealOfSalvation
         spellId = 1038,
         greaterId = 25895,
+        spellIds = { 1038 },
+        greaterIds = { 25895 },
         shortCode = "S",
         color = { 0.85, 0.65, 0.95 },
     },
@@ -88,6 +96,8 @@ FB.BLESSINGS = {
         icon = 136051, -- Spell_Nature_LightningShield
         spellId = 20911,
         greaterId = 25899,
+        spellIds = { 20911, 20912, 20913, 20914 },
+        greaterIds = { 25899 },
         shortCode = "SN",
         color = { 0.60, 0.85, 0.60 },
     },
@@ -97,6 +107,8 @@ FB.BLESSINGS = {
         icon = 135985, -- Spell_Holy_PrayerOfHealing02
         spellId = 19977,
         greaterId = 25890,
+        spellIds = { 19977, 19978, 19979 },
+        greaterIds = { 25890 },
         shortCode = "L",
         color = { 1.0, 0.95, 0.50 },
     },

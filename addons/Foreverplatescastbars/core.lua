@@ -479,9 +479,11 @@ FP_CB.CreatePixelBorder = CreatePixelBorder
 -------------------------------------------------------------------------------
 -- Suppression state is cached per frame so repeat calls are nearly free.
 -- suppressedFrames[f] = true (hidden by us) / false (restored)
+local CanAccess -- forward-declared; defined in section 5
 local suppressedFrames = setmetatable({}, { __mode = "k" })
 local hookedBlizzBars  = setmetatable({}, { __mode = "k" })
 local scannedPlates    = setmetatable({}, { __mode = "k" })
+local fpSuppressing    = setmetatable({}, { __mode = "k" })
 local needsReloadToRestore = false
 
 -- Helper for resilient NamePlate acquisition in 12.0 / Camelot
@@ -503,22 +505,8 @@ local function GetSafeNamePlates()
 end
 FP_CB.GetSafeNamePlates = GetSafeNamePlates
 
--- Baseline Blizzard compact nameplate options toggle
+-- Retained as a no-op stub; per-bar suppression hooks avoid mutating Blizzard's global option tables
 local function UpdateBaseNameplateOptions()
-    local optTables = {
-        DefaultCompactNamePlateFrameSetUpOptions,
-        DefaultCompactNamePlateFriendlyFrameOptions,
-        DefaultCompactNamePlateEnemyFrameOptions,
-        NamePlateFriendlyFrameOptions,
-        NamePlateEnemyFrameOptions,
-    }
-    local hide = CFG.hideBlizzardBars and true or false
-    for _, tbl in ipairs(optTables) do
-        if tbl and tbl.hideCastbar ~= hide then
-            tbl.hideCastbar = hide
-            tbl.showCastbar = not hide
-        end
-    end
 end
 FP_CB.UpdateBaseNameplateOptions = UpdateBaseNameplateOptions
 
@@ -551,21 +539,20 @@ local function SuppressBlizzardBar(f)
     if not hookedBlizzBars[f] then
         hookedBlizzBars[f] = true
         hooksecurefunc(f, "Show", function(self)
-            if not CFG.hideBlizzardBars or self._fpSuppressing then return end
-            self._fpSuppressing = true
+            if not CFG.hideBlizzardBars or fpSuppressing[self] then return end
+            fpSuppressing[self] = true
             pcall(self.SetAlpha, self, 0)
             if not (self.IsProtected and self:IsProtected()) then
                 pcall(self.Hide, self)
             end
-            self._fpSuppressing = false
+            fpSuppressing[self] = nil
         end)
         hooksecurefunc(f, "SetAlpha", function(self, alpha)
-            if not CFG.hideBlizzardBars or self._fpSuppressing then return end
-            local ok, visible = pcall(function() return alpha ~= 0 end)
-            if ok and visible then
-                self._fpSuppressing = true
+            if not CFG.hideBlizzardBars or fpSuppressing[self] then return end
+            if CanAccess(alpha) and alpha ~= 0 then
+                fpSuppressing[self] = true
                 pcall(self.SetAlpha, self, 0)
-                self._fpSuppressing = false
+                fpSuppressing[self] = nil
             end
         end)
     end
@@ -588,9 +575,12 @@ local function GetAllBlizzardBars(refresh)
     add(_G.TargetFrameSpellBar)
     add(_G.FocusFrameSpellBar)
     add(_G.PetCastingBarFrame)
-    for _, parent in ipairs({ _G.TargetFrame, _G.FocusFrame, _G.PetFrame }) do
-        add(parent.spellbar); add(parent.SpellBar)
-        add(parent.CastingBarFrame); add(parent.castbar)
+    for _, name in ipairs({ "TargetFrame", "FocusFrame", "PetFrame" }) do
+        local parent = _G[name]
+        if parent then
+            add(parent.spellbar); add(parent.SpellBar)
+            add(parent.CastingBarFrame); add(parent.castbar)
+        end
     end
     cachedBlizzardBars = list
     return list
@@ -633,11 +623,6 @@ local function SuppressPlateCastBar(plateOrUnit, force)
     local want = CFG.hideBlizzardBars and true or false
     if not force and scannedPlates[uf] == want then return end
     scannedPlates[uf] = want
-
-    if uf.optionTable then
-        uf.optionTable.hideCastbar = want
-        uf.optionTable.showCastbar = not want
-    end
 
     local found = {}
     local candidates = {
@@ -726,7 +711,7 @@ end
 -------------------------------------------------------------------------------
 -- 5. Helper Functions: Cast Queries & Safe Secret Handling
 -------------------------------------------------------------------------------
-local function CanAccess(val)
+CanAccess = function(val)
     if val == nil then return false end
     if canaccessvalue then
         local ok, res = pcall(canaccessvalue, val)
@@ -1296,11 +1281,6 @@ local function GetOrCreatePlateCastBar(unitFrame, plate, unit)
     bar:SetValue(0)
     bar:EnableMouse(false)
 
-    uf.fpCastBar = bar
-    if plate and plate ~= uf then
-        plate.fpCastBar = bar
-    end
-
     -- Background texture
     local bg = bar:CreateTexture(nil, "BACKGROUND", nil, -7)
     bg.FPOwned = true
@@ -1391,12 +1371,12 @@ local function GetOrCreatePlateCastBar(unitFrame, plate, unit)
             if self._secTicker >= 0.1 then
                 self._secTicker = 0
                 if not obj.isTest and curUnit then
-                    local still = false
-                    pcall(function()
-                        if UnitCastingInfo(curUnit) or UnitChannelInfo(curUnit) then
-                            still = true
-                        end
-                    end)
+                    local okC, cName = pcall(UnitCastingInfo, curUnit)
+                    local still = (okC and cName ~= nil)
+                    if not still then
+                        local okCh, chName = pcall(UnitChannelInfo, curUnit)
+                        still = (okCh and chName ~= nil)
+                    end
                     if not still then
                         self:Hide()
                         ih:Hide()
@@ -1413,11 +1393,12 @@ local function GetOrCreatePlateCastBar(unitFrame, plate, unit)
             if not obj.isTest then
                 local still = false
                 if curUnit then
-                    pcall(function()
-                        if UnitCastingInfo(curUnit) or UnitChannelInfo(curUnit) then
-                            still = true
-                        end
-                    end)
+                    local okC, cName = pcall(UnitCastingInfo, curUnit)
+                    still = (okC and cName ~= nil)
+                    if not still then
+                        local okCh, chName = pcall(UnitChannelInfo, curUnit)
+                        still = (okCh and chName ~= nil)
+                    end
                 end
                 if still and curUnit then
                     local updatedData = GetSafeCastData(curUnit)
@@ -1427,8 +1408,8 @@ local function GetOrCreatePlateCastBar(unitFrame, plate, unit)
                         ApplyEnemyCastShieldVisuals(obj)
                     else
                         self:SetValue(cast.isChannel and 0 or 1)
-                        if CFG.showEnemyCastTimer then
-                            obj.timerText:SetFormattedText("%.1f", 0.0)
+                        if CFG.showEnemyCastTimer ~= false then
+                            obj.timerText:SetFormattedText("%.1fs", 0.0)
                         end
                         return
                     end
@@ -1443,8 +1424,8 @@ local function GetOrCreatePlateCastBar(unitFrame, plate, unit)
                         return
                     else
                         self:SetValue(cast.isChannel and 0 or 1)
-                        if CFG.showEnemyCastTimer then
-                            obj.timerText:SetFormattedText("%.1f", 0.0)
+                        if CFG.showEnemyCastTimer ~= false then
+                            obj.timerText:SetFormattedText("%.1fs", 0.0)
                         end
                         return
                     end
@@ -1589,9 +1570,10 @@ FP_CB.UpdatePlateCast = UpdatePlateCast
 local function SetPlateCastShielded(unit, isShielded)
     if not unit or not unit:match("^nameplate%d+$") then return end
     local plate = GetSafeNamePlate(unit)
-    if not plate then return end
+    if not plate or (plate.IsForbidden and plate:IsForbidden()) then return end
     local uf = plate.UnitFrame or plate.unitFrame or plate
-    local obj = uf and plateCastBars[uf]
+    if not uf or (uf.IsForbidden and uf:IsForbidden()) then return end
+    local obj = plateCastBars[uf]
     if obj and obj.activeCast then
         obj.activeCast.isShielded = isShielded and true or false
         obj.activeCast.notInterruptible = isShielded and true or false
@@ -1603,16 +1585,19 @@ FP_CB.SetPlateCastShielded = SetPlateCastShielded
 local function HidePlateCast(unit, isInterrupted)
     if not unit or not unit:match("^nameplate%d+$") then return end
     local plate = GetSafeNamePlate(unit)
-    if not plate then return end
+    if not plate or (plate.IsForbidden and plate:IsForbidden()) then return end
     local uf = plate.UnitFrame or plate.unitFrame or plate
-    local obj = uf and plateCastBars[uf]
+    if not uf or (uf.IsForbidden and uf:IsForbidden()) then return end
+    local obj = plateCastBars[uf]
     if not obj then return end
 
-    if isInterrupted and CFG.showInterruptedFlash ~= false and obj.bar:IsShown() then
+    if isInterrupted and CFG.showInterruptedFlash ~= false and obj.bar:IsShown() and obj.activeCast then
         obj.spellText:SetText("|cffff2020Interrupted!|r")
         obj.bar:SetStatusBarColor(1.0, 0.15, 0.15, 1)
+        local interruptedCast = obj.activeCast
+        interruptedCast.interrupted = true
         C_Timer.After(0.4, function()
-            if obj.activeCast == nil or obj.activeCast.interrupted then
+            if obj.activeCast == interruptedCast then
                 obj.bar:Hide()
                 if obj.iconHolder then obj.iconHolder:Hide() end
                 obj.activeCast = nil
@@ -1621,7 +1606,6 @@ local function HidePlateCast(unit, isInterrupted)
                 end
             end
         end)
-        if obj.activeCast then obj.activeCast.interrupted = true end
     else
         obj.bar:Hide()
         if obj.iconHolder then obj.iconHolder:Hide() end
@@ -1636,13 +1620,15 @@ FP_CB.HidePlateCast = HidePlateCast
 local function RefreshAllEnemyCastBars()
     local plates = GetSafeNamePlates()
     for _, plate in ipairs(plates) do
-        local uf = plate.UnitFrame or plate.unitFrame or plate
-        if uf then
-            local obj = plateCastBars[uf]
-            if obj then
-                ApplyEnemyCastBarLayout(uf, obj)
-                if obj.bar and obj.bar:IsShown() and _G.ForeverPlates and _G.ForeverPlates.AdjustAuraFrames then
-                    _G.ForeverPlates.AdjustAuraFrames(uf)
+        if plate and not (plate.IsForbidden and plate:IsForbidden()) then
+            local uf = plate.UnitFrame or plate.unitFrame or plate
+            if uf and not (uf.IsForbidden and uf:IsForbidden()) then
+                local obj = plateCastBars[uf]
+                if obj then
+                    ApplyEnemyCastBarLayout(uf, obj)
+                    if obj.bar and obj.bar:IsShown() and _G.ForeverPlates and _G.ForeverPlates.AdjustAuraFrames then
+                        _G.ForeverPlates.AdjustAuraFrames(uf)
+                    end
                 end
             end
         end
@@ -1661,7 +1647,7 @@ FP_CB.SuppressBlizzardCastBarArt = function(cb) if cb then SuppressFrame(cb) end
 local function SetupNameplateCastBar(unit)
     if not unit then return end
     local plate = GetSafeNamePlate(unit)
-    if plate then
+    if plate and not (plate.IsForbidden and plate:IsForbidden()) then
         SuppressPlateCastBar(plate)
         local uf = plate.UnitFrame or plate.unitFrame or plate
         if uf and not (uf.IsForbidden and uf:IsForbidden()) then
@@ -1864,6 +1850,16 @@ local function CreateSingleCastBar(unit)
         return CFG["show" .. U .. "Bar"] ~= false
     end
 
+    function obj:AnchorSpellText()
+        spellText:ClearAllPoints()
+        spellText:SetPoint("LEFT", statusBar, "LEFT", 5, 0)
+        if latencyText and latencyText:IsShown() then
+            spellText:SetPoint("RIGHT", latencyText, "LEFT", -4, 0)
+        else
+            spellText:SetPoint("RIGHT", timerText, "LEFT", -4, 0)
+        end
+    end
+
     -- When unlocked and idle, show a labelled placeholder so the bar can be dragged.
     function obj:ShowPlaceholder()
         obj.isPlaceholder = true
@@ -1877,6 +1873,7 @@ local function CreateSingleCastBar(unit)
         spark:Hide()
         if latencyBar then latencyBar:Hide() end
         if latencyText then latencyText:Hide() end
+        obj:AnchorSpellText()
         icon:SetTexture("Interface\\Icons\\INV_Misc_QuestionMark")
         anchor:Show()
     end
@@ -1949,6 +1946,7 @@ local function CreateSingleCastBar(unit)
             latencyText:SetFont(fontPath, math.max(7, fs - 2), ol)
             latencyText:SetTextColor(lt[1] or 0.85, lt[2] or 0.85, lt[3] or 0.85, 1)
         end
+        obj:AnchorSpellText()
 
         local showB = (CFG[unit .. "ShowBorder"] ~= false) and (CFG.showBorder ~= false)
         local thick = CFG[unit .. "BorderThickness"] or CFG.outlineThickness or 1
@@ -1987,17 +1985,21 @@ local function CreateSingleCastBar(unit)
         if cast.interrupted then return end
 
         if cast.isSecret then
-            -- Secret timings: the engine timer drives the fill; just watch for the end.
-            if not obj.isTest then
-                local stillCasting = false
-                pcall(function()
-                    if UnitCastingInfo(unit) or UnitChannelInfo(unit) then
-                        stillCasting = true
+            -- Secret timings: the engine timer drives the fill; poll for cast end at 10 Hz.
+            self._secTicker = (self._secTicker or 0) + (elapsed or 0)
+            if self._secTicker >= 0.1 then
+                self._secTicker = 0
+                if not obj.isTest then
+                    local okC, cName = pcall(UnitCastingInfo, unit)
+                    local stillCasting = (okC and cName ~= nil)
+                    if not stillCasting then
+                        local okCh, chName = pcall(UnitChannelInfo, unit)
+                        stillCasting = (okCh and chName ~= nil)
                     end
-                end)
-                if not stillCasting then
-                    obj:Idle()
-                    return
+                    if not stillCasting then
+                        obj:Idle()
+                        return
+                    end
                 end
             end
             return
@@ -2013,12 +2015,12 @@ local function CreateSingleCastBar(unit)
                 cast.startTime = now
                 cast.endTime = now + cast.duration
             else
-                local stillCasting = false
-                pcall(function()
-                    if UnitCastingInfo(unit) or UnitChannelInfo(unit) then
-                        stillCasting = true
-                    end
-                end)
+                local okC, cName = pcall(UnitCastingInfo, unit)
+                local stillCasting = (okC and cName ~= nil)
+                if not stillCasting then
+                    local okCh, chName = pcall(UnitChannelInfo, unit)
+                    stillCasting = (okCh and chName ~= nil)
+                end
                 if stillCasting then
                     local updatedData = GetSafeCastData(unit)
                     if updatedData and not updatedData.isSecret and updatedData.endTime > now then
@@ -2152,6 +2154,7 @@ local function UpdateSingleCast(unit)
             obj.latencyBar:Hide()
             if obj.latencyText then obj.latencyText:Hide() end
         end
+        obj:AnchorSpellText()
     end
 
     obj.anchor:Show()
@@ -2250,11 +2253,11 @@ local function CreateGCDBar()
 
     FP_CB.TriggerGCD = function(start, duration)
         if not CFG.showGCD then return end
-        local ok, valid = pcall(function() return duration > 0 and duration <= 2.0 end)
-        if not ok or not valid then return end
+        if not (CanAccess(start) and CanAccess(duration)) then return end
+        if type(start) ~= "number" or type(duration) ~= "number" then return end
+        if duration <= 0 or duration > 2.0 then return end
         gcdStart = start
         gcdDur = duration
-        ApplyGCDLayout()
         gcdBar:Show()
     end
 
@@ -2603,9 +2606,11 @@ local function RefreshAllBars()
         local plates = C_NamePlate.GetNamePlates()
         if plates then
             for _, plate in ipairs(plates) do
-                local uf = plate.UnitFrame or plate.unitFrame or plate
-                if uf and plateCastBars[uf] then
-                    ApplyEnemyCastBarLayout(uf, plateCastBars[uf])
+                if plate and not (plate.IsForbidden and plate:IsForbidden()) then
+                    local uf = plate.UnitFrame or plate.unitFrame or plate
+                    if uf and not (uf.IsForbidden and uf:IsForbidden()) and plateCastBars[uf] then
+                        ApplyEnemyCastBarLayout(uf, plateCastBars[uf])
+                    end
                 end
             end
         end
@@ -2739,8 +2744,10 @@ local CAST_FAIL_EVENTS = {
 
 local function GetPlateObj(unit)
     local plate = GetSafeNamePlate(unit)
-    local uf = plate and (plate.UnitFrame or plate.unitFrame or plate)
-    return uf and plateCastBars[uf]
+    if not plate or (plate.IsForbidden and plate:IsForbidden()) then return nil end
+    local uf = plate.UnitFrame or plate.unitFrame or plate
+    if not uf or (uf.IsForbidden and uf:IsForbidden()) then return nil end
+    return plateCastBars[uf]
 end
 
 events:SetScript("OnEvent", function(self, event, unit, castGUID, spellID, ...)
@@ -2825,6 +2832,7 @@ events:SetScript("OnEvent", function(self, event, unit, castGUID, spellID, ...)
             end
         elseif CAST_FAIL_EVENTS[event] then
             if ShouldIgnoreCastEvent(castGUID, obj and obj.activeCast) then return end
+            if event == "UNIT_SPELLCAST_FAILED" and GetSafeCastData(unit) then return end
             HideSingleCast(unit, event == "UNIT_SPELLCAST_INTERRUPTED")
         end
         return
@@ -2849,6 +2857,7 @@ events:SetScript("OnEvent", function(self, event, unit, castGUID, spellID, ...)
         elseif CAST_FAIL_EVENTS[event] then
             local obj = GetPlateObj(unit)
             if ShouldIgnoreCastEvent(castGUID, obj and obj.activeCast) then return end
+            if event == "UNIT_SPELLCAST_FAILED" and GetSafeCastData(unit) then return end
             HidePlateCast(unit, event == "UNIT_SPELLCAST_INTERRUPTED")
         end
     end
@@ -2866,9 +2875,9 @@ events:SetScript("OnUpdate", function(self, elapsed)
     local bars = GetAllBlizzardBars()
     for i = 1, #bars do
         local f = bars[i]
-        if f.IsShown and f:IsShown() then
-            local ok, visible = pcall(function() return f:GetAlpha() > 0 end)
-            if ok and visible then
+        if f and not (f.IsForbidden and f:IsForbidden()) and f.IsShown and f:IsShown() then
+            local a = f.GetAlpha and f:GetAlpha()
+            if CanAccess(a) and a > 0 then
                 pcall(f.SetAlpha, f, 0)
             end
         end
@@ -2910,11 +2919,15 @@ local function HandleSlash(msg)
 
     elseif msg == "castdebug" or msg == "debug" then
         local plate = C_NamePlate and C_NamePlate.GetNamePlateForUnit and C_NamePlate.GetNamePlateForUnit("target")
-        if not plate then
+        if not plate or (plate.IsForbidden and plate:IsForbidden()) then
             print("|cff00ccff[FP_CB CastDebug]|r No active nameplate for target. Please target an enemy mob.")
             return
         end
         local uf = plate.UnitFrame or plate.unitFrame or plate
+        if not uf or (uf.IsForbidden and uf:IsForbidden()) then
+            print("|cff00ccff[FP_CB CastDebug]|r Target nameplate unitFrame is unavailable or forbidden.")
+            return
+        end
         print(string.format("|cff00ccff[FP_CB CastDebug]|r Target: %s", tostring(UnitName("target"))))
 
         -- Check Blizzard Native Cast Bar
@@ -2922,7 +2935,8 @@ local function HandleSlash(msg)
         if blizzCb then
             local bShown = blizzCb:IsShown() and "|cffff4444SHOWN (FAIL)|r" or "|cff00ff00HIDDEN (SUPPRESSED)|r"
             local bAlpha = blizzCb:GetAlpha()
-            print(string.format("  Blizzard Native Bar: Found! Status=%s, Alpha=%.2f", bShown, bAlpha or 0))
+            local alphaStr = CanAccess(bAlpha) and string.format("%.2f", bAlpha or 0) or "SECRET"
+            print(string.format("  Blizzard Native Bar: Found! Status=%s, Alpha=%s", bShown, alphaStr))
         else
             print("  Blizzard Native Bar: Not found / Cleared.")
         end

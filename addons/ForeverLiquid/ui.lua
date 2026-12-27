@@ -1,5 +1,5 @@
 --[[
-    ForeverLiquid - UI & Visual Engine (v1.4.0)
+    ForeverLiquid - UI & Visual Engine (v1.4.2)
     Sleek, high-tech neon liquid aesthetics & cyber-progression:
     - 6 Cyberpunk Color Themes (Matrix, Vaporwave, Sunwell, Blood Knight, Frost, Carbon)
     - 20-Bubble (5%) Classic tick marks with soft resting glow
@@ -1057,7 +1057,7 @@ function FL:InitializeUI()
         local coordStr = (x and y) and string.format("%.1f, %.1f", x, y) or "Unavailable"
         GameTooltip:AddDoubleLine("Player Location:", string.format("%s (%s)", (subzone ~= "" and subzone or zone), coordStr), 0.7, 0.7, 0.7, t.accent.r, t.accent.g, t.accent.b)
         
-        local kills = (FL.session and FL.session.kills) or 0
+        local kills = (FL.session and FL.session.mobKills) or 0
         GameTooltip:AddDoubleLine("Session Mobs Slain:", string.format("%d kills", kills), 0.7, 0.7, 0.7, 1, 0.85, 0.2)
         
         if FL.GetClassConsumables then
@@ -1229,15 +1229,9 @@ function FL:InitializeUI()
         local dur = FL:GetSessionDuration()
         GameTooltip:AddDoubleLine("Session Duration:", FL.FormatClock(dur), 0.7, 0.7, 0.7, 1, 1, 1)
         
-        if FL.session and FL.session.lockouts then
-            local now = time()
-            local activeLocks = 0
-            for _, ts in ipairs(FL.session.lockouts) do
-                if (now - ts) < 3600 then
-                    activeLocks = activeLocks + 1
-                end
-            end
-            GameTooltip:AddDoubleLine("Hourly Dungeons:", string.format("%d / 5 locked", activeLocks), 0.7, 0.7, 0.7, activeLocks >= 4 and 1 or 0.2, activeLocks >= 4 and 0.3 or 1.0, 0.5)
+        if FL.GetLockoutStatus then
+            local activeLocks, maxRuns = FL:GetLockoutStatus()
+            GameTooltip:AddDoubleLine("Hourly Dungeons:", string.format("%d / %d locked", activeLocks or 0, maxRuns or 5), 0.7, 0.7, 0.7, (activeLocks or 0) >= 4 and 1 or 0.2, (activeLocks or 0) >= 4 and 0.3 or 1.0, 0.5)
         end
         
         GameTooltip:AddLine(" ")
@@ -1643,17 +1637,23 @@ function FL:InitializeUI()
             if FL.Dashboard and FL.Dashboard:IsShown() and FL.Dashboard.clockText then
                 local dur = FL:GetSessionDuration()
                 local pauseTag = FL.session.isPaused and " |cffff3366[PAUSED]|r" or ""
-                local clockMode = (ForeverLiquidDB.profile and ForeverLiquidDB.profile.clockMode) or "LOCAL"
+                local clockMode = (ForeverLiquidDB.profile and ForeverLiquidDB.profile.clockMode) or "12H"
                 local timeStr = ""
-                if clockMode == "REALM" and GetGameTime then
+                if (clockMode == "REALM_12H" or clockMode == "REALM_24H") and GetGameTime then
                     local h, m = GetGameTime()
-                    timeStr = string.format("Realm: %02d:%02d", h, m)
-                elseif clockMode == "BOTH" and GetGameTime then
-                    local h, m = GetGameTime()
-                    local localT = date("%H:%M")
-                    timeStr = string.format("L:%s R:%02d:%02d", localT, h, m)
+                    if clockMode == "REALM_12H" then
+                        local ampm = (h and h >= 12) and "PM" or "AM"
+                        local h12 = (h and h % 12) or 0
+                        if h12 == 0 then h12 = 12 end
+                        timeStr = string.format("Realm: %d:%02d %s", h12, m or 0, ampm)
+                    else
+                        timeStr = string.format("Realm: %02d:%02d", h or 0, m or 0)
+                    end
+                elseif clockMode == "24H" then
+                    timeStr = string.format("%s  •  %s", FL.FormatClock(dur), date("%H:%M"))
                 else
-                    timeStr = "Session: " .. FL.FormatClock(dur)
+                    local local12 = date("%I:%M %p"):gsub("^0", "")
+                    timeStr = string.format("%s  •  %s", FL.FormatClock(dur), local12)
                 end
                 FL.Dashboard.clockText:SetText(timeStr .. pauseTag)
             end
@@ -1841,8 +1841,47 @@ function FL:ApplyTheme(themeKey)
 end
 
 -------------------------------------------------------------------------------
--- 6. In-Combat Dimming Telemetry
+-- 6. In-Combat Dimming Telemetry & Taint-Free Alpha Fade Helper
 -------------------------------------------------------------------------------
+local activeFades = {}
+local fadeDriver = CreateFrame("Frame")
+
+local function FadeOnUpdate(_, elapsed)
+    local hasAny = false
+    for region, state in pairs(activeFades) do
+        state.elapsed = state.elapsed + elapsed
+        local t = state.duration > 0 and math.min(1, state.elapsed / state.duration) or 1
+        region:SetAlpha(state.startAlpha + (state.endAlpha - state.startAlpha) * t)
+        if t >= 1 then
+            activeFades[region] = nil
+        else
+            hasAny = true
+        end
+    end
+    if not hasAny then
+        fadeDriver:SetScript("OnUpdate", nil)
+    end
+end
+
+local function FadeRegion(region, duration, startAlpha, endAlpha)
+    if not region then return end
+    startAlpha = startAlpha or region:GetAlpha() or 1
+    endAlpha = endAlpha or 1
+    if not duration or duration <= 0 then
+        activeFades[region] = nil
+        region:SetAlpha(endAlpha)
+        return
+    end
+    region:SetAlpha(startAlpha)
+    activeFades[region] = {
+        elapsed = 0,
+        duration = duration,
+        startAlpha = startAlpha,
+        endAlpha = endAlpha,
+    }
+    fadeDriver:SetScript("OnUpdate", FadeOnUpdate)
+end
+
 function FL:SetCombatState(inCombat)
     local hud = self.HUD
     if not hud then return end
@@ -1854,12 +1893,12 @@ function FL:SetCombatState(inCombat)
     end
     
     if inCombat then
-        UIFrameFadeOut(hud, 0.3, hud:GetAlpha(), cfg.combatAlpha or 1.0)
+        FadeRegion(hud, 0.3, hud:GetAlpha(), cfg.combatAlpha or 1.0)
         if self.Dashboard and self.Dashboard:IsShown() then
             self.Dashboard:Hide()
         end
     else
-        UIFrameFadeIn(hud, 0.3, hud:GetAlpha(), cfg.hudAlpha or 1.0)
+        FadeRegion(hud, 0.3, hud:GetAlpha(), cfg.hudAlpha or 1.0)
     end
 end
 
@@ -1873,7 +1912,7 @@ function FL:PlayLevelUpFanfare(newLevel)
     
     local flash = hud.flashOverlay
     flash:SetVertexColor(theme.accent.r, theme.accent.g, theme.accent.b, 0.8)
-    UIFrameFadeOut(flash, 1.2, 0.8, 0)
+    FadeRegion(flash, 1.2, 0.8, 0)
     
     if ForeverLiquidDB.profile.playMilestoneSound then
         PlaySound(SOUNDKIT.UI_EPICLOOT_TOAST or SOUNDKIT.LEVELUPSOUND or 888)
@@ -1889,7 +1928,7 @@ function FL:PlayMilestoneFanfare(goldAmount)
     
     local flash = hud.flashOverlay
     flash:SetVertexColor(1.0, 0.84, 0.0, 0.7)
-    UIFrameFadeOut(flash, 0.8, 0.7, 0)
+    FadeRegion(flash, 0.8, 0.7, 0)
     
     if ForeverLiquidDB.profile.playMilestoneSound then
         PlaySound(SOUNDKIT.IG_BACKPACK_COIN_OK or 895)
@@ -1905,7 +1944,7 @@ function FL:PlayGoalCelebration(goal)
     
     local flash = hud.flashOverlay
     flash:SetVertexColor(theme.accent.r, theme.accent.g, theme.accent.b, 0.9)
-    UIFrameFadeOut(flash, 1.5, 0.9, 0)
+    FadeRegion(flash, 1.5, 0.9, 0)
     
     if ForeverLiquidDB.profile.playMilestoneSound then
         PlaySound(SOUNDKIT.UI_EPICLOOT_TOAST or 888)
@@ -1922,7 +1961,7 @@ function FL:TriggerXPRipple()
     local shimmer = hud.shimmer
     if shimmer then
         shimmer:SetAlpha(0.6)
-        UIFrameFadeOut(shimmer, 0.6, 0.6, 0.15)
+        FadeRegion(shimmer, 0.6, 0.6, 0.15)
     end
 end
 
@@ -2059,7 +2098,7 @@ function FL:UpdateHUD()
         elseif mode == "KILLS" then
             hud.auxIcon:SetTexture("Interface\\Icons\\Ability_Warrior_OffensiveStance")
             hud.auxIcon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-            local kills = (FL.session and FL.session.kills) or 0
+            local kills = (FL.session and FL.session.mobKills) or 0
             hud.auxText:SetText(string.format("|cffffd700%d|r", kills))
             local tw = hud.auxText:GetStringWidth()
             if not tw or tw <= 0 then tw = 24 end
@@ -2533,7 +2572,7 @@ function FL:CreateDashboard()
     goalCard:SetScript("OnMouseUp", function(self, button)
         if button == "LeftButton" then
             local cur = (ForeverLiquidDB.profile.targetGoalValue or 1000000) / 10000
-            local nxt = (cur == 10 and 40) or (cur == 40 and 100) or (cur == 100 and 500) or 10
+            local nxt = (cur == 10 and 40) or (cur == 40 and 100) or (cur == 100 and 500) or (cur == 500 and 1000) or 10
             FL:SetGoal("GOLD", nxt * 10000)
             PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON)
         end
@@ -2541,7 +2580,7 @@ function FL:CreateDashboard()
     goalCard:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         GameTooltip:AddLine("Mount & Progression Fund", 1, 0.84, 0.0)
-        GameTooltip:AddLine("Click to cycle goal target (10g -> 40g -> 100g -> 500g). Set custom targets with /fl goal <amount>.", 0.8, 0.8, 0.8, true)
+        GameTooltip:AddLine("Click to cycle goal target (10g -> 40g -> 100g -> 500g -> 1000g). Set custom targets with /fl goal <amount>.", 0.8, 0.8, 0.8, true)
         GameTooltip:Show()
     end)
     goalCard:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -3183,26 +3222,8 @@ function FL:UpdateDashboard()
         local taxiBills = FL.session.flightPathCosts or 0
         local vendorPurch = FL.session.vendorPurchases or 0
         local skillBills = FL.session.trainerCosts or 0
-        
-        -- Self-heal: If user incurred expenses not yet categorized, attribute to skillBills
         local categorizedSub = repBills + taxiBills + vendorPurch + skillBills
-        local recordedGrossOut = FL.session.grossExpense or 0
-        if recordedGrossOut > categorizedSub and skillBills == 0 then
-            skillBills = recordedGrossOut - (repBills + taxiBills + vendorPurch)
-            FL.session.trainerCosts = skillBills
-            categorizedSub = repBills + taxiBills + vendorPurch + skillBills
-        end
-        
-        local grossOut = math.max(recordedGrossOut, categorizedSub)
-        
-        -- Self-heal existing session data if sub-expenses were recorded without grossExpense
-        if grossOut > (FL.session.grossExpense or 0) then
-            FL.session.grossExpense = grossOut
-            if grossIn < grossOut and (FL.session.grossIncome or 0) > 0 then
-                FL.session.grossIncome = (FL.session.grossIncome or 0) + (grossOut - (FL.session.grossExpense or 0))
-                grossIn = FL.session.grossIncome
-            end
-        end
+        local grossOut = math.max(FL.session.grossExpense or 0, categorizedSub)
         
         local transfers = FL.session.transfers or 0
         local transferStr = ""

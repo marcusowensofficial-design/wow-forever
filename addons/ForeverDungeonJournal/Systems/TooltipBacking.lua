@@ -19,16 +19,28 @@ local function OwnedByJournal(tooltip)
     return false
 end
 
+local tipState = setmetatable({}, { __mode = "k" })
+
+local function GetTipState(tip)
+    local s = tipState[tip]
+    if not s then
+        s = {}
+        tipState[tip] = s
+    end
+    return s
+end
+
 local function Backing(tip)
-    if not tip.fdjJournalBacking then
+    local state = GetTipState(tip)
+    if not state.backing then
         local bg = tip:CreateTexture(nil, "BACKGROUND", nil, -8)
         bg:SetPoint("TOPLEFT", 3, -3)
         bg:SetPoint("BOTTOMRIGHT", -3, 3)
         bg:SetColorTexture(0.03, 0.03, 0.04, 1)
         bg:Hide()
-        tip.fdjJournalBacking = bg
+        state.backing = bg
     end
-    return tip.fdjJournalBacking
+    return state.backing
 end
 
 local function Update(tip)
@@ -36,19 +48,24 @@ local function Update(tip)
     local fromJournal = OwnedByJournal(tip)
     -- Comparison tooltips belong to the main tooltip: follow its state.
     if not fromJournal and tip ~= GameTooltip and GameTooltip and GameTooltip:IsShown() then
-        fromJournal = GameTooltip.fdjJournalBacking and GameTooltip.fdjJournalBacking:IsShown() or false
+        local mainState = tipState[GameTooltip]
+        fromJournal = mainState and mainState.backing and mainState.backing:IsShown() or false
     end
+    local state = tipState[tip]
     if fromJournal then Backing(tip):Show()
-    elseif tip.fdjJournalBacking then tip.fdjJournalBacking:Hide() end
+    elseif state and state.backing then state.backing:Hide() end
 end
 
 local function Hook(tip)
-    if not tip or not tip.HookScript or tip.fdjBackingHooked then return end
-    tip.fdjBackingHooked = true
+    if not tip or not tip.HookScript then return end
+    local state = GetTipState(tip)
+    if state.backingHooked then return end
+    state.backingHooked = true
     pcall(tip.HookScript, tip, "OnShow", function(self) pcall(Update, self) end)
     pcall(tip.HookScript, tip, "OnSizeChanged", function(self) pcall(Update, self) end)
     pcall(tip.HookScript, tip, "OnHide", function(self)
-        if self.fdjJournalBacking then self.fdjJournalBacking:Hide() end
+        local st = tipState[self]
+        if st and st.backing then st.backing:Hide() end
     end)
 end
 
@@ -70,18 +87,25 @@ end
 local function HookCompare()
     for _, name in ipairs({ "ShoppingTooltip1", "ShoppingTooltip2" }) do
         local tip = _G[name]
-        if tip and tip.HookScript and not tip.fdjCompareHooked then
-            tip.fdjCompareHooked = true
-            pcall(tip.HookScript, tip, "OnShow", function(self)
-                if JournalOwnsMain() then self:Hide() end
-            end)
+        if tip and tip.HookScript then
+            local state = GetTipState(tip)
+            if not state.compareHooked then
+                state.compareHooked = true
+                pcall(tip.HookScript, tip, "OnShow", function(self)
+                    if JournalOwnsMain() then self:Hide() end
+                end)
+            end
         end
     end
-    if GameTooltip and GameTooltip.HookScript and not GameTooltip.fdjCompareHooked then
-        GameTooltip.fdjCompareHooked = true
-        pcall(GameTooltip.HookScript, GameTooltip, "OnUpdate", function(self)
-            if self.fdjJournalBacking and self.fdjJournalBacking:IsShown() then HideGameCompare() end
-        end)
+    if GameTooltip and GameTooltip.HookScript then
+        local state = GetTipState(GameTooltip)
+        if not state.compareHooked then
+            state.compareHooked = true
+            pcall(GameTooltip.HookScript, GameTooltip, "OnUpdate", function(self)
+                local st = tipState[self]
+                if st and st.backing and st.backing:IsShown() then HideGameCompare() end
+            end)
+        end
     end
 end
 

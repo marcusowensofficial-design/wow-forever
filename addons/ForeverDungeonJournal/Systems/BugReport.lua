@@ -81,6 +81,8 @@ local function BuildWindow(frame)
 end
 
 function FDJ.ToggleBugReportWindow(frame)
+    frame = frame or FDJ.frame or _G.ForeverDungeonJournalFrame
+    if not frame then return end
     local w = frame.bugReportWindow or BuildWindow(frame)
     if w:IsShown() then w:Hide() return end
     Relocalize(frame)

@@ -2,7 +2,7 @@
 ## Title: |cffffcc00Echo|r|cffffffffTwist|r
 ## Notes: Modern Seal duration, Echo proc (Twist of Light), Holy Strike & Judgement HUD for WoW Forever Paladins.
 ## Author: Marco & Antigravity
-## Version: 1.0.0
+## Version: 1.0.1
 ## SavedVariables: EchoTwistDB
 ## LoadSavedVariablesFirst: true
 ## IconTexture: Interface\Icons\Spell_Holy_SealOfCommand

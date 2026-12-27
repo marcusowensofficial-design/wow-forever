@@ -1,5 +1,5 @@
 --[[
-    ForeverLiquid - Insights Module (v1.4.0)
+    ForeverLiquid - Insights Module (v1.4.2)
     - Rolling "recent" XP/Gold per hour rates
     - Idle auto-pause (opt-in)
     - Death counter
@@ -163,11 +163,13 @@ function FL:ArchiveSession(reason)
         return
     end
     local name = UnitName("player")
+    local realm = (FL.GetMakeshiftRealmName and FL.GetMakeshiftRealmName()) or "PvE"
     local best = BestDropOf(session.recentDrops)
     AddHistory({
         stamp = time(),
         date = time(),
         reason = reason or "session",
+        realm = realm,
         char = name and Ambiguate(name, "none") or "?",
         startLevel = session.startLevel,
         endLevel = UnitLevel("player"),
@@ -199,7 +201,7 @@ function FL:ArchiveSavedSession()
 
     local stamp = saved.saveTimestamp or 0
     for _, h in ipairs(db.history or {}) do
-        if h.stamp == stamp and h.char == name then return end -- already archived
+        if h.stamp == stamp and h.char == name and (h.realm == realm or h.realm == nil) then return end -- already archived
     end
 
     local dur = saved.elapsedTime or 0
@@ -217,6 +219,7 @@ function FL:ArchiveSavedSession()
         stamp = stamp,
         date = stamp > 0 and stamp or time(),
         reason = "timed out",
+        realm = realm,
         char = name,
         startLevel = saved.startLevel,
         duration = dur,

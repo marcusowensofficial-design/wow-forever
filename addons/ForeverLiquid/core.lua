@@ -1,5 +1,5 @@
 --[[
-    ForeverLiquid - Core Engine (v1.4.0)
+    ForeverLiquid - Core Engine (v1.4.2)
     Sleek, high-performance Neon Liquid XP, Gold & Loot session tracker for WoW Forever.
     Features:
     - Session auto-resume with timeout & manual pause/save
@@ -15,7 +15,7 @@ _G.FL = FL
 
 FL.version = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON_NAME, "Version"))
     or (GetAddOnMetadata and GetAddOnMetadata(ADDON_NAME, "Version"))
-    or "1.4.0"
+    or "1.4.2"
 
 -- Global SavedVariables Reference
 _G.ForeverLiquidDB = _G.ForeverLiquidDB or {}
@@ -120,8 +120,8 @@ local DEFAULT_SETTINGS = {
     savedSession = {}, -- [realmKey][playerKey] = { ... }
     ahListings = {}, -- [realmKey][playerKey] = active AH listings ledger (persists across resets)
     roster = {}, -- [realmKey][playerKey] = { level, class, gold, restedXP, maxXP, location, isResting, lastSeen }
-    lockouts = {}, -- [timestamps] for 5/hr instance lockout tracking
-    instanceHistory = {}, -- [{ name, duration, xpGained, moneyDelta, kills, date }]
+    lockouts = {}, -- [realmKey] = { timestamps... } for 5/hr instance lockout tracking
+    instanceHistory = {}, -- [realmKey] = { { name, duration, xpGained, moneyDelta, kills, date }, ... }
 }
 
 local function MergeDefaults(src, dest)
@@ -231,6 +231,28 @@ local function IsSecretValue(val)
     return false
 end
 FL.IsSecretValue = IsSecretValue
+
+local function SafeGetItemInfo(arg)
+    if not arg then return nil end
+    if C_Item and type(C_Item.GetItemInfo) == "function" then
+        return C_Item.GetItemInfo(arg)
+    elseif type(GetItemInfo) == "function" then
+        return GetItemInfo(arg)
+    end
+    return nil
+end
+FL.SafeGetItemInfo = SafeGetItemInfo
+
+local function SafeGetItemInfoInstant(arg)
+    if not arg then return nil end
+    if C_Item and type(C_Item.GetItemInfoInstant) == "function" then
+        return C_Item.GetItemInfoInstant(arg)
+    elseif type(GetItemInfoInstant) == "function" then
+        return GetItemInfoInstant(arg)
+    end
+    return nil
+end
+FL.SafeGetItemInfoInstant = SafeGetItemInfoInstant
 
 local function FormatNumber(num)
     if not num or type(num) ~= "number" or IsSecretValue(num) then return "0" end
@@ -621,7 +643,9 @@ function FL:GetPerformanceTelemetry(includeMemory)
     if includeMemory and UpdateAddOnMemoryUsage and GetAddOnMemoryUsage then
         UpdateAddOnMemoryUsage()
         addonMem = GetAddOnMemoryUsage(ADDON_NAME) or 0
-        local numAddons = (GetNumAddOns and GetNumAddOns()) or 0
+        local numAddons = (C_AddOns and C_AddOns.GetNumAddOns and C_AddOns.GetNumAddOns())
+            or (GetNumAddOns and GetNumAddOns())
+            or 0
         for i = 1, numAddons do
             totalMem = totalMem + (GetAddOnMemoryUsage(i) or 0)
         end
@@ -765,7 +789,7 @@ function FL:GetClassConsumables()
             elseif GetItemCount then
                 count = GetItemCount(item.id, false, false) or 0
             end
-            local itemName, itemLink, _, _, _, _, _, _, _, itemTexture = (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(item.id)) or (GetItemInfo and GetItemInfo(item.id))
+            local itemName, itemLink, _, _, _, _, _, _, _, itemTexture = SafeGetItemInfo(item.id)
             table.insert(results, {
                 id = item.id,
                 name = itemName or item.name,
@@ -784,7 +808,7 @@ end
 -- TitanRegen Architecture: 5-Second Rule (FSR) & Spirit Mana Regen
 function FL:GetFSRStatus()
     local powerType = (UnitPowerType and UnitPowerType("player")) or 0
-    if powerType ~= 0 and powerType ~= (Enum and Enum.PowerType and Enum.PowerType.Mana or 0) then
+    if IsSecretValue(powerType) or (powerType ~= 0 and powerType ~= (Enum and Enum.PowerType and Enum.PowerType.Mana or 0)) then
         return false, 0, 0
     end
     if not session.lastFSRTime then
@@ -890,10 +914,22 @@ end
 
 -- TitanLootType Architecture: Active Group Loot Rules & Dungeon Status
 function FL:GetGroupLootInfo()
-    local lootMethod, masterLooterPartyID, masterLooterRaidID = (GetLootMethod and GetLootMethod()) or "solo"
+    local lootMethod, masterLooterPartyID, masterLooterRaidID
+    if IsInGroup and not IsInGroup() then
+        lootMethod = "solo"
+    elseif C_PartyInfo and C_PartyInfo.GetLootMethod then
+        lootMethod, masterLooterPartyID, masterLooterRaidID = C_PartyInfo.GetLootMethod()
+    elseif GetLootMethod then
+        lootMethod, masterLooterPartyID, masterLooterRaidID = GetLootMethod()
+    end
+    if lootMethod == nil then lootMethod = "solo" end
+
     local threshold = (GetLootThreshold and GetLootThreshold()) or 2
+    local isMaster = (lootMethod == "master")
+        or (Enum and Enum.LootMethod and lootMethod == Enum.LootMethod.Masterlooter)
+        or (lootMethod == 2)
     local masterName = nil
-    if lootMethod == "master" then
+    if isMaster then
         if masterLooterRaidID and GetRaidRosterInfo then
             masterName = GetRaidRosterInfo(masterLooterRaidID)
         elseif masterLooterPartyID and masterLooterPartyID > 0 then
@@ -904,12 +940,28 @@ function FL:GetGroupLootInfo()
     end
     
     local methodLabels = {
+        solo = "Solo",
         freeforall = "Free For All",
         roundrobin = "Round Robin",
         master = "Master Looter",
         group = "Group Loot",
         needbeforegreed = "Need Before Greed",
+        personal = "Personal Loot",
+        [0] = "Free For All",
+        [1] = "Round Robin",
+        [2] = "Master Looter",
+        [3] = "Group Loot",
+        [4] = "Need Before Greed",
+        [5] = "Personal Loot",
     }
+    if Enum and Enum.LootMethod then
+        if Enum.LootMethod.Freeforall then methodLabels[Enum.LootMethod.Freeforall] = "Free For All" end
+        if Enum.LootMethod.Roundrobin then methodLabels[Enum.LootMethod.Roundrobin] = "Round Robin" end
+        if Enum.LootMethod.Masterlooter then methodLabels[Enum.LootMethod.Masterlooter] = "Master Looter" end
+        if Enum.LootMethod.Group then methodLabels[Enum.LootMethod.Group] = "Group Loot" end
+        if Enum.LootMethod.Needbeforegreed then methodLabels[Enum.LootMethod.Needbeforegreed] = "Need Before Greed" end
+        if Enum.LootMethod.Personal then methodLabels[Enum.LootMethod.Personal] = "Personal Loot" end
+    end
     
     local thresholdLabels = {
         [0] = "Poor (Grey+)",
@@ -920,7 +972,7 @@ function FL:GetGroupLootInfo()
         [5] = "Legendary (Orange+)",
     }
     
-    return methodLabels[lootMethod] or lootMethod or "Solo", thresholdLabels[threshold] or "Uncommon", masterName
+    return methodLabels[lootMethod] or tostring(lootMethod or "Solo"), thresholdLabels[threshold] or "Uncommon", masterName
 end
 
 -- TitanXP Architecture: Rested Mob Exhaustion Calculation
@@ -1367,7 +1419,47 @@ end
 -------------------------------------------------------------------------------
 -- 6C. Dungeon & Instance Run Telemetry Engine
 -------------------------------------------------------------------------------
-function FL:CheckInstanceStatus()
+local function GetRealmLockouts()
+    ForeverLiquidDB.lockouts = ForeverLiquidDB.lockouts or {}
+    local realm = GetMakeshiftRealmName()
+    -- Migrate legacy flat array into per-ruleset table
+    if ForeverLiquidDB.lockouts[1] ~= nil then
+        local migrated = type(ForeverLiquidDB.lockouts[realm]) == "table" and ForeverLiquidDB.lockouts[realm] or {}
+        for i = 1, #ForeverLiquidDB.lockouts do
+            if type(ForeverLiquidDB.lockouts[i]) == "number" then
+                table.insert(migrated, ForeverLiquidDB.lockouts[i])
+            end
+            ForeverLiquidDB.lockouts[i] = nil
+        end
+        ForeverLiquidDB.lockouts[realm] = migrated
+    end
+    if type(ForeverLiquidDB.lockouts[realm]) ~= "table" then
+        ForeverLiquidDB.lockouts[realm] = {}
+    end
+    return ForeverLiquidDB.lockouts[realm], realm
+end
+
+local function GetRealmInstanceHistory()
+    ForeverLiquidDB.instanceHistory = ForeverLiquidDB.instanceHistory or {}
+    local realm = GetMakeshiftRealmName()
+    -- Migrate legacy flat array into per-ruleset table
+    if ForeverLiquidDB.instanceHistory[1] ~= nil then
+        local migrated = type(ForeverLiquidDB.instanceHistory[realm]) == "table" and ForeverLiquidDB.instanceHistory[realm] or {}
+        for i = 1, #ForeverLiquidDB.instanceHistory do
+            if type(ForeverLiquidDB.instanceHistory[i]) == "table" then
+                table.insert(migrated, ForeverLiquidDB.instanceHistory[i])
+            end
+            ForeverLiquidDB.instanceHistory[i] = nil
+        end
+        ForeverLiquidDB.instanceHistory[realm] = migrated
+    end
+    if type(ForeverLiquidDB.instanceHistory[realm]) ~= "table" then
+        ForeverLiquidDB.instanceHistory[realm] = {}
+    end
+    return ForeverLiquidDB.instanceHistory[realm], realm
+end
+
+function FL:CheckInstanceStatus(skipLockout)
     local inInstance, instanceType = IsInInstance()
     local name, _, difficultyIndex, difficultyName = GetInstanceInfo()
     local now = GetTime()
@@ -1389,9 +1481,9 @@ function FL:CheckInstanceStatus()
             table.remove(session.instanceRuns)
         end
         
-        -- Add to cross-session account history
-        ForeverLiquidDB.instanceHistory = ForeverLiquidDB.instanceHistory or {}
-        table.insert(ForeverLiquidDB.instanceHistory, 1, {
+        -- Add to cross-session per-ruleset history
+        local history = GetRealmInstanceHistory()
+        table.insert(history, 1, {
             name = run.name,
             duration = run.duration,
             xpGained = run.xpGained,
@@ -1399,8 +1491,8 @@ function FL:CheckInstanceStatus()
             kills = run.kills or 0,
             date = wallNow,
         })
-        if #ForeverLiquidDB.instanceHistory > 30 then
-            table.remove(ForeverLiquidDB.instanceHistory)
+        if #history > 30 then
+            table.remove(history)
         end
         
         print(string.format("|cff00ff7f[ForeverLiquid]|r Dungeon Complete: |cffffffff%s|r (+%s XP, %s profit in %s).",
@@ -1433,35 +1525,39 @@ function FL:CheckInstanceStatus()
                 drops = {},
             }
             
-            -- Lockout tracking (5 instances per hour)
-            ForeverLiquidDB.lockouts = ForeverLiquidDB.lockouts or {}
+            -- Lockout tracking (5 instances per hour, scoped per ruleset)
+            local realmLockouts, realm = GetRealmLockouts()
             local validLockouts = {}
-            for _, ts in ipairs(ForeverLiquidDB.lockouts) do
+            for _, ts in ipairs(realmLockouts) do
                 if (wallNow - ts) < 3600 then
                     table.insert(validLockouts, ts)
                 end
             end
             
-            local lastEntry = validLockouts[#validLockouts]
-            if not lastEntry or (wallNow - lastEntry > 90) then
-                table.insert(validLockouts, wallNow)
+            if not skipLockout then
+                local lastEntry = validLockouts[#validLockouts]
+                if not lastEntry or (wallNow - lastEntry > 90) then
+                    table.insert(validLockouts, wallNow)
+                end
             end
-            ForeverLiquidDB.lockouts = validLockouts
+            ForeverLiquidDB.lockouts[realm] = validLockouts
             
-            print(string.format("|cff00ff7f[ForeverLiquid]|r Started Dungeon Run tracking for |cffffffff%s|r (%d/5 lockouts in past hour).",
-                name, #ForeverLiquidDB.lockouts))
+            if not skipLockout then
+                print(string.format("|cff00ff7f[ForeverLiquid]|r Started Dungeon Run tracking for |cffffffff%s|r (%d/5 lockouts in past hour).",
+                    name, #validLockouts))
+            end
             if FL.UpdateDashboard then FL:UpdateDashboard() end
         end
     end
 end
 
 function FL:GetLockoutStatus()
-    ForeverLiquidDB.lockouts = ForeverLiquidDB.lockouts or {}
+    local realmLockouts, realm = GetRealmLockouts()
     local now = time()
     local validLockouts = {}
     local oldestTimestamp = nil
     
-    for _, ts in ipairs(ForeverLiquidDB.lockouts) do
+    for _, ts in ipairs(realmLockouts) do
         if (now - ts) < 3600 then
             table.insert(validLockouts, ts)
             if not oldestTimestamp or ts < oldestTimestamp then
@@ -1469,7 +1565,7 @@ function FL:GetLockoutStatus()
             end
         end
     end
-    ForeverLiquidDB.lockouts = validLockouts
+    ForeverLiquidDB.lockouts[realm] = validLockouts
     
     local count = #validLockouts
     local timeToFree = nil
@@ -1837,19 +1933,6 @@ local KNOWN_ITEM_DATA = {
 }
 FL.KNOWN_ITEM_DATA = KNOWN_ITEM_DATA
 
-local function ExtractBaseItemName(rawName)
-    if not rawName then return "", "" end
-    local clean = rawName:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|cn[^|]+|", ""):gsub("|r", ""):gsub("[%[%]]", "")
-    clean = clean:match("^%s*(.-)%s*$") or clean
-    
-    -- Strip random enchant suffixes (e.g. " of the Eagle", " of the Whale", " of Agility")
-    local stripped = clean:gsub("%s+[oO][fF]%s+.*$", "")
-    stripped = stripped:gsub("%s*%(.-%)", ""):match("^%s*(.-)%s*$") or stripped
-    
-    return stripped, clean
-end
-FL.ExtractBaseItemName = ExtractBaseItemName
-
 local function ShouldUpdateItemName(currentName, newName)
     if not newName or newName == "" then return false end
     if not currentName or currentName == "" or currentName == "Unknown Item" or currentName:find("^Item #") then
@@ -1968,7 +2051,7 @@ function FL:UpgradeDropQuality(drop)
                 drop.quality = tipData.quality
             end
         end
-        local sellP = select(11, (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(drop.itemID)) or GetItemInfo(drop.itemID))
+        local sellP = select(11, SafeGetItemInfo(drop.itemID))
         if sellP and sellP > 0 and (not drop.unitPrice or drop.unitPrice <= 0) then
             drop.unitPrice = sellP
             drop.totalValue = sellP * (drop.count or 1)
@@ -2033,9 +2116,9 @@ function FL:UpgradeDropQuality(drop)
                     if eqLink and (not drop.link or not drop.link:find("|Hitem:") or ShouldUpdateItemName(drop.name, eqName)) then
                         drop.link = eqLink
                     end
-                    local eqPrice = select(11, (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(eqLink)) or GetItemInfo(eqLink))
+                    local eqPrice = select(11, SafeGetItemInfo(eqLink))
                     if (not eqPrice or eqPrice == 0) and eqID then
-                        eqPrice = select(11, (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(eqID)) or GetItemInfo(eqID))
+                        eqPrice = select(11, SafeGetItemInfo(eqID))
                     end
                     if eqPrice and eqPrice > 0 and (not drop.unitPrice or drop.unitPrice <= 0) then
                         drop.unitPrice = eqPrice
@@ -2062,7 +2145,6 @@ function FL:UpgradeDropQuality(drop)
         end
     end
 end
-FL.UpgradeDropQuality = UpgradeDropQuality
 
 function FL:ScanBagsForItem(targetItemID, targetLink, targetName)
     local strippedTarget, cleanTarget = "", ""
@@ -2109,17 +2191,17 @@ function FL:ScanBagsForItem(targetItemID, targetLink, targetName)
                 
                 -- Check C_Item.GetItemInfo / GetItemInfo on base itemID first!
                 if itemID then
-                    price = select(11, (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(itemID)) or GetItemInfo(itemID)) or 0
+                    price = select(11, SafeGetItemInfo(itemID)) or 0
                 end
                 
                 -- Check on hyperlink
                 if price == 0 and link then
-                    price = select(11, (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(link)) or GetItemInfo(link)) or 0
+                    price = select(11, SafeGetItemInfo(link)) or 0
                 end
                 
                 -- Check base stripped name
                 if price == 0 and strippedTarget ~= "" then
-                    price = select(11, (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(strippedTarget)) or GetItemInfo(strippedTarget)) or 0
+                    price = select(11, SafeGetItemInfo(strippedTarget)) or 0
                 end
                 
                 -- Check C_TooltipInfo on bag item
@@ -2154,7 +2236,7 @@ function FL:GetItemVendorPrice(itemID, itemLink, itemName)
     
     -- 1. Check direct itemID (Base item database is always most reliable for vendor sell price)
     if itemID then
-        local sellPrice = select(11, (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(itemID)) or GetItemInfo(itemID))
+        local sellPrice = select(11, SafeGetItemInfo(itemID))
         if sellPrice and sellPrice > 0 then
             return sellPrice
         end
@@ -2162,7 +2244,7 @@ function FL:GetItemVendorPrice(itemID, itemLink, itemName)
     
     -- 2. Check itemLink
     if itemLink then
-        local sellPrice = select(11, (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(itemLink)) or GetItemInfo(itemLink))
+        local sellPrice = select(11, SafeGetItemInfo(itemLink))
         if sellPrice and sellPrice > 0 then
             return sellPrice
         end
@@ -2170,13 +2252,13 @@ function FL:GetItemVendorPrice(itemID, itemLink, itemName)
     
     -- 3. Check stripped base item name (e.g. "Native Robe")
     if stripped ~= "" then
-        local sellPrice = select(11, (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(stripped)) or GetItemInfo(stripped))
+        local sellPrice = select(11, SafeGetItemInfo(stripped))
         if sellPrice and sellPrice > 0 then
             return sellPrice
         end
-        local foundID = (C_Item and C_Item.GetItemInfoInstant and C_Item.GetItemInfoInstant(stripped)) or (GetItemInfoInstant and GetItemInfoInstant(stripped))
+        local foundID = SafeGetItemInfoInstant(stripped)
         if foundID then
-            sellPrice = select(11, (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(foundID)) or GetItemInfo(foundID))
+            sellPrice = select(11, SafeGetItemInfo(foundID))
             if sellPrice and sellPrice > 0 then
                 return sellPrice
             end
@@ -2221,12 +2303,12 @@ function FL:GetMarketItemPrice(itemID, itemLink)
     -- Bind on Pickup (BoP) and Quest items cannot be auctioned on the AH
     local bindType = nil
     local itemClassID = nil
-    if C_Item and C_Item.GetItemInfoInstant then
-        local _, _, _, _, _, classID = C_Item.GetItemInfoInstant(itemID)
-        itemClassID = classID
+    local _, _, _, _, _, instantClassID = SafeGetItemInfoInstant(itemID)
+    if instantClassID then
+        itemClassID = instantClassID
     end
     if itemLink or itemID then
-        local _, _, _, _, _, _, _, _, _, _, _, classID, _, bType = (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(itemLink or itemID)) or (GetItemInfo and GetItemInfo(itemLink or itemID))
+        local _, _, _, _, _, _, _, _, _, _, _, classID, _, bType = SafeGetItemInfo(itemLink or itemID)
         if bType then bindType = bType end
         if classID then itemClassID = classID end
     end
@@ -2239,8 +2321,8 @@ function FL:GetMarketItemPrice(itemID, itemLink)
     -- but this exact suffix has no AH data, so the cheapest suffix price is used.
     local suffixFallback = false
 
-    -- Random suffix ID lives in field 7 of the itemString:
-    -- item:itemID:enchant:gem1:gem2:gem3:gem4:suffixID:...
+    -- Random suffix ID lives in field 7 of the itemString (Classic legacy),
+    -- or bonus IDs in WoW Forever 12.0 (parsed via ForeverMarket:ParseItemLink).
     local suffixID = 0
     if type(itemLink) == "string" then
         local itemString = itemLink:match("item:([%-%d:]+)")
@@ -2255,13 +2337,27 @@ function FL:GetMarketItemPrice(itemID, itemLink)
 
     -- 1. Check ForeverMarket public API if available (suffix-aware since FM 1.1.0)
     local FM = _G.ForeverMarket
+    local parsedSuffix = suffixID
+    if FM and FM.ParseItemLink and itemLink then
+        local _, fmSuffix = FM:ParseItemLink(itemLink)
+        if fmSuffix and fmSuffix ~= 0 then
+            parsedSuffix = fmSuffix
+        end
+    end
     if FM and FM.GetItemPriceByLink and itemLink then
         rawBuyout, qty, lastSeen, listings, name = FM:GetItemPriceByLink(itemLink)
-        local variants = FM.GetItemVariants and FM:GetItemVariants(itemID)
-        if variants and (suffixID == 0 or not rawBuyout) then
-            -- Suffix unknown, or this suffix has never been listed: use cheapest suffix
-            rawBuyout, qty, lastSeen, listings, name = FM:GetItemPrice(itemID)
-            suffixFallback = rawBuyout ~= nil
+        if not rawBuyout then
+            local variants = FM.GetItemVariants and FM:GetItemVariants(itemID)
+            if variants then
+                -- Exact suffix has no AH data: fall back to cheapest suffix variant
+                rawBuyout, qty, lastSeen, listings, name = FM:GetItemPrice(itemID)
+                suffixFallback = rawBuyout ~= nil
+            end
+        elseif parsedSuffix == 0 then
+            local variants = FM.GetItemVariants and FM:GetItemVariants(itemID)
+            if variants then
+                suffixFallback = true
+            end
         end
     elseif FM and FM.GetItemPrice then
         rawBuyout, qty, lastSeen, listings, name = FM:GetItemPrice(itemID)
@@ -2275,7 +2371,7 @@ function FL:GetMarketItemPrice(itemID, itemLink)
         local bucket = _G.ForeverMarketDB.realms[key]
         if bucket and bucket.items and bucket.items[itemID] then
             local rec = bucket.items[itemID]
-            local v = suffixID ~= 0 and type(rec.variants) == "table" and rec.variants[tostring(suffixID)]
+            local v = parsedSuffix ~= 0 and type(rec.variants) == "table" and rec.variants[tostring(parsedSuffix)]
             if v and v.minBuyout then rec = v elseif rec.hasVariants then suffixFallback = true end
             rawBuyout = rec.minBuyout
             qty = rec.qty or 1
@@ -2286,7 +2382,7 @@ function FL:GetMarketItemPrice(itemID, itemLink)
             for _, b in pairs(_G.ForeverMarketDB.realms) do
                 if b and b.items and b.items[itemID] then
                     local rec = b.items[itemID]
-                    local v = suffixID ~= 0 and type(rec.variants) == "table" and rec.variants[tostring(suffixID)]
+                    local v = parsedSuffix ~= 0 and type(rec.variants) == "table" and rec.variants[tostring(parsedSuffix)]
                     if v and v.minBuyout then rec = v elseif rec.hasVariants then suffixFallback = true end
                     rawBuyout = rec.minBuyout
                     qty = rec.qty or 1
@@ -2342,7 +2438,7 @@ function FL:GetResolvedItemIcon(drop)
     
     -- Try resolving itemID and icon via base stripped name (e.g. Native Robe of the Eagle -> Native Robe)
     if not itemID and stripped ~= "" then
-        local foundID, _, _, _, instantIcon = (C_Item and C_Item.GetItemInfoInstant and C_Item.GetItemInfoInstant(stripped)) or (GetItemInfoInstant and GetItemInfoInstant(stripped))
+        local foundID, _, _, _, instantIcon = SafeGetItemInfoInstant(stripped)
         if foundID then
             drop.itemID = foundID
             itemID = foundID
@@ -2355,7 +2451,7 @@ function FL:GetResolvedItemIcon(drop)
     
     -- Try resolving itemID and icon via clean name
     if not itemID and clean ~= "" then
-        local foundID, _, _, _, instantIcon = (C_Item and C_Item.GetItemInfoInstant and C_Item.GetItemInfoInstant(clean)) or (GetItemInfoInstant and GetItemInfoInstant(clean))
+        local foundID, _, _, _, instantIcon = SafeGetItemInfoInstant(clean)
         if foundID then
             drop.itemID = foundID
             itemID = foundID
@@ -2367,7 +2463,7 @@ function FL:GetResolvedItemIcon(drop)
     end
     
     if itemID then
-        local _, _, _, _, instantIcon = (C_Item and C_Item.GetItemInfoInstant and C_Item.GetItemInfoInstant(itemID)) or (GetItemInfoInstant and GetItemInfoInstant(itemID))
+        local _, _, _, _, instantIcon = SafeGetItemInfoInstant(itemID)
         if instantIcon and instantIcon > 0 and instantIcon ~= 134400 then
             drop.icon = instantIcon
             return instantIcon
@@ -2427,7 +2523,7 @@ function FL:ResolveDrop(drop)
     
     local stripped, clean = ExtractBaseItemName(drop.name)
     if not itemID and stripped ~= "" then
-        local foundID, _, _, _, instantIcon = (C_Item and C_Item.GetItemInfoInstant and C_Item.GetItemInfoInstant(stripped)) or (GetItemInfoInstant and GetItemInfoInstant(stripped))
+        local foundID, _, _, _, instantIcon = SafeGetItemInfoInstant(stripped)
         if foundID then
             drop.itemID = foundID
             itemID = foundID
@@ -2447,13 +2543,13 @@ function FL:ResolveDrop(drop)
     
     -- 1. Query base itemID first (most reliable for base price, quality, icon!)
     if itemID then
-        baseName, baseLink, quality, _, _, _, _, _, _, icon, sellPrice = (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(itemID)) or GetItemInfo(itemID)
+        baseName, baseLink, quality, _, _, _, _, _, _, icon, sellPrice = SafeGetItemInfo(itemID)
     end
     
     -- 2. Query target / hyperlink (preserves random suffix name like "Native Robe of the Eagle")
     local target = (drop.link and drop.link:find("|Hitem:") and drop.link) or nil
     if target then
-        local tName, tLink, tQuality, _, _, _, _, _, _, tIcon, tSellPrice = (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(target)) or GetItemInfo(target)
+        local tName, tLink, tQuality, _, _, _, _, _, _, tIcon, tSellPrice = SafeGetItemInfo(target)
         if tName then specificName = tName end
         if tLink then specificLink = tLink end
         if tQuality and (not quality or quality <= 0) then quality = tQuality end
@@ -2463,7 +2559,7 @@ function FL:ResolveDrop(drop)
     
     -- 3. Query base stripped item name if sellPrice or quality still missing
     if ((not sellPrice or sellPrice == 0) or (not quality or quality <= 0)) and stripped ~= "" then
-        local sName, _, sQuality, _, _, _, _, _, _, sIcon, sSellPrice = (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(stripped)) or GetItemInfo(stripped)
+        local sName, _, sQuality, _, _, _, _, _, _, sIcon, sSellPrice = SafeGetItemInfo(stripped)
         if not baseName and sName then baseName = sName end
         if sQuality and (not quality or quality <= 0) then quality = sQuality end
         if sIcon and sIcon ~= 0 and sIcon ~= 134400 and (not icon or icon == 134400) then icon = sIcon end
@@ -2484,7 +2580,7 @@ function FL:ResolveDrop(drop)
     
     -- 6. Instant client DBC icon lookup
     if (not icon or icon == 0 or icon == 134400 or icon == 134268) and itemID then
-        local _, _, _, _, instantIcon = (C_Item and C_Item.GetItemInfoInstant and C_Item.GetItemInfoInstant(itemID)) or (GetItemInfoInstant and GetItemInfoInstant(itemID))
+        local _, _, _, _, instantIcon = SafeGetItemInfoInstant(itemID)
         if instantIcon and instantIcon > 0 and instantIcon ~= 134400 and instantIcon ~= 134268 then
             icon = instantIcon
         end
@@ -2807,7 +2903,7 @@ local function ProcessLootItem(itemLink, itemID, quantity, msg)
     -- Instant synchronous icon lookup from client cache
     local preIcon = nil
     if itemID then
-        local _, _, _, _, instantIcon = (C_Item and C_Item.GetItemInfoInstant and C_Item.GetItemInfoInstant(itemID)) or (GetItemInfoInstant and GetItemInfoInstant(itemID))
+        local _, _, _, _, instantIcon = SafeGetItemInfoInstant(itemID)
         if instantIcon and instantIcon > 0 and instantIcon ~= 134400 then
             preIcon = instantIcon
         else
@@ -3057,11 +3153,15 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         FL:RecalculateLootedValue()
         FL:RefreshPendingDrops()
         FL:UpdateRosterData()
-        FL:CheckInstanceStatus()
+        FL:CheckInstanceStatus(true)
         if FL.UpdateHUD then FL:UpdateHUD() end
-        print(string.format("|cff00ff7fForeverLiquid|r v%s loaded. Type |cffffffff/fl|r or left-click the Gold Pod for dashboard.", FL.version or "1.4.0"))
+        print(string.format("|cff00ff7fForeverLiquid|r v%s loaded. Type |cffffffff/fl|r or left-click the Gold Pod for dashboard.", FL.version or "1.4.2"))
         
     elseif event == "PLAYER_ENTERING_WORLD" or event == "ZONE_CHANGED_NEW_AREA" then
+        local isInitialLogin, isReloadingUi = false, false
+        if event == "PLAYER_ENTERING_WORLD" then
+            isInitialLogin, isReloadingUi = ...
+        end
         session.currentXP = UnitXP("player")
         session.maxXP = math.max(1, UnitXPMax("player"))
         session.restedXP = GetXPExhaustion() or 0
@@ -3084,7 +3184,7 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         FL:RecalculateLootedValue()
         FL:RefreshPendingDrops()
         FL:UpdateRosterData()
-        FL:CheckInstanceStatus()
+        FL:CheckInstanceStatus(isReloadingUi or isInitialLogin)
         FL:CheckDurabilityAlert()
         if FL.UpdateHUD then FL:UpdateHUD() end
         
@@ -3160,7 +3260,7 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         
     elseif event == "CHAT_MSG_COMBAT_XP_GAIN" then
         local msg = ...
-        if msg then
+        if msg and not IsSecretValue(msg) then
             local xp = tonumber(msg:match("(%d+)%s+[eE]xperience")) or tonumber(msg:match("(%d+)%s+XP"))
             if xp and xp > 0 then
                 session.mobKills = session.mobKills + 1
@@ -3259,7 +3359,7 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         
     elseif event == "CHAT_MSG_COMBAT_HONOR_GAIN" then
         local msg = ...
-        if msg then
+        if msg and not IsSecretValue(msg) then
             local honor = tonumber(msg:match("(%d+)%s+[hH]onor"))
             if honor and honor > 0 then
                 session.honorGained = (session.honorGained or 0) + honor
@@ -3273,10 +3373,19 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         
     elseif event == "PLAYER_LEVEL_UP" then
         local newLevel = ...
-        session.lastLevel = tonumber(newLevel) or UnitLevel("player")
-        session.currentXP = UnitXP("player")
-        session.maxXP = math.max(1, UnitXPMax("player"))
-        session.restedXP = GetXPExhaustion() or 0
+        local newXP = UnitXP("player")
+        local newMaxXP = UnitXPMax("player")
+        if not IsSecretValue(newXP) and not IsSecretValue(session.currentXP) and not IsSecretValue(session.maxXP) then
+            local rolloverXP = math.max(0, (session.maxXP or 0) - (session.currentXP or 0)) + (newXP or 0)
+            if rolloverXP > 0 then
+                session.xpGained = (session.xpGained or 0) + rolloverXP
+            end
+        end
+        session.lastLevel = (not IsSecretValue(newLevel) and tonumber(newLevel)) or UnitLevel("player")
+        if not IsSecretValue(newXP) then session.currentXP = newXP end
+        if not IsSecretValue(newMaxXP) then session.maxXP = math.max(1, newMaxXP) end
+        local ex = GetXPExhaustion()
+        session.restedXP = (not IsSecretValue(ex) and ex) or 0
         
         if FL.PlayLevelUpFanfare then FL:PlayLevelUpFanfare(newLevel) end
         
@@ -3360,7 +3469,7 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         
     elseif event == "CHAT_MSG_LOOT" then
         local msg, sender = ...
-        if msg then
+        if msg and not IsSecretValue(msg) then
             -- Ignore group loot roll activity, passes, and winner announcements
             if msg:find("selected Greed") or msg:find("selected Need") or msg:find("selected Disenchant")
                or msg:find("passed on") or msg:find("rolls ") or msg:find("Everyone passed") or msg:find(" won: ") then
@@ -3368,8 +3477,9 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
             end
             
             local isSelf = false
-            if sender and sender ~= "" then
-                isSelf = UnitIsUnit(sender, "player") or (Ambiguate(sender, "none") == Ambiguate(UnitName("player"), "none"))
+            if sender and not IsSecretValue(sender) and sender ~= "" then
+                local playerName = UnitName("player")
+                isSelf = UnitIsUnit(sender, "player") or (playerName and not IsSecretValue(playerName) and Ambiguate(sender, "none") == Ambiguate(playerName, "none"))
             else
                 isSelf = msg:find("You receive") or msg:find("You create") or msg:find("You loot")
                 if not isSelf and LOOT_ITEM_SELF then
@@ -3402,7 +3512,7 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         
     elseif event == "CHAT_MSG_MONEY" then
         local msg = ...
-        if msg then
+        if msg and not IsSecretValue(msg) then
             local g = tonumber(msg:match("(%d+)%s+[gG]old")) or 0
             local s = tonumber(msg:match("(%d+)%s+[sS]ilver")) or 0
             local c = tonumber(msg:match("(%d+)%s+[cC]opper")) or 0
@@ -3453,16 +3563,18 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         local unit, _, spellID = ...
         if unit == "player" then
             local powerType = (UnitPowerType and UnitPowerType("player")) or 0
-            if powerType == 0 or (Enum and Enum.PowerType and powerType == Enum.PowerType.Mana) then
+            if not IsSecretValue(powerType) and (powerType == 0 or (Enum and Enum.PowerType and powerType == Enum.PowerType.Mana)) then
                 local spentMana = false
                 local getCost = (C_Spell and C_Spell.GetSpellPowerCost) or GetSpellPowerCost
-                if getCost and spellID then
+                if getCost and spellID and not IsSecretValue(spellID) then
                     local ok, costs = pcall(getCost, spellID)
-                    if ok and costs and #costs > 0 then
+                    if ok and type(costs) == "table" and #costs > 0 then
                         for _, c in ipairs(costs) do
                             local pType = c.type or c.powerType
                             local val = c.cost or c.minCost or 0
-                            if (pType == 0 or (Enum and Enum.PowerType and pType == Enum.PowerType.Mana)) and val > 0 then
+                            if not IsSecretValue(pType) and not IsSecretValue(val)
+                               and (pType == 0 or (Enum and Enum.PowerType and pType == Enum.PowerType.Mana))
+                               and val > 0 then
                                 spentMana = true
                                 break
                             end

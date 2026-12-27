@@ -167,8 +167,9 @@ FDJ.bossByNpcID = {}
 FDJ.bossByName = {}
 
 function FDJ.BuildBossLookups()
-    if not FDJ.DB or not FDJ.ORDER then return end
-    for _, dungeonName in ipairs(FDJ.ORDER) do
+    local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or FDJ.ORDER or {}
+    if not FDJ.DB or #allInstances == 0 then return end
+    for _, dungeonName in ipairs(allInstances) do
         local dung = FDJ.DB[dungeonName]
         if dung and dung.bosses then
             for bIdx, boss in ipairs(dung.bosses) do
@@ -322,9 +323,10 @@ function FDJ.GetWishlistItems()
     ForeverDungeonJournalDB.wishlists = ForeverDungeonJournalDB.wishlists or {}
     local charWishlist = ForeverDungeonJournalDB.wishlists[charKey] or {}
     local results = {}
-    if not FDJ.DB or not FDJ.ORDER then return results end
+    local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or FDJ.ORDER or {}
+    if not FDJ.DB or #allInstances == 0 then return results end
 
-    for _, dungeonName in ipairs(FDJ.ORDER) do
+    for _, dungeonName in ipairs(allInstances) do
         local dung = FDJ.DB[dungeonName]
         if dung and dung.bosses then
             for bIdx, boss in ipairs(dung.bosses) do
@@ -376,9 +378,10 @@ end
 FDJ.ItemLookup = {}
 
 function FDJ.BuildItemLookup()
-    if not FDJ.DB or not FDJ.ORDER then return end
+    local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or FDJ.ORDER or {}
+    if not FDJ.DB or #allInstances == 0 then return end
     FDJ.ItemLookup = {}
-    for _, dungeonName in ipairs(FDJ.ORDER) do
+    for _, dungeonName in ipairs(allInstances) do
         local dung = FDJ.DB[dungeonName]
         if dung then
             if dung.bosses then
@@ -451,15 +454,24 @@ function FDJ.InitTooltipHooks()
     if tooltipHooked then return end
     tooltipHooked = true
 
+    local function IsSecretValue(v)
+        if FDJ.IsSecret then return FDJ.IsSecret(v) end
+        if type(issecretvalue) == "function" and issecretvalue(v) then return true end
+        if type(canaccessvalue) == "function" and not canaccessvalue(v) then return true end
+        return false
+    end
+
     local function AddFDJTooltipInfo(tooltip, data)
         if not tooltip or (tooltip.IsForbidden and tooltip:IsForbidden()) then return end
         local db = ForeverDungeonJournalDB
         if db and db.showItemTooltips == false then return end
 
         local itemID = data and data.id
+        if IsSecretValue(itemID) then itemID = nil end
+        if type(itemID) ~= "number" then itemID = tonumber(itemID) end
         if not itemID and tooltip.GetItem then
-            local _, link = tooltip:GetItem()
-            if link then
+            local ok, _, link = pcall(tooltip.GetItem, tooltip)
+            if ok and type(link) == "string" and not IsSecretValue(link) then
                 itemID = tonumber(link:match("item:(%d+)"))
             end
         end
@@ -467,8 +479,9 @@ function FDJ.InitTooltipHooks()
 
         local info = FDJ.ItemLookup and FDJ.ItemLookup[itemID]
         local isWish = FDJ.IsWishlisted and FDJ.IsWishlisted(itemID)
+        local itemSourceActive = FDJ.ItemSourceReady and (not db or db.itemSourceStrip ~= false)
 
-        if info then
+        if info and not itemSourceActive then
             local sourceText
             if info.isQuest then
                 sourceText = string.format("|cffd8a83cForever DJ:|r |cffffd100%s|r (|cffffffff%s|r)", info.dungeon, info.boss)
@@ -482,10 +495,6 @@ function FDJ.InitTooltipHooks()
 
         if isWish then
             tooltip:AddLine("|cffffd100★ On Forever Wishlist|r", 1, 0.82, 0.25)
-        end
-
-        if info or isWish then
-            tooltip:Show()
         end
     end
 

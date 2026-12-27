@@ -14,6 +14,13 @@ FB.state = {
 
 local COMM_PREFIX = "ForeverBless"
 
+local function CanAccess(v)
+    if v == nil then return false end
+    if canaccessvalue and not canaccessvalue(v) then return false end
+    if issecretvalue and issecretvalue(v) then return false end
+    return true
+end
+
 --------------------------------------------------------------------------------
 -- Defensive Defaults Merge & Makeshift Realm
 --------------------------------------------------------------------------------
@@ -72,20 +79,22 @@ end
 --------------------------------------------------------------------------------
 function FB:IsBlessingKnown(def, isGreater)
     if not def then return false end
-    local spellId = isGreater and def.greaterId or def.spellId
-    if C_Spell then
-        if C_Spell.IsSpellKnown and C_Spell.IsSpellKnown(spellId) then
+    local ids = isGreater and def.greaterIds or def.spellIds
+    if not ids then
+        local singleId = isGreater and def.greaterId or def.spellId
+        ids = singleId and { singleId } or {}
+    end
+    local playerBank = Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player
+    for _, id in ipairs(ids) do
+        if C_SpellBook and C_SpellBook.IsSpellKnown and playerBank and C_SpellBook.IsSpellKnown(id, playerBank) then
             return true
         end
-        if C_Spell.IsPlayerSpell and C_Spell.IsPlayerSpell(spellId) then
+        if IsPlayerSpell and IsPlayerSpell(id) then
             return true
         end
-    end
-    if IsSpellKnown and IsSpellKnown(spellId) then
-        return true
-    end
-    if IsPlayerSpell and IsPlayerSpell(spellId) then
-        return true
+        if IsSpellKnown and IsSpellKnown(id) then
+            return true
+        end
     end
     -- Fallback for regular ranks: assume baseline spells exist
     if not isGreater then
@@ -132,6 +141,24 @@ function FB:RequestAudit(delay)
     RequestAudit(delay)
 end
 
+local function MatchesBlessingSpellId(aSpellId, def)
+    if def.spellIds then
+        for _, id in ipairs(def.spellIds) do
+            if aSpellId == id then return true end
+        end
+    elseif aSpellId == def.spellId then
+        return true
+    end
+    if def.greaterIds then
+        for _, id in ipairs(def.greaterIds) do
+            if aSpellId == id then return true end
+        end
+    elseif aSpellId == def.greaterId then
+        return true
+    end
+    return false
+end
+
 function FB:AuditRoster()
     if not FB.state.isPaladin then return end
 
@@ -151,13 +178,23 @@ function FB:AuditRoster()
     for _, unit in ipairs(units) do
         if UnitExists(unit) then
             local name = UnitName(unit)
+            name = (CanAccess(name) and Ambiguate(name, "none")) or unit
             local _, class = UnitClass(unit)
             class = class or "WARRIOR"
 
             local isDead = UnitIsDeadOrGhost(unit)
             local isConnected = UnitIsConnected(unit)
-            local inRange = UnitInRange(unit)
-            if unit == "player" then inRange = true end
+            local inRange
+            if UnitIsUnit(unit, "player") then
+                inRange = true
+            else
+                local r, checked = UnitInRange(unit)
+                if CanAccess(r) and CanAccess(checked) and checked then
+                    inRange = r
+                else
+                    inRange = true
+                end
+            end
 
             -- Assigned blessing for this class
             local assignedKey = (FB.db.assignments and FB.db.assignments[class]) or "KINGS"
@@ -169,40 +206,52 @@ function FB:AuditRoster()
             local targetSpellName = canCastGreater and assignedDef.greaterName or assignedDef.name
             local isFallback = wantsGreater and not canCastGreater
 
-            -- Check active auras on this unit (secret-safe and wrapped in pcall)
+            -- Check active auras on this unit (secret-safe and multi-Paladin aware)
             local activeBlessing = nil
             local activeKey = nil
             local remTime = 0
+            local foundAssigned = false
 
             for i = 1, 40 do
                 local ok, aura = pcall(C_UnitAuras.GetAuraDataByIndex, unit, i, "HELPFUL")
                 if not ok or not aura then break end
 
-                local aName = aura.name
-                local aSpellId = aura.spellId
+                local aName = CanAccess(aura.name) and aura.name or nil
+                local aSpellId = CanAccess(aura.spellId) and aura.spellId or nil
                 for k, def in pairs(FB.BLESSINGS) do
-                    local isMatch = (aSpellId and (aSpellId == def.spellId or aSpellId == def.greaterId))
+                    local isMatch = aSpellId and MatchesBlessingSpellId(aSpellId, def)
                     if not isMatch and aName then
                         isMatch = (aName == def.name or aName == def.greaterName)
                     end
 
                     if isMatch then
-                        activeBlessing = aName or def.name
-                        activeKey = k
+                        local auraRem = 0
                         local expTime = aura.expirationTime
-                        if expTime and not (issecretvalue and issecretvalue(expTime)) then
+                        local dur = aura.duration
+                        if CanAccess(expTime) then
                             if expTime > 0 and expTime > now then
-                                remTime = expTime - now
+                                auraRem = expTime - now
                             elseif expTime == 0 then
-                                remTime = 3600 -- Permanent/1-hour duration
+                                auraRem = 3600 -- Permanent/1-hour duration
                             end
-                        elseif aura.duration == 0 then
-                            remTime = 3600
+                        elseif CanAccess(dur) and dur == 0 then
+                            auraRem = 3600
                         end
-                        break
+
+                        if k == assignedKey then
+                            activeBlessing = aName or def.name
+                            activeKey = k
+                            remTime = auraRem
+                            foundAssigned = true
+                            break
+                        elseif not activeKey then
+                            activeBlessing = aName or def.name
+                            activeKey = k
+                            remTime = auraRem
+                        end
                     end
                 end
-                if activeBlessing then break end
+                if foundAssigned then break end
             end
 
             -- Determine status
@@ -349,6 +398,10 @@ Core:SetScript("OnEvent", function(self, event, ...)
         RequestAudit(0.2)
 
     elseif event == "UNIT_AURA" then
+        local unit = ...
+        if not unit or not (unit == "player" or unit:match("^party%d+$") or unit:match("^raid%d+$")) then
+            return
+        end
         RequestAudit(0.15)
 
     elseif event == "SPELLS_CHANGED" then
@@ -361,9 +414,15 @@ Core:SetScript("OnEvent", function(self, event, ...)
     elseif event == "CHAT_MSG_ADDON" then
         local prefix, text, channel, sender = ...
         if prefix == COMM_PREFIX and text then
+            if sender and Ambiguate(sender, "none") == Ambiguate(UnitName("player") or "", "none") then
+                return
+            end
             local cmd, targetClass, key = strsplit(":", text)
-            if cmd == "ASSIGN" and targetClass and key and FB.BLESSINGS[key] then
+            if cmd == "ASSIGN" and targetClass and FB.CLASS_COLORS[targetClass] and key and FB.BLESSINGS[key] then
                 FB.db.assignments[targetClass] = key
+                if FB.UI and FB.UI.UpdateClassButtons then
+                    FB.UI:UpdateClassButtons()
+                end
                 RequestAudit(0.05)
             end
         end

@@ -102,23 +102,37 @@ end
 -- ---------------------------------------------------------------------------
 -- Where the player last stood outdoors (= the door they zoned in through).
 -- ---------------------------------------------------------------------------
-local lastOutdoor       -- { map, x, y }
+local TIRISFAL_MAP_ID = 1420
+local lastOutdoor = { map = nil, x = nil, y = nil }
+local hasLastOutdoor = false
 local outdoorsSinceEntry = false
 
-local function SampleOutdoorPosition()
-    if type(IsInInstance) == "function" and IsInInstance() then return end
-    outdoorsSinceEntry = true
-    if not (C_Map and C_Map.GetBestMapForUnit and C_Map.GetPlayerMapPosition) then return end
+local function IsInTirisfalOutdoors()
+    if type(IsInInstance) == "function" and IsInInstance() then return false end
+    if not (C_Map and C_Map.GetBestMapForUnit) then return false end
     local okMap, map = pcall(C_Map.GetBestMapForUnit, "player")
     map = okMap and Plain(map) or nil
-    if type(map) ~= "number" then return end
+    return map == TIRISFAL_MAP_ID
+end
+
+local function SampleOutdoorPosition()
+    if type(IsInInstance) == "function" and IsInInstance() then return false end
+    outdoorsSinceEntry = true
+    if not (C_Map and C_Map.GetBestMapForUnit and C_Map.GetPlayerMapPosition) then return false end
+    local okMap, map = pcall(C_Map.GetBestMapForUnit, "player")
+    map = okMap and Plain(map) or nil
+    if map ~= TIRISFAL_MAP_ID then return false end
     local okPos, pos = pcall(C_Map.GetPlayerMapPosition, map, "player")
-    if not okPos or not pos or not pos.GetXY then return end
+    if not okPos or not pos or not pos.GetXY then return true end
     local okXY, x, y = pcall(pos.GetXY, pos)
     x, y = Plain(x), Plain(y)
-    if not okXY or type(x) ~= "number" or type(y) ~= "number" then return end
-    if x <= 0 and y <= 0 then return end
-    lastOutdoor = { map = map, x = x, y = y }
+    if not okXY or type(x) ~= "number" or type(y) ~= "number" then return true end
+    if x <= 0 and y <= 0 then return true end
+    lastOutdoor.map = map
+    lastOutdoor.x = x
+    lastOutdoor.y = y
+    hasLastOutdoor = true
+    return true
 end
 
 local function NearestDoor(entry)
@@ -158,7 +172,8 @@ end
 local function OnArrive()
     if not FDJ.InScarletMonastery() then return end
     if outdoorsSinceEntry then
-        Store().scarletVisit = { entry = lastOutdoor }
+        local entryCopy = hasLastOutdoor and { map = lastOutdoor.map, x = lastOutdoor.x, y = lastOutdoor.y } or nil
+        Store().scarletVisit = { entry = entryCopy }
         outdoorsSinceEntry = false
     end
 end
@@ -287,13 +302,36 @@ end
 
 local watcher = CreateFrame("Frame")
 watcher:RegisterEvent("PLAYER_ENTERING_WORLD")
-watcher:SetScript("OnEvent", function() pcall(OnArrive) end)
+watcher:RegisterEvent("ZONE_CHANGED_NEW_AREA")
 local elapsed = 0
-watcher:SetScript("OnUpdate", function(_, dt)
+local function UpdateWatcherState()
+    if type(IsInInstance) == "function" and IsInInstance() then
+        watcher:Hide()
+        return
+    end
+    outdoorsSinceEntry = true
+    if IsInTirisfalOutdoors() then
+        elapsed = 0
+        watcher:Show()
+    else
+        watcher:Hide()
+    end
+end
+watcher:SetScript("OnEvent", function(_, event)
+    if event == "PLAYER_ENTERING_WORLD" then
+        pcall(OnArrive)
+    end
+    pcall(UpdateWatcherState)
+end)
+watcher:SetScript("OnUpdate", function(self, dt)
     elapsed = elapsed + (dt or 0)
     if elapsed < 0.3 then return end
     elapsed = 0
-    pcall(SampleOutdoorPosition)
+    local ok, keepRunning = pcall(SampleOutdoorPosition)
+    if not ok or keepRunning == false then
+        self:Hide()
+    end
 end)
+pcall(UpdateWatcherState)
 
 FDJ.CurrentScarletWing = FDJ.ResolveScarletWing

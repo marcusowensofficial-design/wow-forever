@@ -754,7 +754,11 @@ function FDJ.MakeRoleTipCard(parent, title, iconPath, titleColor)
 
         for _, msg in ipairs(msgs) do
             if channel then
-                SendChatMessage(msg:gsub("|", ""), channel)
+                if FDJ.SafeSendChatMessage then
+                    FDJ.SafeSendChatMessage(msg:gsub("|", ""), channel)
+                else
+                    print("|cffffd100[Forever DJ]|r " .. msg)
+                end
             else
                 print("|cffffd100[Forever DJ]|r " .. msg)
             end

@@ -105,7 +105,9 @@ function FP.CreateGUI()
     subtitle:SetFont(DEFAULT_FONT, 11, "")
     subtitle:SetTextColor(0.65, 0.70, 0.75, 1)
     subtitle:SetPoint("LEFT", title, "RIGHT", 10, -1)
-    subtitle:SetText("v2.2 Configuration")
+    local getMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+    local ver = (getMeta and getMeta(ADDON_NAME, "Version")) or "2.2.3"
+    subtitle:SetText("v" .. tostring(ver) .. " Configuration")
 
     -- Close Button [X]
     local closeBtn = CreateFrame("Button", nil, f)
@@ -386,14 +388,12 @@ function FP.CreateGUI()
             local cur = slider:GetValue()
             local n = math.max(minVal, cur - step)
             slider:SetValue(n)
-            ApplyValue(n)
         end)
 
         plusBtn:SetScript("OnClick", function()
             local cur = slider:GetValue()
             local n = math.min(maxVal, cur + step)
             slider:SetValue(n)
-            ApplyValue(n)
         end)
 
         local reg = {
@@ -442,7 +442,7 @@ function FP.CreateGUI()
     ---------------------------------------------------------------------------
     -- Custom Color Picker Helper (12.0 & Classic Safe)
     ---------------------------------------------------------------------------
-    local function OpenCustomColorPicker(curR, curG, curB, callback)
+    local function OpenCustomColorPicker(curR, curG, curB, callback, cancelCallback)
         if ColorPickerFrame and ColorPickerFrame.SetupColorPickerAndShow then
             ColorPickerFrame:SetupColorPickerAndShow({
                 r = curR or 1,
@@ -454,7 +454,9 @@ function FP.CreateGUI()
                     if callback then callback(r, g, b) end
                 end,
                 cancelFunc = function(prev)
-                    if prev and callback then
+                    if cancelCallback then
+                        cancelCallback(prev)
+                    elseif prev and callback then
                         callback(prev.r or 1, prev.g or 1, prev.b or 1)
                     end
                 end,
@@ -465,7 +467,9 @@ function FP.CreateGUI()
                 if callback then callback(r, g, b) end
             end
             ColorPickerFrame.cancelFunc = function(prev)
-                if prev and callback then
+                if cancelCallback then
+                    cancelCallback(prev)
+                elseif prev and callback then
                     callback(prev.r or 1, prev.g or 1, prev.b or 1)
                 end
             end
@@ -1019,10 +1023,20 @@ function FP.CreateGUI()
         btn:SetScript("OnClick", function()
             if item.isCustom then
                 local curC = ForeverPlatesDB.levelCustomColor or { r = 0.00, g = 0.85, b = 1.00 }
-                OpenCustomColorPicker(curC.r, curC.g, curC.b, function(r, g, b)
+                local prevKey = ForeverPlatesDB.levelFontColor
+                local prevByCon = ForeverPlatesDB.colorLevelByDifficulty
+                local prevColor = { r = curC.r or 0.00, g = curC.g or 0.85, b = curC.b or 1.00 }
+                OpenCustomColorPicker(prevColor.r, prevColor.g, prevColor.b, function(r, g, b)
                     ForeverPlatesDB.levelCustomColor = { r = r, g = g, b = b }
                     ForeverPlatesDB.levelFontColor = "CUSTOM"
                     ForeverPlatesDB.colorLevelByDifficulty = false
+                    UpdateLevelColorHighlights()
+                    FP.RefreshAllPlates()
+                    UpdateStatusText()
+                end, function()
+                    ForeverPlatesDB.levelCustomColor = prevColor
+                    ForeverPlatesDB.levelFontColor = prevKey
+                    ForeverPlatesDB.colorLevelByDifficulty = prevByCon
                     UpdateLevelColorHighlights()
                     FP.RefreshAllPlates()
                     UpdateStatusText()
@@ -1286,8 +1300,12 @@ function FP.CreateGUI()
     end)
 
     -- Row 4: Opacity & Target Scale
-    CreateSlider(contentEnemy, "Non-Target Opacity", "nonTargetAlpha", 0.30, 1.00, 0.05, "%s: %.0f%%", 10, -1366)
-    CreateSlider(contentEnemy, "Target Scale", "targetScale", 1.00, 1.30, 0.02, "%s: %.2fx", 256, -1366)
+    CreateSlider(contentEnemy, "Non-Target Opacity", "nonTargetAlpha", 0.30, 1.00, 0.05, "%s: %.0f%%", 10, -1366, function()
+        if FP.RefreshAllPlates then FP.RefreshAllPlates() end
+    end)
+    CreateSlider(contentEnemy, "Target Scale", "targetScale", 1.00, 1.30, 0.02, "%s: %.2fx", 256, -1366, function()
+        if FP.ApplyCVarSettings then FP.ApplyCVarSettings() end
+    end)
 
     -- Row 5: Outline Thickness & Level Font Size
     CreateSlider(contentEnemy, "Outline Thickness", "outlineThickness", 1, 6, 1, "%s: %dpx", 10, -1416, function()
@@ -2008,10 +2026,10 @@ function FP.CreateGUI()
         ofBorder:SetColor(0.00, 0.85, 1.00, 1.0)
     end)
     openFpcBtn:SetScript("OnClick", function()
-        if _G.ForeverPlatesCastBars and _G.ForeverPlatesCastBars.OpenGUI then
+        if _G.ForeverPlatesCastBars and _G.ForeverPlatesCastBars.ToggleGUI then
+            _G.ForeverPlatesCastBars.ToggleGUI()
+        elseif _G.ForeverPlatesCastBars and _G.ForeverPlatesCastBars.OpenGUI then
             _G.ForeverPlatesCastBars.OpenGUI()
-        elseif SlashCmdList["FP_CB"] then
-            SlashCmdList["FP_CB"]("")
         elseif SlashCmdList["FOREVERPLATESCASTBARS"] then
             SlashCmdList["FOREVERPLATESCASTBARS"]("")
         else
@@ -2048,8 +2066,8 @@ function FP.CreateGUI()
         dgBorder:SetColor(0.25, 0.30, 0.38, 1.0)
     end)
     diagBtn:SetScript("OnClick", function()
-        if SlashCmdList["FP_CB"] then
-            SlashCmdList["FP_CB"]("castdebug")
+        if SlashCmdList["FOREVERPLATESCASTBARS"] then
+            SlashCmdList["FOREVERPLATESCASTBARS"]("castdebug")
         elseif FP.CastDebug then
             FP.CastDebug()
         end
@@ -2109,6 +2127,7 @@ function FP.CreateGUI()
                 ForeverPlatesDB[k] = FP.DeepCopy and FP.DeepCopy(v) or v
             end
         end
+        if FP.ApplyCVarSettings then FP.ApplyCVarSettings() end
         FP.RefreshAllDimensions()
         FP.RefreshAllPlates()
         FP.RefreshAllFonts()

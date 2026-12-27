@@ -71,6 +71,26 @@ function FDJ.ItemInfo(id)
     end
 end
 
+function FDJ.SafeSendChatMessage(msg, channel)
+    if type(msg) ~= "string" or msg == "" then return false end
+    local locked = (C_ChatInfo and C_ChatInfo.InChatMessagingLockdown and C_ChatInfo.InChatMessagingLockdown())
+        or (InCombatLockdown and InCombatLockdown())
+    if channel and not locked then
+        local sender = (C_ChatInfo and C_ChatInfo.SendChatMessage) or _G.SendChatMessage
+        if type(sender) == "function" then
+            local ok = pcall(sender, msg, channel)
+            if ok then return true end
+        end
+    end
+    local fallback = "|cffffd100[Forever DJ]|r " .. msg
+    if DEFAULT_CHAT_FRAME and DEFAULT_CHAT_FRAME.AddMessage then
+        DEFAULT_CHAT_FRAME:AddMessage(fallback)
+    else
+        print(fallback)
+    end
+    return false
+end
+
 function FDJ.InsertChatLink(link)
     if not link or link == "" then return false end
 

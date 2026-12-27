@@ -165,7 +165,6 @@ local isApplyingColor = setmetatable({}, { __mode = "k" })
 local hookedSelectionBorders = setmetatable({}, { __mode = "k" })
 local hookedSuppressedTextures = setmetatable({}, { __mode = "k" })
 local isHidingTexture = setmetatable({}, { __mode = "k" })
-local hookedAuras = setmetatable({}, { __mode = "k" })
 local isAuraReanchoring = setmetatable({}, { __mode = "k" })
 local auraAdjustedOffsets = setmetatable({}, { __mode = "k" })
 local hookedLevelTexts = setmetatable({}, { __mode = "k" })
@@ -180,6 +179,18 @@ local hookedDurationFontStrings = setmetatable({}, { __mode = "k" })
 local isSettingDurFont = setmetatable({}, { __mode = "k" })
 local hookedDurationFontStringPoints = setmetatable({}, { __mode = "k" })
 local isSettingDurPoint = setmetatable({}, { __mode = "k" })
+local hookedNativeCastBars = setmetatable({}, { __mode = "k" })
+local inNativeCastBarAlpha = setmetatable({}, { __mode = "k" })
+local inNativeCastBarShow = setmetatable({}, { __mode = "k" })
+local hookedAuraIconTex = setmetatable({}, { __mode = "k" })
+local reanchoringAuraIconTex = setmetatable({}, { __mode = "k" })
+local settingAuraIconTexCoord = setmetatable({}, { __mode = "k" })
+local auraBtnIsFriendly = setmetatable({}, { __mode = "k" })
+local auraDurOwnerBtn = setmetatable({}, { __mode = "k" })
+local auraBtnBorders = setmetatable({}, { __mode = "k" })
+local hookedMouseoverPlates = setmetatable({}, { __mode = "k" })
+local purgedBlizzBorders = setmetatable({}, { __mode = "k" })
+local hiddenFriendlyPlates = setmetatable({}, { __mode = "k" })
 
 -- SavedVariables defaults
 local defaults = {
@@ -283,13 +294,6 @@ local defaults = {
 }
 FP.defaults = defaults
 
--- Ensure all defaults are populated into ForeverPlatesDB immediately
-for k, v in pairs(defaults) do
-    if ForeverPlatesDB[k] == nil then
-        ForeverPlatesDB[k] = v
-    end
-end
-
 -- Helper: Recursive copy of defaults without clobbering existing settings
 local function CopyDefaults(destination, source)
     for key, defaultValue in pairs(source) do
@@ -304,6 +308,9 @@ local function CopyDefaults(destination, source)
     end
 end
 FP.CopyDefaults = CopyDefaults
+
+-- Ensure all defaults are populated into ForeverPlatesDB immediately (deep copy tables)
+CopyDefaults(ForeverPlatesDB, defaults)
 
 -- Diagnostic DB logger to verify SavedVariables loading
 local function DebugDB(stage)
@@ -374,7 +381,7 @@ local function ApplyCVarSettings()
         SafeSetCVar("nameplateMotion", ForeverPlatesDB.stackingNameplates and "1" or "0")
         SafeSetCVar("nameplateOverlapH", tostring(ForeverPlatesDB.stackingOverlapH or 0.80))
         SafeSetCVar("nameplateOverlapV", tostring(ForeverPlatesDB.stackingOverlapV or 1.20))
-        SafeSetCVar("nameplateSelectedScale", "1.15")
+        SafeSetCVar("nameplateSelectedScale", tostring(ForeverPlatesDB.targetScale or 1.15))
 
         SafeSetCVar("nameplateEnemyClickThrough", ForeverPlatesDB.enableClickTargeting ~= false and "0" or "1")
         SafeSetCVar("nameplateFriendlyClickThrough", "0")
@@ -592,9 +599,16 @@ local ApplyMatchingOutline, GetLevelFrame, GetLevelFontString, GetLevelTextOffse
 -- Helper: Secret Value & Aura Detection Helpers (12.0 Camelot Taint Guarding)
 -------------------------------------------------------------------------------
 local function IsSecret(v)
-    if not issecretvalue then return false end
-    local ok, res = pcall(issecretvalue, v)
-    return ok and (res == true)
+    if v == nil then return false end
+    if issecretvalue then
+        local ok, res = pcall(issecretvalue, v)
+        if ok and res == true then return true end
+    end
+    if canaccessvalue then
+        local ok, res = pcall(canaccessvalue, v)
+        if ok and res == false then return true end
+    end
+    return false
 end
 
 local function SafeIsTrue(val)
@@ -1133,6 +1147,7 @@ FP.ShouldShowFriendlyNameplate = ShouldShowFriendlyNameplate
 
 local function HideFriendlyPlate(unitFrame, passedUnit)
     if not unitFrame then return end
+    hiddenFriendlyPlates[unitFrame] = true
     local d = plates[unitFrame]
     local unit = passedUnit or GetUnitForFrame(unitFrame)
     local isPlayer = unit and UnitIsPlayer and UnitIsPlayer(unit)
@@ -1194,6 +1209,8 @@ FP.HideFriendlyPlate = HideFriendlyPlate
 
 local function ShowFriendlyPlate(unitFrame)
     if not unitFrame then return end
+    if not hiddenFriendlyPlates[unitFrame] then return end
+    hiddenFriendlyPlates[unitFrame] = nil
     local d = plates[unitFrame]
     if d then
         if d.backdrop then d.backdrop:Show() end
@@ -1450,12 +1467,12 @@ local function UpdateHealthText(unitFrame, passedUnit)
             local curve = (CurveConstants and CurveConstants.ScaleTo100) or GetScaleTo100Curve()
             local val = curve and UnitHealthPercent(unit, true, curve) or UnitHealthPercent(unit)
             if val ~= nil then
-                if issecretvalue and issecretvalue(val) then
+                if IsSecret(val) then
                     secretPercent = val
                 else
                     local numVal = tonumber(val)
                     if numVal then
-                        if numVal <= 1.0 then numVal = numVal * 100 end
+                        if not curve then numVal = numVal * 100 end
                         if not pctStr then
                             pctStr = math.floor(numVal + 0.5) .. "%"
                         end
@@ -1466,7 +1483,7 @@ local function UpdateHealthText(unitFrame, passedUnit)
     end
 
     -- 3. Visual Status Bar fill ratio (100% immune to secret values, fallback)
-    if not pctStr and hb and hb.GetStatusBarTexture and hb.GetWidth then
+    if not pctStr and not secretPercent and hb and hb.GetStatusBarTexture and hb.GetWidth then
         pcall(function()
             local tex = hb:GetStatusBarTexture()
             local w = hb:GetWidth()
@@ -1482,7 +1499,7 @@ local function UpdateHealthText(unitFrame, passedUnit)
     end
 
     -- 4. Status Bar values (if non-secret)
-    if not pctStr and hb and hb.GetValue and hb.GetMinMaxValues then
+    if not pctStr and not secretPercent and hb and hb.GetValue and hb.GetMinMaxValues then
         pcall(function()
             local val = hb:GetValue()
             local _, maxV = hb:GetMinMaxValues()
@@ -1627,8 +1644,9 @@ local function SuppressNativeCastBar(unitFrame)
     for _, cb in ipairs(blizzBars) do
         if cb and not cb.FPOwned then
             pcall(cb.SetAlpha, cb, 0)
-            pcall(cb.Hide, cb)
-            pcall(cb.SetSize, cb, 0.0001, 0.0001)
+            if not (cb.IsProtected and cb:IsProtected()) and not InCombatLockdown() then
+                pcall(cb.Hide, cb)
+            end
             if cb.UnregisterAllEvents then pcall(cb.UnregisterAllEvents, cb) end
             if CastingBarFrame_SetUnit then pcall(CastingBarFrame_SetUnit, cb, nil) end
 
@@ -1644,32 +1662,31 @@ local function SuppressNativeCastBar(unitFrame)
                 end
             end
 
-            if not cb._fpHooked then
-                cb._fpHooked = true
+            if not hookedNativeCastBars[cb] then
+                hookedNativeCastBars[cb] = true
                 hooksecurefunc(cb, "SetAlpha", function(self, a)
-                    if self._inAlpha then return end
-                    if a > 0 then
-                        self._inAlpha = true
+                    if inNativeCastBarAlpha[self] then return end
+                    if a and not IsSecret(a) and a > 0 then
+                        inNativeCastBarAlpha[self] = true
                         pcall(self.SetAlpha, self, 0)
-                        self._inAlpha = false
+                        inNativeCastBarAlpha[self] = nil
                     end
                 end)
                 hooksecurefunc(cb, "Show", function(self)
-                    if self._inShow then return end
-                    self._inShow = true
+                    if inNativeCastBarShow[self] then return end
+                    inNativeCastBarShow[self] = true
                     pcall(self.SetAlpha, self, 0)
-                    pcall(self.SetSize, self, 0.0001, 0.0001)
-                    pcall(self.Hide, self)
-                    self._inShow = false
+                    if not (self.IsProtected and self:IsProtected()) and not InCombatLockdown() then
+                        pcall(self.Hide, self)
+                    end
+                    inNativeCastBarShow[self] = nil
                 end)
                 if cb.HookScript then
-                    cb:HookScript("OnUpdate", function(self)
-                        pcall(self.SetAlpha, self, 0)
-                        pcall(self.Hide, self)
-                    end)
                     cb:HookScript("OnShow", function(self)
                         pcall(self.SetAlpha, self, 0)
-                        pcall(self.Hide, self)
+                        if not (self.IsProtected and self:IsProtected()) and not InCombatLockdown() then
+                            pcall(self.Hide, self)
+                        end
                     end)
                 end
             end
@@ -1691,8 +1708,9 @@ local function SuppressBlizzardCastBarArt(cb)
         return
     end
     pcall(cb.SetAlpha, cb, 0)
-    pcall(cb.Hide, cb)
-    pcall(cb.SetSize, cb, 0.0001, 0.0001)
+    if not (cb.IsProtected and cb:IsProtected()) and not InCombatLockdown() then
+        pcall(cb.Hide, cb)
+    end
     if cb.UnregisterAllEvents then pcall(cb.UnregisterAllEvents, cb) end
     if CastingBarFrame_SetUnit then pcall(CastingBarFrame_SetUnit, cb, nil) end
 end
@@ -1846,14 +1864,14 @@ local function CollectAuraButtons(unitFrame, isFriendly)
     local function AddBtn(b)
         if not b or seen[b] or ShouldIgnoreScan(b) then return end
         if b.IsShown and not b:IsShown() then
-            if b.fpBorder then b.fpBorder:SetShown(false) end
+            if auraBtnBorders[b] then auraBtnBorders[b]:SetShown(false) end
             if b.fpBackdrop then b.fpBackdrop:Hide() end
             return
         end
 
         -- Exclude ExtraIconFrame and its children
         if b == unitFrame.ExtraIconFrame or (np and b == np.ExtraIconFrame) then
-            if b.fpBorder then b.fpBorder:SetShown(false) end
+            if auraBtnBorders[b] then auraBtnBorders[b]:SetShown(false) end
             if b.fpBackdrop then b.fpBackdrop:Hide() end
             pcall(b.Hide, b)
             return
@@ -1861,7 +1879,7 @@ local function CollectAuraButtons(unitFrame, isFriendly)
         if b.GetName then
             local name = b:GetName()
             if name and (name:find("ExtraIcon") or name:find("CastBar") or name:find("castBar")) then
-                if b.fpBorder then b.fpBorder:SetShown(false) end
+                if auraBtnBorders[b] then auraBtnBorders[b]:SetShown(false) end
                 if b.fpBackdrop then b.fpBackdrop:Hide() end
                 return
             end
@@ -1894,7 +1912,7 @@ local function CollectAuraButtons(unitFrame, isFriendly)
 
         -- An aura frame without an active texture or aura data is an empty placeholder
         if not hasActiveTexture and not hasAuraData then
-            if b.fpBorder then b.fpBorder:SetShown(false) end
+            if auraBtnBorders[b] then auraBtnBorders[b]:SetShown(false) end
             if b.fpBackdrop then b.fpBackdrop:Hide() end
             return
         end
@@ -1903,7 +1921,7 @@ local function CollectAuraButtons(unitFrame, isFriendly)
         if iconTex and iconTex.GetTexture then
             local tex = iconTex:GetTexture()
             if not IsSecret(tex) and (not tex or tex == "" or tex == 0) and not hasAuraData then
-                if b.fpBorder then b.fpBorder:SetShown(false) end
+                if auraBtnBorders[b] then auraBtnBorders[b]:SetShown(false) end
                 if b.fpBackdrop then b.fpBackdrop:Hide() end
                 return
             end
@@ -1938,7 +1956,9 @@ local function CollectAuraButtons(unitFrame, isFriendly)
                         if SafeIsTrue(aura.isHelpful) and SafeIsFalse(aura.isHarmful) then
                             return
                         end
-                        if aura.sourceUnit == "player" or aura.sourceUnit == "pet" or aura.isBossAura or aura.isRaidBossDebuff then
+                        local src = aura.sourceUnit
+                        if (not IsSecret(src) and (src == "player" or src == "pet"))
+                            or SafeIsTrue(aura.isBossAura) or SafeIsTrue(aura.isRaidBossDebuff) then
                             isPlayerDebuff = true
                         else
                             isPlayerDebuff = false
@@ -1947,7 +1967,9 @@ local function CollectAuraButtons(unitFrame, isFriendly)
                 end
             end
             if ForeverPlatesDB and ForeverPlatesDB.onlyShowPlayerDebuffs and (IsInGroup() or IsInRaid()) then
-                if b.isPlayerAura == true or b.isMine == true or b.sourceUnit == "player" or b.sourceUnit == "pet" then
+                local bSrc = b.sourceUnit
+                if SafeIsTrue(b.isPlayerAura) or SafeIsTrue(b.isMine)
+                    or (not IsSecret(bSrc) and (bSrc == "player" or bSrc == "pet")) then
                     -- explicitly marked as player aura
                 elseif isPlayerDebuff == false then
                     return
@@ -2225,7 +2247,7 @@ local function DoLayoutNameplateAuras(unitFrame)
 
     -- Ensure any leftover ExtraIconFrame is hidden and has no visible borders/backdrops
     if unitFrame.ExtraIconFrame then
-        if unitFrame.ExtraIconFrame.fpBorder then unitFrame.ExtraIconFrame.fpBorder:SetShown(false) end
+        if auraBtnBorders[unitFrame.ExtraIconFrame] then auraBtnBorders[unitFrame.ExtraIconFrame]:SetShown(false) end
         if unitFrame.ExtraIconFrame.fpBackdrop then unitFrame.ExtraIconFrame.fpBackdrop:Hide() end
         if unitFrame.ExtraIconFrame.ClearBackdrop then
             pcall(unitFrame.ExtraIconFrame.ClearBackdrop, unitFrame.ExtraIconFrame)
@@ -2235,7 +2257,7 @@ local function DoLayoutNameplateAuras(unitFrame)
         pcall(unitFrame.ExtraIconFrame.Hide, unitFrame.ExtraIconFrame)
     end
     if np and np.ExtraIconFrame then
-        if np.ExtraIconFrame.fpBorder then np.ExtraIconFrame.fpBorder:SetShown(false) end
+        if auraBtnBorders[np.ExtraIconFrame] then auraBtnBorders[np.ExtraIconFrame]:SetShown(false) end
         if np.ExtraIconFrame.fpBackdrop then np.ExtraIconFrame.fpBackdrop:Hide() end
         if np.ExtraIconFrame.ClearBackdrop then
             pcall(np.ExtraIconFrame.ClearBackdrop, np.ExtraIconFrame)
@@ -2328,7 +2350,7 @@ local function DoLayoutNameplateAuras(unitFrame)
         if c.SetBackdropColor then
             pcall(c.SetBackdropColor, c, 0, 0, 0, 0)
         end
-        if c.fpBorder then c.fpBorder:SetShown(false) end
+        if auraBtnBorders[c] then auraBtnBorders[c]:SetShown(false) end
         if c.fpBackdrop then c.fpBackdrop:Hide() end
 
         isAuraReanchoring[c] = true
@@ -2405,7 +2427,7 @@ local function DoLayoutNameplateAuras(unitFrame)
     if #auraButtons == 0 then
         if d and d.activeAuraButtons then
             for _, oldBtn in ipairs(d.activeAuraButtons) do
-                if oldBtn.fpBorder then oldBtn.fpBorder:SetShown(false) end
+                if auraBtnBorders[oldBtn] then auraBtnBorders[oldBtn]:SetShown(false) end
                 if oldBtn.fpBackdrop then oldBtn.fpBackdrop:Hide() end
             end
             d.activeAuraButtons = nil
@@ -2424,7 +2446,7 @@ local function DoLayoutNameplateAuras(unitFrame)
                     end
                 end
                 if not stillActive then
-                    if oldBtn.fpBorder then oldBtn.fpBorder:SetShown(false) end
+                    if auraBtnBorders[oldBtn] then auraBtnBorders[oldBtn]:SetShown(false) end
                     if oldBtn.fpBackdrop then oldBtn.fpBackdrop:Hide() end
                 end
             end
@@ -2433,6 +2455,9 @@ local function DoLayoutNameplateAuras(unitFrame)
     end
 
     for i, btn in ipairs(auraButtons) do
+        -- Update per-button friendly flag in external weak table (safe for pooled plates)
+        auraBtnIsFriendly[btn] = isFriendly
+
         -- Also re-anchor the button's parent container if it's an aura container
         local p = btn:GetParent()
         if p and IsValidAuraContainer(p) then
@@ -2453,7 +2478,7 @@ local function DoLayoutNameplateAuras(unitFrame)
             hooksecurefunc(btn, "SetSize", function(self, w, h)
                 if isAuraReanchoring[self] then return end
                 local db = ForeverPlatesDB or {}
-                local targetSize = isFriendly and (db.friendlyBuffSize or 18) or (db.debuffSize or db.friendlyBuffSize or 18)
+                local targetSize = auraBtnIsFriendly[self] and (db.friendlyBuffSize or 18) or (db.debuffSize or db.friendlyBuffSize or 18)
                 if w ~= targetSize or h ~= targetSize then
                     isAuraReanchoring[self] = true
                     pcall(self.SetSize, self, targetSize, targetSize)
@@ -2463,7 +2488,7 @@ local function DoLayoutNameplateAuras(unitFrame)
             hooksecurefunc(btn, "SetWidth", function(self, w)
                 if isAuraReanchoring[self] then return end
                 local db = ForeverPlatesDB or {}
-                local targetSize = isFriendly and (db.friendlyBuffSize or 18) or (db.debuffSize or db.friendlyBuffSize or 18)
+                local targetSize = auraBtnIsFriendly[self] and (db.friendlyBuffSize or 18) or (db.debuffSize or db.friendlyBuffSize or 18)
                 if w ~= targetSize then
                     isAuraReanchoring[self] = true
                     pcall(self.SetSize, self, targetSize, targetSize)
@@ -2473,7 +2498,7 @@ local function DoLayoutNameplateAuras(unitFrame)
             hooksecurefunc(btn, "SetHeight", function(self, h)
                 if isAuraReanchoring[self] then return end
                 local db = ForeverPlatesDB or {}
-                local targetSize = isFriendly and (db.friendlyBuffSize or 18) or (db.debuffSize or db.friendlyBuffSize or 18)
+                local targetSize = auraBtnIsFriendly[self] and (db.friendlyBuffSize or 18) or (db.debuffSize or db.friendlyBuffSize or 18)
                 if h ~= targetSize then
                     isAuraReanchoring[self] = true
                     pcall(self.SetSize, self, targetSize, targetSize)
@@ -2506,23 +2531,23 @@ local function DoLayoutNameplateAuras(unitFrame)
 
             -- Format icon texture: scale 100% flush into the border with zero gaps or transparency
             if iconTex then
-                if not iconTex.FPReanchored then
-                    iconTex.FPReanchored = true
+                if not hookedAuraIconTex[iconTex] then
+                    hookedAuraIconTex[iconTex] = true
                     hooksecurefunc(iconTex, "SetPoint", function(self)
-                        if self.FPReanchoring then return end
-                        self.FPReanchoring = true
+                        if reanchoringAuraIconTex[self] then return end
+                        reanchoringAuraIconTex[self] = true
                         self:ClearAllPoints()
                         self:SetPoint("TOPLEFT", btn, "TOPLEFT", -1, 1)
                         self:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", 1, -1)
-                        self.FPReanchoring = nil
+                        reanchoringAuraIconTex[self] = nil
                     end)
                     hooksecurefunc(iconTex, "SetSize", function(self)
-                        if self.FPReanchoring then return end
-                        self.FPReanchoring = true
+                        if reanchoringAuraIconTex[self] then return end
+                        reanchoringAuraIconTex[self] = true
                         self:ClearAllPoints()
                         self:SetPoint("TOPLEFT", btn, "TOPLEFT", -1, 1)
                         self:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", 1, -1)
-                        self.FPReanchoring = nil
+                        reanchoringAuraIconTex[self] = nil
                     end)
                     if iconTex.AddMaskTexture then
                         hooksecurefunc(iconTex, "AddMaskTexture", function(self, mask)
@@ -2533,21 +2558,21 @@ local function DoLayoutNameplateAuras(unitFrame)
                     end
                     if iconTex.SetTexture then
                         hooksecurefunc(iconTex, "SetTexture", function(self)
-                            if self.FPSettingTexCoord then return end
-                            self.FPSettingTexCoord = true
+                            if settingAuraIconTexCoord[self] then return end
+                            settingAuraIconTexCoord[self] = true
                             pcall(self.SetTexCoord, self, 0.08, 0.92, 0.08, 0.92)
-                            self.FPSettingTexCoord = nil
+                            settingAuraIconTexCoord[self] = nil
                         end)
                     end
                 end
-                iconTex.FPReanchoring = true
+                reanchoringAuraIconTex[iconTex] = true
                 iconTex:ClearAllPoints()
                 iconTex:SetPoint("TOPLEFT", btn, "TOPLEFT", -1, 1)
                 iconTex:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", 1, -1)
                 if iconTex.SetTexelSnappingBias then pcall(iconTex.SetTexelSnappingBias, iconTex, 0.0) end
                 if iconTex.SetSnapToPixelGrid then pcall(iconTex.SetSnapToPixelGrid, iconTex, false) end
                 pcall(iconTex.SetTexCoord, iconTex, 0.08, 0.92, 0.08, 0.92)
-                iconTex.FPReanchoring = nil
+                reanchoringAuraIconTex[iconTex] = nil
             end
 
             -- Ensure dark backdrop behind icon is hidden so no black margin shows through
@@ -2566,7 +2591,7 @@ local function DoLayoutNameplateAuras(unitFrame)
                     if cd.HookScript then
                         cd:HookScript("OnShow", function(self)
                             local p = self:GetParent()
-                            if p and p._fpIsFriendly and unitFrame then
+                            if p and auraBtnIsFriendly[p] and unitFrame then
                                 LayoutNameplateAuras(unitFrame)
                             end
                         end)
@@ -2593,8 +2618,6 @@ local function DoLayoutNameplateAuras(unitFrame)
             end
 
             -- Duration / Cooldown countdown text display (both Friendly buffs and Enemy debuffs)
-            btn._fpIsFriendly = isFriendly
-
             local durFontSize = isFriendly
                 and ((ForeverPlatesDB and ForeverPlatesDB.friendlyBuffDurationFontSize) or 10)
                 or ((ForeverPlatesDB and ForeverPlatesDB.debuffDurationFontSize) or 12)
@@ -2610,7 +2633,7 @@ local function DoLayoutNameplateAuras(unitFrame)
                 if not fs or not fs.IsObjectType or not fs:IsObjectType("FontString") then return end
                 if fs == countText then return end
 
-                fs._fpOwnerBtn = btn
+                auraDurOwnerBtn[fs] = btn
 
                 local fPath = fallbackFont
                 if fs.GetFont then
@@ -2644,10 +2667,10 @@ local function DoLayoutNameplateAuras(unitFrame)
                     if fs.SetFont then
                         hooksecurefunc(fs, "SetFont", function(self, font, size, flags)
                             if isSettingDurFont[self] then return end
-                            local ownerBtn = self._fpOwnerBtn
+                            local ownerBtn = auraDurOwnerBtn[self]
                             if ownerBtn then
                                 local db = ForeverPlatesDB or {}
-                                local targetSize = ownerBtn._fpIsFriendly and (db.friendlyBuffDurationFontSize or 10) or (db.debuffDurationFontSize or 12)
+                                local targetSize = auraBtnIsFriendly[ownerBtn] and (db.friendlyBuffDurationFontSize or 10) or (db.debuffDurationFontSize or 12)
                                 if size ~= targetSize then
                                     isSettingDurFont[self] = true
                                     local curF = font or fPath
@@ -2663,11 +2686,11 @@ local function DoLayoutNameplateAuras(unitFrame)
                     if fs.SetPoint then
                         hooksecurefunc(fs, "SetPoint", function(self)
                             if isSettingDurPoint[self] then return end
-                            local ownerBtn = self._fpOwnerBtn
+                            local ownerBtn = auraDurOwnerBtn[self]
                             if ownerBtn then
                                 local db = ForeverPlatesDB or {}
-                                local curX = ownerBtn._fpIsFriendly and (db.friendlyBuffDurationXOffset or 0) or (db.debuffDurationXOffset or 0)
-                                local curY = ownerBtn._fpIsFriendly and (db.friendlyBuffDurationYOffset or 0) or (db.debuffDurationYOffset or 0)
+                                local curX = auraBtnIsFriendly[ownerBtn] and (db.friendlyBuffDurationXOffset or 0) or (db.debuffDurationXOffset or 0)
+                                local curY = auraBtnIsFriendly[ownerBtn] and (db.friendlyBuffDurationYOffset or 0) or (db.debuffDurationYOffset or 0)
                                 isSettingDurPoint[self] = true
                                 pcall(self.ClearAllPoints, self)
                                 pcall(self.SetPoint, self, "CENTER", ownerBtn, "CENTER", curX, curY)
@@ -2772,17 +2795,19 @@ local function DoLayoutNameplateAuras(unitFrame)
             end
 
             -- Create clean pixel border for aura icon with configured outline thickness
-            if not btn.fpBorder and CreatePixelBorder then
-                btn.fpBorder = CreatePixelBorder(btn, bt)
+            local btnBorder = auraBtnBorders[btn]
+            if not btnBorder and CreatePixelBorder then
+                btnBorder = CreatePixelBorder(btn, bt)
+                auraBtnBorders[btn] = btnBorder
             end
-            if btn.fpBorder then
+            if btnBorder then
                 if bt <= 0 or olKey == "NONE" then
-                    btn.fpBorder:SetShown(false)
+                    btnBorder:SetShown(false)
                 else
-                    btn.fpBorder:SetThickness(bt)
+                    btnBorder:SetThickness(bt)
                     local c = debuffColor or ((OUTLINE_COLORS and OUTLINE_COLORS[olKey]) or OUTLINE_COLORS.DARK or { r = 0.12, g = 0.12, b = 0.14, a = 1.0 })
-                    btn.fpBorder:SetColor(c.r, c.g, c.b, c.a or 1.0)
-                    btn.fpBorder:SetShown(true)
+                    btnBorder:SetColor(c.r, c.g, c.b, c.a or 1.0)
+                    btnBorder:SetShown(true)
                 end
             end
 
@@ -2854,7 +2879,7 @@ local LayoutFriendlyBuffs = LayoutNameplateAurasNow
 
 AdjustAuraFrames = function(unitFrame)
     if not unitFrame or (unitFrame.IsForbidden and unitFrame:IsForbidden()) then return end
-    LayoutNameplateAurasNow(unitFrame)
+    LayoutNameplateAuras(unitFrame)
 end
 FP.AdjustAuraFrames = AdjustAuraFrames
 
@@ -2907,8 +2932,11 @@ local function UpdateNameTypography(unitFrame, passedUnit)
         levelText:SetPoint("CENTER", d.levelBox, "CENTER", userX, userY)
 
         local level = unit and UnitLevel(unit)
+        if IsSecret(level) then level = nil end
         local effectiveLevel = (unit and UnitEffectiveLevel and UnitEffectiveLevel(unit)) or level
+        if IsSecret(effectiveLevel) then effectiveLevel = level end
         local classification = unit and UnitClassification and UnitClassification(unit)
+        if IsSecret(classification) then classification = nil end
         if classification == "worldboss" or (level and level < 0) then
             levelText:SetText("??")
             levelText:SetTextColor(1.0, 0.20, 0.20, 1.0)
@@ -3639,7 +3667,7 @@ local function SuppressLevelElement(elem)
             end
         end)
         hooksecurefunc(elem, "SetAlpha", function(self, alpha)
-            if alpha and alpha > 0 and not isLevelSettingFont[self] then
+            if alpha and not IsSecret(alpha) and alpha > 0 and not isLevelSettingFont[self] then
                 isLevelSettingFont[self] = true
                 self:SetAlpha(0)
                 isLevelSettingFont[self] = nil
@@ -3829,7 +3857,7 @@ local function PurgeFrameTexturesAndBackdrops(frame, d, depth, levelFrame)
     if frame.GetRegions then
         for _, reg in ipairs({frame:GetRegions()}) do
             if reg:IsObjectType("Texture") then
-                local isAddonTex = d and (
+                local isAddonTex = reg.FPOwned or (d and (
                     reg == d.backdrop or
                     reg == d.levelBackdrop or
                     reg == d.targetArrow or
@@ -3837,12 +3865,16 @@ local function PurgeFrameTexturesAndBackdrops(frame, d, depth, levelFrame)
                     reg == d.bracketRight or
                     reg == d.castBackdrop or
                     reg == d.castSpark or
+                    reg == d.roleIcon or
+                    reg == d.partyPinArrow or
                     (d.border and (reg == d.border.top or reg == d.border.bottom or reg == d.border.left or reg == d.border.right)) or
                     (d.levelBorder and (reg == d.levelBorder.top or reg == d.levelBorder.bottom or reg == d.levelBorder.left or reg == d.levelBorder.right)) or
                     (d.targetGlow and (reg == d.targetGlow.top or reg == d.targetGlow.bottom or reg == d.targetGlow.left or reg == d.targetGlow.right)) or
+                    (d.focusGlow and (reg == d.focusGlow.top or reg == d.focusGlow.bottom or reg == d.focusGlow.left or reg == d.focusGlow.right)) or
+                    (d.mouseoverBorder and (reg == d.mouseoverBorder.top or reg == d.mouseoverBorder.bottom or reg == d.mouseoverBorder.left or reg == d.mouseoverBorder.right)) or
                     (d.executeGlow and (reg == d.executeGlow.top or reg == d.executeGlow.bottom or reg == d.executeGlow.left or reg == d.executeGlow.right)) or
                     (d.castBorder and (reg == d.castBorder.top or reg == d.castBorder.bottom or reg == d.castBorder.left or reg == d.castBorder.right))
-                )
+                ))
                 local isHighLevel = (levelFrame and (reg == levelFrame.HighLevelTexture or reg == levelFrame.highLevelTexture))
                 local texPath = reg.GetTexture and reg:GetTexture()
                 local isRaidIcon = texPath and type(texPath) == "string" and string.find(texPath, "UI%-RaidTargetingIcons")
@@ -3857,6 +3889,7 @@ local function PurgeFrameTexturesAndBackdrops(frame, d, depth, levelFrame)
     if frame.GetChildren then
         for _, child in ipairs({frame:GetChildren()}) do
             local isIgnored = (d and (child == d.levelBox or child == d.castBar or child == d.blizzCastBar))
+                or child.FPOwned
                 or (child.GetStatusBarTexture and child ~= frame.healthBar)
                 or child == frame.WidgetContainer
                 or child == frame.BuffFrame
@@ -3874,6 +3907,7 @@ end
 
 local function SuppressBlizzardBorders(unitFrame)
     if not unitFrame then return end
+    purgedBlizzBorders[unitFrame] = true
     local d = plates[unitFrame]
     local levelFrame = GetLevelFrame and GetLevelFrame(unitFrame)
     PurgeFrameTexturesAndBackdrops(unitFrame, d, 0, levelFrame)
@@ -3919,7 +3953,7 @@ FP.SuppressBlizzardBorders = SuppressBlizzardBorders
 -------------------------------------------------------------------------------
 -- Helper: Apply Matching Outline to Health Bar and Level Box
 -------------------------------------------------------------------------------
-ApplyMatchingOutline = function(unitFrame)
+ApplyMatchingOutline = function(unitFrame, forcePurge)
     if not unitFrame then return end
     local d = plates[unitFrame]
     if not d then return end
@@ -3927,8 +3961,10 @@ ApplyMatchingOutline = function(unitFrame)
     local healthBar = unitFrame.healthBar
     if not healthBar then return end
 
-    -- Suppress Blizzard's classic background border texture that contains the original gold level box
-    SuppressBlizzardBorders(unitFrame)
+    -- Suppress Blizzard's classic background border texture once per plate (unless forced)
+    if forcePurge or not purgedBlizzBorders[unitFrame] then
+        SuppressBlizzardBorders(unitFrame)
+    end
 
     local thickness = ForeverPlatesDB and ForeverPlatesDB.outlineThickness or 3
     local olKey = ForeverPlatesDB and ForeverPlatesDB.outlineColor or "DARK"
@@ -4124,8 +4160,8 @@ local function StyleNamePlate(unitFrame)
     moBorder:SetShown(false)
     data.mouseoverBorder = moBorder
 
-    if unitFrame.HookScript and not unitFrame.FPMouseoverHooked then
-        unitFrame.FPMouseoverHooked = true
+    if unitFrame.HookScript and not hookedMouseoverPlates[unitFrame] then
+        hookedMouseoverPlates[unitFrame] = true
         unitFrame:HookScript("OnEnter", function(self)
             if ForeverPlatesDB.showMouseoverHighlight and plates[self] and plates[self].mouseoverBorder then
                 local u = GetUnitForFrame(self) or self.unit
@@ -4696,7 +4732,7 @@ local function SimulateCast()
 end
 FP.SimulateCast = SimulateCast
 
-local function UpdateUnitHealthAndColors(unitFrame, passedUnit)
+local function UpdateUnitHealthAndColors(unitFrame, passedUnit, skipTypography)
     if not unitFrame or (unitFrame.IsForbidden and unitFrame:IsForbidden()) then return end
     local unit = passedUnit or GetUnitForFrame(unitFrame)
     if unit and not ShouldShowFriendlyNameplate(unit) then
@@ -4718,7 +4754,9 @@ local function UpdateUnitHealthAndColors(unitFrame, passedUnit)
     end
 
     UpdateHealthText(unitFrame, unit)
-    UpdateNameTypography(unitFrame, unit)
+    if not skipTypography then
+        UpdateNameTypography(unitFrame, unit)
+    end
 
     local d = plates[unitFrame]
     -- Apply Outline Border Color & Thickness (All mobs)
@@ -4758,16 +4796,20 @@ local function UpdateUnitHealthAndColors(unitFrame, passedUnit)
                 -- Secret Value Fallback: Check if class execute abilities are currently usable
                 if C_Spell and C_Spell.IsSpellUsable then
                     local ok, isUsable = pcall(C_Spell.IsSpellUsable, 5308) -- Warrior Execute
-                    if not (ok and isUsable) then
+                    local usable = ok and not IsSecret(isUsable) and isUsable
+                    if not usable then
                         ok, isUsable = pcall(C_Spell.IsSpellUsable, 24275) -- Paladin Hammer of Wrath
+                        usable = ok and not IsSecret(isUsable) and isUsable
                     end
-                    if not (ok and isUsable) then
+                    if not usable then
                         ok, isUsable = pcall(C_Spell.IsSpellUsable, 32379) -- Priest SW:Death
+                        usable = ok and not IsSecret(isUsable) and isUsable
                     end
-                    if not (ok and isUsable) then
+                    if not usable then
                         ok, isUsable = pcall(C_Spell.IsSpellUsable, 53351) -- Hunter Kill Shot
+                        usable = ok and not IsSecret(isUsable) and isUsable
                     end
-                    if ok and isUsable then
+                    if usable then
                         shouldGlow = true
                     end
                 end
@@ -5022,6 +5064,7 @@ eventFrame:RegisterEvent("NAME_PLATE_CREATED")
 eventFrame:RegisterEvent("NAME_PLATE_UNIT_ADDED")
 eventFrame:RegisterEvent("NAME_PLATE_UNIT_REMOVED")
 eventFrame:RegisterEvent("PLAYER_TARGET_CHANGED")
+eventFrame:RegisterEvent("PLAYER_FOCUS_CHANGED")
 eventFrame:RegisterEvent("GROUP_ROSTER_UPDATE")
 eventFrame:RegisterEvent("UNIT_HEALTH")
 eventFrame:RegisterEvent("UNIT_MAXHEALTH")
@@ -5185,7 +5228,34 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
                 end
             end
         end
-    elseif event == "UNIT_HEALTH" or event == "UNIT_MAXHEALTH" or event == "UNIT_FACTION" or event == "UNIT_FLAGS" or event == "UNIT_THREAT_SITUATION_UPDATE" or event == "UNIT_THREAT_LIST_UPDATE" then
+    elseif event == "PLAYER_FOCUS_CHANGED" then
+        local nameplates = C_NamePlate.GetNamePlates and C_NamePlate.GetNamePlates()
+        if nameplates then
+            for _, np in ipairs(nameplates) do
+                local uf = np.UnitFrame
+                local d = uf and plates[uf]
+                if d and d.focusGlow and not (uf.IsForbidden and uf:IsForbidden()) then
+                    local unit = GetUnitForFrame(uf) or np.namePlateUnitToken
+                    local isTarget = unit and UnitIsUnit(unit, "target")
+                    local isFocus = unit and not isTarget and UnitExists("focus") and UnitIsUnit(unit, "focus")
+                    d.focusGlow:SetShown(isFocus == true and ForeverPlatesDB.showFocusTargetHighlight == true)
+                end
+            end
+        end
+    elseif event == "UNIT_HEALTH" or event == "UNIT_MAXHEALTH" then
+        local unit = ...
+        if unit == "target" then
+            local np = GetSafeNamePlateForUnit("target")
+            if np and np.UnitFrame then
+                UpdateUnitHealthAndColors(np.UnitFrame, "target", true)
+            end
+        elseif unit and unit:find("nameplate") then
+            local namePlate = GetSafeNamePlateForUnit(unit)
+            if namePlate and namePlate.UnitFrame then
+                UpdateUnitHealthAndColors(namePlate.UnitFrame, unit, true)
+            end
+        end
+    elseif event == "UNIT_FACTION" or event == "UNIT_FLAGS" or event == "UNIT_THREAT_SITUATION_UPDATE" or event == "UNIT_THREAT_LIST_UPDATE" then
         local unit = ...
         if unit == "target" then
             local np = GetSafeNamePlateForUnit("target")

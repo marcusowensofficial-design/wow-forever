@@ -1168,16 +1168,46 @@ local function UpdateMapMarkers()
     return true
 end
 
-local function StartQuestStartMapTicker()
-    if questStartMapTicker then return end
-    questStartMapTicker = CreateFrame("Frame")
-    questStartMapTicker.elapsed = 0
-    questStartMapTicker:SetScript("OnUpdate", function(self, elapsed)
-        self.elapsed = self.elapsed + elapsed
-        if self.elapsed < 0.05 then return end
-        self.elapsed = 0
-        UpdateMapMarkers()
+local mapTickerWorldMapHooked = false
+
+local function HasActiveMapWork()
+    return next(mapTargets) ~= nil or activeRouteMap ~= nil
+end
+
+local function EnsureWorldMapTickerHook()
+    if mapTickerWorldMapHooked or not (WorldMapFrame and WorldMapFrame.HookScript) then return end
+    mapTickerWorldMapHooked = true
+    WorldMapFrame:HookScript("OnShow", function()
+        if questStartMapTicker and HasActiveMapWork() then
+            questStartMapTicker.elapsed = 0
+            questStartMapTicker:Show()
+        end
     end)
+end
+
+local function StartQuestStartMapTicker()
+    EnsureWorldMapTickerHook()
+    if not questStartMapTicker then
+        questStartMapTicker = CreateFrame("Frame")
+        questStartMapTicker.elapsed = 0
+        questStartMapTicker:SetScript("OnUpdate", function(self, elapsed)
+            if not (WorldMapFrame and WorldMapFrame:IsShown()) or not HasActiveMapWork() then
+                UpdateMapMarkers()
+                self:Hide()
+                return
+            end
+            self.elapsed = self.elapsed + elapsed
+            if self.elapsed < 0.05 then return end
+            self.elapsed = 0
+            UpdateMapMarkers()
+        end)
+    end
+    if WorldMapFrame and WorldMapFrame:IsShown() and HasActiveMapWork() then
+        questStartMapTicker.elapsed = 0
+        questStartMapTicker:Show()
+    else
+        questStartMapTicker:Hide()
+    end
 end
 
 local function ForceWorldMapMapID(mapID)

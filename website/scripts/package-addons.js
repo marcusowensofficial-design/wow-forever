@@ -11,7 +11,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createZipArchive } from './zip-util.js';
-import { validateAllAddons } from './validate-addons.mjs';
+import { validateAllAddons, ADDON_FOLDERS } from './validate-addons.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -23,19 +23,9 @@ if (!fs.existsSync(DOWNLOADS_DIR)) {
   fs.mkdirSync(DOWNLOADS_DIR, { recursive: true });
 }
 
-const ADDON_FOLDERS = [
-  'ForeverPlates',
-  'Foreverplatescastbars',
-  'ForeverLiquid',
-  'ForeverDungeonJournal',
-  'ForeverBlessings',
-  'EchoTwist',
-  'ForeverMarket',
-  'ForeverScribe'
-];
-
 const IGNORE_PATTERNS = [
   /\.git/i,
+  /\.luarc\.json$/i,
   /scratch/i,
   /tools/i,
   /media-scratch/i,
@@ -47,6 +37,11 @@ const IGNORE_PATTERNS = [
   /SKILL\.md$/i,
   /ARCHITECTURE\.md$/i,
   /QUEST_CLARITY_PLAN\.md$/i,
+  /LOCALIZATION-AUDIT\.md$/i,
+  /SCARLET-TRACKER-FIX\.md$/i,
+  /TRACKER-WING-FIX\.md$/i,
+  /MAP_SOURCES_2\.0\.40\.txt$/i,
+  /SOURCES\.txt$/i,
   /\.pkgmeta$/i,
   /\.orig(\.|$)/i,
   /_backup/i,
@@ -181,7 +176,7 @@ for (const folder of ADDON_FOLDERS) {
   allSuiteFiles = allSuiteFiles.concat(files);
 }
 
-// 2. Package complete Master Suite (all 6 addons bundled)
+// 2. Package complete Master Suite (all 8 addons bundled)
 console.log(`\n💎 Packaging Master Addon Suite (${allSuiteFiles.length} total files)...`);
 const masterZipName = 'Marcus-WoWForever-Addon-Suite.zip';
 const masterZipPath = path.join(DOWNLOADS_DIR, masterZipName);

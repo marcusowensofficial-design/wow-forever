@@ -309,22 +309,28 @@ function FDJ.CreateLFGOverlay(eye)
         end
     end)
 
+    local lastL, lastBtm, lastW, lastH, lastScale
     local function Place()
         if InCombatLockdown and InCombatLockdown() then return end
         if not eye:IsVisible() then
             if o:IsShown() then o:Hide() end
+            lastL = nil
             return
         end
         local l, btm, w, h = eye:GetLeft(), eye:GetBottom(), eye:GetWidth(), eye:GetHeight()
         if not l then return end
         local scale = eye:GetEffectiveScale() / UIParent:GetEffectiveScale()
-        o:ClearAllPoints()
-        o:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", l * scale, btm * scale)
-        o:SetSize(w * scale, h * scale)
+        if l ~= lastL or btm ~= lastBtm or w ~= lastW or h ~= lastH or scale ~= lastScale then
+            lastL, lastBtm, lastW, lastH, lastScale = l, btm, w, h, scale
+            o:ClearAllPoints()
+            o:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", l * scale, btm * scale)
+            o:SetSize(w * scale, h * scale)
+        end
         if not o:IsShown() then o:Show() end
     end
     eye:HookScript("OnUpdate", Place)
     eye:HookScript("OnHide", function()
+        lastL = nil
         if not (InCombatLockdown and InCombatLockdown()) then o:Hide() end
     end)
     local ev = CreateFrame("Frame")

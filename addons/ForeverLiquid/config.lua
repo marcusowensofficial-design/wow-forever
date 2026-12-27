@@ -1,5 +1,5 @@
 --[[
-    ForeverLiquid - Configuration & Slash Command Engine (v1.4.0)
+    ForeverLiquid - Configuration & Slash Command Engine (v1.4.2)
     Settings panel, neon sliders, theme selectors, automation options, and slash commands.
 --]]
 
@@ -55,7 +55,6 @@ local function PrintHelp()
     print(string.format("  %s/fl fsr|r  -  Toggle 5-Second Rule (FSR) regen spark pulse", t.accent.hex))
     print(string.format("  %s/fl purge|r  -  Perform one-click Lua memory garbage collection", t.accent.hex))
     print(string.format("  %s/fl reload|r  -  Quick UI reload shortcut", t.accent.hex))
-    print(string.format("  %s/fl clock <local|realm|both>|r  -  Change dashboard clock format", t.accent.hex))
     print(string.format("  %s/fl repairalert <10-50>|r  -  Set low durability alert percentage", t.accent.hex))
     print(string.format("  %s/fl report <say|party|guild>|r  -  Share formatted session summary to chat", t.accent.hex))
     print(string.format("  %s/fl rep|r  -  Cycle tracking focus (AUTO -> XP -> REP)", t.accent.hex))
@@ -169,8 +168,16 @@ SlashCmdList["FOREVERLIQUID"] = function(msg)
             print("  |cff888888No items currently protected. Use /fl protect <itemLink>|r")
         else
             for _, item in ipairs(list) do
-                local link = item.link or (item.id and select(2, (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(item.id)) or (GetItemInfo and GetItemInfo(item.id)))) or ("Item ID: " .. tostring(item.id))
-                print(string.format("  • %s", link))
+                local id = tonumber(item)
+                if id then
+                    local link = (FL.SafeGetItemInfo and select(2, FL.SafeGetItemInfo(id))) or ("Item ID: " .. tostring(id))
+                    print(string.format("  • %s", link))
+                elseif type(item) == "table" then
+                    local link = item.link or (item.id and FL.SafeGetItemInfo and select(2, FL.SafeGetItemInfo(item.id))) or ("Item ID: " .. tostring(item.id))
+                    print(string.format("  • %s", link))
+                else
+                    print(string.format("  • %s", tostring(item)))
+                end
             end
         end
         print(string.format("%s========================================================|r", theme.accent.hex))

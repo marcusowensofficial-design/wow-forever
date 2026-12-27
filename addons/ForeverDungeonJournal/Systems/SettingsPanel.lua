@@ -291,10 +291,19 @@ local function CreateKeybindRow(parent, option, y)
     local function Stop()
         capturing = false
         pending = nil
-        button:EnableKeyboard(false)
-        if button.SetPropagateKeyboardInput then button:SetPropagateKeyboardInput(true) end
+        if not (InCombatLockdown and InCombatLockdown()) then
+            button:EnableKeyboard(false)
+            if button.SetPropagateKeyboardInput then button:SetPropagateKeyboardInput(true) end
+        end
         Refresh()
     end
+
+    button:RegisterEvent("PLAYER_REGEN_DISABLED")
+    button:SetScript("OnEvent", function(_, event)
+        if event == "PLAYER_REGEN_DISABLED" and capturing then
+            Stop()
+        end
+    end)
 
     button:SetScript("OnClick", function(_, mouse)
         if InCombatLockdown and InCombatLockdown() then
@@ -309,12 +318,15 @@ local function CreateKeybindRow(parent, option, y)
         end
         if capturing then Stop() return end
         capturing = true
-        button:EnableKeyboard(true)
-        if button.SetPropagateKeyboardInput then button:SetPropagateKeyboardInput(false) end
+        if not (InCombatLockdown and InCombatLockdown()) then
+            button:EnableKeyboard(true)
+            if button.SetPropagateKeyboardInput then button:SetPropagateKeyboardInput(false) end
+        end
         Refresh()
     end)
     button:SetScript("OnKeyDown", function(_, key)
         if not capturing then return end
+        if InCombatLockdown and InCombatLockdown() then Stop() return end
         if key == "ESCAPE" then Stop() return end
         if MODIFIER_KEYS[key] then return end
         local combo = ""
@@ -336,6 +348,7 @@ local function CreateKeybindRow(parent, option, y)
     end)
     button:SetScript("OnKeyUp", function(_, key)
         if not capturing or not pending or key ~= pending.key then return end
+        if InCombatLockdown and InCombatLockdown() then Stop() return end
         local combo = pending.combo
         ClearJournalKeys()
         if SetBinding then SetBinding(combo, BINDING) SaveBindingSet() end
@@ -355,8 +368,10 @@ local function CreateKeybindRow(parent, option, y)
     -- Giving a frame an OnKeyDown script switches its keyboard on, and it
     -- then swallows every key (no movement) until the panel closes. Keep it
     -- off until the button is clicked to record a key.
-    button:EnableKeyboard(false)
-    if button.SetPropagateKeyboardInput then button:SetPropagateKeyboardInput(true) end
+    if not (InCombatLockdown and InCombatLockdown()) then
+        button:EnableKeyboard(false)
+        if button.SetPropagateKeyboardInput then button:SetPropagateKeyboardInput(true) end
+    end
     button.Refresh = Refresh
     return button
 end

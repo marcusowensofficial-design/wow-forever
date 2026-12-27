@@ -101,8 +101,10 @@ end
 
 local function StopCapture()
     capturingKey = false
-    panel:EnableKeyboard(false)
-    if panel.SetPropagateKeyboardInput then panel:SetPropagateKeyboardInput(true) end
+    if not (InCombatLockdown and InCombatLockdown()) then
+        panel:EnableKeyboard(false)
+        if panel.SetPropagateKeyboardInput then panel:SetPropagateKeyboardInput(true) end
+    end
     setKeyButton:SetText("Set Keybind")
     RefreshBindingText()
 end
@@ -110,6 +112,13 @@ end
 -- Critical fail-safe: never leave the hidden Options panel capturing keyboard input.
 panel:HookScript("OnHide", function()
     StopCapture()
+end)
+
+panel:RegisterEvent("PLAYER_REGEN_DISABLED")
+panel:SetScript("OnEvent", function(_, event)
+    if event == "PLAYER_REGEN_DISABLED" and capturingKey then
+        StopCapture()
+    end
 end)
 
 local function ClearJournalBindings()
@@ -148,6 +157,10 @@ end)
 
 panel:SetScript("OnKeyDown", function(_, key)
     if not capturingKey then return end
+    if InCombatLockdown and InCombatLockdown() then
+        StopCapture()
+        return
+    end
 
     if key == "ESCAPE" then
         StopCapture()

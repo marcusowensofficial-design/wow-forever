@@ -26,7 +26,10 @@ local function Say(msg)
 end
 
 local function IsSecret(val)
-    return FL.IsSecretValue and FL.IsSecretValue(val)
+    if val == nil then return false end
+    if canaccessvalue and not canaccessvalue(val) then return true end
+    if issecretvalue and issecretvalue(val) then return true end
+    return FL.IsSecretValue and FL.IsSecretValue(val) or false
 end
 
 local function NormalizeName(raw)
@@ -435,7 +438,7 @@ local function RecordAuctionSale(rawItemName, auctionID, sourceTag)
             end
         end
         if itemID and FL.GetMarketItemPrice then
-            local mNet, mRaw = FL:GetMarketItemPrice(itemID, itemLink)
+            local mNet, _, _, _, _, mRaw = FL:GetMarketItemPrice(itemID, itemLink)
             local est = mRaw or mNet
             if est and est > 0 then
                 grossPrice = est
@@ -493,15 +496,28 @@ local function ReconcileFromMailbox()
     local numMail = GetInboxNumItems() or 0
     if numMail <= 0 then return end
 
+    local now = time()
     local updatedAny = false
     for i = 1, numMail do
         local invoiceType, itemName, playerName, bid, buyout, deposit, consignment, _moneyDelay, _etaHour, _etaMin, count = GetInboxInvoiceInfo(i)
-        if (invoiceType == "seller" or invoiceType == "seller_temp_invoice") and itemName and not IsSecret(itemName) then
-            local gross = (buyout and buyout > 0) and buyout or (bid or 0)
+        if not IsSecret(invoiceType)
+            and (invoiceType == "seller" or invoiceType == "seller_temp_invoice")
+            and itemName and not IsSecret(itemName)
+            and not IsSecret(playerName)
+            and not IsSecret(bid)
+            and not IsSecret(buyout)
+            and not IsSecret(deposit)
+            and not IsSecret(consignment)
+            and not IsSecret(count)
+        then
+            local gross = (bid and bid > 0) and bid or (buyout or 0)
             local cut = consignment or 0
             local net = math.max(0, gross - cut)
             local qty = (count and count > 0) and count or 1
-            local mailKey = string.format("%s|%s|%d|%d|%d|%d", itemName, tostring(playerName or ""), gross, cut, qty, i)
+            local daysLeft = GetInboxHeaderInfo and select(7, GetInboxHeaderInfo(i)) or 0
+            if IsSecret(daysLeft) or type(daysLeft) ~= "number" then daysLeft = 0 end
+            local expiryBucket = math.floor((now + daysLeft * 86400) / 3600)
+            local mailKey = string.format("%s|%s|%s|%d|%d|%d", tostring(invoiceType), itemName, tostring(playerName or ""), qty, gross, expiryBucket)
 
             if not reconciledMailKeys[mailKey] then
                 local normName, baseName = NormalizeName(itemName)

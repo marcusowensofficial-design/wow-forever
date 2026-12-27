@@ -713,8 +713,8 @@ function FDJ.ShareWishlistToParty()
     table.insert(lines, currentLine)
 
     for _, line in ipairs(lines) do
-        if chatType and SendChatMessage and (not InCombatLockdown or not InCombatLockdown()) then
-            SendChatMessage(line, chatType)
+        if chatType and FDJ.SafeSendChatMessage then
+            FDJ.SafeSendChatMessage(line, chatType)
         else
             if DEFAULT_CHAT_FRAME then
                 DEFAULT_CHAT_FRAME:AddMessage("|cffd8a83c" .. line .. "|r")

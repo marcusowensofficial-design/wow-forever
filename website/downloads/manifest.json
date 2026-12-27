@@ -1,77 +1,77 @@
 {
-  "generatedAt": "2026-12-26T15:39:32.459Z",
+  "generatedAt": "2026-12-27T18:24:54.888Z",
   "targetInterface": 16001,
   "engine": "Camelot 12.0",
   "masterSuite": {
     "filename": "Marcus-WoWForever-Addon-Suite.zip",
-    "sizeKb": 80677,
-    "sha256": "9cdb268e2740fec2e651a51fd51b28f13d44274d7b546f1d61c2c433f07294d6",
+    "sizeKb": 80656,
+    "sha256": "43e676d728d8fbb4e9be8c0cf3faf2dc21b8edfa6a53cf3afc102b7699c1e325",
     "downloadPath": "downloads/Marcus-WoWForever-Addon-Suite.zip"
   },
   "addons": [
     {
       "name": "ForeverPlates",
-      "version": "2.2.2",
-      "filename": "ForeverPlates-v2.2.2.zip",
-      "sizeKb": 608,
-      "sha256": "190f1403e072b31eff3634af0c1d885ffcd079faa6bd27ca0ae716ccb19388ad",
-      "downloadPath": "downloads/ForeverPlates-v2.2.2.zip"
+      "version": "2.2.3",
+      "filename": "ForeverPlates-v2.2.3.zip",
+      "sizeKb": 609,
+      "sha256": "53149f38a19216a2bd21f27e18c09e03e421ffce991fad12dfe23548f091e0f6",
+      "downloadPath": "downloads/ForeverPlates-v2.2.3.zip"
     },
     {
       "name": "Foreverplatescastbars",
-      "version": "2.3.0",
-      "filename": "Foreverplatescastbars-v2.3.0.zip",
+      "version": "2.3.1",
+      "filename": "Foreverplatescastbars-v2.3.1.zip",
       "sizeKb": 374,
-      "sha256": "932bc871b72e66a2451956727d336049d94b1ff726fc233b4155c2c511a9ee4b",
-      "downloadPath": "downloads/Foreverplatescastbars-v2.3.0.zip"
+      "sha256": "e4549b05976e1a6b064eeb1c6ff5cfda3b28f765883f3a5ade0e9e025498eba6",
+      "downloadPath": "downloads/Foreverplatescastbars-v2.3.1.zip"
     },
     {
       "name": "ForeverLiquid",
-      "version": "1.4.1",
-      "filename": "ForeverLiquid-v1.4.1.zip",
-      "sizeKb": 167,
-      "sha256": "ae5ef325c48d182c2c5441ec3f73d7a220edd46b057cb5b2e4f3dfd313c2032f",
-      "downloadPath": "downloads/ForeverLiquid-v1.4.1.zip"
+      "version": "1.4.2",
+      "filename": "ForeverLiquid-v1.4.2.zip",
+      "sizeKb": 168,
+      "sha256": "b40ef1637299a8b4b81e086d6cbbb9300e76a038b26652ce218518d3ec3c019c",
+      "downloadPath": "downloads/ForeverLiquid-v1.4.2.zip"
     },
     {
       "name": "ForeverDungeonJournal",
-      "version": "1.9.3",
-      "filename": "ForeverDungeonJournal-v1.9.3.zip",
-      "sizeKb": 79435,
-      "sha256": "999c42fea10628e997c81f9a4a373d0ebe2cf95624aa2f1528bb398aec95df49",
-      "downloadPath": "downloads/ForeverDungeonJournal-v1.9.3.zip"
+      "version": "1.9.4",
+      "filename": "ForeverDungeonJournal-v1.9.4.zip",
+      "sizeKb": 79405,
+      "sha256": "54ffde0e0b3e183e33a62f6ff2e8fdc26efea1e37d6290c719649db24c39a1b9",
+      "downloadPath": "downloads/ForeverDungeonJournal-v1.9.4.zip"
     },
     {
       "name": "ForeverBlessings",
-      "version": "1.1.0",
-      "filename": "ForeverBlessings-v1.1.0.zip",
-      "sizeKb": 13,
-      "sha256": "a32abcc628b802584b90121ddbbad5cf1a7081d4f990342af20bfd608127e7e0",
-      "downloadPath": "downloads/ForeverBlessings-v1.1.0.zip"
+      "version": "1.1.1",
+      "filename": "ForeverBlessings-v1.1.1.zip",
+      "sizeKb": 14,
+      "sha256": "40d95f75c9d77498363f17041d87a18ce64f64125086c1659ebdb65924d12538",
+      "downloadPath": "downloads/ForeverBlessings-v1.1.1.zip"
     },
     {
       "name": "EchoTwist",
-      "version": "1.0.0",
-      "filename": "EchoTwist-v1.0.0.zip",
+      "version": "1.0.1",
+      "filename": "EchoTwist-v1.0.1.zip",
       "sizeKb": 29,
-      "sha256": "8585ca62398a36795a667562d1722241825560f91af6dd98710f1bbe060d436c",
-      "downloadPath": "downloads/EchoTwist-v1.0.0.zip"
+      "sha256": "3feaa80b2d8ff2f1a900be7de259dc6a343b2749862309203734b6562552454a",
+      "downloadPath": "downloads/EchoTwist-v1.0.1.zip"
     },
     {
       "name": "ForeverMarket",
-      "version": "1.5.0",
-      "filename": "ForeverMarket-v1.5.0.zip",
-      "sizeKb": 43,
-      "sha256": "df18aa232f2edd5d1202f8949364dd4f79f864a6e665e1b4e338f9221468aee4",
-      "downloadPath": "downloads/ForeverMarket-v1.5.0.zip"
+      "version": "1.6.1",
+      "filename": "ForeverMarket-v1.6.1.zip",
+      "sizeKb": 51,
+      "sha256": "915a705eb62dbaab37f5526e9c13d9725b5a799aac9074f9870cebee7d59f7b8",
+      "downloadPath": "downloads/ForeverMarket-v1.6.1.zip"
     },
     {
       "name": "ForeverScribe",
-      "version": "1.0.0",
-      "filename": "ForeverScribe-v1.0.0.zip",
+      "version": "1.0.1",
+      "filename": "ForeverScribe-v1.0.1.zip",
       "sizeKb": 7,
-      "sha256": "fb692a22d61543819aeda0e12cbacaeafa171b2d1a588f3757f80dae0ebceb06",
-      "downloadPath": "downloads/ForeverScribe-v1.0.0.zip"
+      "sha256": "a3b36859c058e442e732a0bbb9e631f7a5f3f940ea4a06a21b31a07524375a70",
+      "downloadPath": "downloads/ForeverScribe-v1.0.1.zip"
     }
   ]
 }

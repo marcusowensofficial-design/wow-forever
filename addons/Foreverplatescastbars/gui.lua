@@ -609,17 +609,24 @@ function FP_CB.CreateGUI()
     local PALETTE_TEXT    = { "WHITE", "GOLD", "ORANGE", "CYAN", "LIME", "PINK", "PURPLE", "RED", "SILVER", "DARK" }
     local PALETTE_CHANNEL = { "CHANNEL", "LIME", "CYAN", "GOLD", "PURPLE", "PINK", "WHITE", "SILVER", "ORANGE", "RED" }
 
-    local function OpenColorPicker(cur, callback)
+    local function OpenColorPicker(cur, callback, cancelCallback)
         local r, g, b = cur[1] or 1, cur[2] or 1, cur[3] or 1
+        local onCancel = function()
+            if cancelCallback then
+                cancelCallback(r, g, b)
+            else
+                callback(r, g, b)
+            end
+        end
         if ColorPickerFrame and ColorPickerFrame.SetupColorPickerAndShow then
             ColorPickerFrame:SetupColorPickerAndShow({
                 r = r, g = g, b = b, hasOpacity = false,
                 swatchFunc = function() callback(ColorPickerFrame:GetColorRGB()) end,
-                cancelFunc = function() callback(r, g, b) end,
+                cancelFunc = onCancel,
             })
         elseif ColorPickerFrame then
             ColorPickerFrame.func = function() callback(ColorPickerFrame:GetColorRGB()) end
-            ColorPickerFrame.cancelFunc = function() callback(r, g, b) end
+            ColorPickerFrame.cancelFunc = onCancel
             ColorPickerFrame.hasOpacity = false
             ColorPickerFrame.previousValues = { r = r, g = g, b = b }
             ColorPickerFrame:SetColorRGB(r, g, b)
@@ -809,10 +816,18 @@ function FP_CB.CreateGUI()
     end)
     pPlayerStyle:Buttons({
         { "Custom Color...", 130, function()
-            OpenColorPicker(CFG.playerCastColor or { 0, 0.85, 1 }, function(r, g, b)
+            local prevKey = CFG.playerCastColorKey
+            local cur = CFG.playerCastColor or { 0, 0.85, 1, 1 }
+            local prevColor = { cur[1] or 0, cur[2] or 0.85, cur[3] or 1, cur[4] or 1 }
+            OpenColorPicker(prevColor, function(r, g, b)
                 CFG.playerCastColor = { r, g, b, 1 }
                 FP_CB.Save("playerCastColor")
                 Set("playerCastColorKey", "CUSTOM")
+                FP_CB.RefreshAllBars()
+            end, function()
+                CFG.playerCastColor = prevColor
+                FP_CB.Save("playerCastColor")
+                Set("playerCastColorKey", prevKey)
                 FP_CB.RefreshAllBars()
             end)
         end },
@@ -830,10 +845,18 @@ function FP_CB.CreateGUI()
     end)
     pPlayerStyle:Buttons({
         { "Custom Color...", 130, function()
-            OpenColorPicker(CFG.playerSpellTextColor or { 1, 1, 1 }, function(r, g, b)
+            local prevKey = CFG.playerSpellTextColorKey
+            local cur = CFG.playerSpellTextColor or { 1, 1, 1, 1 }
+            local prevColor = { cur[1] or 1, cur[2] or 1, cur[3] or 1, cur[4] or 1 }
+            OpenColorPicker(prevColor, function(r, g, b)
                 CFG.playerSpellTextColor = { r, g, b, 1 }
                 FP_CB.Save("playerSpellTextColor")
                 Set("playerSpellTextColorKey", "CUSTOM")
+                FP_CB.RefreshAllBars()
+            end, function()
+                CFG.playerSpellTextColor = prevColor
+                FP_CB.Save("playerSpellTextColor")
+                Set("playerSpellTextColorKey", prevKey)
                 FP_CB.RefreshAllBars()
             end)
         end },

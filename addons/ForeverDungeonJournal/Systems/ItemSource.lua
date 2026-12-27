@@ -9,7 +9,9 @@
 local FDJ = _G.ForeverDungeonJournal_NS
 if not FDJ then return end
 
-_G.BINDING_NAME_FOREVERDUNGEONJOURNAL_OPENITEM = "Open hovered item in Dungeon Journal"
+if not _G.BINDING_NAME_FOREVERDUNGEONJOURNAL_OPENITEM or _G.BINDING_NAME_FOREVERDUNGEONJOURNAL_OPENITEM == "" then
+    _G.BINDING_NAME_FOREVERDUNGEONJOURNAL_OPENITEM = "Open hovered item in Dungeon Journal"
+end
 
 local JOURNAL_ICON = "Interface\\Icons\\INV_Misc_Book_09"
 local QUEST_ICON = "|TInterface\\GossipFrame\\AvailableQuestIcon:14:14:0:0|t "
@@ -54,7 +56,8 @@ local function BuildIndex()
         end
     end
 
-    for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+    local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or FDJ.ORDER or {}
+    for _, dungeonName in ipairs(allInstances) do
         local dungeon = DB[dungeonName]
         if dungeon then
             for bossIndex, boss in ipairs(dungeon.bosses or {}) do
@@ -257,6 +260,7 @@ local hooked = false
 local function InstallHooks()
     if hooked then return end
     hooked = true
+    FDJ.ItemSourceReady = true
 
     -- Newer clients announce tooltip items through TooltipDataProcessor;
     -- classic-style clients fire OnTooltipSetItem. Use whichever exists.

@@ -16,13 +16,14 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '../..');
 const ADDONS_DIR = path.resolve(REPO_ROOT, 'addons');
 
-const ADDON_FOLDERS = [
+export const ADDON_FOLDERS = [
   'ForeverPlates',
   'Foreverplatescastbars',
   'ForeverLiquid',
   'ForeverDungeonJournal',
   'ForeverBlessings',
   'EchoTwist',
+  'ForeverMarket',
   'ForeverScribe'
 ];
 
@@ -360,6 +361,12 @@ export function validateAllAddons() {
         }
       });
 
+      check(`[${folder}] ${tocName} declares DefaultState: enabled`, () => {
+        if (!/##\s*DefaultState:\s*enabled/im.test(tocContent)) {
+          throw new Error(`${tocName} missing '## DefaultState: enabled'`);
+        }
+      });
+
       // Parse declared file paths in TOC
       const lines = tocContent.split(/\r?\n/);
       for (const line of lines) {
@@ -370,6 +377,16 @@ export function validateAllAddons() {
           declaredFiles.add(filePathPart);
         }
       }
+    }
+
+    if (fs.existsSync(standardToc) && fs.existsSync(camelotToc)) {
+      check(`[${folder}] ${folder}.toc and ${folder}_Camelot.toc versions are synced`, () => {
+        const v1 = (fs.readFileSync(standardToc, 'utf8').match(/##\s*Version:\s*([^\r\n]+)/i) || [])[1]?.trim();
+        const v2 = (fs.readFileSync(camelotToc, 'utf8').match(/##\s*Version:\s*([^\r\n]+)/i) || [])[1]?.trim();
+        if (!v1 || v1 !== v2) {
+          throw new Error(`Version mismatch: ${folder}.toc (${v1}) vs ${folder}_Camelot.toc (${v2})`);
+        }
+      });
     }
 
     // Verify all declared files in TOC exist on disk
@@ -390,7 +407,7 @@ export function validateAllAddons() {
     function scanAndValidate(dir) {
       const entries = fs.readdirSync(dir, { withFileTypes: true });
       for (const entry of entries) {
-        if (entry.name === '.git' || entry.name === 'tools' || entry.name === 'scratch' || entry.name === 'media-scratch' || entry.name.startsWith('_backup') || entry.name === '_merge_preview' || entry.name === 'dev') {
+        if (entry.name === '.git' || entry.name === 'tools' || entry.name === 'scratch' || entry.name === 'media-scratch' || entry.name.startsWith('_backup') || entry.name.startsWith('_merge_preview') || entry.name === 'dev') {
           continue;
         }
         const fullPath = path.join(dir, entry.name);
@@ -423,7 +440,7 @@ export function validateAllAddons() {
     return false;
   }
 
-  console.log('✓ All 6 WoW Forever addons passed integrity, TOC, XML, and Lua syntax audits!\n');
+  console.log(`✓ All ${ADDON_FOLDERS.length} WoW Forever addons passed integrity, TOC, XML, and Lua syntax audits!\n`);
   return true;
 }
 

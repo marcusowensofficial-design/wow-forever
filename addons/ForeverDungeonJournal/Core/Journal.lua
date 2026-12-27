@@ -115,6 +115,15 @@ function FDJ.NormalizeDungeonName(name)
     if n:find("shaper's terrace", 1, true) or n:find("shapers terrace", 1, true) then
         return "Shaper's Terrace"
     end
+    if n:find("barrow deeps", 1, true) then
+        return "Barrow Deeps"
+    end
+    if n:find("hyjal summit", 1, true) or n:find("mount hyjal", 1, true) then
+        return "Hyjal Summit"
+    end
+    if n:find("onyxia", 1, true) then
+        return "Onyxia's Lair"
+    end
     if FDJ.WingFromText then
         local wing = FDJ.WingFromText(n)
         if wing then return wing end
@@ -129,7 +138,7 @@ FDJ.INSTANCE_ID_TO_DUNGEON = {
     [2998] = "Excavation Site: Wetlands", [3065] = "Hall of Thanes", [129] = "Razorfen Downs",
     [70] = "Uldaman", [209] = "Zul'Farrak", [109] = "Sunken Temple", [289] = "Scholomance",
     [349] = "Maraudon", [230] = "Blackrock Depths", [229] = "Blackrock Spire",
-    [329] = "Stratholme", [429] = "Dire Maul",
+    [329] = "Stratholme", [429] = "Dire Maul", [249] = "Onyxia's Lair",
 }
 FDJ.SCARLET_WING_MAPS = {
     [302] = "Scarlet Monastery: Graveyard", [303] = "Scarlet Monastery: Library",
@@ -380,7 +389,8 @@ SlashCmdList.FOREVERDUNGEONJOURNAL = function(msg)
 
     if msg == "portraitids" then
         print("|cffd8a83cForever Dungeon Journal|r resolved boss display IDs:")
-        for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+        local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or FDJ.ORDER or {}
+        for _, dungeonName in ipairs(allInstances) do
             local dung = FDJ.DB and FDJ.DB[dungeonName]
             for _, boss in ipairs(dung and dung.bosses or {}) do
                 local npcID = FDJ.BossNpcID and FDJ.BossNpcID(boss)
@@ -415,17 +425,23 @@ SlashCmdList.FOREVERDUNGEONJOURNAL = function(msg)
     end
 
     if msg == "fav" or msg == "favourites" or msg == "favorites" then
-        if FDJ.ToggleFavouritesWindow then FDJ.ToggleFavouritesWindow() end
+        local frame = FDJ.frame or _G.ForeverDungeonJournalFrame or (FDJ.CreateMainFrame and FDJ.CreateMainFrame())
+        frame = frame or FDJ.frame or _G.ForeverDungeonJournalFrame
+        if frame and FDJ.ToggleFavouritesWindow then FDJ.ToggleFavouritesWindow(frame) end
         return
     end
 
     if msg == "filter" or msg == "lootfilter" then
-        if FDJ.ToggleLootFilterWindow then FDJ.ToggleLootFilterWindow() end
+        local frame = FDJ.frame or _G.ForeverDungeonJournalFrame or (FDJ.CreateMainFrame and FDJ.CreateMainFrame())
+        frame = frame or FDJ.frame or _G.ForeverDungeonJournalFrame
+        if frame and FDJ.ToggleLootFilterWindow then FDJ.ToggleLootFilterWindow(frame) end
         return
     end
 
     if msg == "bug" or msg == "bugreport" then
-        if FDJ.ToggleBugReportWindow then FDJ.ToggleBugReportWindow() end
+        local frame = FDJ.frame or _G.ForeverDungeonJournalFrame or (FDJ.CreateMainFrame and FDJ.CreateMainFrame())
+        frame = frame or FDJ.frame or _G.ForeverDungeonJournalFrame
+        if frame and FDJ.ToggleBugReportWindow then FDJ.ToggleBugReportWindow(frame) end
         return
     end
 
@@ -566,6 +582,9 @@ SlashCmdList.FOREVERDUNGEONJOURNAL = function(msg)
         elseif q == "alcaz" or q == "alcazprison" then return "Alcaz Prison"
         elseif q == "blackmaw" or q == "blackmawhold" then return "Blackmaw Hold"
         elseif q == "shapers" or q == "shapersterrace" then return "Shaper's Terrace"
+        elseif q == "bd" or q == "barrow" or q == "barrowdeeps" then return "Barrow Deeps"
+        elseif q == "hs" or q == "hyjal" or q == "hyjalsummit" then return "Hyjal Summit"
+        elseif q == "ony" or q == "onyxia" or q == "onyxiaslair" then return "Onyxia's Lair"
         end
         return FDJ.NormalizeDungeonName and FDJ.NormalizeDungeonName(q) or nil
     end
@@ -597,6 +616,66 @@ SlashCmdList.FOREVERDUNGEONJOURNAL = function(msg)
     end
 
     FDJ.ToggleJournal()
+end
+
+-- ============================================================
+-- ENTRANCE WAYPOINTS
+-- ============================================================
+
+function FDJ.SetDungeonWaypoint(dungeonName)
+    if type(dungeonName) ~= "string" or dungeonName == "" then
+        print("|cffd8a83cForever Dungeon Journal|r No dungeon specified for waypoint.")
+        return false
+    end
+
+    local dung = FDJ.DB and FDJ.DB[dungeonName]
+    local entrance = dung and dung.entrance
+    local displayName = (FDJ.LocalizeDungeonName and FDJ.LocalizeDungeonName(dungeonName)) or dungeonName
+    if type(entrance) ~= "table" or not entrance.mapID or not entrance.x or not entrance.y then
+        print("|cffd8a83cForever Dungeon Journal|r Entrance coordinates are not available for " .. tostring(displayName) .. ".")
+        return false
+    end
+
+    local mapID = tonumber(entrance.mapID)
+    local x = tonumber(entrance.x)
+    local y = tonumber(entrance.y)
+    if not mapID or not x or not y then
+        print("|cffd8a83cForever Dungeon Journal|r Entrance coordinates are not available for " .. tostring(displayName) .. ".")
+        return false
+    end
+
+    local title = entrance.label or (displayName .. " Entrance")
+    local setAny = false
+
+    if C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates then
+        local okPoint, mapPoint = pcall(UiMapPoint.CreateFromCoordinates, mapID, x, y)
+        if okPoint and mapPoint then
+            local okSet = pcall(C_Map.SetUserWaypoint, mapPoint)
+            if okSet then
+                setAny = true
+                if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
+                    pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, true)
+                end
+            end
+        end
+    end
+
+    if _G.TomTom and type(_G.TomTom.AddWaypoint) == "function" then
+        local okTomTom = pcall(_G.TomTom.AddWaypoint, _G.TomTom, mapID, x, y, {
+            title = title,
+            persistent = false,
+            minimap = true,
+            world = true,
+        })
+        if okTomTom then setAny = true end
+    end
+
+    if setAny then
+        print(string.format("|cffd8a83cForever Dungeon Journal|r Waypoint set for |cffffd100%s|r (%.1f, %.1f).", displayName, x * 100, y * 100))
+    else
+        print("|cffd8a83cForever Dungeon Journal|r Could not set waypoint for " .. tostring(displayName) .. " on this client.")
+    end
+    return setAny
 end
 
 -- ============================================================
@@ -668,7 +747,7 @@ FDJ.events:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4, arg5,
         elseif GetAddOnMetadata then
             addonVersion = GetAddOnMetadata("ForeverDungeonJournal", "Version")
         end
-        addonVersion = (addonVersion and tostring(addonVersion)) or "1.7.5"
+        addonVersion = (addonVersion and tostring(addonVersion)) or "1.9.4"
         print("|cffd8a83cForever Dungeon Journal|r |cffffffffv" .. addonVersion .. "|r loaded. Type |cffffffff/fj|r.")
         return
     end

@@ -337,7 +337,12 @@ function ET.OpenColorPicker(currentColor, callback)
         ColorPickerFrame.opacityFunc = OnColorChange
         ColorPickerFrame.cancelFunc = function(prev)
             if prev then
-                callback({ prev.r, prev.g, prev.b, prev.opacity or a })
+                callback({
+                    prev.r or prev[1] or r,
+                    prev.g or prev[2] or g,
+                    prev.b or prev[3] or b,
+                    prev.opacity or prev[4] or a,
+                })
             else
                 callback(currentColor)
             end

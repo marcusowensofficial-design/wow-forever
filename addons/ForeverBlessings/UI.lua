@@ -54,16 +54,18 @@ local function StopMoving(frame)
     if not frame or not frame.isMoving then return end
     frame.isMoving = false
     frame:SetScript("OnUpdate", nil)
-    frame:StopMovingOrSizing()
-    local point, _, relPoint, x, y = frame:GetPoint()
-    FB.db.point = point or "TOPLEFT"
-    FB.db.relPoint = relPoint or "TOPLEFT"
-    FB.db.x = math.floor((x or 20) + 0.5)
-    FB.db.y = math.floor((y or -180) + 0.5)
+    if not InCombatLockdown() then
+        frame:StopMovingOrSizing()
+        local point, _, relPoint, x, y = frame:GetPoint()
+        FB.db.point = point or "TOPLEFT"
+        FB.db.relPoint = relPoint or "TOPLEFT"
+        FB.db.x = math.floor((x or 20) + 0.5)
+        FB.db.y = math.floor((y or -180) + 0.5)
+    end
 end
 
 local function StartMoving(frame)
-    if FB.db.locked then return end
+    if FB.db.locked or InCombatLockdown() then return end
     if frame.isMoving then return end
     frame.isMoving = true
     frame:StartMoving()
@@ -72,7 +74,7 @@ local function StartMoving(frame)
     -- If mouse is released ANYWHERE (over buttons, outside window, in combat),
     -- StopMoving is guaranteed to be called on the very next render frame.
     frame:SetScript("OnUpdate", function(self)
-        if not IsMouseButtonDown("LeftButton") then
+        if not IsMouseButtonDown("LeftButton") or InCombatLockdown() then
             StopMoving(self)
         end
     end)
@@ -170,6 +172,10 @@ function UI:Initialize()
     closeText:SetFont(STANDARD_TEXT_FONT, 10, "OUTLINE")
     closeText:SetText("|cffff5555X|r")
     closeBtn:SetScript("OnClick", function()
+        if InCombatLockdown() then
+            print("|cffffcc00ForeverBlessings|r: Cannot hide window during combat.")
+            return
+        end
         f:Hide()
     end)
     closeBtn:SetScript("OnEnter", function(self)
@@ -190,6 +196,10 @@ function UI:Initialize()
     f.minText = minText
 
     minBtn:SetScript("OnClick", function()
+        if InCombatLockdown() then
+            print("|cffffcc00ForeverBlessings|r: Cannot resize window during combat.")
+            return
+        end
         db.minimized = not db.minimized
         minText:SetText(db.minimized and "+" or "-")
         UI:ApplyMinimizedState()
@@ -264,6 +274,7 @@ function UI:Initialize()
     -- Smart Buff Secure Button (Macro: /click ForeverBlessingsSmartBtn)
     ----------------------------------------------------------------------------
     local smartBtn = CreateFrame("Button", "ForeverBlessingsSmartBtn", f, "SecureActionButtonTemplate, BackdropTemplate")
+    smartBtn:RegisterForClicks("AnyDown", "AnyUp")
     smartBtn:SetSize(294, 28)
     smartBtn:SetPoint("TOPLEFT", header, "BOTTOMLEFT", 8, -6)
     smartBtn:SetBackdrop({
@@ -405,7 +416,9 @@ function UI:Initialize()
 
     f.rows = {}
     for i = 1, 5 do
-        local row = CreateFrame("Button", nil, rosterContainer, "BackdropTemplate")
+        local row = CreateFrame("Button", nil, rosterContainer, "SecureUnitButtonTemplate, BackdropTemplate")
+        row:RegisterForClicks("AnyDown", "AnyUp")
+        row:SetAttribute("type", "target")
         row:SetSize(294, 22)
         row:SetPoint("TOPLEFT", rosterContainer, "TOPLEFT", 0, (i - 1) * -24)
         row:SetBackdrop({
@@ -477,12 +490,6 @@ function UI:Initialize()
             GameTooltip:Hide()
         end)
 
-        row:SetScript("OnMouseDown", function(self, button)
-            if button == "LeftButton" and not InCombatLockdown() and self.data and self.data.unit then
-                TargetUnit(self.data.unit)
-            end
-        end)
-
         row:Hide()
         f.rows[i] = row
     end
@@ -503,7 +510,7 @@ end
 --------------------------------------------------------------------------------
 function UI:ApplyMinimizedState()
     local f = self.frame
-    if not f then return end
+    if not f or InCombatLockdown() then return end
 
     if FB.db.minimized then
         f:SetHeight(62)
@@ -513,6 +520,20 @@ function UI:ApplyMinimizedState()
         f:SetHeight(240)
         f.classBar:Show()
         f.rosterContainer:Show()
+    end
+end
+
+function UI:UpdateClassButtons()
+    local f = self.frame
+    if not f or not f.classButtons then return end
+
+    for cls, btn in pairs(f.classButtons) do
+        local cColor = FB.CLASS_COLORS[cls] or { 1, 1, 1 }
+        local curKey = (FB.db and FB.db.assignments and FB.db.assignments[cls]) or "KINGS"
+        local short = (FB.BLESSINGS[curKey] and FB.BLESSINGS[curKey].shortCode) or "K"
+        btn.text:SetFormattedText("|cff%02x%02x%02x%s|r\n|cffffcc00%s|r",
+            cColor[1]*255, cColor[2]*255, cColor[3]*255, cls:sub(1, 3), short
+        )
     end
 end
 
@@ -546,8 +567,16 @@ function UI:UpdateCombatState(inCombat)
 
     if inCombat then
         StopMoving(f)
-        f.smartBtn.border:SetColor(0.8, 0.2, 0.2, 0.9)
-        f.smartBtn.text:SetText("|cffff4444IN COMBAT (Actions Locked)|r")
+        local cand = FB.state.nextTarget
+        if cand then
+            f.smartBtn.border:SetColor(1.0, 0.65, 0.1, 0.95)
+            f.smartBtn.text:SetFormattedText("|cffffaa00COMBAT PRIMED: |cffffffff%s|r (|cffffcc00%s|r)", cand.name, cand.spell)
+        else
+            f.smartBtn.border:SetColor(0.8, 0.2, 0.2, 0.9)
+            f.smartBtn.text:SetText("|cffff4444IN COMBAT (Queue Locked)|r")
+        end
+    else
+        UI:UpdateSmartButton(FB.state.nextTarget)
     end
 end
 
@@ -587,6 +616,7 @@ end
 -- Roster Scrolling & Display
 --------------------------------------------------------------------------------
 function UI:Scroll(delta)
+    if InCombatLockdown() then return end
     local roster = FB.state.roster or {}
     local numRows = (self.frame and self.frame.rows and #self.frame.rows) or 5
     local maxOffset = math.max(0, #roster - numRows)
@@ -605,13 +635,17 @@ function UI:UpdateRosterDisplay()
         self.scrollOffset = maxOffset
     end
     local offset = self.scrollOffset or 0
+    local inCombat = InCombatLockdown()
 
     for i = 1, numRows do
         local row = f.rows[i]
         local data = roster[offset + i]
         row.data = data
         if data then
-            row:Show()
+            if not inCombat then
+                row:SetAttribute("unit", data.unit)
+                row:Show()
+            end
             local cColor = FB.CLASS_COLORS[data.class] or { 1, 1, 1 }
             row.nameText:SetFormattedText("|cff%02x%02x%02x%s|r", cColor[1]*255, cColor[2]*255, cColor[3]*255, data.name)
 
@@ -649,7 +683,10 @@ function UI:UpdateRosterDisplay()
                 row.statusText:SetText("|cffff4444Miss|r")
             end
         else
-            row:Hide()
+            if not inCombat then
+                row:SetAttribute("unit", nil)
+                row:Hide()
+            end
         end
     end
 
@@ -683,6 +720,10 @@ SlashCmdList["FOREVERBLESSINGS"] = function(msg)
         print("|cffffcc00ForeverBlessings|r: Locked in place.")
 
     elseif cmd == "reset" then
+        if InCombatLockdown() then
+            print("|cffffcc00ForeverBlessings|r: Cannot reset position during combat.")
+            return
+        end
         FB.db.point = "TOPLEFT"
         FB.db.relPoint = "TOPLEFT"
         FB.db.x = 20
@@ -700,12 +741,16 @@ SlashCmdList["FOREVERBLESSINGS"] = function(msg)
         FB:AuditRoster()
 
     elseif cmd == "toggle" then
+        if InCombatLockdown() then
+            print("|cffffcc00ForeverBlessings|r: Cannot toggle window during combat.")
+            return
+        end
         if f then
             if f:IsShown() then f:Hide() else f:Show() end
         end
 
     else
-        print("|cffffcc00ForeverBlessings v1.1.0 Commands:|r")
+        print("|cffffcc00ForeverBlessings v1.1.1 Commands:|r")
         print("  |cffffff00/fb lock|r - Lock window position")
         print("  |cffffff00/fb unlock|r - Unlock window for repositioning")
         print("  |cffffff00/fb greater|r - Toggle Greater Blessings mode")

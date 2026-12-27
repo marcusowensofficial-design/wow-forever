@@ -2751,7 +2751,8 @@ function FDJ.RefreshLootExplorerPanel(preserveScroll)
         if selDung then
             incomplete = (selDung.fullItemsTBD or selDung.itemsTBD) and true or false
         elseif leSelectedSource ~= "QUEST" then
-            for _, dn in ipairs(FDJ.ORDER or {}) do
+            local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or FDJ.ORDER or {}
+            for _, dn in ipairs(allInstances) do
                 local d = FDJ.DB and FDJ.DB[dn]
                 if d and not d.previewOnly and (d.fullItemsTBD or d.itemsTBD) then incomplete = true break end
             end

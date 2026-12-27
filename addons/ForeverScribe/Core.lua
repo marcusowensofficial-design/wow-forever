@@ -1,7 +1,7 @@
 local addonName = ...
 
 -- ============================================================================
--- ForeverScribe v1.0.0 - passive game-data recorder for the WoW Forever website
+-- ForeverScribe v1.0.1 - passive game-data recorder for the WoW Forever website
 -- Built for WoW Forever (Camelot 12.0 / Interface 16001)
 --
 -- Records, as you play:
@@ -19,7 +19,7 @@ local addonName = ...
 local PREFIX = "|cff00ccff[ForeverScribe]|r "
 -- The client's word for "Requires", taken from ITEM_REQ_SKILL at load (works on any locale).
 local requiresLabel = "Requires"
-local VERSION = "1.0.0"
+local VERSION = "1.0.1"
 local SCHEMA = 1
 
 local DEFAULT_DB = {
@@ -70,10 +70,18 @@ local function Notice(msg)
     if ForeverScribeDB.settings.chat then Print(msg) end
 end
 
+local function Count(t)
+    local n = 0
+    for _ in pairs(t) do n = n + 1 end
+    return n
+end
+
 local function Build()
     local version, build = GetBuildInfo()
     return (version or "?") .. "." .. (build or "?")
 end
+
+local CURRENT_BUILD = Build()
 
 local function ItemIDFromLink(link)
     link = SafeString(link)
@@ -93,7 +101,7 @@ end
 local function PlayerPosition()
     if not (C_Map and C_Map.GetBestMapForUnit) then return nil end
     local mapID = C_Map.GetBestMapForUnit("player")
-    if not mapID then return nil end
+    if not CanAccess(mapID) then return nil end
     local info = C_Map.GetMapInfo and C_Map.GetMapInfo(mapID)
     local x, y
     local pos = C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(mapID, "player")
@@ -111,8 +119,9 @@ end
 -- Item tooltips (queued, a few per tick, retried while the item loads)
 -- ---------------------------------------------------------------------------
 
-local queue, queued = {}, {}
-local MAX_TRIES = 4
+local queue, queued, pendingRetry = {}, {}, {}
+local queueTicker
+local MAX_TRIES = 8
 
 local function TooltipLines(data)
     local lines = {}
@@ -139,21 +148,36 @@ local function RecordItem(itemID)
         local q = C_Item.GetItemQualityByID(itemID)
         if CanAccess(q) then quality = q end
     end
-    ForeverScribeDB.items[itemID] = { n = name, q = quality, b = Build(), t = time(), l = lines }
+    ForeverScribeDB.items[itemID] = { n = name, q = quality, b = CURRENT_BUILD, t = time(), l = lines }
     return true
 end
+
+local ProcessQueue
 
 -- Queue an item unless this build's tooltip is already recorded (force = always).
 local function QueueItem(itemID, force)
     if not itemID or queued[itemID] or not ForeverScribeDB.settings.tooltips then return end
     local rec = ForeverScribeDB.items[itemID]
-    if rec and rec.b == Build() and not force then return end
+    if rec and rec.b == CURRENT_BUILD and not force then return end
+    pendingRetry[itemID] = nil
     queued[itemID] = 0
     queue[#queue + 1] = itemID
     if C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, itemID) end
+    if not queueTicker then
+        queueTicker = C_Timer.NewTicker(0.2, ProcessQueue)
+    end
 end
 
-local function ProcessQueue()
+function ProcessQueue()
+    if #queue == 0 then
+        if queueTicker then
+            queueTicker:Cancel()
+            queueTicker = nil
+        end
+        return
+    end
+    if InCombatLockdown and InCombatLockdown() then return end
+
     local budget = 15
     local i = 1
     while i <= #queue and budget > 0 do
@@ -161,16 +185,23 @@ local function ProcessQueue()
         budget = budget - 1
         if RecordItem(itemID) then
             queued[itemID] = nil
+            pendingRetry[itemID] = nil
             table.remove(queue, i)
         else
             queued[itemID] = queued[itemID] + 1
             if queued[itemID] >= MAX_TRIES then
                 queued[itemID] = nil
+                pendingRetry[itemID] = true
                 table.remove(queue, i)
             else
                 i = i + 1
             end
         end
+    end
+
+    if #queue == 0 and queueTicker then
+        queueTicker:Cancel()
+        queueTicker = nil
     end
 end
 
@@ -215,7 +246,7 @@ end
 
 -- One vendor visit: MERCHANT_SHOW to MERCHANT_CLOSED.
 local MAX_SCANS = 8
-local scanPending, visit
+local scanPending, visit, merchantScanTimer
 
 -- Reads every row under the filter that is active now. Returns sells, missing, total.
 local function ReadMerchantRows()
@@ -245,14 +276,18 @@ end
 -- frame can redraw. Row numbers depend on the filter, so it must never stay changed behind an open
 -- window: a click there buys by row number. The read is protected so the filter is always restored.
 local function ReadFullStock()
+    if not UnitExists("npc") or not (MerchantFrame and MerchantFrame:IsShown()) then return nil end
+    local filterDisabled = C_GameRules and C_GameRules.IsGameRuleActive
+        and Enum and Enum.GameRule and Enum.GameRule.MerchantFilterDisabled
+        and C_GameRules.IsGameRuleActive(Enum.GameRule.MerchantFilterDisabled)
     local filterAll = _G.LE_LOOT_FILTER_ALL
-    local current = GetMerchantFilter and GetMerchantFilter()
-    local known = filterAll ~= nil and CanAccess(current)
+    local current = (not filterDisabled) and GetMerchantFilter and GetMerchantFilter() or nil
+    local known = (not filterDisabled) and filterAll ~= nil and CanAccess(current)
     local switched = known and current ~= filterAll and SetMerchantFilter ~= nil
-    if switched then SetMerchantFilter(filterAll) end
-    local partial = known and GetMerchantFilter() ~= filterAll or nil
+    if switched then pcall(SetMerchantFilter, filterAll) end
+    local partial = (not filterDisabled) and known and GetMerchantFilter() ~= filterAll or nil
     local ok, sells, missing, num = pcall(ReadMerchantRows)
-    if switched then SetMerchantFilter(current) end
+    if switched then pcall(SetMerchantFilter, current) end
     if not ok then return nil end
     return sells, missing, num, partial
 end
@@ -261,28 +296,45 @@ local ScheduleMerchantScan
 
 local function ScanMerchant()
     scanPending = nil
+    merchantScanTimer = nil
     if not visit or visit.done or not ForeverScribeDB.settings.vendors then return end
     local kind, npcID = ParseGUID(UnitGUID("npc"))
     if not npcID or (kind ~= "Creature" and kind ~= "Vehicle") then return end
 
     visit.scans = visit.scans + 1
     local sells, missing, num, partial = ReadFullStock()
+    local recorded = (num or 0) - (missing or 0)
+    local isPartial = (partial or ((missing or 0) > 0)) and true or nil
     -- Switching the filter can fire MERCHANT_UPDATE, so a visit ends here instead of rescanning forever.
-    visit.done = visit.scans >= MAX_SCANS or (sells and num > 0 and missing == 0) or false
-    if sells and num > 0 then
-        if visit.first == nil then visit.first = not ForeverScribeDB.vendors[npcID] end
-        local mapID, zone, x, y = PlayerPosition()
-        ForeverScribeDB.vendors[npcID] = {
-            n = SafeString(UnitName("npc")),
-            map = mapID, zone = zone, x = x, y = y,
-            side = SafeString(UnitFactionGroup("player")),
-            b = Build(), t = time(),
-            partial = partial or (missing > 0) or nil,
-            sells = sells,
-        }
-        if visit.first and visit.done then
-            Notice(("Recorded vendor %s (%d items%s)."):format(ForeverScribeDB.vendors[npcID].n or npcID, num - missing,
-                missing > 0 and (", %d still loading"):format(missing) or ""))
+    visit.done = visit.scans >= MAX_SCANS or (sells and num and num > 0 and missing == 0) or false
+    if sells and recorded > 0 then
+        local prev = ForeverScribeDB.vendors[npcID]
+        if visit.first == nil then visit.first = not prev end
+        local skipWrite = false
+        if prev and prev.b == CURRENT_BUILD then
+            if not prev.partial and isPartial then
+                skipWrite = true
+            elseif prev.partial and isPartial then
+                local prevCount = prev.sells and Count(prev.sells) or 0
+                if recorded <= prevCount then
+                    skipWrite = true
+                end
+            end
+        end
+        if not skipWrite then
+            local mapID, zone, x, y = PlayerPosition()
+            ForeverScribeDB.vendors[npcID] = {
+                n = SafeString(UnitName("npc")),
+                map = mapID, zone = zone, x = x, y = y,
+                side = SafeString(UnitFactionGroup("player")),
+                b = CURRENT_BUILD, t = time(),
+                partial = isPartial,
+                sells = sells,
+            }
+            if visit.first and visit.done then
+                Notice(("Recorded vendor %s (%d items%s)."):format(ForeverScribeDB.vendors[npcID].n or npcID, recorded,
+                    (missing or 0) > 0 and (", %d still loading"):format(missing) or ""))
+            end
         end
     end
     -- Some items were still loading: look again shortly.
@@ -292,7 +344,7 @@ end
 function ScheduleMerchantScan(delay)
     if scanPending then return end
     scanPending = true
-    C_Timer.After(delay or 0.4, ScanMerchant)
+    merchantScanTimer = C_Timer.NewTimer(delay or 0.4, ScanMerchant)
 end
 
 -- ---------------------------------------------------------------------------
@@ -310,10 +362,11 @@ local function RecordLoot()
     local instName, _, difficultyID, _, maxPlayers, _, _, instanceID = GetInstanceInfo()
     if not instanceID then return end
 
-    local inst = ForeverScribeDB.loot[instanceID]
+    local instKey = tostring(instanceID) .. ":" .. tostring(difficultyID or 0)
+    local inst = ForeverScribeDB.loot[instKey]
     if not inst then
         inst = { n = SafeString(instName), type = instanceType, size = maxPlayers, diff = difficultyID, kills = {} }
-        ForeverScribeDB.loot[instanceID] = inst
+        ForeverScribeDB.loot[instKey] = inst
     end
 
     local now = time()
@@ -331,9 +384,12 @@ local function RecordLoot()
                     local kill = inst.kills[guid]
                     if not kill then
                         local enc
-                        if lastEncounter and now - lastEncounter.t < ENCOUNTER_WINDOW and kind == "Creature" then
-                            lastEncounter.bossNpc = lastEncounter.bossNpc or srcID
-                            if lastEncounter.bossNpc == srcID then enc = lastEncounter.name end
+                        if lastEncounter and lastEncounter.instanceID == instanceID
+                            and now - lastEncounter.t < ENCOUNTER_WINDOW
+                            and (kind == "Creature" or kind == "GameObject") then
+                            local srcKey = kind .. ":" .. srcID
+                            lastEncounter.bossSrc = lastEncounter.bossSrc or srcKey
+                            if lastEncounter.bossSrc == srcKey then enc = lastEncounter.name end
                         end
                         kill = { e = enc, src = (kind == "GameObject" and "go" or "npc") .. srcID, t = now, i = {} }
                         inst.kills[guid] = kill
@@ -366,12 +422,6 @@ end
 -- Slash commands
 -- ---------------------------------------------------------------------------
 
-local function Count(t)
-    local n = 0
-    for _ in pairs(t) do n = n + 1 end
-    return n
-end
-
 local function Status()
     local kills = 0
     for _, inst in pairs(ForeverScribeDB.loot) do kills = kills + Count(inst.kills) end
@@ -388,6 +438,7 @@ SlashCmdList.FOREVERSCRIBE = function(msg)
     msg = SafeString(msg) or ""
     local cmd, rest = msg:match("^(%S*)%s*(.-)$")
     cmd = (cmd or ""):lower()
+    rest = (rest or ""):gsub("^%s+", ""):gsub("%s+$", ""):lower()
     if cmd == "items" then
         -- /fscribe items 13446, 241650 13510 : record these tooltips now (ids or item links)
         local n = 0
@@ -404,7 +455,11 @@ SlashCmdList.FOREVERSCRIBE = function(msg)
         Print(("%s recording is now %s."):format(rest, ForeverScribeDB.settings[rest] and "on" or "off"))
     elseif cmd == "wipe" and rest == "confirm" then
         ForeverScribeDB = MergeDefaults(DEFAULT_DB, { settings = ForeverScribeDB.settings })
-        wipe(queue); wipe(queued)
+        wipe(queue); wipe(queued); wipe(pendingRetry)
+        if queueTicker then
+            queueTicker:Cancel()
+            queueTicker = nil
+        end
         Print("All recorded data cleared.")
     elseif cmd == "wipe" then
         Print("This deletes everything recorded. Type |cffffd100/fscribe wipe confirm|r to do it.")
@@ -433,19 +488,38 @@ frame:SetScript("OnEvent", function(self, event, ...)
         self:RegisterEvent("MERCHANT_CLOSED")
         self:RegisterEvent("LOOT_READY")
         self:RegisterEvent("ENCOUNTER_END")
+        self:RegisterEvent("PLAYER_ENTERING_WORLD")
         self:RegisterEvent("BAG_UPDATE_DELAYED")
-        C_Timer.NewTicker(0.2, ProcessQueue)
+        self:RegisterEvent("GET_ITEM_INFO_RECEIVED")
     elseif event == "MERCHANT_SHOW" then
         visit = { scans = 0 }
         ScheduleMerchantScan()
     elseif event == "MERCHANT_CLOSED" then
         visit = nil
+        scanPending = nil
+        if merchantScanTimer then
+            merchantScanTimer:Cancel()
+            merchantScanTimer = nil
+        end
     elseif event == "LOOT_READY" then
         RecordLoot()
     elseif event == "ENCOUNTER_END" then
         local encounterID, encounterName, _, _, success = ...
         if success == 1 and SafeString(encounterName) then
-            lastEncounter = { id = encounterID, name = encounterName, t = time() }
+            local _, _, _, _, _, _, _, instanceID = GetInstanceInfo()
+            lastEncounter = { id = encounterID, name = encounterName, instanceID = instanceID, t = time() }
+        end
+    elseif event == "PLAYER_ENTERING_WORLD" then
+        lastEncounter = nil
+    elseif event == "GET_ITEM_INFO_RECEIVED" then
+        local itemID, success = ...
+        if success and CanAccess(itemID) then
+            if pendingRetry[itemID] then
+                pendingRetry[itemID] = nil
+                QueueItem(itemID)
+            elseif queued[itemID] then
+                queued[itemID] = 0
+            end
         end
     elseif event == "BAG_UPDATE_DELAYED" then
         if not bagsPending then

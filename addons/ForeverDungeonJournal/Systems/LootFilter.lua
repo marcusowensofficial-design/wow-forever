@@ -332,7 +332,10 @@ local function TooltipText(itemID, cacheOnly)
     for i = 1, count do
         local line = _G["ForeverDungeonJournalScanTooltipTextLeft" .. i]
         local text = line and line.GetText and line:GetText()
-        if type(text) == "string" and text ~= "" then
+        local isSecret = (FDJ.IsSecret and FDJ.IsSecret(text))
+            or (type(issecretvalue) == "function" and issecretvalue(text))
+            or (type(canaccessvalue) == "function" and not canaccessvalue(text))
+        if not isSecret and type(text) == "string" and text ~= "" then
             -- Stop at the item-set block ("Rotmender's Raiment (0/5)"): set
             -- bonuses are not stats of this item.
             if text:find("%(%d+/%d+%)%s*$") then break end
@@ -1241,6 +1244,8 @@ local function CreateWindow(frame)
 end
 
 function FDJ.ToggleLootFilterWindow(frame)
+    frame = frame or FDJ.frame or _G.ForeverDungeonJournalFrame
+    if not frame then return end
     local win = frame.lootFilterWindow or CreateWindow(frame)
     if win:IsShown() then
         win:Hide()
@@ -1405,7 +1410,8 @@ end
 local function CollectResults()
     local list, itemCount = {}, 0
     FDJ.lootFilterStrict = true
-    for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+    local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or FDJ.ORDER or {}
+    for _, dungeonName in ipairs(allInstances) do
         local dungeon = FDJ.DB and FDJ.DB[dungeonName]
         if FDJ.IsDungeonLocked and FDJ.IsDungeonLocked(dungeonName) then dungeon = nil end
         local dungeonAdded = false
@@ -1578,7 +1584,8 @@ local function BuildPage()
     local db = Settings()
     local recipesOnly = db.enabled and db.recipes and not db.classOnly and not db.minLevel and not AnyArmorTicked(db) and not AnyWeaponTicked(db) and not AnyResistTicked(db) and not AnyStatWanted(db)
     FDJ.lootFilterStrict = true
-    for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+    local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or FDJ.ORDER or {}
+    for _, dungeonName in ipairs(allInstances) do
         local dungeon = FDJ.DB and FDJ.DB[dungeonName]
         if FDJ.IsDungeonLocked and FDJ.IsDungeonLocked(dungeonName) then dungeon = nil end
         for _, boss in ipairs((dungeon and dungeon.bosses) or {}) do
@@ -1607,7 +1614,8 @@ local warmWorker, warmQueue, warmDone, requestedData
 local WARM_PER_FRAME = 8
 local function WarmTooltips(onDone)
     local queue = {}
-    for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+    local allInstances = (FDJ.GetAllInstanceOrder and FDJ.GetAllInstanceOrder()) or FDJ.ORDER or {}
+    for _, dungeonName in ipairs(allInstances) do
         local dungeon = FDJ.DB and FDJ.DB[dungeonName]
         for _, boss in ipairs((dungeon and dungeon.bosses) or {}) do
             for _, item in ipairs(boss.loot or {}) do

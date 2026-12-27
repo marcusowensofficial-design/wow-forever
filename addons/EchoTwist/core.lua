@@ -28,6 +28,8 @@ ET.state = {
 }
 
 local function IsSecret(v)
+    if v == nil then return false end
+    if canaccessvalue and not canaccessvalue(v) then return true end
     return (issecretvalue and issecretvalue(v)) == true
 end
 
@@ -78,6 +80,16 @@ function ET:ResetMainSwingTimer(carry)
     st.expirationTime = now + speed - (carry or 0)
     st.timer = math.max(0, speed - (carry or 0))
     st.isSwinging = true
+
+    -- In secret combat, aura scanning cannot verify Echo consumption; clear synthetic Echo on swing
+    if C_Secrets and C_Secrets.ShouldAurasBeSecret and C_Secrets.ShouldAurasBeSecret() then
+        if ET.state.activeEcho then
+            ET.state.activeEcho = nil
+            if ET.UI and ET.UI.UpdateAuras then
+                ET.UI:UpdateAuras()
+            end
+        end
+    end
 
     -- Scan auras shortly after swing to update consumed Echo procs immediately
     if C_Timer and C_Timer.After then
@@ -331,18 +343,31 @@ end
 --------------------------------------------------------------------------------
 -- Event-Driven Spellcast Tracking (Works 100% in Secret Combat)
 --------------------------------------------------------------------------------
+local DEBUFF_SEALS = {
+    ["Seal of the Crusader"] = "Judg of Crusader",
+    ["Seal of Light"]        = "Judg of Light",
+    ["Seal of Wisdom"]       = "Judg of Wisdom",
+    ["Seal of Justice"]      = "Judg of Justice",
+}
+
 function ET:OnPlayerSpellCast(spellId)
-    if not ET.state.isPaladin then return end
+    if not ET.state.isPaladin or not spellId or IsSecret(spellId) then return end
 
     local now = GetTime()
+    local spellName = ET.SafeSpellInfo(spellId)
 
     -- Check if cast was a Seal
-    if spellId and ET.SEAL_IDS[spellId] then
+    if ET.SEAL_IDS[spellId] then
         local sealName = ET.SEAL_IDS[spellId]
         local prevSeal = ET.state.activeSeal
 
-        -- If swapping from a different seal, player gets the Echo!
-        if prevSeal and prevSeal.name and prevSeal.name ~= sealName then
+        -- If swapping from a still-active different seal, player gets the Echo!
+        local prevSealAlive = prevSeal and (
+            not prevSeal.expirationTime
+            or prevSeal.expirationTime == 0
+            or (not IsSecret(prevSeal.expirationTime) and prevSeal.expirationTime > now)
+        )
+        if prevSealAlive and prevSeal.name and prevSeal.name ~= sealName then
             ET.state.activeEcho = {
                 name = "Echo: " .. prevSeal.name,
                 icon = prevSeal.icon or 135964,
@@ -364,8 +389,8 @@ function ET:OnPlayerSpellCast(spellId)
             ET.UI:UpdateAuras()
         end
 
-    -- Check if cast was Judgement (spell ID 20271 or name matching Judgement / Judgment)
-    elseif spellId == 20271 or (ET.SafeSpellInfo(spellId) and (ET.SafeSpellInfo(spellId):find("Judg") or ET.SafeSpellInfo(spellId):find("Judgment"))) then
+    -- Check if cast was Judgement (spell ID 20271 or exact Judgement / Judgment name)
+    elseif spellId == 20271 or spellName == "Judgement" or spellName == "Judgment" then
         local jBase = self:GetJudgementBaseCooldown()
         local jcd = ET.state.judgementCD
         jcd.start = now
@@ -374,12 +399,9 @@ function ET:OnPlayerSpellCast(spellId)
         jcd.ready = false
         jcd.isSecret = false
 
-        if UnitExists("target") and UnitCanAttack("player", "target") then
-            local rawName = ET.SafeSpellInfo(spellId) or "Judgement"
-            local judgName = "Judgement"
-            if ET.state.activeSeal and ET.state.activeSeal.name then
-                judgName = "Judg of " .. (ET.state.activeSeal.name:gsub("Seal of ", ""):gsub("the ", ""))
-            end
+        local activeSealName = ET.state.activeSeal and ET.state.activeSeal.name
+        local judgName = activeSealName and DEBUFF_SEALS[activeSealName]
+        if judgName and UnitExists("target") and UnitCanAttack("player", "target") then
             local tj = ET.state.targetJudgement or {}
             tj.name = judgName
             tj.icon = 135959
@@ -396,7 +418,7 @@ function ET:OnPlayerSpellCast(spellId)
         end
 
     -- Check if cast was Holy Strike (refreshes Judgement on target via Sacred Arbiter!)
-    elseif ET.HOLY_STRIKE_IDS[spellId] or (ET.SafeSpellInfo(spellId) == "Holy Strike") then
+    elseif ET.HOLY_STRIKE_IDS[spellId] or spellName == "Holy Strike" then
         ET.activeHolyStrikeID = spellId
         local hsBase = 10.0
         local hscd = ET.state.holyStrikeCD
@@ -406,8 +428,10 @@ function ET:OnPlayerSpellCast(spellId)
         hscd.ready = false
         hscd.isSecret = false
 
-        if ET.state.targetJudgement and UnitExists("target") and UnitCanAttack("player", "target") then
-            ET.state.targetJudgement.expirationTime = now + 10
+        local tj = ET.state.targetJudgement
+        if tj and tj.expirationTime and not IsSecret(tj.expirationTime) and tj.expirationTime > now
+            and UnitExists("target") and UnitCanAttack("player", "target") then
+            tj.expirationTime = now + 10
             if ET.UI and ET.UI.UpdateTargetJudgement then
                 ET.UI:UpdateTargetJudgement()
             end
@@ -677,8 +701,22 @@ function ET:RestoreDefaults()
     self.judgementBaseCD = self:GetJudgementBaseCooldown()
     self:UpdateCooldowns()
     if self.UI then
+        local f = self.UI.frame
+        if f then
+            if not (InCombatLockdown and InCombatLockdown()) then
+                f:ClearAllPoints()
+                f:SetPoint(ET.db.point or "CENTER", UIParent, ET.db.relPoint or "CENTER", ET.db.x or 0, ET.db.y or -140)
+                f:SetScale(ET.db.scale or 1.0)
+            end
+            f:SetAlpha(ET.db.alpha or 0.95)
+            f:EnableMouse(not ET.db.locked)
+            if f.lockBadge then
+                f.lockBadge:SetText(ET.db.locked and "|cff666666[Locked]|r" or "|cff00ff7f[Drag Me]|r")
+            end
+        end
         if self.UI.ApplyConfiguredColors then self.UI:ApplyConfiguredColors() end
         if self.UI.UpdateHUDLayout then self.UI:UpdateHUDLayout() end
+        if self.UI.UpdateSwingTextAlign then self.UI:UpdateSwingTextAlign() end
         if self.UI.UpdateOptionsPanel then self.UI:UpdateOptionsPanel() end
     end
 end
@@ -831,7 +869,7 @@ Core:SetScript("OnEvent", function(self, event, ...)
 
         -- Register Melee Swing Timer Events (Piggybacked from WeaponSwingTimer)
         pcall(self.RegisterEvent, self, "PLAYER_SWING")
-        pcall(self.RegisterEvent, self, "UNIT_COMBAT")
+        pcall(self.RegisterUnitEvent, self, "UNIT_COMBAT", "player")
         pcall(self.RegisterEvent, self, "PLAYER_ENTER_COMBAT")
         pcall(self.RegisterEvent, self, "PLAYER_LEAVE_COMBAT")
         pcall(self.RegisterEvent, self, "PLAYER_REGEN_ENABLED")
@@ -957,7 +995,7 @@ Core:SetScript("OnEvent", function(self, event, ...)
 
     elseif event == "UNIT_SPELLCAST_SUCCEEDED" then
         local unitTarget, _, spellID = ...
-        if unitTarget == "player" and spellID then
+        if unitTarget == "player" and spellID and not IsSecret(spellID) then
             ET:OnPlayerSpellCast(spellID)
             ET:UpdateCooldowns()
         end
