@@ -30,6 +30,7 @@ function loadGuides() {
     'js/data/tools-data.js',
     'js/data/phase2-guides-data.js',
     'js/data/endgame-guides-data.js',
+    'js/data/endgame-masterclass-guides-data.js',
     'js/data/compendium-guides-data.js',
     'js/data/class-guides-60-data.js',
     'js/data/zone-gold-guides-data.js',

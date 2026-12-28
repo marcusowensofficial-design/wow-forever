@@ -232,6 +232,9 @@ function renderMasterDetailReader(mountElem, filteredGuides) {
   const formattedContent = (currentGuide.structuredRaidKey && typeof window.renderStructuredRaidGuide === 'function')
     ? window.renderStructuredRaidGuide(currentGuide, true)
     : formatGuideMarkdown(currentGuide.content, true);
+  const interactiveWidgetHtml = (currentGuide.interactiveWidget && typeof window.renderEndgameMasterclassWidget === 'function')
+    ? window.renderEndgameMasterclassWidget(currentGuide.interactiveWidget)
+    : '';
   const headings = extractGuideHeadings(currentGuide.content);
   const classSlug = getClassSlugFromGuide(currentGuide.id);
 
@@ -317,6 +320,9 @@ function renderMasterDetailReader(mountElem, filteredGuides) {
           </nav>
         ` : ''}
 
+        <!-- Interactive Masterclass Widget (if present) -->
+        ${interactiveWidgetHtml}
+
         <!-- Rendered Guide Content -->
         <div class="guide-body-rendered">
           ${formattedContent}
@@ -353,6 +359,11 @@ function renderMasterDetailReader(mountElem, filteredGuides) {
 
   // Bind interactive loot tooltips for encounter drops
   bindGuideItemTooltips(mountElem);
+
+  // Bind interactive masterclass widget if present
+  if (currentGuide.interactiveWidget && typeof window.bindEndgameMasterclassWidget === 'function') {
+    window.bindEndgameMasterclassWidget(currentGuide.interactiveWidget, mountElem);
+  }
 }
 
 function renderCardsGrid(mountElem, filteredGuides) {

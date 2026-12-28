@@ -229,6 +229,36 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://wow-forever.onrender.com/guides/guide-t1-raid-leader-playbook/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wow-forever.onrender.com/guides/guide-post-deflation-raid-economy/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wow-forever.onrender.com/guides/guide-fresh-60-skip-matrix/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wow-forever.onrender.com/guides/guide-forever-combat-math-myths/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wow-forever.onrender.com/guides/guide-t1-loot-contention-sr-matrix/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://wow-forever.onrender.com/guides/guide-leveling-1-60-master/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
