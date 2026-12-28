@@ -59,17 +59,19 @@
       return;
     }
 
-    // Determine initial bracket based on initialLevel ('20' -> '20-29', '30' -> '30-39', default '30-39')
-    let defaultBracketIdx = 1; // 30-39 by default
+    // Default to Level 60 endgame bracket when available; allow explicit level 20/30 override
+    let defaultBracketIdx = profile.brackets.length - 1;
     if (String(initialLevel) === '20') {
       defaultBracketIdx = 0;
+    } else if (String(initialLevel) === '30' && profile.brackets.length > 1) {
+      defaultBracketIdx = 1;
     }
 
     function renderBracketView(bracketIdx) {
       const bracket = profile.brackets[bracketIdx] || profile.brackets[0];
-      const levels = bracket.levels || [30, 39];
+      const levels = bracket.levels || [60, 60];
       const bracketLabel = levels[0] === levels[1] ? `Level ${levels[0]}` : `Levels ${levels[0]}–${levels[1]}`;
-      const isSpeculation = Boolean(bracket.speculation || levels[0] > 30);
+      const isSpeculation = false;
 
       const priorities = bracket.priority || [];
       const triggers = bracket.triggers || [];

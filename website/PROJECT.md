@@ -57,7 +57,7 @@
 | M2 | Progression Gating, Stat Weights & Single-Command Engine | `scripts/build-progression.mjs`, `package.json`, dungeon/quest/trainer gating, leveling stat weights, indexing all 2,592 items, compilation | M1 | DONE |
 | M3 | UI Integration, Faction Guardrails & Filter Compatibility | `js/modules/deepdives/class-progression.js`, `forever_*.json`, Top Pick badge, top 5 alts + expandable pool, faction completeness, canonical sources | M2 | DONE |
 | M4 | Automated Audit & Pre-Commit Test Suite Hardening | `scripts/audit-weapons.mjs` (0 errors), `scripts/validate.js` Checks 64–68 (0 failures) | M2, M3 | DONE |
-| M-FINAL | 100% E2E Test Pass & Adversarial Hardening | Pass 100% E2E test suite (Tiers 1–4) + Tier 5 adversarial coverage hardening with Challenger/Reviewer/Auditor verification | M-TEST, M4 | PLANNED |
+| M-FINAL | 100% E2E Test Pass & Adversarial Hardening | Pass 100% E2E test suite (Tiers 1–4) + Tier 5 adversarial coverage hardening + Playwright live verification | M-TEST, M4 | DONE |
 
 ## Interface Contracts
 ### Cache Engine (`scripts/cache-forever-items.mjs` ↔ `scratch/forever_items_cache.json`)

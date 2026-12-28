@@ -624,7 +624,10 @@ function bindGuideItemTooltips(mountElem) {
       }
     }
   });
-  if (window.WOW_MARKET_TOOLS) window.WOW_MARKET_TOOLS.fillLivePrices(mountElem);
+  const guidesTab = document.getElementById('tab-guides');
+  if (window.WOW_MARKET_TOOLS && (window.WOW_MARKET_SCAN_DATA || (guidesTab && guidesTab.classList.contains('active')))) {
+    window.WOW_MARKET_TOOLS.fillLivePrices(mountElem);
+  }
 }
 
 function formatInlineGuide(str) {

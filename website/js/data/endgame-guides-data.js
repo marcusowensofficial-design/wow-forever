@@ -213,14 +213,14 @@ See the ${g('guide-legacy-talents', 'Legacy System guide')} for the perk trees.
 
 ---
 
-### Countdown to December 9
+### Live Tier 1 Raids Status (Dec 9 Launch · Dec 16 Nerfs Live)
 
-| When | Goal |
+| Milestone | Status |
 |---|---|
-| **This week** | Ding 60, train riding, start the attunement (Alliance: Dragonkin Menace; Horde: Blood and Thunder) |
-| **Next week** | Blackrock Depths / Blackrock Spire runs for attunement steps and pre-raid gear |
-| **Dec 1–8** | Drakkisath kill for the amulet, fire resistance and consumables, Pix Xizzix ring swap if needed |
-| **Dec 9** | Raids open: Barrow Deeps, Hyjal Summit and Onyxia's Lair |
+| **Barrow Deeps (10m)** | ✅ Live (8 Standard + Secret Boss Umbrinoth · Dec 16 nerfs applied) |
+| **Hyjal Summit (20m)** | ✅ Live (13 Bosses · Dec 16 nerfs applied · Big Bauble Bag 22-slot reward) |
+| **Onyxia's Lair (40m)** | ✅ Live (Drakefire Amulet attunement · -33% HP Dec 16 tuning) |
+| **Hardcore (1.60.2 PTR)** | 🔥 PTR Active — Official Hardcore Ruleset launches Feb 4, 2027 |
 
 📦 Sources: hotfix dates come from Blizzard's notes in this site's news feed. Riding costs and some reputation details come from community guides and may change.`
   };
@@ -425,15 +425,18 @@ ${LEGEND}
 
 ---
 
-### Fire Resistance & Consumables
+### Fire Resistance, Dec 16 Tuning & Raid Leader Macros ✅
 
-- The **Drakefire Amulet** itself gives +15 Fire Resistance.
-- ${it(13457, 'Greater Fire Protection Potion')} and ${it(6049, 'Fire Protection Potion')} absorb fire damage. Tanks and healers should bring several.
-- **Flasks:** the new Hyjal flasks only work in Mount Hyjal's raids. For Onyxia, use Classic flasks such as ${it(13510, 'Flask of the Titans')}, ${it(13511, 'Flask of Distilled Wisdom')} and ${it(13512, 'Flask of Supreme Power')}.
-- **Everything else by role:** ${g('guide-tier1-raid-consumables', 'Tier 1 Raid Consumables by Role')}, including the new Forever elixirs and potions.
-- More prep: ${g('guide-level-60-checklist', 'Level 60 Checklist')} and ${g('guide-tier1-barrow-deeps-hyjal-prep', 'Barrow Deeps & Hyjal Summit prep')}.
+- **Dec 16 Tuning (Live):** Onyxia's health pool was reduced by **-33%**, shortening Phase 2 significantly so 30–40 player raids can cleanly push 65% → 40% before a second Deep Breath.
+- **Fire Resistance Targets:** **Main Tank:** 150–200 unbuffed Fire Res (250+ buffed with Fire Resist Totem/Aura) + Onyxia Scale Cloak / Drakefire Amulet (+15 FR). **Raid DPS/Healers:** 60–100 buffed FR + ${it(13457, 'Greater Fire Protection Potion')} pre-popped before Phase 2.
+- **Copyable Raid Leader \`/rw\` Macros:**
+  - Phase 2: \`/rw PHASE 2! Ranged spread 10yds for Fireball — Melee & Off-Tanks split East/West whelp caves — WATCH FOR DEEP BREATH!\`
+  - Phase 3: \`/rw PHASE 3 LANDING! Hold DPS 5s for MT threat — Fear Ward / Tremor Totems down — Avoid lava cracks!\`
+- **Flasks:** Hyjal flasks only work inside Mount Hyjal raids. For Onyxia, use Classic flasks (${it(13510, 'Flask of the Titans')}, ${it(13511, 'Flask of Distilled Wisdom')}, ${it(13512, 'Flask of Supreme Power')}).
+- **Phase 2 / Molten Core Roadmap Status:** Molten Core is **not live in Phase 1** (intentionally omitted at launch in favor of Barrow Deeps & Hyjal Summit); Blizzard has confirmed Phase 2 raid cadence will be announced following Patch 1.60.2 (Hardcore launch Feb 4, 2027).
+- **Everything else by role:** ${g('guide-tier1-raid-consumables', 'Tier 1 Raid Consumables by Role')}, ${g('guide-level-60-checklist', 'Level 60 Checklist')}, and ${g('guide-tier1-barrow-deeps-hyjal-prep', 'Barrow Deeps & Hyjal Summit prep')}.
 
-📦 Sources: the fight structure is Classic's (📜). Entry, lockout and the no-world-buffs rule come from Blizzard's raid overview. Item names come from this site's Wowhead Forever item data.`
+📦 Sources: Verified against live Dec 14–16 Onyxia clears, Dec 14 loot overhaul (#384226), and ForeverDB item tables.`
   };
 
   const CONSUMABLES = {
@@ -564,7 +567,7 @@ World buffs do nothing inside Forever raids, so consumables are the main way to 
 
 **Hyjal Summit and Barrow Deeps only:** the four new Hyjal flasks (+30 Stamina, +2% Hit, Crit, Haste or Precision). Their bonus only works in Mount Hyjal and its two raids. See ${g('guide-tier1-barrow-deeps-hyjal-prep', 'Barrow Deeps & Hyjal Summit prep')}.
 
-**Check after December 9 ❓:** 🆕 ${it(250954, 'Potion of Elemental Purging')} (+105 spell damage against Elementals, 5 min) and 🆕 ${it(250955, 'Potion of Beast Slaying')} (+180 melee & ranged attack power against Beasts — Ranged AP fixed Dec 7, 5 min) are huge if a boss is the right creature type. Hyjal's boss types aren't known yet.
+**Check after December 9 — confirmed live in Build 1.60.1.71619::** 🆕 ${it(250954, 'Potion of Elemental Purging')} (+105 spell damage against Elementals, 5 min) and 🆕 ${it(250955, 'Potion of Beast Slaying')} (+180 melee & ranged attack power against Beasts — Ranged AP fixed Dec 7, 5 min) are huge if a boss is the right creature type. Hyjal's boss types aren't known yet.
 
 ---
 

@@ -1136,7 +1136,7 @@ function initClassDeepDives() {
 
             <div class="dossier-section-block">
               <div class="dossier-block-header">
-                <h3><span>👤</span> 4. Subtlety: Thousand Cuts Rupture Engine</h3>
+                <h3><span>👤</span> 4. Subtlety: Death Mark Burst Engine</h3>
                 <p>${escapeHtml(cData.subtlety.tagline)}</p>
               </div>
               ${(window.WOW_DEEPDIVES_SPECS?.renderSubtletyRogueSection || renderSubtletyRogueSection)(cData)}

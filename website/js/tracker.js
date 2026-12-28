@@ -24,9 +24,9 @@ function initCharacterPlanner() {
   const prof1Select = document.getElementById('char-prof1-select');
   const prof2Select = document.getElementById('char-prof2-select');
 
-  // Load saved character data or provide default
+  // Load saved character data or provide clean blank default
   const savedChar = JSON.parse(localStorage.getItem('wow_forever_character') || 'null') || {
-    name: 'Marcus',
+    name: '',
     faction: 'Horde',
     race: 'Undead (Forsaken)',
     className: 'Paladin',
@@ -283,62 +283,20 @@ function initSquadRoster() {
   const rosterTableBody = document.getElementById('squad-roster-body');
   if (!rosterTableBody) return;
 
-  const SQUAD_STORAGE_KEY = 'wow_forever_squad_roster_v6';
+  const SQUAD_STORAGE_KEY = 'wow_forever_guild_roster_v1';
+  const GENERIC_ROSTER_TEMPLATE = [
+    { id: 'tpl-1', name: 'Main Tank', faction: 'Horde', race: 'Warrior', className: 'Warrior', role: 'Tank', spec: 'Protection', prof1: 'Blacksmithing', prof2: 'Engineering', notes: 'Barrow Deeps / Hyjal MT' },
+    { id: 'tpl-2', name: 'Off-Tank', faction: 'Horde', race: 'Undead', className: 'Paladin', role: 'Tank / DPS', spec: 'Protection / Retribution', prof1: 'Mining', prof2: 'Engineering', notes: 'AoE / Add Tank + Blessings' },
+    { id: 'tpl-3', name: 'Primary Healer', faction: 'Horde', race: 'Undead', className: 'Priest', role: 'Healer', spec: 'Discipline / Holy', prof1: 'Alchemy', prof2: 'Herbalism', notes: 'Power Infusion & Tank Shields' },
+    { id: 'tpl-4', name: 'Raid Healer', faction: 'Horde', race: 'Orc', className: 'Shaman', role: 'Healer', spec: 'Restoration', prof1: 'Alchemy', prof2: 'Tailoring', notes: 'Riptide & Windfury Totem' },
+    { id: 'tpl-5', name: 'Melee Lead', faction: 'Horde', race: 'Orc', className: 'Rogue', role: 'Melee DPS', spec: 'Subtlety / Combat', prof1: 'Engineering', prof2: 'Leatherworking', notes: 'Kick rotation & Death Mark' },
+    { id: 'tpl-6', name: 'Caster Lead', faction: 'Horde', race: 'Troll', className: 'Mage', role: 'Ranged DPS', spec: 'Arcane / Fire', prof1: 'Tailoring', prof2: 'Enchanting', notes: 'Decurse & Arcane Intellect' }
+  ];
 
-  // Load roster from localStorage or prefill with the default roster presets
+  // Load roster from localStorage or prefill with clean generic raid template
   let squad = JSON.parse(localStorage.getItem(SQUAD_STORAGE_KEY) || 'null');
-  if (!squad || !Array.isArray(squad) || squad.length === 0) {
-    const prevSquad = JSON.parse(localStorage.getItem('wow_forever_squad_roster_v5') || localStorage.getItem('wow_forever_squad_roster_v4') || localStorage.getItem('wow_forever_squad_roster_v3') || 'null');
-    squad = JSON.parse(JSON.stringify(WOW_FOREVER_DATA.squadRosterPresets || []));
-    if (Array.isArray(prevSquad)) {
-      const customMembers = prevSquad.filter(p => p.id && p.id.startsWith('squad-'));
-      if (customMembers.length > 0) {
-        squad.push(...customMembers);
-      }
-      // Migrate custom professions/notes from previous presets (excluding old Brody spec)
-      prevSquad.forEach(prevP => {
-        if (prevP.id && prevP.id.startsWith('roster-') && prevP.id !== 'roster-7') {
-          const match = squad.find(p => p.id === prevP.id);
-          if (match) {
-            if (prevP.prof1) match.prof1 = prevP.prof1;
-            if (prevP.prof2) match.prof2 = prevP.prof2;
-            if (prevP.notes && !prevP.notes.startsWith('ITS MF')) match.notes = prevP.notes;
-          }
-        }
-      });
-    }
-    localStorage.setItem(SQUAD_STORAGE_KEY, JSON.stringify(squad));
-  }
-
-  // Ensure Brody (roster-7) is always synced to Paladin with Tank / DPS role
-  const brodyEntry = squad.find(p => p.id === 'roster-7' || (p.name && p.name.toLowerCase().includes('brody')));
-  if (brodyEntry && (brodyEntry.className !== 'Paladin' || !brodyEntry.role.includes('Tank'))) {
-    brodyEntry.className = 'Paladin';
-    brodyEntry.race = 'Undead';
-    brodyEntry.role = 'Tank / DPS';
-    brodyEntry.spec = 'Protection / Retribution';
-    if (!brodyEntry.notes || brodyEntry.notes === 'Brodyyyyyyyyy') {
-      brodyEntry.notes = 'Brodyyyyyyyyy - Tank & DPS Paladin';
-    }
-    localStorage.setItem(SQUAD_STORAGE_KEY, JSON.stringify(squad));
-  }
-
-  // Ensure Sploodge (roster-10) is always synced / present in squad
-  const sploodgeEntry = squad.find(p => p.id === 'roster-10' || (p.name && p.name.toLowerCase().includes('sploodge')));
-  if (!sploodgeEntry) {
-    const sploodgePreset = WOW_FOREVER_DATA.squadRosterPresets?.find(p => p.id === 'roster-10') || {
-      id: 'roster-10',
-      name: 'Sploodge',
-      faction: 'Horde',
-      race: 'Undead',
-      className: 'Warlock',
-      role: 'Ranged DPS',
-      spec: 'Demonology',
-      prof1: '',
-      prof2: '',
-      notes: 'Sploodge - Demonology Warlock'
-    };
-    squad.push(JSON.parse(JSON.stringify(sploodgePreset)));
+  if (!squad || !Array.isArray(squad)) {
+    squad = JSON.parse(JSON.stringify(GENERIC_ROSTER_TEMPLATE));
     localStorage.setItem(SQUAD_STORAGE_KEY, JSON.stringify(squad));
   }
 

@@ -9005,3 +9005,57 @@ input:checked + .toggle-slider:before {
 @media (max-width: 480px) {
   .codex-db-filter-grid > #codex-db-search { grid-column: 1 / -1 !important; }
 }
+
+/* ==========================================================================
+   PHASE 1C: SKIP LINK, BUILD PILL & MOBILE NAV DRAWER
+   ========================================================================== */
+.skip-to-content-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  padding: 0.6rem 1.1rem;
+  background: #0f172a;
+  color: #facc15;
+  border: 2px solid #facc15;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-to-content-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+.nav-build-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #93c5fd;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.mobile-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .mobile-nav-toggle { display: inline-flex; }
+  .nav-build-pill { display: none; }
+  .blizzard-nav-center { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 0.5rem; gap: 0.25rem; }
+  .blizzard-nav-center.mobile-open { display: flex; }
+  .blizzard-nav-center.mobile-open .blizzard-dropdown-menu { position: static; width: 100%; box-shadow: none; }
+}

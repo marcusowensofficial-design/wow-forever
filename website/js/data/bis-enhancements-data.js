@@ -31,7 +31,7 @@
     "type": "Item / Kit",
     "name": "Lesser Arcanum of Constitution",
     "stats": "HP +150",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i11645": {
@@ -40,7 +40,7 @@
     "type": "Item / Kit",
     "name": "Lesser Arcanum of Voracity",
     "stats": "Strength +8",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i11647": {
@@ -49,7 +49,7 @@
     "type": "Item / Kit",
     "name": "Lesser Arcanum of Voracity",
     "stats": "Agility +8",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i15564": {
@@ -67,7 +67,7 @@
     "type": "Item / Kit",
     "name": "Biznicks 247x128 Accurascope",
     "stats": "+3% Hit",
-    "source": "Engineering 300: recipe Schematic: Biznicks 247x128 Accurascope, drops in Molten Core",
+    "source": "Engineering 300: Schematic: Biznicks 247x128 Accurascope (Tier 1 Raid / Endgame Engineering drop in Forever)",
     "tag": "k"
   },
   "i18329": {
@@ -85,7 +85,7 @@
     "type": "Item / Kit",
     "name": "Arcanum of Focus",
     "stats": "Healing and Spell Damage +8",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i18331": {
@@ -94,7 +94,7 @@
     "type": "Item / Kit",
     "name": "Arcanum of Protection",
     "stats": "Dodge +1%",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i19782": {
@@ -103,7 +103,7 @@
     "type": "Item / Kit",
     "name": "Presence of Might",
     "stats": "Defense +7/Stamina +10/Block Value +15",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i19784": {
@@ -112,7 +112,7 @@
     "type": "Item / Kit",
     "name": "Death's Embrace",
     "stats": "Attack Power +28/Dodge +1%",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i19785": {
@@ -121,7 +121,7 @@
     "type": "Item / Kit",
     "name": "Falcon's Call",
     "stats": "Ranged Attack Power +24/Stamina +10/Hit +1%",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i19787": {
@@ -130,7 +130,7 @@
     "type": "Item / Kit",
     "name": "Presence of Sight",
     "stats": "Healing and Spell Damage +18/Spell Hit +1%",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i19788": {
@@ -139,7 +139,7 @@
     "type": "Item / Kit",
     "name": "Hoodoo Hex",
     "stats": "Healing and Spell Damage +18/Stamina +10",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i19789": {
@@ -148,7 +148,7 @@
     "type": "Item / Kit",
     "name": "Prophetic Aura",
     "stats": "Mana Regen +4/Stamina +10/Healing Spells +24",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i20076": {
@@ -157,7 +157,7 @@
     "type": "Item / Kit",
     "name": "Zandalar Signet of Mojo",
     "stats": "+18 Spell Damage and Healing",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i20077": {
@@ -166,7 +166,7 @@
     "type": "Item / Kit",
     "name": "Zandalar Signet of Might",
     "stats": "+30 Attack Power",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i20078": {
@@ -175,7 +175,7 @@
     "type": "Item / Kit",
     "name": "Zandalar Signet of Serenity",
     "stats": "+33 Healing Spells",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i2313": {
@@ -301,7 +301,7 @@
     "type": "Item / Kit",
     "name": "Enchant Shield - Law of Nature",
     "stats": "Law of Nature",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i273593": {
@@ -310,7 +310,7 @@
     "type": "Item / Kit",
     "name": "Enchant Chest - Living Stats",
     "stats": "Living Stats",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i273596": {
@@ -319,7 +319,7 @@
     "type": "Item / Kit",
     "name": "Enchant Bracer - Spell Power",
     "stats": "+12 Spell Power",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i273597": {
@@ -328,7 +328,7 @@
     "type": "Item / Kit",
     "name": "Enchant Bracer - Agility",
     "stats": "+9 Agility",
-    "source": "where it comes from isn't known yet",
+    "source": "Libram of Constitution turn-in (Mathredis Firestar, Burning Steppes)",
     "tag": "f"
   },
   "i279258": {

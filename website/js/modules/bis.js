@@ -106,18 +106,26 @@ function resolveActiveSet(spec, classId) {
 }
 
 function bisHash(classId, specId) {
-  if (currentBiSState.level === 't1') return `#bis/${classId}/${specId}/t1`;
-  return `#bis/${classId}/${specId}${isLevel60() ? '' : '/30'}`;
+  const base = currentBiSState.level === 't1'
+    ? `#bis/${classId}/${specId}/t1`
+    : `#bis/${classId}/${specId}${isLevel60() ? '' : '/30'}`;
+  const qs = new URLSearchParams();
+  if (currentBiSState.faction) qs.set('faction', currentBiSState.faction);
+  if (currentBiSState.setId) qs.set('set', currentBiSState.setId);
+  const qStr = qs.toString();
+  return qStr ? `${base}?${qStr}` : base;
 }
 
 function setBiSLevel(level) {
   currentBiSState.level = level === '30' ? '30' : (level === 't1' ? 't1' : '60');
   currentBiSState.setId = null; // re-select matching Raid or Pre-Raid tab for this spec
   try { localStorage.setItem(BIS_LEVEL_KEY, currentBiSState.level); } catch { /* storage unavailable */ }
-  if (currentBiSState.level === 't1' && !window.WOW_BIS_DATA_T1 && window.WOW_DATA_LOADER) {
-    window.WOW_DATA_LOADER.ensure('bisT1').then(() => {
+  if (currentBiSState.level !== '30' && !window.WOW_BIS_DATA_60 && window.WOW_DATA_LOADER) {
+    window.WOW_DATA_LOADER.ensure('bis60').then(() => {
+      setBiSLevel(currentBiSState.level);
       renderBiSApp();
     }).catch(() => {});
+    return;
   }
   if (currentBiSState.level === '30' && !window.WOW_BIS_DATA && window.WOW_DATA_LOADER) {
     window.WOW_DATA_LOADER.ensure('bis30').then(() => {
@@ -172,27 +180,50 @@ function initBiSLists() {
   }
   try {
     const savedLvl = localStorage.getItem(BIS_LEVEL_KEY);
-    if (savedLvl === '30' || savedLvl === 't1') setBiSLevel(savedLvl);
+    if (savedLvl === '30' || savedLvl === 't1') currentBiSState.level = savedLvl;
   } catch { /* storage unavailable */ }
 
   // Listen to hash changes if user navigated to #bis or #bis/class/spec
-  handleBiSHashRouting();
   window.addEventListener("hashchange", handleBiSHashRouting);
 
   // Initialize tooltips once on container
   initItemTooltips();
 
-  renderBiSApp();
+  // Only load & render BiS immediately when landing directly on #bis (keeps homepage cold load lightweight)
+  if (window.location.hash.toLowerCase().startsWith("#bis")) {
+    handleBiSHashRouting();
+  }
 }
 
 function handleBiSHashRouting() {
-  const hash = window.location.hash.toLowerCase();
+  const rawHash = window.location.hash || '';
+  const [pathPart, queryPart] = rawHash.split('?');
+  const hash = pathPart.toLowerCase();
   if (!hash.startsWith("#bis")) return;
 
+  if (queryPart) {
+    const qs = new URLSearchParams(queryPart);
+    const f = qs.get('faction');
+    if (f === 'alliance' || f === 'horde') currentBiSState.faction = f;
+    const s = qs.get('set');
+    if (s) currentBiSState.setId = s;
+  }
+
   const parts = hash.split("/");
+  const wanted = parts[3] === '30' ? '30' : (parts[3] === 't1' ? 't1' : '60');
+  const neededGroup = wanted === '30' ? 'bis30' : 'bis60';
+  const hasData = wanted === '30' ? !!window.WOW_BIS_DATA : !!window.WOW_BIS_DATA_60;
+  if (!hasData && window.WOW_DATA_LOADER) {
+    currentBiSState.level = wanted;
+    window.WOW_DATA_LOADER.ensure(neededGroup).then(() => {
+      if (typeof WOW_BIS_DATA !== 'undefined' && !window.WOW_BIS_DATA) window.WOW_BIS_DATA = WOW_BIS_DATA;
+      if (typeof WOW_BIS_METADATA !== 'undefined' && !window.WOW_BIS_METADATA) window.WOW_BIS_METADATA = WOW_BIS_METADATA;
+      handleBiSHashRouting();
+    }).catch(() => {});
+    return;
+  }
   // #bis/<class>/<spec>/t1 = Tier 1 Raid BiS, #bis/<class>/<spec> = level 60 pre-raid, #bis/<class>/<spec>/30 = level 30
   if (parts[1] && ((window.WOW_BIS_DATA_60 || {})[parts[1]] || (window.WOW_BIS_DATA || {})[parts[1]])) {
-    const wanted = parts[3] === '30' ? '30' : (parts[3] === 't1' ? 't1' : '60');
     if (wanted !== currentBiSState.level) setBiSLevel(wanted);
   }
   const curData = activeBisData();
@@ -209,6 +240,8 @@ function handleBiSHashRouting() {
       currentBiSState.specId = curData[parts[1]].specs[0].id;
     }
     renderBiSApp();
+  } else if (curData) {
+    renderBiSApp();
   }
 }
 
@@ -216,8 +249,22 @@ function renderBiSApp() {
   const container = document.getElementById("bis-container");
   if (!container) return;
 
-  const currentClass = activeBisData().classes.find(c => c.id === currentBiSState.classId) || activeBisData().classes[0];
-  const classData = activeBisData()[currentBiSState.classId];
+  const data = activeBisData();
+  if (!data || !data.classes) {
+    if (window.WOW_DATA_LOADER) {
+      const group = currentBiSState.level === '30' ? 'bis30' : 'bis60';
+      container.innerHTML = `<div style="padding:2.5rem;text-align:center;color:#94a3b8;font-size:0.95rem;">⚡ Loading BiS Gear Planner...</div>`;
+      window.WOW_DATA_LOADER.ensure(group).then(() => {
+        if (typeof WOW_BIS_DATA !== 'undefined' && !window.WOW_BIS_DATA) window.WOW_BIS_DATA = WOW_BIS_DATA;
+        if (typeof WOW_BIS_METADATA !== 'undefined' && !window.WOW_BIS_METADATA) window.WOW_BIS_METADATA = WOW_BIS_METADATA;
+        renderBiSApp();
+      }).catch(() => {});
+    }
+    return;
+  }
+
+  const currentClass = data.classes.find(c => c.id === currentBiSState.classId) || data.classes[0];
+  const classData = data[currentBiSState.classId];
   if (!classData || !classData.specs || classData.specs.length === 0) return;
 
   let rawSpec = classData.specs.find(s => s.id === currentBiSState.specId);
@@ -226,9 +273,6 @@ function renderBiSApp() {
     currentBiSState.specId = rawSpec.id;
   }
   const lvl60 = isLevel60();
-  if (lvl60 && !window.WOW_BIS_DATA_T1 && window.WOW_DATA_LOADER) {
-    window.WOW_DATA_LOADER.ensure('bisT1').then(() => { renderBiSApp(); }).catch(() => {});
-  }
   const { tabs: gearTabs, activeSet, viewSpec: currentSpec } = resolveActiveSet(rawSpec, currentClass.id);
   const t1Mode = lvl60 && activeSet && activeSet.kind === 'raid';
   const meta = activeBisMeta() || {};
@@ -238,7 +282,7 @@ function renderBiSApp() {
     <!-- Top Metadata Banner -->
     <div class="bis-meta-banner">
       <div class="bis-meta-left">
-        <span class="bis-badge-beta">${lvl60 ? '🔥 RAID BiS & PRE-RAID BiS (WOWHEAD 1-TO-1)' : '⚡ LEVEL 30 LEVELING BiS'}</span>
+        <span class="bis-badge-beta">${lvl60 ? '🔥 RAID BiS & PRE-RAID BiS (LEVEL 60)' : '⚡ LEVEL 30 LEVELING BiS'}</span>
         <span class="bis-badge-build">Build ${escapeHtml(meta.version)}</span>
         <span class="bis-meta-updated">Updated: ${escapeHtml(meta.lastUpdated)}</span>
       </div>
@@ -526,6 +570,9 @@ function renderBiSApp() {
 
   // Attach event handlers
   bindBiSEvents();
+  if (window.WOW_BIS_TOOLKIT) {
+    window.WOW_BIS_TOOLKIT.bindCompareImportEvents(container, currentSpec);
+  }
 
   // Render live AH Raid Night Consumables Shopping Cart for Level 60 / Tier 1 specs
   if (lvl60 && window.renderBiSConsumablesCart) {

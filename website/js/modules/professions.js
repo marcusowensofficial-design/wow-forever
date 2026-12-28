@@ -319,10 +319,10 @@
 
     const passiveData = getProfessionPassive(prof.name || currentProfession);
     const combatBuffHtml = passiveData ? `
-      <div class="prof-combat-buff-pill" title="Permanent Character Combat Passive granted by ${escapeHtml(prof.name)}">
-        <span class="prof-buff-icon-badge">${passiveData.icon || '✨'}</span>
+      <div class="prof-combat-buff-pill" title="Signature Skill-20 Camp Object unlocked by ${escapeHtml(prof.name)}">
+        <span class="prof-buff-icon-badge">${passiveData.icon || '⛺'}</span>
         <div class="prof-combat-buff-text">
-          <span class="prof-buff-tag">✨ COMBAT PASSIVE</span>
+          <span class="prof-buff-tag">⛺ SKILL-20 CAMP OBJECT</span>
           <strong>${escapeHtml(passiveData.passiveName)}:</strong> ${escapeHtml(passiveData.passiveEffect)}
         </div>
       </div>
@@ -341,7 +341,7 @@
     const isCamping = currentProfession === 'camping';
     const recipeCountDisplay = isCamping ? (prof.stats?.campfires || 3) : (prof.stats?.recipeCount || prof.recipes?.length || (prof.nodes ? prof.nodes.length : '1-300'));
     const recipeLabelDisplay = isCamping ? 'Campfires' : (prof.category === 'Gathering' ? 'Nodes' : 'Recipes');
-    const newCountDisplay = isCamping ? (prof.stats?.campObjects || 35) : (prof.stats?.newInForever || (prof.category === 'Gathering' ? 'Phase 2' : 'New'));
+    const newCountDisplay = isCamping ? (prof.stats?.campObjects || 35) : (prof.stats?.newInForever || (prof.category === 'Gathering' ? '1–300 Live' : 'New'));
     const newLabelDisplay = isCamping ? 'Camp Objects' : 'Forever Changes';
     const favorCountDisplay = isCamping ? (prof.stats?.legacyPerks || 3) : (prof.stats?.favorRecipes || (prof.campPerks?.milestones?.length ? 'Account' : '0'));
     const favorLabelDisplay = isCamping ? 'Legacy Perks' : 'Trade Rewards';

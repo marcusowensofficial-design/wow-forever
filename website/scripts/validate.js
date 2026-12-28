@@ -1890,6 +1890,27 @@ check('Module architecture file size cap (<= 1,500 lines)', () => {
   scanDir(path.join(ROOT, 'js/modules'));
 });
 
+check('Level 60 BiS data hygiene (zero Unkown sources, zero negative Expertise)', () => {
+  const bis60 = fs.readFileSync(path.join(ROOT, 'js', 'data', 'bis-60-data.js'), 'utf8');
+  if (/"source":\s*"Unkown"/i.test(bis60)) {
+    throw new Error('bis-60-data.js contains misspelled "source": "Unkown"');
+  }
+  if (/-[\d.]+%\s*Exp/i.test(bis60)) {
+    throw new Error('bis-60-data.js contains negative Expertise stat string');
+  }
+});
+
+check('Class guides 60 have zero broken item=0 links and atlas.js has no dropRate regression', () => {
+  const cg60 = fs.readFileSync(path.join(ROOT, 'js', 'data', 'class-guides-60-data.js'), 'utf8');
+  if (/wowhead\.com\/forever\/item=0\b/.test(cg60)) {
+    throw new Error('class-guides-60-data.js contains broken item=0 link');
+  }
+  const atlasJs = fs.readFileSync(path.join(ROOT, 'js', 'modules', 'atlas.js'), 'utf8');
+  if (/\bl\.dropRate\b/.test(atlasJs)) {
+    throw new Error('atlas.js references l.dropRate instead of l.pct (causes undefined% Drop)');
+  }
+});
+
 
 console.log('\n=======================================');
 console.log(`Ran ${totalChecks} checks. Failures: ${errors.length}`);

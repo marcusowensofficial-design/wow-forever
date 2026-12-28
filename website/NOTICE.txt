@@ -1,0 +1,18 @@
+World of Warcraft: Forever — Community Portal & Classic+ Compendium
+Legal, Licensing & Attribution Notice (NOTICE.txt)
+
+1. Unofficial Fansite / Trademark Non-Affiliation
+This website is an independent, unofficial community fansite for World of Warcraft: Forever.
+It is NOT affiliated with, endorsed by, sponsored by, or officially connected to Blizzard Entertainment, Inc.
+World of Warcraft, Warcraft, and Blizzard Entertainment are trademarks or registered trademarks of
+Blizzard Entertainment, Inc. in the U.S. and/or other countries.
+
+2. ForeverDB.net Data Attribution (GPL-3.0 Section 7(b))
+Portions of the item, dungeon, camping, quest, beast, and NPC reference datasets in this repository
+were derived from open data published by ForeverDB.net (https://foreverdb.net) under GPL-3.0 attribution.
+In compliance with GPL-3.0 Section 7(b), this attribution notice is preserved and surfaced publicly on
+the live website footer.
+
+3. Community References
+Additional game mechanics, patch notes, and drop verifications reference public Blizzard Entertainment
+announcements and community testing across WoW Forever live realms.

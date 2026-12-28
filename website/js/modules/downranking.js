@@ -8,7 +8,8 @@ let drState = {
   selectedClass: 'priest',
   selectedSpellId: 'heal',
   playerLevel: 60,
-  bonusPower: 200,
+  bonusPower: 550,
+  manaPool: 6000,
   talentHealPercent: 0,
   talentManaPercent: 0,
   talentCastReduction: 0,
@@ -105,7 +106,7 @@ function renderDownrankCalculator() {
         <span class="dr-mode-label">Ruleset:</span>
         <button class="dr-mode-btn ${drState.gameMode === 'forever' ? 'active' : ''}" 
                 onclick="setDownrankMode('forever')">
-          ✦ WoW Forever (1.60.6)
+          ✦ WoW Forever (1.60.1.71619)
         </button>
         <button class="dr-mode-btn ${drState.gameMode === 'classic' ? 'active' : ''}" 
                 onclick="setDownrankMode('classic')">
@@ -137,11 +138,22 @@ function renderDownrankCalculator() {
           <h4 class="dr-col-title" style="margin-top: 1rem;">Stats & Modifiers</h4>
           <div class="dr-field-group">
             <label class="dr-field-label" for="dr-player-level-slider">
-              <span>Your Level (Cap: 30)</span>
+              <span>Your Level (1–60)</span>
               <strong id="dr-lvl-display">${drState.playerLevel}</strong>
             </label>
             <input type="range" min="1" max="60" value="${drState.playerLevel}" id="dr-player-level-slider" name="dr-player-level" aria-label="Your character level slider" class="dr-slider" 
                    oninput="updateDownrankInput('playerLevel', this.value)" />
+          </div>
+
+          <div class="dr-field-group">
+            <label class="dr-field-label" for="dr-mana-pool-input">
+              <span>Max Mana Pool (for OOM calc)</span>
+            </label>
+            <div class="dr-input-addon">
+              <input type="number" min="500" max="15000" step="250" value="${drState.manaPool}" id="dr-mana-pool-input" name="dr-mana-pool" aria-label="Maximum mana pool" class="dr-num-input"
+                     oninput="updateDownrankInput('manaPool', this.value)" />
+              <span>MP</span>
+            </div>
           </div>
 
           <div class="dr-field-group">
@@ -290,7 +302,7 @@ function calculateAndRenderTable(spell) {
         </td>
         <td>
           <strong style="color: #38bdf8;">${r.castsToOom}</strong>
-          <small style="color: #64748b; font-size: 0.72rem;">(1600 mp)</small>
+          <small style="color: #64748b; font-size: 0.72rem;">(${drState.manaPool} mp)</small>
         </td>
         <td>
           <span class="dr-coef-text">${(r.effectiveCoef * 100).toFixed(1)}%</span>
@@ -327,7 +339,7 @@ function computeRankValues(spell) {
     const castTime = Math.max(1.5, baseCast - drState.talentCastReduction);
     const hpm = manaCost > 0 ? (totalVal / manaCost) : 0;
     const hps = castTime > 0 ? (totalVal / castTime) : 0;
-    const castsToOom = manaCost > 0 ? Math.floor(1600 / manaCost) : '∞';
+    const castsToOom = manaCost > 0 ? Math.floor((Number(drState.manaPool) || 6000) / manaCost) : '∞';
 
     return {
       rank: r.rank,
@@ -361,7 +373,7 @@ function renderScalingChart(spell) {
   const plotW = svgWidth - padding.left - padding.right;
   const plotH = svgHeight - padding.top - padding.bottom;
 
-  const bonusPoints = [0, 100, 200, 300, 400, 500];
+  const bonusPoints = [0, 200, 400, 600, 800, 1000, 1200];
   const rankColors = ['#38bdf8', '#34d399', '#fbbf24', '#f87171', '#a855f7', '#ec4899'];
 
   // Calculate HPM values at each point

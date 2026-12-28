@@ -105,6 +105,61 @@
       </div>`;
   }
 
+  function realmHtml() {
+    const m = window.WOW_MARKET_SCAN_DATA || {};
+    const realm = m.activeRealm || 'PvE_Horde';
+    const count = Object.keys(m.prices || {}).length;
+    return `
+      <div style="padding:0.4rem 0.2rem;">
+        <div style="padding:0.75rem;border-radius:8px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);margin-bottom:0.8rem;">
+          <strong style="color:#7dd3fc;font-size:0.86rem;">Active Market Snapshot: ${T().esc(realm)}</strong>
+          <div style="font-size:0.78rem;color:#94a3b8;margin-top:0.25rem;">${count.toLocaleString()} priced items loaded in browser. Default site data reflects NA PvE Horde.</div>
+        </div>
+        <p style="font-size:0.8rem;color:#cbd5e1;line-height:1.45;margin:0 0 0.65rem;">
+          Playing on <strong>Alliance, PvP, RP, RP-PvP, Hardcore, or EU</strong>? Load your own <code>ForeverMarket.lua</code> SavedVariables (or JSON price export) below to switch all site prices, craft margins, and deal badges to your realm instantly in-browser:
+        </p>
+        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+          <input type="file" id="mkt-realm-file" accept=".lua,.json,.txt" aria-label="Upload ForeverMarket.lua scan file" style="font-size:0.78rem;color:#cbd5e1;">
+          <button type="button" id="mkt-realm-reset" class="btn-secondary" style="padding:0.32rem 0.65rem;font-size:0.76rem;cursor:pointer;">↺ Reset Default</button>
+        </div>
+        <div id="mkt-realm-status" style="margin-top:0.55rem;font-size:0.76rem;color:#6ee7b7;"></div>
+      </div>`;
+  }
+
+  function applyCustomScanText(text, fileName) {
+    const prices = {};
+    let realmName = fileName.replace(/\.[^.]+$/, '') || 'Custom_Realm';
+    try {
+      const json = JSON.parse(text);
+      if (json && json.prices) Object.assign(prices, json.prices);
+      if (json && json.activeRealm) realmName = json.activeRealm;
+    } catch {
+      // Lightweight ForeverMarket.lua SavedVariables extractor
+      const rMatch = text.match(/\["([A-Za-z0-9_ -]+_(?:Horde|Alliance))"\]/);
+      if (rMatch) realmName = rMatch[1];
+      const itemRe = /\[(\d+)\]\s*=\s*\{[^}]*?\["minBuyout"\]\s*=\s*(\d+)/g;
+      let m;
+      while ((m = itemRe.exec(text)) !== null) {
+        const id = Number(m[1]), buyout = Number(m[2]);
+        if (id > 0 && buyout > 0) prices[id] = { minBuyout: buyout, med14: buyout, qty: 1, lastSeen: Math.floor(Date.now() / 1000) };
+      }
+    }
+    const loaded = Object.keys(prices).length;
+    if (loaded === 0) return { ok: false, count: 0 };
+    if (!window._DEFAULT_WOW_MARKET_SCAN_DATA && window.WOW_MARKET_SCAN_DATA) {
+      window._DEFAULT_WOW_MARKET_SCAN_DATA = window.WOW_MARKET_SCAN_DATA;
+    }
+    window.WOW_MARKET_SCAN_DATA = {
+      ...(window.WOW_MARKET_SCAN_DATA || {}),
+      activeRealm: `${realmName} (Local Upload)`,
+      totalItems: loaded,
+      prices,
+      byName: {}
+    };
+    window.dispatchEvent(new CustomEvent('wowf-market-change'));
+    return { ok: true, count: loaded, realmName };
+  }
+
   function render(root) {
     const t = T();
     const hits = t.watchlist.hits().length;
@@ -113,8 +168,9 @@
       <div style="display:flex;border-bottom:1px solid #334155;margin-bottom:0.6rem;">
         ${tabBtn('watch', `⭐ Watchlist (${t.watchlist.ids().length}${hits ? ` · ${hits} at target` : ''})`)}
         ${tabBtn('shop', `🛒 Shopping list (${t.shopping.count()})`)}
+        ${tabBtn('realm', `🌐 My Realm AH`)}
       </div>
-      <div style="overflow-x:auto;">${activeTab === 'watch' ? watchHtml() : shopHtml()}</div>`;
+      <div style="overflow-x:auto;">${activeTab === 'watch' ? watchHtml() : (activeTab === 'shop' ? shopHtml() : realmHtml())}</div>`;
   }
 
   function close() {
@@ -158,6 +214,14 @@
       if (wr) { t.watchlist.remove(Number(wr.dataset.watchRemove)); render(root); return; }
       const sr = e.target.closest('[data-shop-remove]');
       if (sr) { t.shopping.remove(Number(sr.dataset.shopRemove)); render(root); return; }
+      if (e.target.closest('#mkt-realm-reset')) {
+        if (window._DEFAULT_WOW_MARKET_SCAN_DATA) {
+          window.WOW_MARKET_SCAN_DATA = window._DEFAULT_WOW_MARKET_SCAN_DATA;
+          window.dispatchEvent(new CustomEvent('wowf-market-change'));
+        }
+        render(root);
+        return;
+      }
       if (e.target.closest('#mkt-shop-clear')) { t.shopping.clear(); render(root); return; }
       if (e.target.closest('#mkt-shop-copy')) {
         const box = root.querySelector('#mkt-shop-export');
@@ -170,6 +234,22 @@
     root.addEventListener('change', (e) => {
       const t = T();
       const el = e.target;
+      if (el.id === 'mkt-realm-file' && el.files && el.files[0]) {
+        const file = el.files[0];
+        file.text().then((txt) => {
+          const res = applyCustomScanText(txt, file.name);
+          const st = root.querySelector('#mkt-realm-status');
+          if (res.ok) {
+            render(root);
+            const st2 = root.querySelector('#mkt-realm-status');
+            if (st2) st2.textContent = `✓ Loaded ${res.count.toLocaleString()} live AH prices for ${res.realmName}!`;
+          } else if (st) {
+            st.style.color = '#f87171';
+            st.textContent = 'Could not parse prices from that file. Export from ForeverMarket.lua or JSON.';
+          }
+        }).catch(() => {});
+        return;
+      }
       const money = parseMoney(el.value);
       if ((el.dataset.watchTarget || el.dataset.shopMax) && Number.isNaN(money)) {
         el.style.borderColor = '#f87171';

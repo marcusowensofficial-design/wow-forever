@@ -246,7 +246,7 @@
             ${escapeHtml(leveling.title || 'LEVELING FROM 1 TO 300')}
             <span class="beta-cap-tag">${escapeHtml(leveling.capNote || "Cap: 300 (Artisan)")}</span>
           </h3>
-          <p>${escapeHtml(leveling.desc || "At each point, you get the cheapest recipe to skill up, whether you learn it from the trainer or buy it from a vendor. Counts are averages, so buy a few more. There are no prices until launch, so each reagent counts for what a vendor pays you for it.")}</p>
+          <p>${escapeHtml(leveling.desc || "At each point, you get the cheapest recipe to skill up, whether you learn it from the trainer or buy it from a vendor. Counts are averages, so buy a few more. Reagent estimates use live ForeverMarket AH buyouts when available (falling back to vendor values).")}</p>
         </div>
         <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
           <div class="leveling-faction-toggle" style="display: inline-flex; gap: 0.25rem; align-items: center; background: rgba(0,0,0,0.3); padding: 3px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);">

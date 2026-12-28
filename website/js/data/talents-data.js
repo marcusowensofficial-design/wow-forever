@@ -662,15 +662,13 @@ if (typeof window !== 'undefined') {
         "iconName": "spell_magic_magearmor",
         "row": 1,
         "col": 3,
-        "maxRank": 5,
+        "maxRank": 3,
         "spellId": 12962,
         "req": null,
         "descriptions": [
-          "Reduces the duration of Stun and Fear effects inflicted on you by 5%. [Live Dec 15–18: Condensed in-game to a 3-point talent granting 5/10/15% reduction; Dec 18 hotfix resolved proc bug.]",
-          "Reduces the duration of Stun and Fear effects inflicted on you by 10%. [Live Dec 15–18: Condensed in-game to a 3-point talent granting 5/10/15% reduction; Dec 18 hotfix resolved proc bug.]",
-          "Reduces the duration of Stun and Fear effects inflicted on you by 15%. [Live Dec 15–18: Condensed in-game to a 3-point talent granting 5/10/15% reduction; Dec 18 hotfix resolved proc bug.]",
-          "Reduces the duration of Stun and Fear effects inflicted on you by 15% (legacy rank 4 slot). [Live Dec 15–18: Condensed in-game to 3 points for 5/10/15%.]",
-          "Reduces the duration of Stun and Fear effects inflicted on you by 15% (legacy rank 5 slot). [Live Dec 15–18: Condensed in-game to 3 points for 5/10/15%.]"
+          "Reduces the duration of Stun and Fear effects inflicted on you by 5%.",
+          "Reduces the duration of Stun and Fear effects inflicted on you by 10%.",
+          "Reduces the duration of Stun and Fear effects inflicted on you by 15%."
         ]
       },
       {

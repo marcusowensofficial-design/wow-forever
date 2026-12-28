@@ -152,7 +152,16 @@ function initBetaDurationTracker() {
   if (topTickerDayBadge) {
     topTickerDayBadge.textContent = daysSinceLaunch ? ` • Day ${daysSinceLaunch} since launch` : (isPostBeta ? '' : ` • Day ${daysElapsed} of ${totalDays}`);
   }
-  if (weekStatusText) weekStatusText.textContent = isPostBeta ? 'Completed (5 of 5 Weeks)' : (daysElapsed > 35 ? `Week 5 of 5 (Extended)` : `Week ${currentWeek} of 5`);
+  const raidsUnlock = new Date(targets.raidUnlock || "2026-12-09T15:00:00-08:00").getTime();
+  if (weekStatusText) {
+    if (now >= raidsUnlock) {
+      weekStatusText.textContent = 'Tier 1 Raids Live';
+    } else if (daysSinceLaunch) {
+      weekStatusText.textContent = 'Realms Online (Level 60)';
+    } else {
+      weekStatusText.textContent = isPostBeta ? 'Completed (5 of 5 Weeks)' : (daysElapsed > 35 ? `Week 5 of 5 (Extended)` : `Week ${currentWeek} of 5`);
+    }
+  }
 }
 
 /* ==========================================================================
@@ -278,12 +287,15 @@ function initNavigation() {
           }
         });
       } else if (targetTab === 'bis') {
-        if (window.WOW_DATA_LOADER) {
-          window.WOW_DATA_LOADER.ensureForTab('bis').then(() => {
-            if (typeof window.renderCurrentBiSView === 'function') {
-              window.renderCurrentBiSView();
-            }
-          }).catch(() => {});
+        runWithTabData('bis', 'bis-container', 'Pre-Raid & Raid BiS Lists', () => {
+          if (typeof window.renderCurrentBiSView === 'function') {
+            window.renderCurrentBiSView();
+          }
+        });
+      } else if (targetTab === 'guides') {
+        if (window.WOW_MARKET_TOOLS) {
+          const guidesEl = document.getElementById('tab-guides');
+          if (guidesEl) window.WOW_MARKET_TOOLS.fillLivePrices(guidesEl);
         }
       } else if (targetTab === 'atlas') {
         if (window.WOW_DATA_LOADER) {
@@ -353,6 +365,12 @@ function initNavigation() {
       return;
     }
 
+    const openGuideId = trigger.getAttribute('data-open-guide');
+    if (openGuideId && typeof window.navigateToGuide === 'function') {
+      window.navigateToGuide(openGuideId);
+      return;
+    }
+
     const targetBtn = document.querySelector(`.nav-tab-btn[data-tab="${targetTab}"]`);
     if (targetBtn) {
       targetBtn.click();
@@ -360,6 +378,33 @@ function initNavigation() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   });
+
+  // Support keyboard activation (Enter / Space) on role="button" hub cards
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const trigger = e.target.closest('[role="button"][data-target-tab]');
+    if (!trigger || trigger.tagName === 'BUTTON' || trigger.tagName === 'A') return;
+    e.preventDefault();
+    trigger.click();
+  });
+
+  // Mobile hamburger navigation drawer toggle
+  const mobileToggle = document.getElementById('btn-mobile-nav-toggle');
+  const navCenter = document.querySelector('.blizzard-nav-center');
+  if (mobileToggle && navCenter) {
+    mobileToggle.addEventListener('click', () => {
+      const open = navCenter.classList.toggle('mobile-open');
+      mobileToggle.setAttribute('aria-expanded', String(open));
+      mobileToggle.textContent = open ? '✕' : '☰';
+    });
+    navCenter.addEventListener('click', (e) => {
+      if (e.target.closest('.blizzard-dropdown-link, #nav-btn-home, #nav-btn-news')) {
+        navCenter.classList.remove('mobile-open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.textContent = '☰';
+      }
+    });
+  }
 
   // Top Blizzard navigation dropdowns & hover popouts
   initNavbarDropdowns();

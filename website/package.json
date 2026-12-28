@@ -1,6 +1,6 @@
 {
   "name": "wow-forever-web",
-  "version": "1.60.6",
+  "version": "1.60.1",
   "private": true,
   "description": "World of Warcraft: Forever — Classic+ Hub, Codex, BiS Planner & Character Tools",
   "type": "module",
@@ -8,6 +8,7 @@
     "dev": "npx serve . -l 3000",
     "start": "npx serve . -l 3000",
     "preview": "npx serve . -l 3000",
+    "build": "node scripts/build-dist.mjs",
     "test": "node scripts/validate.js && node scripts/validate-atlas.js && node scripts/stamp-data-versions.mjs --check",
     "test:addons": "node scripts/validate-addons.mjs",
     "package:addons": "node scripts/package-addons.js",
@@ -16,7 +17,7 @@
     "stamp:data": "node scripts/stamp-data-versions.mjs",
     "scrape": "node scripts/scrape-foreverchanges.js",
     "rebuild:weapons": "node scripts/rebuild-weapon-paths.mjs && node scripts/validate.js",
-    "pipeline:progression": "node scripts/cache-forever-items.mjs && node scripts/rebuild-weapon-paths.mjs && node scripts/validate.js"
+    "pipeline:progression": "node scripts/refresh-forever-tooltips.mjs && node scripts/rebuild-weapon-paths.mjs && node scripts/validate.js"
   },
   "keywords": [
     "world-of-warcraft",

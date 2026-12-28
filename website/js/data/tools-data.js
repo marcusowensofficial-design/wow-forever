@@ -2,7 +2,7 @@
  * World of Warcraft: Forever - Interactive Tools & Mechanics Dataset
  * Dedicated dataset for:
  * 1. Tier List Maker (Specs, Classes, Races, Combos)
- * 2. Downranking Calculator (Build 1.60.6 vs Classic Era 1.15.9)
+ * 2. Downranking Calculator (Build 1.60.1.71619 vs Classic Era 1.15.9)
  * 3. Hidden Items & Datamining Obfuscation Tracker
  * 4. Dungeon Encounter Atlas & Boss Loot Tables
  * 5. Curated Classic+ Guides
@@ -84,7 +84,7 @@ const WOW_TOOLS_DATA = {
     ]
   },
 
-  // 2. DOWNRANKING CALCULATOR (WoW Forever Build 1.60.6 vs Classic Era 1.15.9)
+  // 2. DOWNRANKING CALCULATOR (WoW Forever Build 1.60.1.71619 vs Classic Era 1.15.9)
   downranking: {
     classes: [
       { id: "priest", name: "Priest", icon: "https://render.worldofwarcraft.com/us/icons/56/classicon_priest.jpg" },
@@ -1065,28 +1065,28 @@ Nestled inside the mysterious violet magical dome in Alterac Mountains (\`20.4, 
 | Parameter | Specifications |
 | Level Range | 28–32 (Party recommended level: 30) |
 | Entrance | Alterac Mountains (\`20.4, 82.0\`) through the sewer aqueduct gate |
-| Encounters | 4 Bosses (Overseer Kaelen, Archmage Echo, Sludge-Gargoyle, Anomaly) |
+| Encounters | 4 Bosses (Atrexis the Grave Knight, Archmage Echo, Arcane Anomaly, Anomaly) |
 | Special Feature | Arcane Leyline Crystals that boost caster spell power inside by +20 |
 
 ---
 
 ### Boss Tactics & Encounters
 
-#### Boss 1: Overseer Kaelen (Level 30 Elite Human Mage)
+#### Boss 1: Atrexis the Grave Knight (Level 30 Elite Human Mage)
 • **Mechanic:** Casts *Arcane Barrier* reflecting 50% of direct spells back at casters.
 • **Tactic:** Melee interrupts are essential. Kick or Shield Bash *Arcane Volley* immediately.
 • **Drops:** *Overseer's Spell-Thread Gloves* (+6 Int, +5 Sta, +9 Spell Power).
 
-#### Boss 2: Archmage Vargoth's Echo (Level 31 Arcane Projection)
+#### Boss 2: Shade of the Archmage (Level 31 Arcane Projection)
 • **Mechanic:** Mirrors of the Archmage summon 3 illusions that cast Polymorph.
 • **Tactic:** Assign off-DPS to burst down the illusions immediately to prevent healer sheep lockouts.
 • **Drops:** *Echoing Staff of Dalaran* (2H Staff: 22.8 DPS, +9 Int, +6 Sta, +12 Spell Power).
 
-#### Boss 3: Sludge-Gargoyle (Level 31 Corrupted Underbelly Golem)
+#### Boss 3: Arcane Anomaly (Level 31 Corrupted Underbelly Golem)
 • **Mechanic:** Sludge Puddle spawns beneath the tank's feet reducing armor by 30%.
 • **Tactic:** Kite the gargoyle in a clockwise circle around the sewer cistern.
 
-#### Boss 4: Kirin Tor Anomaly (Level 32 End-Boss)
+#### Boss 4: Mana Devourer (Level 32 End-Boss)
 • **Mechanic:** *Mana Singularity* pulls all players into the center and detonates after 4 seconds.
 • ⚠️ **Warning:** Entire group must run outward to the walls as soon as the pull mechanic triggers!
 • **Notable Loot:**
@@ -2192,7 +2192,7 @@ It plays like a mix of Warsong Gulch and Arathi Basin.
 3. **The fast win:** capture **all four bases** and the enemy team can only respawn at its starting camp. That usually ends the game quickly.
 4. **Stay out of the water.** Sharks attack and kill players who stand in it.
 
-⚠️ The point target and time limit haven't been published. We'll add them once they're confirmed.
+First team to **2,000 points** wins the battleground.
 
 ---
 
@@ -2844,7 +2844,7 @@ Unlike every other profession, **Artisan Enchanting (225–300)** can only be le
 
 #### 1. Blacksmithing: Armorsmith vs Weaponsmith
 • **Armorsmith:** Unlocks the specialized plate armor plans.
-• **Weaponsmith:** Specializes further into **Master Axesmith** (*Nightfall* spell-debuff axe), **Master Swordsmith** (*Blackguard* 1H agility sword), or **Master Hammersmith** (*The Unstoppable Force*).
+• **Weaponsmith:** Specializes further into **Master Axesmith** (*Nightfall* spell-debuff axe), **Master Swordsmith** (*Blackguard* 1H agility sword), or **Master Hammersmith** (*Persuader / Masterwork Forever Mace (note: The Unstoppable Force is an Alterac Valley Exalted PvP reward)*).
 
 #### 2. Engineering: Goblin vs Gnomish
 • **Goblin Engineering:** Focuses on devastating high-damage explosives: *Goblin Sapper Charges* (essential for raid trash and battleground pushes) and *Big Bronze Bombs*.
@@ -2862,16 +2862,16 @@ Unlike every other profession, **Artisan Enchanting (225–300)** can only be le
       icon: "https://render.worldofwarcraft.com/us/icons/56/inv_misc_gear_01.jpg",
       summary: "Installation, optimization, and command manual for the 6 custom WoW Forever addons. Details Camelot 12.0 Interface 16001 compatibility, Edit Mode integration, and /fj import.",
       content: `### Overview: The Official In-House Addon Suite
-Built specifically for the **Camelot 12.0 engine** (Interface 16001), our 6 companion addons run with **zero UI taint, zero protected frame errors**, and seamless ray-traced alignment. Every addon is available for direct 1-click download from this portal's **Addon Suite** tab.
+Built specifically for the **Camelot 12.0 engine** (Interface 16001), our 8 companion addons run with **zero UI taint, zero protected frame errors**, and seamless ray-traced alignment. Every addon is available for direct 1-click download from this portal's **Addon Suite** tab.
 
 | Addon Package | Latest Version | Memory Footprint | Primary Functionality | Core Slash Command |
 | :--- | :--- | :--- | :--- | :--- |
 | **ForeverPlates** | v2.2.2 | 608 KB | High-contrast unit nameplates, execute coloring, threat outlines | \`/fp\` or \`/foreverplates\` |
-| **Foreverplatescastbars** | v2.3.0 | 372 KB | Sub-pixel calibrated spell castbars with interrupt immunity shields | \`/fpc\` |
-| **ForeverLiquid** | v1.4.1 | 157 KB | Floating HUD tracking XP/hr, 5/hr dungeon lockouts, Mount Fund ETA | \`/liquid\` or \`/fl\` |
-| **ForeverDungeonJournal** | v1.8.3 | 66.4 MB | Boss abilities, loot tables, sub-pixel maps, and **/fj import** BiS lists | \`/fj\` or \`/journal\` |
-| **ForeverBlessings** | v1.1.0 | 13 KB | Paladin 15-minute blessing grid with 1-click intelligent rebuffing | \`/fb\` or \`/blessings\` |
-| **EchoTwist** | v1.0.0 | 28 KB | Shaman 9-second Windfury / Grace of Air totem twisting visualizer | \`/et\` or \`/echotwist\` |
+| **Foreverplatescastbars** | v2.3.1 | 372 KB | Sub-pixel calibrated spell castbars with interrupt immunity shields | \`/fpc\` |
+| **ForeverLiquid** | v1.4.2 | 157 KB | Floating HUD tracking XP/hr, 5/hr dungeon lockouts, Mount Fund ETA | \`/liquid\` or \`/fl\` |
+| **ForeverDungeonJournal** | v1.9.4 | 66.4 MB | Boss abilities, loot tables, sub-pixel maps, and **/fj import** BiS lists | \`/fj\` or \`/journal\` |
+| **ForeverBlessings** | v1.1.1 | 13 KB | Paladin 60-minute Paladin blessing assignment matrix with 1-click intelligent rebuffing | \`/fb\` or \`/blessings\` |
+| **EchoTwist** | v1.0.1 | 28 KB | 0.4s Retribution Paladin Seal Twisting cadence & Windfury extra-attack proc HUD | \`/et\` or \`/echotwist\` |
 
 ---
 

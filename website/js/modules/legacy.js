@@ -81,7 +81,7 @@
         // World Explorer (25 Max)
         'adv-1': 5, 'adv-2': 5, 'adv-3': 2, 'adv-4': 3, 'adv-5': 5, 'adv-6': 2, 'adv-7': 1, // 23 pts
         // Resourcefulness & Economy (19 pts)
-        'res-1': 3, 'res-2': 2, 'res-3': 5, 'res-4': 5, 'res-5': 2, 'res-7': 1 // 18 pts -> total 64/65
+        'res-1': 4, 'res-2': 2, 'res-3': 5, 'res-4': 5, 'res-5': 2, 'res-7': 1 // 19 pts -> exact 65/65
       }
     }
   };
@@ -235,11 +235,11 @@
       totalPoints: 5,
       desc: 'Ungrouped solo kills of dangerous elite targets before outleveling each bracket.',
       items: [
-        { id: 'hc_elite_1', label: 'Solo Elite Trial I — Low-Level Bracket', pts: 1 },
-        { id: 'hc_elite_2', label: 'Solo Elite Trial II — Mid-Tier Bracket', pts: 1 },
-        { id: 'hc_elite_3', label: 'Solo Elite Trial III — Upper-Mid Bracket', pts: 1 },
-        { id: 'hc_elite_4', label: 'Solo Elite Trial IV — High-Tier Bracket', pts: 1 },
-        { id: 'hc_elite_5', label: 'Solo Elite Trial V — Endgame Threshold', pts: 1 }
+        { id: 'hc_elite_1', label: 'Solo Elite Trial I (Lv 10–18) — Hogger / Fizsprocket / Gazz\'uz Solo', pts: 1 },
+        { id: 'hc_elite_2', label: 'Solo Elite Trial II (Lv 24–34) — Mor\'Ladim / Bellygrub / King Bangalash Solo', pts: 1 },
+        { id: 'hc_elite_3', label: 'Solo Elite Trial III (Lv 35–44) — Tethis / Colonel Kurzen / Overlord Mok\'Morokk Solo', pts: 1 },
+        { id: 'hc_elite_4', label: 'Solo Elite Trial IV (Lv 45–53) — King Mosh / Overseer Maltorius / Darkmaster Scouts Solo', pts: 1 },
+        { id: 'hc_elite_5', label: 'Solo Elite Trial V (Lv 55–60) — Nathanos Blightcaller / Winterspring Elite Trial Solo', pts: 1 }
       ]
     }
   ];

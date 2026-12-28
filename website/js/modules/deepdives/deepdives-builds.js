@@ -13,7 +13,7 @@
         specId: specId,
         specName: specName,
         buildUrl: buildUrl,
-        maxPoints: (window.selectedBuildLevel === '20') ? 16 : 26,
+        maxPoints: (window.selectedBuildLevel === '20') ? 16 : (window.selectedBuildLevel === '30' ? 26 : 51),
         blankSlate: false
       });
     } else {
@@ -46,12 +46,24 @@
       `;
     }
 
-    window.selectedBuildLevel = window.selectedBuildLevel || '30';
+    window.selectedBuildLevel = window.selectedBuildLevel || '60';
     const activeLevel = window.selectedBuildLevel;
-    const hasLevelVariants = !!(cData.betaBuilds.level30 || cData.betaBuilds.level20);
-    const activeBuildContainer = (activeLevel === '30' && cData.betaBuilds.level30) 
-      ? cData.betaBuilds.level30 
-      : (cData.betaBuilds.level20 || cData.betaBuilds);
+    const lv60ClassBuilds = (window.WOW_TALENT_BUILDS_60?.classes?.[cData.id] || window.WOW_TALENT_BUILDS_60?.[cData.id] || []);
+    const lv60Specs = Array.isArray(lv60ClassBuilds) ? lv60ClassBuilds.map(b => ({
+      name: b.specName || b.name || b.title || 'Level 60 Spec',
+      role: b.role || 'Endgame (Lv 60)',
+      icon: b.icon || '👑',
+      summary: b.summary || b.description || 'Live Level 60 51-point endgame specialization build for WoW Forever.',
+      talents: b.talents || b.allocation || {},
+      buildUrl: b.buildUrl || b.wowheadCalcUrl || '',
+      specId: b.specId || b.id || ''
+    })) : [];
+    const hasLevelVariants = !!(cData.betaBuilds.level30 || cData.betaBuilds.level20 || lv60Specs.length > 0);
+    const activeBuildContainer = (activeLevel === '60' && lv60Specs.length > 0)
+      ? { specs: lv60Specs }
+      : ((activeLevel === '30' && cData.betaBuilds.level30)
+          ? cData.betaBuilds.level30
+          : (cData.betaBuilds.level20 || cData.betaBuilds));
     const activeSpecs = activeBuildContainer.specs || cData.betaBuilds.specs || [];
 
     window.selectedBetaBuildSpecIndex = window.selectedBetaBuildSpecIndex || {};
@@ -97,13 +109,13 @@
         <div class="beta-builds-header-callout">
           <div class="beta-callout-top">
             <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-              <h3 style="font-size: 1.35rem; color: #fff; margin: 0;">⚡ Level 20 & Level 30 Leveling Spec Builds</h3>
-              <span class="beta-disclaimer-badge">Leveling Milestone • Levels 20 &amp; 30</span>
-              <span class="deepdive-badge badge-verified"><span>✓</span> 21 Talent Points (+5 w/ Talented)</span>
+              <h3 style="font-size: 1.35rem; color: #fff; margin: 0;">⚡ Level 60 Endgame &amp; Leveling Spec Builds</h3>
+              <span class="beta-disclaimer-badge">Build 1.60.1.71619 • Live Level 60</span>
+              <span class="deepdive-badge badge-verified"><span>✓</span> ${activeLevel === '60' ? '51 Talent Points (Max)' : (activeLevel === '30' ? '21 Points (+5 w/ Talented)' : '11 Points (+5 w/ Talented)')}</span>
             </div>
             <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-              <button type="button" class="talent-calc-link-btn" onclick="window.navigateToGuide ? window.navigateToGuide((({hunter: 'guide-hunter-pets', warrior: 'guide-class-warrior', paladin: 'guide-class-paladin', rogue: 'guide-class-rogue', priest: 'guide-class-priest', shaman: 'guide-class-shaman', mage: 'guide-battle-mage', warlock: 'guide-class-warlock', druid: 'guide-druid-forms'}[cData.id]) || ('guide-class-' + cData.id))) : (document.querySelector('.nav-tab-btn[data-tab=&quot;guides&quot;]')?.click())" style="padding: 0.35rem 0.75rem; font-size: 0.78rem; background: linear-gradient(135deg, rgba(243, 192, 67, 0.25), rgba(180, 83, 9, 0.4)); border-color: var(--border-gold); color: #fff; cursor: pointer;">
-                <span>📖</span> ${escapeHtml(cData.name)} Guide ➔
+              <button type="button" class="talent-calc-link-btn" onclick="window.navigateToGuide ? window.navigateToGuide('guide-class-' + '${cData.id}' + '-60') : (document.querySelector('.nav-tab-btn[data-tab=&quot;guides&quot;]')?.click())" style="padding: 0.35rem 0.75rem; font-size: 0.78rem; background: linear-gradient(135deg, rgba(243, 192, 67, 0.25), rgba(180, 83, 9, 0.4)); border-color: var(--border-gold); color: #fff; cursor: pointer;">
+                <span>📖</span> Level 60 ${escapeHtml(cData.name)} Guide ➔
               </button>
               <a href="https://www.wowhead.com/forever/guides" target="_blank" rel="noopener" class="talent-calc-link-btn" style="padding: 0.35rem 0.75rem; font-size: 0.78rem;">
                 <span>📚</span> Wowhead Guides ↗
@@ -124,7 +136,12 @@
         <!-- Level Bracket Toggle -->
         ${hasLevelVariants ? `
           <div class="level-bracket-toggle-wrap">
-            <span class="level-toggle-label">Leveling Bracket:</span>
+            <span class="level-toggle-label">Build Bracket:</span>
+            ${lv60Specs.length > 0 ? `
+              <button class="level-bracket-btn ${activeLevel === '60' ? 'active' : ''}" data-build-level="60">
+                <span class="bracket-badge">Endgame</span> Level 60 Live (51 Talent Points)
+              </button>
+            ` : ''}
             <button class="level-bracket-btn ${activeLevel === '30' ? 'active' : ''}" data-build-level="30">
               <span class="bracket-badge">Mid-Game</span> Level 30 Milestone (21 Talent Points)
             </button>

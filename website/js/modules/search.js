@@ -352,7 +352,7 @@ function buildSearchIndex() {
 
   // 6. Systems
   searchIndex.push({
-    title: 'Native Cooldown Manager (Build 1.60.6)',
+    title: 'Native Cooldown Manager (Build 1.60.1.71619)',
     category: 'Systems & Engine',
     icon: '⏱️',
     desc: 'Zero-taint Blizzard HUD Cooldown Manager across all 9 classes.',
@@ -369,20 +369,12 @@ function buildSearchIndex() {
     targetId: 'tab-systems'
   });
 
-  // 7. Squad Members & Presets (including Sploodge)
+  // 7. Guild & Raid Roster
   searchIndex.push({
-    title: 'Our Forever Squad (Discord Roster)',
-    category: 'Squad Roster',
+    title: 'Guild & Raid Roster Planner',
+    category: 'Raid Tools',
     icon: '🛡️',
-    desc: 'View our Discord friend group roster, class roles, specs, and professions.',
-    tab: 'tracker',
-    targetId: 'tab-tracker'
-  });
-  searchIndex.push({
-    title: 'Sploodge (Demonology Warlock)',
-    category: 'Squad Roster',
-    icon: '😈',
-    desc: 'Horde Undead Demonology Warlock • Ranged DPS guild preset.',
+    desc: 'Plan your 10m/20m/40m raid roster, class roles, specs, and professions.',
     tab: 'tracker',
     targetId: 'tab-tracker'
   });
@@ -708,6 +700,35 @@ function performSearch(query) {
       item.category.toLowerCase().includes(qLower) ||
       item.desc.toLowerCase().includes(qLower)
     );
+
+    // Dynamically search all 24,375 items in WOW_ITEM_DATABASE when loaded
+    if (qLower.length >= 2 && window.WOW_ITEM_DATABASE?.rows) {
+      const db = window.WOW_ITEM_DATABASE;
+      const prices = window.WOW_MARKET_SCAN_DATA?.prices || {};
+      const itemHits = [];
+      for (let i = 0; i < db.rows.length && itemHits.length < 10; i++) {
+        const r = db.rows[i];
+        const name = String(r[1] || '');
+        if (!name.toLowerCase().includes(qLower)) continue;
+        const id = r[0];
+        const qual = r[2] || 1;
+        const ilvl = r[3] || 0;
+        const reqLvl = r[4] || 0;
+        const p = prices[id];
+        const priceNote = p?.minBuyout ? ` · AH ${Math.floor(p.minBuyout / 10000)}g ${Math.floor((p.minBuyout % 10000) / 100)}s` : '';
+        itemHits.push({
+          title: name,
+          category: `Item DB · #${id}`,
+          icon: qual >= 4 ? '🟣' : (qual === 3 ? '🔵' : (qual === 2 ? '🟢' : '📦')),
+          desc: `iLvl ${ilvl}${reqLvl ? ` · Req Lv ${reqLvl}` : ''}${priceNote} · Click to inspect in Item Database`,
+          tab: 'database',
+          targetId: 'codex-database-mount',
+          itemSearchName: name,
+          itemId: id
+        });
+      }
+      results = [...results.slice(0, 8), ...itemHits];
+    }
   }
 
   if (results.length === 0) {
@@ -737,6 +758,7 @@ function performSearch(query) {
          ${item.weaponCategory ? `data-weapon-category="${item.weaponCategory}"` : ''}
          ${item.petFamily ? `data-pet-family="${escapeHtml(item.petFamily)}"` : ''}
          ${item.petName ? `data-pet-name="${escapeHtml(item.petName)}"` : ''}
+         ${item.itemSearchName ? `data-item-search="${escapeHtml(item.itemSearchName)}"` : ''}
          onclick="handleSearchResultClick(this)">
       <span class="search-item-icon">${item.icon}</span>
       <div class="search-item-details">
@@ -785,10 +807,22 @@ window.handleSearchResultClick = function(elem) {
   const weaponCategory = elem.getAttribute('data-weapon-category');
   const petFamily = elem.getAttribute('data-pet-family');
   const petName = elem.getAttribute('data-pet-name');
+  const itemSearchName = elem.getAttribute('data-item-search');
 
   // Switch to target tab
   const tabBtn = document.querySelector(`.nav-tab-btn[data-tab="${tab}"]`);
   if (tabBtn) tabBtn.click();
+
+  // If jumping to an item in the 24,375-item Database
+  if (tab === 'database' && itemSearchName) {
+    setTimeout(() => {
+      const dbInput = document.getElementById('codex-db-search') || document.querySelector('#codex-database-mount input[type="text"], #codex-database-mount input[type="search"]');
+      if (dbInput) {
+        dbInput.value = itemSearchName;
+        dbInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }, 200);
+  }
 
   // If selecting a BiS spec
   if (bisClass && bisSpec && typeof currentBiSState !== 'undefined') {

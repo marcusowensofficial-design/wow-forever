@@ -1712,7 +1712,7 @@
   window.SPECIALIZATIONS_DATA = {
     "engineering": {
       "phaseNote": "Specialize at Engineering 200 (level 30) through the trainer quest chain. Wowhead confirms the specialization lock on the Ultrasafe Transporter (Gnomish) and Dimensional Ripper (Goblin); check other schematics before buying.",
-      "isBetaActive": false,
+      "isBetaActive": true,
       "specs": [
         {
           "id": "gnomish",
@@ -1870,7 +1870,7 @@
     },
     "blacksmithing": {
       "phaseNote": "Specialize at Blacksmithing 200 (level 40) as an Armorsmith or Weaponsmith; Weaponsmiths can then become a Master Axesmith, Hammersmith or Swordsmith. Craft lists below are Wowhead's Forever specialization-only plans.",
-      "isBetaActive": false,
+      "isBetaActive": true,
       "specs": [
         {
           "id": "armorsmith",
@@ -2007,7 +2007,7 @@
     },
     "leatherworking": {
       "phaseNote": "Specialize at Leatherworking 225 (level 40) as Dragonscale, Elemental or Tribal. Requirements shown are from Wowhead's Forever pattern data.",
-      "isBetaActive": false,
+      "isBetaActive": true,
       "specs": [
         {
           "id": "dragonscale",
@@ -2191,7 +2191,7 @@
     "primaryPair": "Mining + Blacksmithing",
     "altPair": "Mining + Engineering",
     "synergyStars": "★★★★★",
-    "passives": "Earth's Bounty (+5% Maximum Health) & Master Craftsman (+34 Strength)",
+    "passives": "Lodestone Camp Object (Skill 20 · Camp Bonus) & Sharpening Wheel Camp Object (Skill 20 · +34 Str Camp Aura)",
     "campAura": "Lodestone (+90 Melee Attack Power) & Sharpening Wheel (+34 Strength)",
     "summary": "Massive health pool scaling combined with self-crafted plate armor, shield spikes, and threat generation."
   },
@@ -2202,7 +2202,7 @@
     "primaryPair": "Engineering + Blacksmithing",
     "altPair": "Leatherworking + Skinning (Ferals & Rogues)",
     "synergyStars": "★★★★★",
-    "passives": "Combat Tinker (+3% Crit & CC Trinkets) & Master Craftsman (+34 Strength)",
+    "passives": "Combat Tinker (+3% Crit & CC Trinkets) & Sharpening Wheel Camp Object (Skill 20 · +34 Str Camp Aura)",
     "campAura": "Repair Bot (Field Repairs) & Sharpening Wheel (+34 Strength)",
     "summary": "Goblin Sapper Charges provide unmatched AoE burst damage in dungeons, while Blacksmithing provides high-DPS weapons."
   },
@@ -2213,7 +2213,7 @@
     "primaryPair": "Engineering + Leatherworking",
     "altPair": "Leatherworking + Skinning",
     "synergyStars": "★★★★★",
-    "passives": "Sniper Optics (+3% Ranged Hit) & Master Skinner (+2% Critical Strike)",
+    "passives": "Engineering Camp Station (Skill 20 · Scope & Camp Utility) & Master Skinner (+2% Critical Strike)",
     "campAura": "Reagent Bot (Ammo & Supplies) & Camp Tent (+5% Rested XP)",
     "summary": "Craft specialized quivers and ammo pouches (+13% attack speed), Sniper Scopes (+7 Damage), and Dragonscale mail armor."
   },
@@ -2224,7 +2224,7 @@
     "primaryPair": "Tailoring + Enchanting",
     "altPair": "Tailoring + Engineering",
     "synergyStars": "★★★★★",
-    "passives": "Weaver's Grace (+20 Spell Damage & Healing) & Arcane Infusion (+15 Spell Pen)",
+    "passives": "Camp Chair / Loom Station (Skill 20 · Camp Buff) & Enchanting Camp Station (Skill 20 · Camp Buff)",
     "campAura": "Faction Banner (+32 Spirit) & Enchanted Lute (+308 Armor, +13 All Stats, +22 Resists)",
     "summary": "Craft pre-raid cloth BiS (Robe of the Archmage, Felcloth), disenchant dungeon drops directly, and apply wizard oils."
   },

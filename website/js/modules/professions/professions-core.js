@@ -83,17 +83,26 @@
   function buildBiSLookupMap() {
     if (cachedBisMap) return cachedBisMap;
     const map = new Map();
-    const bisData = window.WOW_BIS_DATA || (typeof WOW_BIS_DATA !== 'undefined' ? WOW_BIS_DATA : null);
-    if (!bisData || !bisData.classes) return map;
-
-    for (const cls of bisData.classes) {
-      const cData = bisData[cls.id];
-      if (!cData) continue;
-      for (const sp of cData.specs || []) {
-        for (const slot of Object.keys(sp.gear || {})) {
-          const list = Array.isArray(sp.gear[slot]) ? sp.gear[slot] : [sp.gear[slot]];
-          for (const it of list) {
-            if (!it || !it.name) continue;
+    const sources = [
+      { data: window.WOW_BIS_DATA_60, phase: 'Level 60 BiS' },
+      { data: window.WOW_BIS_DATA || (typeof WOW_BIS_DATA !== 'undefined' ? WOW_BIS_DATA : null), phase: 'Level 30' }
+    ];
+    for (const src of sources) {
+      const bisData = src.data;
+      if (!bisData || !bisData.classes) continue;
+      for (const cls of bisData.classes) {
+        const cData = bisData[cls.id];
+        if (!cData) continue;
+        for (const sp of cData.specs || []) {
+          const allItems = [];
+          for (const slot of Object.keys(sp.gear || {})) {
+            const list = Array.isArray(sp.gear[slot]) ? sp.gear[slot] : [sp.gear[slot]];
+            for (const it of list) if (it && it.name) allItems.push({ it, slot });
+          }
+          for (const sl of sp.slots || []) {
+            for (const it of sl.items || []) if (it && it.name) allItems.push({ it, slot: sl.slotId || sl.slotName || 'gear' });
+          }
+          for (const { it, slot } of allItems) {
             const key = it.name.toLowerCase().trim();
             if (!map.has(key)) {
               map.set(key, {
@@ -103,21 +112,20 @@
                 specId: sp.id,
                 specName: sp.name,
                 slot: slot,
-                phase: it.phase || 'Phase 2',
+                phase: it.phase || src.phase,
                 type: 'gear'
               });
             }
           }
-        }
-        for (const enc of sp.enchants || []) {
-          if (!enc.source) continue;
-          const m = enc.source.match(/^(?:Enchant\s+[^(\d]+|[\w\s'’-]+Armor Kit|[\w\s'’-]+Weightstone|[\w\s'’-]+Sharpening Stone)/i);
-          const encName = m ? m[0].trim().toLowerCase() : '';
-          if (encName && !map.has(encName)) {
-            map.set(encName, {
-              name: m[0].trim(),
-              classId: cls.id,
-              className: cls.name,
+          for (const enc of sp.enchants || []) {
+            if (!enc.source) continue;
+            const m = enc.source.match(/^(?:Enchant\s+[^(\d]+|[\w\s'’-]+Armor Kit|[\w\s'’-]+Weightstone|[\w\s'’-]+Sharpening Stone)/i);
+            const encName = m ? m[0].trim().toLowerCase() : '';
+            if (encName && !map.has(encName)) {
+              map.set(encName, {
+                name: m[0].trim(),
+                classId: cls.id,
+                className: cls.name,
               specId: sp.id,
               specName: sp.name,
               type: 'enchant'
@@ -139,6 +147,7 @@
           }
         }
       }
+    }
     }
     cachedBisMap = map;
     return map;

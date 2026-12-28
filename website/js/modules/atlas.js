@@ -56,6 +56,10 @@ function setupAtlasSubNav() {
         }
       }
 
+      if (targetSub === 'map' && typeof window.initAtlasInteractiveMap === 'function') {
+        window.initAtlasInteractiveMap();
+      }
+
       if (targetSub === 'dungeons' && typeof window.initAtlasDungeons === 'function') {
         window.initAtlasDungeons();
       }
@@ -76,21 +80,32 @@ function renderRaresRadar() {
   const zonePills = document.querySelectorAll('#atlas-zone-filters .atlas-pill');
   if (!container || (!window.WOW_ATLAS_DATA?.rares && !window.WOW_WORLD_RARES_DATA)) return;
 
-  const rawRares = window.WOW_WORLD_RARES_DATA ? window.WOW_WORLD_RARES_DATA.map(r => ({
-    name: r.name,
-    zone: r.zone,
-    level: r.levelText,
-    coords: r.spawns && r.spawns.length > 0 ? `${r.spawns[0].x}, ${r.spawns[0].y}${r.spawns.length > 1 ? ` (+${r.spawns.length - 1} spots)` : ''}` : '—',
-    firstCoord: r.spawns && r.spawns.length > 0 ? `${r.spawns[0].x} ${r.spawns[0].y}` : '',
-    respawn: r.timerText !== '—' ? r.timerText : '',
-    elite: true,
-    tameable: r.isTameable ? (r.type || 'Beast') : '',
-    lore: `${r.type} rare spawn in ${r.zone} (${r.spawns ? r.spawns.length : 1} confirmed spawn point${r.spawns && r.spawns.length === 1 ? '' : 's'}).`,
-    macro: `/tar ${r.name}`,
-    drops: (r.loot || []).map(l => ({ name: l.name, type: `${l.dropRate}% Drop`, stats: '' }))
-  })) : (window.WOW_ATLAS_DATA?.rares || []);
+  const rawRares = window.WOW_WORLD_RARES_DATA ? window.WOW_WORLD_RARES_DATA.map(r => {
+    const notableLoot = (r.loot || []).filter(l => (l.quality ?? 0) >= 2);
+    const displayLoot = notableLoot.length > 0 ? notableLoot : (r.loot || []).slice(0, 3);
+    return {
+      name: r.name,
+      zone: r.zone,
+      level: r.levelText,
+      coords: r.spawns && r.spawns.length > 0 ? `${r.spawns[0].x}, ${r.spawns[0].y}${r.spawns.length > 1 ? ` (+${r.spawns.length - 1} spots)` : ''}` : '—',
+      firstCoord: r.spawns && r.spawns.length > 0 ? `${r.spawns[0].x} ${r.spawns[0].y}` : '',
+      respawn: r.timerText !== '—' ? r.timerText : '',
+      elite: Boolean(r.elite),
+      tameable: r.isTameable ? (r.type || 'Beast') : '',
+      lore: `${r.type} rare spawn in ${r.zone} (${r.spawns ? r.spawns.length : 1} confirmed spawn point${r.spawns && r.spawns.length === 1 ? '' : 's'}).`,
+      macro: `/tar ${r.name}`,
+      drops: displayLoot.map(l => ({
+        name: l.name,
+        quality: l.quality ?? 2,
+        type: l.pct != null ? `${l.pct}% Drop` : '',
+        stats: ''
+      }))
+    };
+  }) : (window.WOW_ATLAS_DATA?.rares || []);
 
   const rares = rawRares;
+  const countAllEl = document.getElementById('rares-count-all');
+  if (countAllEl) countAllEl.textContent = String(rares.length);
   let activeZone = 'all';
 
   let huntedRares = new Set();
@@ -190,7 +205,7 @@ function renderRaresRadar() {
             ${rare.drops.map(d => `
               <div class="rare-drop-item">
                 <div class="rare-drop-top">
-                  <strong class="q3" style="font-size: 0.85rem;">✦ ${escapeHtml(d.name)}</strong>
+                  <strong class="q${d.quality ?? 3}" style="font-size: 0.85rem;">✦ ${escapeHtml(d.name)}</strong>
                   <span class="rare-drop-type">${escapeHtml(d.type || '')}</span>
                 </div>
                 ${d.stats || d.desc ? `<span class="rare-drop-stats">${escapeHtml(d.stats || d.desc)}</span>` : ''}
@@ -384,14 +399,20 @@ function renderPvPSchedule() {
   const ranks = pvp.ranks || [];
   const battlegrounds = pvp.battlegrounds || [];
 
+  if (typeof window.renderPvPHubEnhanced === 'function') {
+    window.renderPvPHubEnhanced();
+  }
+
   tbody.innerHTML = ranks.map(r => {
     const levelReq = r.rank <= 3 ? 'Level 10+' : (r.rank === 4 ? 'Level 30+' : (r.rank <= 6 ? 'Level 40+' : (r.rank <= 10 ? 'Level 50+' : 'Level 60')));
+    const totalRp = r.rpTotal ? `${r.rpTotal.toLocaleString()} Total` : '';
+    const weekNote = r.earliestWeek ? ` · Wk ${r.earliestWeek}+` : '';
     return `
       <tr>
         <td><span class="pvp-rank-pill">Rank ${r.rank}</span></td>
         <td><span class="pvp-alliance-title">${escapeHtml(r.titleA)}</span></td>
         <td><span class="pvp-horde-title">${escapeHtml(r.titleH)}</span></td>
-        <td><strong>${r.rpNeeded.toLocaleString()} RP</strong></td>
+        <td><strong>${totalRp || `${r.rpNeeded.toLocaleString()} RP`}</strong>${r.rpTotal ? `<div style="font-size:0.72rem;color:#94a3b8;">+${r.rpNeeded.toLocaleString()} step${weekNote}</div>` : ''}</td>
         <td>
           <span style="color: #34d399; font-weight: 600;">
             ${levelReq} ✓ Active

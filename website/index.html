@@ -34,19 +34,24 @@
   <link rel="alternate icon" type="image/png" href="images/branding/favicon.png">
   <link rel="apple-touch-icon" href="images/branding/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"World of Warcraft: Forever Portal","url":"https://wow-forever.onrender.com/","description":"World of Warcraft: Forever (Classic+) community portal, Tier 1 raid guides, Level 60 BiS planner, interactive 44-zone World Atlas map, Honor 3.0 PvP hub, and 12.0 companion addons.","potentialAction":{"@type":"SearchAction","target":"https://wow-forever.onrender.com/#database?q={search_term_string}","query-input":"required name=search_term_string"}}
+  </script>
 </head>
 <body>
 
+  <a href="#tab-overview" class="skip-to-content-link">Skip to main content</a>
   <div class="app-container">
 
-    <!-- Blizzard Authentic Top Navigation Bar -->
+    <!-- Top Navigation Bar -->
     <nav class="blizzard-navbar" aria-label="Main Navigation Masthead">
       <div class="blizzard-nav-left">
+        <button type="button" class="mobile-nav-toggle" id="btn-mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
         <a href="#overview" class="blizzard-brand" data-target-tab="overview" title="World of Warcraft: Forever — Home">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="rgba(245, 208, 97, 0.3)"></polygon>
           </svg>
-          <span class="blizzard-brand-logo">BLIZZARD</span>
+          <span class="blizzard-brand-logo">WOW FOREVER</span>
         </a>
       </div>
 
@@ -114,7 +119,7 @@
           </button>
           <div class="blizzard-dropdown-menu">
             <button type="button" class="blizzard-dropdown-link" data-target-tab="bis">
-              <span class="blizzard-dropdown-icon">🛡️</span> Pre-BiS &amp; Raid BiS (Wowhead 1-to-1)
+              <span class="blizzard-dropdown-icon">🛡️</span> Pre-BiS &amp; Raid BiS (Level 60)
             </button>
             <button type="button" class="blizzard-dropdown-link" data-target-tab="tierlist">
               <span class="blizzard-dropdown-icon">🏆</span> Class Tier List Maker
@@ -123,7 +128,7 @@
               <span class="blizzard-dropdown-icon">📦</span> Complete Item DB &amp; Market
             </button>
             <button type="button" class="blizzard-dropdown-link" data-target-tab="tracker">
-              <span class="blizzard-dropdown-icon">👥</span> Our Forever Squad Roster
+              <span class="blizzard-dropdown-icon">👥</span> Guild &amp; Raid Roster
             </button>
             <button type="button" class="blizzard-dropdown-minimize" aria-label="Reminimize Tools menu">
               <span class="blizzard-dropdown-icon">▲</span> Reminimize Menu
@@ -139,6 +144,9 @@
           <div class="blizzard-dropdown-menu">
             <button type="button" class="blizzard-dropdown-link" data-target-tab="atlas">
               <span class="blizzard-dropdown-icon">🗺️</span> World Atlas &amp; Rare Map
+            </button>
+            <button type="button" class="blizzard-dropdown-link" data-target-tab="vendors">
+              <span class="blizzard-dropdown-icon">🏪</span> Vendor Directory (1,052)
             </button>
             <button type="button" class="blizzard-dropdown-link" data-target-tab="professions">
               <span class="blizzard-dropdown-icon">⚒️</span> Professions Hub &amp; Specializations
@@ -168,12 +176,9 @@
       </div>
 
       <div class="blizzard-nav-right">
-        <button type="button" class="murloc-counter-btn" id="murloc-camp-btn" title="Pull the murloc camp!">
-          <span class="murloc-icon">🐟</span>
-          <span id="murloc-count">3,842</span>
-        </button>
-        <button type="button" class="blizzard-search-box" id="btn-open-search" aria-label="Search guides, tools, or topics">
-          <span class="search-icon">🔍</span> Search guides, tools, or topics... <kbd>/</kbd>
+        <span class="nav-build-pill" title="Live WoW Forever Client Build">Build 1.60.1.71619</span>
+        <button type="button" class="blizzard-search-box" id="btn-open-search" aria-label="Search guides, items, tools, or topics">
+          <span class="search-icon">🔍</span> Search 24k+ items, guides &amp; tools... <kbd>/</kbd>
         </button>
       </div>
     </nav>
@@ -502,7 +507,7 @@
               <span class="nav-tile-label">Addon<br>Suite</span>
             </button>
 
-            <button type="button" class="nav-tab-btn" data-tab="tracker" title="Our Forever Squad Roster">
+            <button type="button" class="nav-tab-btn" data-tab="tracker" title="Guild &amp; Raid Roster">
               <span class="nav-tile-icon">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="url(#icon-frost-glow)" stroke="#60a5fa"/>
@@ -626,7 +631,7 @@
             <span class="qa-icon">🧩</span> <span class="qa-btn-text">Add-on Suite</span>
           </button>
           <button type="button" class="hub-quick-access-btn qa-blue" data-target-tab="tracker">
-            <span class="qa-icon">👥</span> <span class="qa-btn-text">Our Forever Squad</span>
+            <span class="qa-icon">👥</span> <span class="qa-btn-text">Guild Roster</span>
           </button>
         </div>
 
@@ -641,19 +646,19 @@
               </div>
               <div class="hub-update-list">
                 <a class="hub-update-item" data-target-tab="news">
-                  <span class="hub-update-tag tag-blue">Realm Operations</span>
-                  <span class="hub-update-title">Faction Balance Limits &amp; AH Deposit Delay</span>
-                  <span class="hub-update-date">Nov 11</span>
+                  <span class="hub-update-tag tag-blue">Holiday Event</span>
+                  <span class="hub-update-title">Feast of Winter Veil Presents Open + Cosmetic Winter Hats</span>
+                  <span class="hub-update-date">Dec 25</span>
+                </a>
+                <a class="hub-update-item" data-target-tab="news">
+                  <span class="hub-update-tag tag-purple">Class Tuning</span>
+                  <span class="hub-update-title">Mage Buffs (+9%–19% Arcane/Fire) &amp; Build 1.60.1.71619</span>
+                  <span class="hub-update-date">Dec 22</span>
                 </a>
                 <a class="hub-update-item" data-target-tab="news">
                   <span class="hub-update-tag tag-blue">Hotfix</span>
-                  <span class="hub-update-title">Nov 11 Hotfixes: Judgement Is Now Ranged</span>
-                  <span class="hub-update-date">Nov 11</span>
-                </a>
-                <a class="hub-update-item" data-target-tab="news">
-                  <span class="hub-update-tag tag-purple">Tuning</span>
-                  <span class="hub-update-title">Nov 10: Enhancement &amp; Affliction Rework</span>
-                  <span class="hub-update-date">Nov 10</span>
+                  <span class="hub-update-title">Dec 17–18 Hotfixes: Camping Buff Pause &amp; Warrior Iron Will</span>
+                  <span class="hub-update-date">Dec 18</span>
                 </a>
               </div>
             </div>
@@ -670,12 +675,12 @@
               </div>
               <h3 class="hub-featured-guide-title">Skyborne Race Guide</h3>
               <p class="hub-featured-guide-desc">
-                Racials, class options, and leveling tips for the new Skyborne race.
+                Racials (Walk on Air / Skysight), eligible classes, and Zephras Isle 1–12 leveling walkthrough.
               </p>
             </div>
             <div>
-              <button type="button" class="hub-card-btn hub-card-btn-featured" data-target-tab="guides" style="background: #38bdf8; color: #000; font-weight: 700; width: auto; padding: 0.45rem 1.25rem;">
-                Read Guide <span class="hub-card-btn-arrow">→</span>
+              <button type="button" class="hub-card-btn hub-card-btn-featured" data-target-tab="guides" data-open-guide="guide-skyborne-race" style="background: #38bdf8; color: #000; font-weight: 700; width: auto; padding: 0.45rem 1.25rem;">
+                Read Skyborne Guide <span class="hub-card-btn-arrow">→</span>
               </button>
             </div>
           </div>
@@ -824,7 +829,7 @@
         </div>
 
         <!-- Raids Unlock Timer -->
-        <div class="countdown-card featured-raids">
+        <div class="countdown-card featured-raids" data-phase-only="beta2,prelaunch,live">
           <div class="countdown-header">
             <div>
               <span class="countdown-label" style="color: var(--color-arcane);">Endgame Unlock</span>
@@ -1782,11 +1787,14 @@
           <button class="atlas-subnav-btn active" data-subtab="rares">
             <span>💀</span> 381 World Rares
           </button>
+          <button class="atlas-subnav-btn" data-subtab="map">
+            <span>🗺️</span> Interactive Map (44 Zones)
+          </button>
           <button class="atlas-subnav-btn" data-subtab="books">
             <span>📖</span> 40 Library Books
           </button>
           <button class="atlas-subnav-btn" data-subtab="pvp">
-            <span>⚔️</span> PvP Honor System
+            <span>⚔️</span> PvP Hub &amp; Honor 3.0
           </button>
           <button class="atlas-subnav-btn" data-subtab="dungeons">
             <span>🏰</span> Dungeons &amp; Raids (39)
@@ -1808,8 +1816,11 @@
             <input type="text" id="atlas-rare-search" class="atlas-input" placeholder="Search rare name, zone, or drop..." autocomplete="off" aria-label="Search rare name, zone, or drop">
           </div>
           <div class="atlas-filter-pills" id="atlas-zone-filters">
-            <button class="atlas-pill active" data-zone="all">All Zones (<span id="rares-count-all">34</span>)</button>
+            <button class="atlas-pill active" data-zone="all">All Zones (<span id="rares-count-all">381</span>)</button>
             <button class="atlas-pill" data-zone="unhunted">🎯 Unhunted Only</button>
+            <button class="atlas-pill" data-zone="Zephras Isle">Zephras Isle</button>
+            <button class="atlas-pill" data-zone="The Riverglades">Riverglades</button>
+            <button class="atlas-pill" data-zone="Mount Hyjal">Mount Hyjal</button>
             <button class="atlas-pill" data-zone="The Barrens">The Barrens</button>
             <button class="atlas-pill" data-zone="Silverpine Forest">Silverpine Forest</button>
             <button class="atlas-pill" data-zone="Westfall">Westfall</button>
@@ -1822,6 +1833,10 @@
             <button class="atlas-pill" data-zone="Duskwood">Duskwood</button>
             <button class="atlas-pill" data-zone="Hillsbrad Foothills">Hillsbrad</button>
             <button class="atlas-pill" data-zone="Thousand Needles">1k Needles</button>
+            <button class="atlas-pill" data-zone="Tanaris">Tanaris</button>
+            <button class="atlas-pill" data-zone="Un'Goro Crater">Un'Goro</button>
+            <button class="atlas-pill" data-zone="Winterspring">Winterspring</button>
+            <button class="atlas-pill" data-zone="Eastern Plaguelands">EPL</button>
           </div>
         </div>
 
@@ -1833,6 +1848,11 @@
         <div id="atlas-rares-grid" class="atlas-rares-grid">
           <!-- Rendered dynamically by js/modules/atlas.js -->
         </div>
+      </div>
+
+      <!-- Subtab 1B: Interactive Zoom/Pin World Atlas Map -->
+      <div id="atlas-subtab-map" class="atlas-subtab-panel" hidden>
+        <div id="atlas-interactive-map-mount"></div>
       </div>
 
       <!-- Subtab 2: Hidden Library Books -->
@@ -1905,25 +1925,27 @@
         <div class="pvp-overview-card">
           <div class="pvp-overview-header">
             <div>
-              <h3>⚔️ Vanilla Honor System &amp; Rank Progression</h3>
-              <p>14 Rank military ladder with calibrated Rank Points (RP), weekly decays, title unlocks, and Level 60 live caps.</p>
+              <h3>⚔️ Honor 3.0 System &amp; Rank Progression</h3>
+              <p>14-Rank military ladder with zero weekly decay, permanent Rank Point milestones (24,750 RP total), and a 25,000 Honor Point currency cap.</p>
             </div>
             <div class="pvp-status-tag">
-              <span>All 14 Ranks Unlocked at Launch</span>
+              <span>Honor 3.0 · All 14 Ranks Live</span>
             </div>
           </div>
           <div class="pvp-calc-notes">
             <div class="pvp-note-item">
-              <strong>Weekly Decay:</strong> 20% of previous RP decayed at Tuesday server reset.
+              <strong>Zero Weekly Decay:</strong> Weekly RP decay is permanently abolished in WoW: Forever — your earned Rank progress never erodes.
             </div>
             <div class="pvp-note-item">
-              <strong>Full Progression:</strong> All ranks from Private / Scout (Rank 1) through Grand Marshal / High Warlord (Rank 14, 60,000 RP) unlock on live realms.
+              <strong>Full Progression:</strong> All 14 ranks from Private / Scout (Rank 1) through Grand Marshal / High Warlord (Rank 14 · 24,750 cumulative RP · earliest Week 10).
             </div>
             <div class="pvp-note-item">
-              <strong>Dishonorable Kills:</strong> Immediately deducts RP rating. Civilians must be spared.
+              <strong>Honor Currency:</strong> Cap of 25,000 Honor Points spent directly at PvP Quartermasters for Rank gear and consumables.
             </div>
           </div>
         </div>
+
+        <div id="pvp-hub-enhanced-mount"></div>
 
         <div class="pvp-ranks-table-wrapper">
           <table class="pvp-ranks-table">
@@ -2309,11 +2331,11 @@
         <!-- Rendered dynamically by js/app.js -->
       </div>
 
-      <!-- The 9 Primary Profession Combat Passives -->
+      <!-- The 9 Primary Profession Skill-20 Camp Objects -->
       <div class="section-heading-bar" style="margin-top: 2.5rem;">
         <div>
-          <h2><span>⚡</span> All 9 Primary Profession Combat Passives</h2>
-          <p class="section-subtext">Every primary tradeskill provides permanent character power to reward craft dedication</p>
+          <h2><span>⛺</span> All 9 Primary Profession Skill-20 Camp Objects</h2>
+          <p class="section-subtext">Each primary tradeskill unlocks a signature Skill-20 Camp Object (not permanent WotLK-style passives) that buffs your campsite</p>
         </div>
       </div>
       <div id="professions-passives-container" class="profession-matrix-grid">
@@ -3799,17 +3821,20 @@
           </div>
         </div>
 
+        <!-- 4. Essential Community Addon Ecosystem & 12.0 Migration Hub -->
+        <div id="community-addons-mount" style="margin-top: 2rem;"></div>
+
       </div>
 
     </section>
 
-    <!-- TAB: OUR FOREVER SQUAD -->
-    <section id="tab-tracker" class="tab-content" aria-label="Our Forever Squad">
+    <!-- TAB: GUILD & RAID ROSTER -->
+    <section id="tab-tracker" class="tab-content" aria-label="Guild and Raid Roster">
       
       <div class="section-heading-bar">
         <div>
-          <h2><span>🛡️</span> Our Forever Squad</h2>
-          <p class="section-subtext">Discord group roster, class &amp; role lineup for WoW Forever raids &amp; dungeons</p>
+          <h2><span>🛡️</span> Guild &amp; Raid Roster</h2>
+          <p class="section-subtext">Plan your 10-player, 20-player, or 40-player raid &amp; dungeon roster, roles, and professions</p>
         </div>
       </div>
 
@@ -4445,9 +4470,10 @@
         <a href="https://www.icy-veins.com/wow-forever" target="_blank" rel="noopener noreferrer" class="footer-link">Icy Veins Class Hub</a>
         <a href="https://battle.net" target="_blank" rel="noopener noreferrer" class="footer-link">Battle.net Launcher</a>
       </div>
-      <p>World of Warcraft: Forever Launch Portal &amp; Classic+ Compendium • Built for Azeroth Explorers</p>
+      <p>World of Warcraft: Forever Community Portal &amp; Classic+ Compendium • Unofficial Fansite</p>
       <p style="font-size: 0.78rem; margin-top: 0.4rem; color: #64748b;">
-        Data grounded in official BlizzCon 2026 announcements, Wowhead compendiums, Method.gg itemization audits, and live-realm community testing.
+        Not affiliated with or endorsed by Blizzard Entertainment, Inc. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment.
+        Reference datasets incorporate open data from <a href="https://foreverdb.net/" target="_blank" rel="noopener noreferrer" style="color: #93c5fd;">ForeverDB.net</a> under GPL-3.0 §7(b) attribution — see <a href="NOTICE.txt" style="color: #93c5fd;">NOTICE.txt</a>.
       </p>
     </div>
   </footer>
@@ -4457,10 +4483,13 @@
   <script defer src="js/utils.js?v=1.60.1-71346.1214c"></script>
   <script defer src="js/modules/data-loader.js?v=1.60.1-71619.1227c"></script>
 
-  <!-- 1. Data Layer (Heavy tab-specific bundles bis-data, bis-enhancements-data, class-progression-data, professions-data, changes-data, item-database-data, market-data, gear-sets-data, forever-instances-data, spec-coach-data lazy-load via data-loader.js) -->
+  <!-- 1. Data Layer (Heavy tab-specific bundles bis-60-data, bis-data, bis-enhancements-data, class-progression-data, professions-data, changes-data, item-database-data, market-data, gear-sets-data, forever-instances-data, spec-coach-data lazy-load via data-loader.js) -->
   <script defer src="js/data/core-data.js?v=1.60.1-71619.1227e"></script>
   <script defer src="js/data/races-classes.js?v=1.60.1-71309.1208b"></script>
   <script defer src="js/data/tools-data.js?v=1.60.1-71619.1227c"></script>
+  <script defer src="js/data/phase2-guides-data.js?v=1.60.1-71619.1227p2"></script>
+  <script defer src="js/data/pvp-hub-data.js?v=1.60.1-71619.1227p2"></script>
+  <script defer src="js/data/community-addons-data.js?v=1.60.1-71619.1227p2"></script>
   <script defer src="js/data/world-rares-data.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/data/travel-data.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/data/hunter-pets-data.js?v=1.60.1-71037.1122f"></script>
@@ -4495,7 +4524,6 @@
   <script defer src="js/data/talent-builds-60-data.js?v=1.60.1-71309.1207a"></script>
   <script defer src="js/data/wowhead-talent-builds-data.js?v=1.60.1-71346.1212a"></script>
   <script defer src="js/data/talent-user-builds-data.js?v=1.60.1-71037.1122f"></script>
-  <script defer src="js/data/bis-60-data.js?v=1.60.1-71619.1227a"></script>
   <script defer src="js/data/deepdives/hunter.js?v=1.60.1-71619.1227c"></script>
   <script defer src="js/data/deepdives/shaman.js?v=1.60.1-71619.1227c"></script>
   <script defer src="js/data/deepdives/mage.js?v=1.60.1-71619.1227c"></script>
@@ -4505,7 +4533,6 @@
   <script defer src="js/data/deepdives/priest.js?v=1.60.1-71619.1227c"></script>
   <script defer src="js/data/deepdives/druid.js?v=1.60.1-71619.1227c"></script>
   <script defer src="js/data/deepdives/rogue.js?v=1.60.1-71619.1227c"></script>
-  <script defer src="js/data/deepdives/pending.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/data/gathering-zones-data.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/data/codex-dungeons-data.js?v=1.60.1-71037.1124e"></script>
   <script defer src="js/data/library-books-data.js?v=1.60.1-71037.1124e"></script>
@@ -4570,6 +4597,7 @@
   <script defer src="js/modules/bis/bis-modal.js?v=1.60.1-71619.1227d"></script>
   <script defer src="js/modules/bis/bis-enhancements.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/modules/bis/bis-stats.js?v=1.60.1-71346.1213a"></script>
+  <script defer src="js/modules/bis/bis-compare-import.js?v=1.60.1-71619.1227p3"></script>
   <script defer src="js/modules/bis/bis-renderers.js?v=1.60.1-71619.1227d"></script>
   <script defer src="js/modules/bis/bis-consumables-cart.js?v=1.60.1-71346.1211b"></script>
   <script defer src="js/modules/bis.js?v=1.60.1-71619.1227d"></script>
@@ -4579,6 +4607,8 @@
   <script defer src="js/modules/guides.js?v=1.60.1-71346.1213a"></script>
   <script defer src="js/modules/atlas-dungeons.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/modules/atlas-travel.js?v=1.60.1-71037.1122f"></script>
+  <script defer src="js/modules/atlas-map.js?v=1.60.1-71619.1227p2"></script>
+  <script defer src="js/modules/pvp-hub.js?v=1.60.1-71619.1227p2"></script>
   <script defer src="js/modules/atlas.js?v=1.60.1-71619.1227d"></script>
   <script defer src="js/modules/search.js?v=1.60.1-71619.1227c"></script>
   <script defer src="js/modules/addons.js?v=1.60.1-71309.1208a"></script>
@@ -4587,6 +4617,7 @@
   <script defer src="js/app.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/tracker.js?v=1.60.1-71037.1122f"></script>
   <script defer src="js/modules/raid-comp.js?v=1.60.1-71346.1211b"></script>
+  <script defer src="js/modules/seo-router.js?v=1.60.1-71619.1227p3"></script>
 
 
 </body>

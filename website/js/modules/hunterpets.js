@@ -189,8 +189,8 @@
               <label for="${pfx}pet-filter-level">Level Cap:</label>
               <select id="${pfx}pet-filter-level" class="pet-select" aria-label="Filter by level bracket">
                 <option value="60" ${maxLevelFilter === 60 ? 'selected' : ''}>All Levels (1–60)</option>
-                <option value="30" ${maxLevelFilter === 30 ? 'selected' : ''}>🛡️ Beta Phase 2 (1–30 Cap)</option>
-                <option value="20" ${maxLevelFilter === 20 ? 'selected' : ''}>Phase 1 (1–20 Cap)</option>
+                <option value="30" ${maxLevelFilter === 30 ? 'selected' : ''}>Level 1–30 Leveling Bracket</option>
+                <option value="20" ${maxLevelFilter === 20 ? 'selected' : ''}>Level 1–20 Starter Bracket</option>
               </select>
             </div>
 
@@ -329,7 +329,8 @@
         ${filtered.map(b => {
           const isFast = b.speedNum && b.speedNum <= 1.5;
           const factionClass = (b.faction || 'contested').toLowerCase();
-          const tomtomMacro = `/way ${b.zone} ${b.name}`;
+          const hasCoords = b.x != null && b.y != null;
+          const tomtomMacro = hasCoords ? `/way ${b.zone} ${b.x} ${b.y} ${b.name}` : `/target ${b.name}`;
           const targetMacro = `/target ${b.name}`;
 
           return `

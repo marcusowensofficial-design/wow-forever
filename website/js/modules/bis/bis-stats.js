@@ -175,6 +175,18 @@
         if ((m = s.match(/Increases the block value of your shield by (\d+)/i))) {
           totals.blockVal += Number(m[1]); continue;
         }
+        if ((m = s.match(/Reduces chance to be Dodged or Parried by ([\d.]+)%/i)) || (m = s.match(/Expertise \+?([\d.]+)%/i))) {
+          totals.expertise += parseFloat(m[1]); continue;
+        }
+        if ((m = s.match(/Increases (?:your )?(?:attack|melee|ranged|spell)?\s*(?:and spell )?(?:attack |casting )?(?:speed|haste) by ([\d.]+)%/i)) || (m = s.match(/\+([\d.]+)%\s+(?:Attack|Spell)?\s*Haste/i))) {
+          totals.haste += parseFloat(m[1]); continue;
+        }
+        if ((m = s.match(/Increased (?:Swords|Axes|Maces|Daggers|Two-Handed \w+|Bows|Guns|Crossbows|Fist Weapons|Polearms|Staves) \+(\d+)/i))) {
+          totals.weaponSkill += Number(m[1]); continue;
+        }
+        if ((m = s.match(/Decreases the magical resistances of your spell targets by (\d+)/i)) || (m = s.match(/\+(\d+)\s+Spell Penetration/i))) {
+          totals.spellPen += Number(m[1]); continue;
+        }
         // Compact summary line inside lines (e.g., "+14 Crit · +26 AP")
         if (s.includes('·')) {
           parseCompactSummary(s, totals);
@@ -184,25 +196,98 @@
       parseCompactSummary(item.stats, totals);
     }
 
-    // Lightly parse explicit stat enchants when listed on item
+    // Parse enchants (both explicit +stat strings and named WoW Classic/Forever enchants)
     if (item.enchant) {
-      const e = String(item.enchant);
-      let m;
-      if ((m = e.match(/\+(\d+)\s+(Fire|Nature|Frost|Shadow|Arcane)\s+Res/i))) totals.res[m[2].toLowerCase()] += Number(m[1]);
-      if ((m = e.match(/\+(\d+)\s+All\s+Res/i))) {
-        const v = Number(m[1]);
-        totals.res.fire += v; totals.res.nature += v; totals.res.frost += v; totals.res.shadow += v; totals.res.arcane += v;
+      parseEnchantString(String(item.enchant), totals);
+    }
+  }
+
+  const NAMED_ENCHANT_TABLE = [
+    [/greater stats/i, { str: 4, agi: 4, sta: 4, int: 4, spi: 4 }],
+    [/\bstats\b/i, { str: 3, agi: 3, sta: 3, int: 3, spi: 3 }],
+    [/arcanum of rapidity/i, { haste: 1 }],
+    [/arcanum of focus/i, { sp: 8, heal: 8 }],
+    [/arcanum of protection/i, { dodge: 1 }],
+    [/arcanum of constitution/i, { sta: 10 }],
+    [/arcanum of voracity.*str|voracity.*strength/i, { str: 8 }],
+    [/arcanum of voracity.*agi|voracity.*agility/i, { agi: 8 }],
+    [/arcanum of voracity/i, { str: 8 }],
+    [/greater strength/i, { str: 7 }],
+    [/superior strength/i, { str: 9 }],
+    [/greater agility/i, { agi: 7 }],
+    [/superior agility/i, { agi: 15 }],
+    [/greater stamina/i, { sta: 7 }],
+    [/superior stamina/i, { sta: 9 }],
+    [/greater intellect/i, { int: 7 }],
+    [/major intellect/i, { int: 9 }],
+    [/mighty intellect/i, { int: 22 }],
+    [/mighty spirit/i, { spi: 20 }],
+    [/healing power/i, { heal: 55 }],
+    [/spell power/i, { sp: 30, heal: 30 }],
+    [/superior defense/i, { def: 7 }],
+    [/greater defense/i, { def: 5 }],
+    [/subtlety|threat/i, {}],
+    [/crusader/i, { str: 25 }],
+    [/minor speed/i, {}],
+    [/biznicks|accurascope/i, { hit: 3 }],
+    [/sniper scope/i, {}],
+    [/rugged armor kit/i, { sta: 5, armor: 40 }],
+    [/zandalar signet of might/i, { ap: 30 }],
+    [/zandalar signet of mojo/i, { sp: 18, heal: 18 }],
+    [/zandalar signet of serenity/i, { heal: 33 }]
+  ];
+
+  function parseEnchantString(raw, totals) {
+    let e = raw;
+    // Resolve via WOW_BIS_ENHANCEMENTS.catalog when available
+    const catalog = window.WOW_BIS_ENHANCEMENTS?.catalog;
+    if (catalog) {
+      const lower = raw.toLowerCase();
+      for (const entry of Object.values(catalog)) {
+        if (entry?.name && lower.includes(entry.name.toLowerCase()) && entry.stats) {
+          e = `${raw} ${entry.stats}`;
+          break;
+        }
       }
-      if ((m = e.match(/\+(\d+)\s+Spell\s*(?:Power|Dmg|Damage)/i))) totals.sp += Number(m[1]);
-      if ((m = e.match(/\+(\d+)\s+Heal/i))) totals.heal += Number(m[1]);
-      if ((m = e.match(/\+(\d+)\s+Defense/i))) totals.def += Number(m[1]);
-      if ((m = e.match(/\+(\d+)\s+Agility/i))) totals.agi += Number(m[1]);
-      if ((m = e.match(/\+(\d+)\s+Strength/i))) totals.str += Number(m[1]);
-      if ((m = e.match(/\+(\d+)\s+Stamina/i))) totals.sta += Number(m[1]);
-      if ((m = e.match(/\+(\d+)\s+Intellect/i))) totals.int += Number(m[1]);
-      if ((m = e.match(/\+(\d+)\s+All\s+Stats/i))) {
-        const v = Number(m[1]);
-        totals.str += v; totals.agi += v; totals.sta += v; totals.int += v; totals.spi += v;
+    }
+    let matchedExplicit = false;
+    let m;
+    if ((m = e.match(/\+(\d+)\s+(Fire|Nature|Frost|Shadow|Arcane)\s+Res/i))) { totals.res[m[2].toLowerCase()] += Number(m[1]); matchedExplicit = true; }
+    if ((m = e.match(/\+(\d+)\s+All\s+Res/i))) {
+      const v = Number(m[1]);
+      totals.res.fire += v; totals.res.nature += v; totals.res.frost += v; totals.res.shadow += v; totals.res.arcane += v;
+      matchedExplicit = true;
+    }
+    if ((m = e.match(/(?:Spell\s*(?:Power|Dmg|Damage)\s*\+|(?:\+)(\d+)\s+Spell\s*(?:Power|Dmg|Damage))(\d*)/i))) {
+      const v = Number(m[1] || m[2] || 0);
+      if (v > 0) { totals.sp += v; totals.heal += v; matchedExplicit = true; }
+    }
+    if ((m = e.match(/(?:Healing(?:\s+and\s+Spell\s+Damage)?\s*\+(\d+)|\+(\d+)\s+Heal)/i))) {
+      const v = Number(m[1] || m[2] || 0);
+      if (v > 0) { totals.heal += v; if (/spell damage/i.test(m[0])) totals.sp += v; matchedExplicit = true; }
+    }
+    if ((m = e.match(/(?:Defense\s*\+(\d+)|\+(\d+)\s+Defense)/i))) { totals.def += Number(m[1] || m[2]); matchedExplicit = true; }
+    if ((m = e.match(/(?:Agility\s*\+(\d+)|\+(\d+)\s+Agility)/i))) { totals.agi += Number(m[1] || m[2]); matchedExplicit = true; }
+    if ((m = e.match(/(?:Strength\s*\+(\d+)|\+(\d+)\s+Strength)/i))) { totals.str += Number(m[1] || m[2]); matchedExplicit = true; }
+    if ((m = e.match(/(?:Stamina\s*\+(\d+)|\+(\d+)\s+Stamina)/i))) { totals.sta += Number(m[1] || m[2]); matchedExplicit = true; }
+    if ((m = e.match(/(?:Intellect\s*\+(\d+)|\+(\d+)\s+Intellect)/i))) { totals.int += Number(m[1] || m[2]); matchedExplicit = true; }
+    if ((m = e.match(/(?:Spirit\s*\+(\d+)|\+(\d+)\s+Spirit)/i))) { totals.spi += Number(m[1] || m[2]); matchedExplicit = true; }
+    if ((m = e.match(/(?:Haste\s*\+([\d.]+)%|\+([\d.]+)%\s+(?:Attack\s*&\s*Spell\s*)?Haste)/i))) { totals.haste += parseFloat(m[1] || m[2]); matchedExplicit = true; }
+    if ((m = e.match(/(?:Dodge\s*\+([\d.]+)%|\+([\d.]+)%\s+Dodge)/i))) { totals.dodge += parseFloat(m[1] || m[2]); matchedExplicit = true; }
+    if ((m = e.match(/\+([\d.]+)%\s+Hit/i))) { totals.hit += parseFloat(m[1]); matchedExplicit = true; }
+    if ((m = e.match(/\+(\d+)\s+All\s+Stats/i))) {
+      const v = Number(m[1]);
+      totals.str += v; totals.agi += v; totals.sta += v; totals.int += v; totals.spi += v;
+      matchedExplicit = true;
+    }
+    if (!matchedExplicit) {
+      for (const [rx, bonus] of NAMED_ENCHANT_TABLE) {
+        if (rx.test(e)) {
+          for (const [k, v] of Object.entries(bonus)) {
+            if (typeof totals[k] === 'number') totals[k] += v;
+          }
+          break;
+        }
       }
     }
   }
@@ -250,14 +335,43 @@
       armor: 0, str: 0, agi: 0, sta: 0, int: 0, spi: 0,
       ap: 0, rap: 0, sp: 0, heal: 0, mp5: 0,
       hit: 0, spellHit: 0, crit: 0, spellCrit: 0,
+      haste: 0, expertise: 0, weaponSkill: 0, spellPen: 0,
       def: 0, dodge: 0, parry: 0, blockVal: 0,
+      activeSets: [],
       res: { fire: 0, nature: 0, frost: 0, shadow: 0, arcane: 0 }
     };
     const { items, customCount } = resolveEquippedItems(spec, state);
     totals.slotsEquipped = items.length;
     totals.customCount = customCount;
+    const setCounts = new Map();
+    const setBonuses = new Map();
     for (const entry of items) {
       parseItemStats(entry.item, totals);
+      const lines = Array.isArray(entry.item?.lines) ? entry.item.lines : [];
+      let currentSet = null;
+      for (const ln of lines) {
+        const s = String(ln || '').trim();
+        const sm = s.match(/^([A-Z][A-Za-z' -]{2,40})\s*\(\d+\/(\d+)\)/);
+        if (sm) {
+          currentSet = sm[1].trim();
+          setCounts.set(currentSet, (setCounts.get(currentSet) || 0) + 1);
+          if (!setBonuses.has(currentSet)) setBonuses.set(currentSet, new Map());
+        }
+        const bm = s.match(/^\((\d+)\)\s*Set:\s*(.+)$/i);
+        if (bm && currentSet) {
+          setBonuses.get(currentSet).set(Number(bm[1]), bm[2].trim());
+        }
+      }
+    }
+    for (const [setName, count] of setCounts.entries()) {
+      const bMap = setBonuses.get(setName);
+      if (!bMap) continue;
+      for (const [req, text] of bMap.entries()) {
+        if (count >= req) {
+          totals.activeSets.push(`${setName} (${req}pc)`);
+          parseItemStats({ lines: [text] }, totals);
+        }
+      }
     }
     return totals;
   }
@@ -392,6 +506,16 @@
           `).join('')}
         </div>
 
+        ${(t.haste > 0 || t.expertise > 0 || t.weaponSkill > 0 || t.spellPen > 0 || t.activeSets.length > 0) ? `
+          <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.45rem;font-size:0.72rem;">
+            ${t.haste > 0 ? `<span style="padding:0.18rem 0.45rem;border-radius:4px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#7dd3fc;">⚡ +${t.haste.toFixed(1)}% Haste</span>` : ''}
+            ${t.expertise > 0 ? `<span style="padding:0.18rem 0.45rem;border-radius:4px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);color:#fde047;">🎯 +${t.expertise.toFixed(1)}% Expertise</span>` : ''}
+            ${t.weaponSkill > 0 ? `<span style="padding:0.18rem 0.45rem;border-radius:4px;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3);color:#fdba74;">⚔️ +${t.weaponSkill} Wpn Skill</span>` : ''}
+            ${t.spellPen > 0 ? `<span style="padding:0.18rem 0.45rem;border-radius:4px;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.3);color:#d8b4fe;">✨ +${t.spellPen} Spell Pen</span>` : ''}
+            ${t.activeSets.map(s => `<span style="padding:0.18rem 0.45rem;border-radius:4px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);color:#6ee7b7;">🛡️ ${escapeHtml(s)}</span>`).join('')}
+          </div>
+        ` : ''}
+
         ${capHtml}
 
         <div style="margin-top:0.6rem;padding-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);">
@@ -412,8 +536,9 @@
           </div>
         </div>
 
-        <p class="bis-stat-disclaimer" style="margin-top:0.45rem;">Summed live from equipped paper-doll gear + enchants (excl. base character stats, talents &amp; set bonuses). Click any slot to swap an alternative and watch totals update.</p>
+        <p class="bis-stat-disclaimer" style="margin-top:0.45rem;">Summed live from equipped paper-doll gear, named enchants, Haste/Expertise &amp; active set bonuses (excl. base character stats &amp; talents). Click any slot to swap an alternative and watch totals update.</p>
       </div>
+      ${window.WOW_BIS_TOOLKIT ? window.WOW_BIS_TOOLKIT.renderCompareImportPanel(spec, t) : ''}
     `;
   }
 

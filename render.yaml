@@ -2,8 +2,8 @@ services:
   - type: web
     name: wow-forever
     runtime: static
-    buildCommand: ""
-    staticPublishPath: ./website
+    buildCommand: "cd website && npm run build"
+    staticPublishPath: ./website/dist
     routes:
       - type: rewrite
         source: /*

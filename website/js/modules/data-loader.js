@@ -11,15 +11,15 @@
   // A bundle is only re-downloaded when its own content changes, not on every CACHE_VERSION bump.
   // FILE_VERSIONS:BEGIN
   const FILE_VERSIONS = {
+    "js/data/bis-60-data.js": "477d796f54",
     "js/data/bis-data.js": "949bb94bf8",
-    "js/data/bis-enhancements-data.js": "6f267019e2",
-    "js/data/bis-t1-data.js": "336cc711a8",
+    "js/data/bis-enhancements-data.js": "47e3fb3c41",
     "js/data/changes-data.js": "410dd5e9df",
     "js/data/class-progression-data.js": "4ae001c8c9",
     "js/data/forever-instances-data.js": "49bfc9a573",
     "js/data/gear-sets-data.js": "5ab90a179e",
-    "js/data/item-database-data.js": "c68a3aefd2",
-    "js/data/market-data.js": "c51d62b2eb",
+    "js/data/item-database-data.js": "3489fc68a7",
+    "js/data/market-data.js": "95b951bac7",
     "js/data/professions-data.js": "98d89bf242",
     "js/data/spec-coach-data.js": "cf4ca6769b",
     "js/data/tier1-raids-data.js": "bc903b6cb9",
@@ -29,16 +29,16 @@
   const inflight = new Map();
 
   const BUNDLES = {
+    bis60: {
+      check: () => !!window.WOW_BIS_DATA_60,
+      files: ['js/data/bis-60-data.js']
+    },
     bis30: {
       check: () => typeof window.WOW_BIS_DATA !== 'undefined' && !!window.WOW_BIS_DATA,
       files: ['js/data/bis-data.js'],
       onLoaded: () => {
         if (window.WOW_PROGRESSION_TOOLTIP?.resetCache) window.WOW_PROGRESSION_TOOLTIP.resetCache();
       }
-    },
-    bisT1: {
-      check: () => !!window.WOW_BIS_DATA_T1,
-      files: ['js/data/bis-t1-data.js']
     },
     tier1Raids: {
       check: () => !!window.WOW_TIER1_RAIDS_DATA,
@@ -127,7 +127,7 @@
     const groups = [];
     if (tabName === 'weapons') groups.push('progression');
     else if (tabName === 'deepdives') groups.push('progression', 'specCoach');
-    else if (tabName === 'bis') groups.push('bisEnhancements', 'bisT1', 'market');
+    else if (tabName === 'bis') groups.push('bis60', 'bisEnhancements', 'market');
     else if (tabName === 'atlas') groups.push('instances');
     else if (tabName === 'professions') groups.push('professions');
     else if (tabName === 'changes') groups.push('changes');
