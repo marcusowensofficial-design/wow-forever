@@ -268,7 +268,8 @@
 
   const STRUCTURED_RAID_DATASETS = {
     'barrow-deeps': () => window.WOW_BARROW_DEEPS_GUIDE_DATA,
-    'hyjal-summit': () => window.WOW_HYJAL_SUMMIT_GUIDE_DATA
+    'hyjal-summit': () => window.WOW_HYJAL_SUMMIT_GUIDE_DATA,
+    'onyxia-lair': () => window.WOW_ONYXIA_LAIR_GUIDE_DATA
   };
 
   function renderStructuredRaidGuide(guide, isPage = true) {
@@ -286,13 +287,19 @@
     const entrancesTitle = data.entrancesTitle || '🗺️ Raid Entrances & Access';
     const tankHint = data.key === 'hyjal-summit'
       ? 'Click to expand · Breath / Bleed / Threat Swaps'
-      : 'Click to expand · Amethrax / Chillhowl / Tears';
+      : (data.key === 'onyxia-lair'
+          ? 'Click to expand · Anti-Fear / Whelp Cave Snap'
+          : 'Click to expand · Amethrax / Chillhowl / Tears');
     const tankIntro = data.key === 'hyjal-summit'
       ? 'Built for rapid swaps on <strong>Ancient of Decay</strong>, <strong>Old Gloomlurker</strong>, <strong>Kathris</strong>, <strong>Tracker Stillwind</strong>, <strong>Nythus</strong>, and <strong>The Wild King</strong>, plus snapping <em>Mist-Forgotten Horrors</em> out of <em>Renewing Fog</em>.'
-      : 'Built for instant threat-wipe swaps on <strong>Amethrax</strong> &amp; <strong>Chillhowl</strong>, snagging loose <strong>Corrupted Tears</strong> / <strong>Rumblers</strong>, and syncing emergency defensives on <em>Dreadful Pierce</em> or <em>Hydraulic Press</em>.';
+      : (data.key === 'onyxia-lair'
+          ? 'Built for instant <strong>Bellowing Roar</strong> fear breaks in Phase 3 and clean East/West whelp cave pickups.'
+          : 'Built for instant threat-wipe swaps on <strong>Amethrax</strong> &amp; <strong>Chillhowl</strong>, snagging loose <strong>Corrupted Tears</strong> / <strong>Rumblers</strong>, and syncing emergency defensives on <em>Dreadful Pierce</em> or <em>Hydraulic Press</em>.');
     const healerIntro = data.key === 'hyjal-summit'
       ? 'Keep the boss targeted to track tank swaps while mouseover-decursing <em>Tortured Mind</em>, wall-cleansing <em>Mycosis</em>, and auto-healing whichever tank currently holds aggro via <code>@targettarget</code>.'
-      : 'Keep the boss targeted to track cast bars while mouseover-healing, cleansing <em>Ruinous Blight</em> poisons, auto-healing whichever tank holds aggro via <code>@targettarget</code>, and shouting instantly if trapped in <em>Crushing Waters</em>.';
+      : (data.key === 'onyxia-lair'
+          ? 'Keep <strong>Fear Ward</strong> rolling on the Main Tank during Phase 3 while spot-healing Phase 2 <em>Fireball</em> targets and lava-crack damage.'
+          : 'Keep the boss targeted to track cast bars while mouseover-healing, cleansing <em>Ruinous Blight</em> poisons, auto-healing whichever tank holds aggro via <code>@targettarget</code>, and shouting instantly if trapped in <em>Crushing Waters</em>.');
 
     return `
       <div class="raid-guide-shell">

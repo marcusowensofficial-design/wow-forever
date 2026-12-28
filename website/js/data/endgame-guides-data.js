@@ -340,7 +340,7 @@ Recipes: ${it(274277, 'Accuracy')}, ${it(274278, 'Aggression')}, ${it(274279, 'P
 
 ### Brooch of the Wardens & Tier 1 Token Drops (Live Dec 10–11)
 
-- **Barrow Deeps 3 Locked Bosses (Vord'anaar Prison):** The first 5 Barrow Deeps bosses drop 5 Corrupted Shards (${it(277172, 'Chillhowl')}, ${it(277174, 'Dreadspinner')}, ${it(277179, 'Amethrax')}, Ravus & Darlissa, ${it(277175, 'Tangleclaw')}). Combine them into ${it(277154, 'Corrupted Gemstone')} to start ${q(96265, 'Secret of the Barrow Deeps')}, then purchase ${it(277153, 'Intricate Filigree')} (200g, **Honored** with The Watchers from **Nelanna Keeneye** at \`/way 52.8 40.4\` Winterspring) to forge ${it(277136, 'Brooch of the Wardens')} and unlock the final 3 bosses.
+- **Barrow Deeps 3 Locked Bosses (Vord'anaar Prison):** The first 5 Barrow Deeps bosses drop 5 Corrupted Shards (${it(277172, 'Chillhowl')}, ${it(277174, 'Dreadspinner')}, ${it(277179, 'Amethrax')}, ${it(277175, 'Tangleclaw')}, and Well of Sorrow). Combine them into ${it(277154, 'Corrupted Gemstone')} to start ${q(96265, 'Secret of the Barrow Deeps')}, then purchase ${it(277153, 'Intricate Filigree')} (200g, **Honored** with The Watchers from **Nelanna Keeneye** at \`/way 52.8 40.4\` Winterspring) to forge ${it(277136, 'Brooch of the Wardens')} and unlock the final 3 bosses.
 - **Tier 1 Token Redemption (**Loren Ravenlock**, Mount Hyjal):**
   - **Harbinger** (Warrior / Shaman / Warlock) · **Sentinel** (Paladin / Rogue / Priest) · **Warden** (Hunter / Mage / Druid)
   - **Head:** Onyxia (Onyxia's Lair — requires ${it(285808, 'Eye of Blackhand')} & ${it(285868, 'Eye of Drakkisath')} from UBRS)
@@ -355,10 +355,11 @@ Recipes: ${it(274277, 'Accuracy')}, ${it(274278, 'Aggression')}, ${it(274279, 'P
 
   const ONYXIA_FIGHT = {
     id: 'guide-onyxia-encounter',
-    pinned: 6, pinLabel: 'Raid Prep', raid: true,
-    title: 'Onyxia\'s Lair Encounter Guide: Phases, Roles and Fire Prep (Classic Baseline)',
+    pinned: 2, pinLabel: '40-Man Raid', raid: true,
+    structuredRaidKey: 'onyxia-lair',
+    title: 'Onyxia\'s Lair (40-Man) Boss Guide: 3-Phase Roles, Dec 16 Nerfs & Macros',
     category: 'Dungeons & Raids',
-    source: 'Classic encounter mechanics · Blizzard raid overview · this site\'s item data',
+    source: 'Blizzard Dec 10–16 Hotfixes · Dec 14 Loot Overhaul (#384226) · ForeverDB',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/achievement_boss_onyxia.jpg',
     summary: 'How the Onyxia fight works phase by phase for your 40-player raid (live since December 9), including the Dec 10 12-minute Enrage update and Dec 16 -33% Onyxia HP / -30% Guards & Whelps nerf.',
     content: `### Overview: Read This First
@@ -427,7 +428,7 @@ ${LEGEND}
 
 ### Fire Resistance, Dec 16 Tuning & Raid Leader Macros ✅
 
-- **Dec 16 Tuning (Live):** Onyxia's health pool was reduced by **-33%**, shortening Phase 2 significantly so 30–40 player raids can cleanly push 65% → 40% before a second Deep Breath.
+- **Dec 16 Tuning (Live):** Onyxia's health pool was reduced by **-33%**, and **Onyxian Lair Guards & Onyxian Whelps** had their health reduced by **-30%**, shortening Phase 2 significantly so 30–40 player raids can cleanly push 65% → 40% before a second Deep Breath.
 - **Fire Resistance Targets:** **Main Tank:** 150–200 unbuffed Fire Res (250+ buffed with Fire Resist Totem/Aura) + Onyxia Scale Cloak / Drakefire Amulet (+15 FR). **Raid DPS/Healers:** 60–100 buffed FR + ${it(13457, 'Greater Fire Protection Potion')} pre-popped before Phase 2.
 - **Copyable Raid Leader \`/rw\` Macros:**
   - Phase 2: \`/rw PHASE 2! Ranged spread 10yds for Fireball — Melee & Off-Tanks split East/West whelp caves — WATCH FOR DEEP BREATH!\`

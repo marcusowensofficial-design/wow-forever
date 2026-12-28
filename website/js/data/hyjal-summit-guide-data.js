@@ -16,7 +16,7 @@
     eyebrow: '🏔️ 20-PLAYER ENDGAME RAID',
     entrancesTitle: '🗺️ Hyjal Summit Access & Quartermaster',
     title: 'Hyjal Summit (20-Player) — Complete 13-Boss & Role Guide',
-    asOf: 'December 25, 2026 · Build 1.60.1.71619 (Post-Dec 16 Raid Nerfs · Big Bauble Bag Fix · Dec 14 Loot Overhaul)',
+    asOf: 'December 27, 2026 · Build 1.60.1.71619 (Post-Dec 16–18 Raid Nerfs · Big Bauble Bag Fix · Dec 14 Loot Overhaul)',
     statusNote: 'All 13 bosses are LIVE with no attunement required (Level 60). Defeat Bandalar first to unlock all wings leading to The Wild King — whose capstone quest "The Wild King Must Die" now rewards the 22-slot Big Bauble Bag (retroactive via Rix Xizzix in Booty Bay!).',
     quickFacts: [
       { label: 'Raid Size', value: '20 Players · Level 60', tone: 'gold' },
@@ -165,9 +165,9 @@
         comp: '2 Tanks · 4–5 Healers · 13–14 DPS',
         killTime: '5 – 6 mins',
         shard: 'Southern Peaks · 14 Drops',
-        damageProfile: 'Fel Kindling Splash · Chaos Brand Fel Fire · Phasic Rend & Chaotic Attack (-10% Dec 10)',
+        damageProfile: 'Fel Kindling Splash · Chaos Brand Fel Fire · Vaelorian -40% HP / -20% Melee & Boulder Toss -60% (Dec 16)',
         overall: [
-          '**3 Sequential Commanders + Historical Add Waves:** Face **Vaelorian** (Demon Hunter), **Basaltus** (Rock Giant), and **Astraea** (Dragon) alongside waves of archers, dryads, treants, and bears.',
+          '**3 Sequential Commanders + Historical Add Waves (Dec 16 Nerfs):** Face **Vaelorian** (**-40% HP / -20% melee**), **Basaltus** (*Boulder Toss* **-60%**), and **Astraea** alongside waves of archers, dryads, treants, and bears.',
           '**Vaelorian — Dispel Fel Kindling & Kite Fel Fire:** Spread loosely so *Fel Kindling* (Magic DoT) does not splash neighbors and dispel fast; tank kites *Chaos Brand* Fel Fire pools along the perimeter.',
           '**Basaltus & Astraea — Respect Frontals & Target Swaps:** Never stand in front of *Basaltus* cleaves or *Astraea* breaths; prioritize dangerous add waves (healer dryads / archers) cleanly when commanders rotate.'
         ],
@@ -377,7 +377,7 @@
         overall: [
           '**RESPECT THE 2:25 SINGULARITY TIMER:** *Singularity* triggers on a **fixed clock (~2m 25s)** rather than boss HP%. Never tunnel HP pushes blindly—prepare raid positioning and cooldowns for the timer!',
           '**Massive Dec 10–11 Tuning:** Dec 10 cut HP/Cascade/Singularity **-20%** and added **+0.5s Starfall delay + target lock**; Dec 11 Round 2 cut *Singularity*, *Starfall*, and *Lunar Venting* by **-35%** and made them **resistable** (*Arcane/Frost Resistance* now pays off!).',
-          '**Lunar Mark & Starfall Spacing:** *Lunar Mark* hits 5 targets (down from 6)—spread cleanly so *Starfall* drops do not overlap and healers can top marked players.'
+          '**Lunar Mark & Starfall Spacing (Dec 18 Reset Fix):** *Lunar Mark* hits 5 targets (down from 6)—spread cleanly so *Starfall* drops do not overlap. **Stay inside Anara\'s chamber** — as of the Dec 18 hotfix, pulling her outside her room immediately resets the encounter!'
         ],
         roles: {
           tank: [
@@ -416,7 +416,7 @@
         shard: 'Frozen Summit · 9 Drops',
         damageProfile: 'Moonfire Direct + DoT (-10% Dec 10) · Dual-Target Tank Pressure (Elder Minderel & Ala\'ro)',
         overall: [
-          '**Dual Encounter (Elder Minderel & Ala\'ro):** Both Elder Minderel and companion **Ala\'ro** received a **-10% health nerf** plus **-10% Moonfire direct & DoT nerf** on Dec 10.',
+          '**Dual Encounter (Elder Minderel & Ala\'ro · Dec 18 Fix):** Both Elder Minderel and companion **Ala\'ro** received a **-10% health nerf** plus **-10% Moonfire** cuts (and **-25% Hyjal melee**). As of Dec 18, healing NPC **Ala\'ro** cleanly triggers encounter start.',
           '**Separate & Control Both Targets:** Keep dedicated tanks on Elder Minderel and Ala\'ro so cleaves and alpine bursts don\'t spike one tank down.',
           '**Magic Dispels & Sustain:** Rapidly dispel ticking *Moonfire* DoTs across the raid and maintain clean spacing on the snowy ridge.'
         ],
@@ -497,7 +497,7 @@
         shard: 'Inner Summit Gatekeeper · Hardest Council in T1',
         damageProfile: '4 Simultaneous Druid Bosses · Overlapping Buff Auras · Hurricane / Maul · Treant Spawns',
         overall: [
-          '**4 Simultaneous Druid Bosses — Strict 20+ Yard Separation:** Keep non-focus bosses **at least 20+ yards apart** so council proximity buffs and overlapping mechanics never compound.',
+          '**4 Simultaneous Druid Bosses — Strict 20+ Yard Separation (Dec 18 Reset Fix):** Keep non-focus bosses **at least 20+ yards apart** so council proximity buffs never compound — while **staying inside the chamber boundaries** (Dec 18 hotfix resets the encounter if dragged outside the room).',
           '**Pre-Assign Every Tank & Interrupt:** Every Druid needs a dedicated tank (3–4 tanks/off-tanks) and marked interrupt assignments for deadly casts like *Hurricane* and heals.',
           '**Instant Target Swap on Barkskin:** The instant the focus Druid activates **Barkskin** (heavy damage reduction), **hard-swap immediately** to the backup focus target until Barkskin expires.'
         ],
@@ -537,9 +537,9 @@
         shard: 'Drops Twisted Bough of the World Tree (Legendary Staff Start)',
         damageProfile: 'Rootbound Agony (2s Raid Aura) · Emerald Lightning Chains · Crushing Brambles · Breath of Decay (2-Stack Swap)',
         overall: [
-          '**Continuous Raid Rot (Rootbound Agony):** Unavoidable Nature aura ticks every 2 seconds from pull to kill—Nature Resistance totems/auras + sustained AoE heals are mandatory.',
+          '**Continuous Raid Rot (Dec 16 Nerfed):** *Rootbound Agony* ticks every 2s from pull to kill — Dec 16 cut Nythus **-20% HP / -25% melee** and toned down *Rootbound Agony* & *Emerald Lightning*, but Nature Resistance totems/auras remain mandatory.',
           '**2-Stack Tank Swap on Breath of Decay:** Frontal Nature cone increasing Nature damage taken by **+60% per stack**—swap cleanly on **2 stacks** while facing Nythus toward one wall.',
-          '**FREE Crushing Brambles Roots Fast:** Traps ~6 players in roots with a **20-second lethal crush cast**—DPS must hard-swap immediately (roots can also be CC\'d to buy time).',
+          '**FREE Crushing Brambles Roots Fast (Dec 17–18 Tuning):** Traps ~6 players in roots with a **20-second lethal crush cast**—hard-swap DPS immediately (note: Dec 17–18 hotfixes recalibrated *Crushing Brambles* stun immunity & HP, so prioritize direct burst DPS over relying solely on stuns).',
           '**Ride Unstable Dream → NUKE Dreamless Waking:** At 100% mana, Nythus knocks everyone back and grants **+1000% Mana Regen & +15% Haste for 30s** (+15% dmg taken), then enters **Dreamless Waking (stunned, +100% damage taken for 10s)**—save ALL major offensive CDs for that 10s burn!'
         ],
         roles: {
@@ -592,7 +592,7 @@
             'Use Fear Ward / Berserker Rage / Tremor Totem on **Raven Form** fears.'
           ],
           healer: [
-            'Pre-top the raid during the 3-second **Dreamfall** cast (persistent 2s raid DoT, nerfed -10% Dec 10).',
+            'Pre-top the raid during the 3-second **Dreamfall** cast (persistent 2s raid DoT, heavily nerfed **-60% on Dec 16**).',
             'Pace mana carefully—use Dark Runes & Mana Potions early so you survive the 45% → 0% Wild Form endurance burn.',
             'Immediately step out of green *Assimilation* pools and drop Tremor/Fear Wards for Raven Form.'
           ],

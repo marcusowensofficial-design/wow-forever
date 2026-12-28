@@ -4260,18 +4260,26 @@ Several of these were walked back in the October 26 racial pass.`,
       "zone": "Mount Hyjal (also entered from Winterspring & Blackmaw Hold)",
       "status": "LIVE NOW (Opened Dec 9, 2026)",
       "playableNow": true,
-      "description": "The former prison of Illidan Stormrage, with 8 bosses across multiple paths and themes. Opened Dec 9 with entrances in Mount Hyjal, Winterspring, and Blackmaw Hold and a weekly lockout. Dec 10 hotfixes reduced all enemy melee damage by 25% and tuned Chillhowl, Khalith, Amethrax, Elder Tangleclaw, Well of Sorrow, and trash.",
+      "description": "The former prison of Illidan Stormrage with 8 standard bosses plus Secret 9th Boss Umbrinoth (resurrect Sonya Darkhallow's corpse). Opened Dec 9 with entrances in Mount Hyjal, Winterspring (Fallen Warden spirit teleport added Dec 17), and Blackmaw Hold. Dec 16 nerfs cut trash -15% HP / -10% melee and heavily tuned Bosses 1–5 (Amethrax -20% HP/melee, Jagged Wounds 15s) while leaving Umbrinoth unnerfed.",
       "bosses": [
         "Chillhowl",
         "Khalith the Dreadspinner",
         "Amethrax",
-        "Ravus and Darlissa",
         "Elder Tangleclaw",
         "Well of Sorrow",
+        "Ravus and Darlissa",
         "Del'lynar Songwood",
-        "Sonya Darkhallow"
+        "Sonya Darkhallow",
+        "Umbrinoth (Secret 9th Boss)"
       ],
-      "lootHighlights": []
+      "lootHighlights": [
+        "Armplates of Dominion (iLvl 75)",
+        "Umbrinoth's Heart (iLvl 75)",
+        "Quel'Shalla Questline",
+        "Eskhandar's Pelt",
+        "Crystalstring Hornbow",
+        "Locket of Forbidden Love"
+      ]
     },
     {
       "id": "raid-02",
@@ -4281,7 +4289,7 @@ Several of these were walked back in the October 26 racial pass.`,
       "zone": "Mount Hyjal",
       "status": "LIVE NOW (Opened Dec 9, 2026)",
       "playableNow": true,
-      "description": "The summit of Mount Hyjal beside the World Tree Nordrassil, with 13 bosses across upper and lower paths after the opening guardian Bandalar. Opened Dec 9 with a weekly lockout. Dec 10 hotfixes reduced all enemy melee damage by 25% and tuned Bandalar, Time-Lost Battalion, Old Gloomlurker, Elder Minderel, Ancient of Decay, Gharalis, Anara Chillwind, and The Wild King.",
+      "description": "The summit of Mount Hyjal beside Nordrassil with 13 bosses across upper and underground paths after Bandalar. Dec 14 Loot Overhaul upgraded 159 drops & all 18 Tier 1 sets to iLvl 68–72; Dec 15 added the 22-slot Big Bauble Bag to 'The Wild King Must Die'; Dec 16–18 nerfs cut trash -15% HP, Wild King -40% HP / -60% Dreamfall, Vaelorian -40% HP, and Nythus -20% HP.",
       "bosses": [
         "Bandalar",
         "Ancient of Decay",
@@ -4297,7 +4305,13 @@ Several of these were walked back in the October 26 racial pass.`,
         "Nythus the Dreambound",
         "The Wild King"
       ],
-      "lootHighlights": []
+      "lootHighlights": [
+        "Tier 1 Shoulders, Boots & Chest Tokens",
+        "Taldramir (Legendary Staff Chain)",
+        "Big Bauble Bag (22-Slot Quest Reward)",
+        "Thaloruun, Crown of the Wild King",
+        "Mortal King Legguards"
+      ]
     },
     {
       "id": "raid-03",
@@ -4307,11 +4321,17 @@ Several of these were walked back in the October 26 racial pass.`,
       "zone": "Dustwallow Marsh",
       "status": "LIVE NOW (Opened Dec 9, 2026)",
       "playableNow": true,
-      "description": "Onyxia's three-phase fire encounter (retuned for Level 60 with a 12-minute Enrage timer as of Dec 10, up from 10 min). Every raid member must carry the Drakefire Amulet (it does not need to be equipped). Weekly lockout; world buffs are disabled inside.",
+      "description": "Onyxia's 40-player three-phase fire encounter (12-min Enrage as of Dec 10; Dec 16 nerfs cut Onyxia HP -33% and Onyxian Lair Guards & Whelps HP -30%; Dec 14 buffed 19 drops to iLvl 68–72 + 6 new Forever epics). Every raider must carry the Drakefire Amulet.",
       "bosses": [
         "Onyxia"
       ],
-      "lootHighlights": []
+      "lootHighlights": [
+        "Tier 1 Helm Tokens (All Classes)",
+        "Head of Onyxia (Onyxia Tooth Pendant)",
+        "Matron's Call & Regent's Veil",
+        "Black Court Bindings",
+        "Sash of the Broodmother"
+      ]
     }
   ],
   "newZones": [

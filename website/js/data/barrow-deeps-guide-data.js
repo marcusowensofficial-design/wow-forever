@@ -15,7 +15,7 @@
   const DATA = {
     key: 'barrow-deeps',
     title: 'The Barrow Deeps (10-Player) — Complete 9-Boss & Role Guide (Incl. Secret Boss Umbrinoth)',
-    asOf: 'December 25, 2026 · Build 1.60.1.71619 (Post-Dec 16 Raid Nerfs · Vord\'anaar & Umbrinoth Unlocked)',
+    asOf: 'December 27, 2026 · Build 1.60.1.71619 (Post-Dec 16–18 Raid Nerfs · Vord\'anaar & Umbrinoth Unlocked)',
     statusNote: 'All 8 main bosses PLUS the secret 9th boss Umbrinoth are now LIVE and unlocked! First 5 bosses require no attunement; Vord\'anaar Prison (Bosses 6–8) opens with Brooch of the Wardens (The Watchers Honored); resurrect Sonya Darkhallow after defeating her to unlock Umbrinoth (explicitly EXCLUDED from the Dec 16 raid nerfs!).',
     quickFacts: [
       { label: 'Raid Size', value: '10 Players · Level 60', tone: 'gold' },
@@ -173,6 +173,7 @@
           'Amethyst Expulsion (Crystal → Rotate CW)'
         ],
         overall: [
+          '**Dec 16–18 Nerfs Live:** HP and melee damage cut **-20%**, *Jagged Wounds* shortened to **15s** (was 20s), *Unstable Amethyst* **-25%**, *Crystal Breaker* **-20%**, and *Geode Pulse* **-25%**.',
           '**Strict Repeatable Cycle:** `2× Geode Pulse` → `Amethyst Attunement` → `3× Crystal Breaker` → `Amethyst Expulsion` → Repeat.',
           '**Tank Against the Wall, Raid Behind:** Active tank puts their **back to the outer wall** facing Amethrax away from the raid; everyone else stays strictly **behind or flanking** him.',
           '**Rotate Clockwise on Every Crystal:** Both *Amethyst Attunement* and *Amethyst Expulsion* spawn a ticking **Unstable Amethyst** crystal. Move boss and raid **clockwise** out of its damage radius immediately—killing him before the perimeter fills is the soft enrage.',
@@ -181,7 +182,7 @@
         roles: {
           tank: [
             '**Back to the Wall:** Stay pinned against the outer wall so *Crystal Breaker* knockback never punts you across the room or spins the boss.',
-            '**3× Crystal Breaker Swap:** Each hit wipes threat and applies **Jagged Wounds** (+50% Breaker dmg for 20s). Keep the off-tank slightly to the side (out of the cone!). **Hit 1:** Tank A soaks → Tank B instant-taunts. **Hit 2:** Tank B soaks → Tank A instant-taunts. **Hit 3:** Tank A soaks with *Jagged Wounds*—**pop major defensives/externals!**',
+            '**3× Crystal Breaker Swap:** Each hit wipes threat and applies **Jagged Wounds** (+50% Breaker dmg for **15s**, shortened from 20s Dec 16). Keep the off-tank slightly to the side (out of the cone!). **Hit 1:** Tank A soaks → Tank B instant-taunts. **Hit 2:** Tank B soaks → Tank A instant-taunts. **Hit 3:** Tank A soaks with *Jagged Wounds*—**pop major defensives/externals!**',
             'Immediately drag Amethrax clockwise along the wall away from every *Unstable Amethyst* spawn.'
           ],
           healer: [
@@ -444,7 +445,7 @@
         overall: [
           '**How to Unlock (Secret 9th Boss):** Defeat **Sonya Darkhallow** (progressing *The Darkened Glaive* chain), **cast any Resurrection spell on her corpse**, and talk to her — she opens a green-lit passage leading down to **Umbrinoth**. Explicitly **EXCLUDED from Dec 16 raid nerfs!**',
           '**Brutal 8:30 Berserk & Healer Check:** Requires roughly **~5,500 total raid DPS** alongside punishing healing throughput; most progression clears drop a second tank to run **1 Tank / 3 Healers / 6 DPS** with **Fire Resistance** gear/elixirs/auras for *Rain of Chaos*.',
-          '**Split Dispel Assignments (`Mark of Doom` & `Mark of Chaos`):** **Druids/Mages** decurse *Mark of Doom*; **Priests/Paladins** magic-dispel *Mark of Chaos* **only after the target steps out toward the wall** away from the stack!',
+          '**Split Dispel Assignments (`Mark of Doom` & `Mark of Chaos`):** **Druids/Mages** decurse *Mark of Doom*; **Priests/Paladins** magic-dispel *Mark of Chaos* **only after the target steps out toward the wall** away from the stack! *(Watch Hunter/Warlock pets — both Marks can occasionally target pets.)*',
           '**Threshold Demon Waves → 20% All-In Burn:** Handle **80% Fel Imps**, **60% Enraged Felguard**, and **40% Felhunters** cleanly. At **20% HP**, all mechanics converge — **ignore remaining adds/mechanics, pop every cooldown, and burn Umbrinoth** before 8:30!'
         ],
         roles: {
