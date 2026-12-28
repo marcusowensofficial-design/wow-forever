@@ -331,7 +331,7 @@ function initNavigation() {
       if (!isRestoringHistoryState) {
         const currentHash = (window.location.hash || '').toLowerCase().replace(/^#+/, '');
         const targetHash = (targetTab || '').toLowerCase();
-        if (currentHash !== targetHash && !currentHash.startsWith(targetHash + '/')) {
+        if (currentHash !== targetHash && !currentHash.startsWith(targetHash + '/') && !currentHash.startsWith(targetHash + '?')) {
           try {
             history.pushState({ tab: targetTab }, '', `#${targetTab}`);
           } catch {

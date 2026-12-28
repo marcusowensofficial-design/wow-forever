@@ -17,6 +17,16 @@
   };
   const Q_NAMES = ['Poor', 'Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'];
   const ALIAS = { intellect: 'int', strength: 'str', agility: 'agi', stamina: 'sta', spirit: 'spi' };
+  const COLLATOR = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+  const PRESETS = {
+    consumables: { label: '🧪 Raid Consumables', patch: { cat: 'consumable', onlyAH: true, minLvl: 45, maxLvl: 60, sort: 'ah', dir: -1 } },
+    trade: { label: '🌿 Herbs & Trade Goods', patch: { cat: 'trade', onlyAH: true, sort: 'trend_down', dir: -1 } },
+    enchanting: { label: '✨ Enchanting Mats', patch: { cat: 'trade:enchanting', onlyAH: true, sort: 'ah', dir: -1 } },
+    boe60: { label: '💎 Lv 50–60 BoE Epics', patch: { bind: 'BoE', minQuality: 4, minLvl: 50, maxLvl: 60, onlyAH: true, sort: 'ah', dir: -1 } },
+    new_boe: { label: '✦ New Forever BoEs', patch: { onlyNew: true, bind: 'BoE', onlyAH: true, sort: 'ah', dir: -1 } },
+    twink: { label: '⚔️ Twink 19–39 BoEs', patch: { bind: 'BoE', minQuality: 3, minLvl: 15, maxLvl: 39, onlyAH: true, sort: 'ah', dir: -1 } },
+    snipes: { label: '⚡ Instant Snipes', patch: { onlySnipes: true, onlyAH: true, sort: 'snipe', dir: -1 } }
+  };
 
   let state = {
     q: '',
@@ -31,7 +41,9 @@
     onlyAH: false,
     onlyFlips: false,
     onlyDeals: false,
+    onlySnipes: false,
     onlyWatch: false,
+    preset: '',
     minLvl: 1,
     maxLvl: 60,
     sort: 'new',
@@ -40,30 +52,57 @@
   };
   const INITIAL_STATE = { ...state };
   let listsListenerBound = false;
+  let urlHydrated = false;
   const MT = () => window.WOW_MARKET_TOOLS;
+
+  function applyHashParams() {
+    if (urlHydrated || typeof window === 'undefined') return null;
+    const raw = window.location.hash || '';
+    const qIdx = raw.indexOf('?');
+    if (qIdx < 0 || !raw.toLowerCase().startsWith('#database')) return null;
+    urlHydrated = true;
+    const p = new URLSearchParams(raw.slice(qIdx + 1));
+    if (p.has('preset') && PRESETS[p.get('preset')]) {
+      state = { ...INITIAL_STATE, ...PRESETS[p.get('preset')].patch, preset: p.get('preset') };
+    }
+    const strKeys = [['q', 'q'], ['cat', 'cat'], ['bind', 'bind'], ['inst', 'inst'], ['sort', 'sort']];
+    for (const [k, s] of strKeys) { if (p.has(k)) state[s] = p.get(k); }
+    if (p.has('cls')) state.cls = Number(p.get('cls'));
+    if (p.has('rar')) state.minQuality = Number(p.get('rar'));
+    if (p.has('min')) state.minLvl = Math.max(1, Math.min(60, Number(p.get('min')) || 1));
+    if (p.has('max')) state.maxLvl = Math.max(1, Math.min(60, Number(p.get('max')) || 60));
+    if (p.has('dir')) state.dir = Number(p.get('dir')) === 1 ? 1 : -1;
+    const flags = [['new', 'onlyNew'], ['drops', 'onlyDrops'], ['sets', 'onlySets'], ['ah', 'onlyAH'], ['flips', 'onlyFlips'], ['deals', 'onlyDeals'], ['snipes', 'onlySnipes']];
+    for (const [k, s] of flags) { if (p.get(k) === '1') state[s] = true; }
+    return p.get('view') || '';
+  }
+
+  function buildShareUrl() {
+    const p = new URLSearchParams();
+    for (const [k, v] of [['preset', state.preset], ['q', state.q], ['bind', state.bind], ['inst', state.inst]]) { if (v) p.set(k, v); }
+    if (state.cat !== 'all') p.set('cat', state.cat);
+    if (state.cls >= 0) p.set('cls', String(state.cls));
+    if (state.minQuality > 0) p.set('rar', String(state.minQuality));
+    if (state.minLvl > 1) p.set('min', String(state.minLvl));
+    if (state.maxLvl < 60) p.set('max', String(state.maxLvl));
+    for (const [k, v] of [['new', state.onlyNew], ['drops', state.onlyDrops], ['sets', state.onlySets], ['ah', state.onlyAH], ['flips', state.onlyFlips], ['deals', state.onlyDeals], ['snipes', state.onlySnipes]]) { if (v) p.set(k, '1'); }
+    if (state.sort !== 'new') p.set('sort', state.sort);
+    const qs = p.toString();
+    return `${window.location.href.split('#')[0]}#database${qs ? `?${qs}` : ''}`;
+  }
 
   let indexCache = null;
   let filteredIndices = [];
 
   function formatCopper(copper) {
+    if (MT()?.formatCopper) return MT().formatCopper(copper);
     const c = Math.round(Number(copper) || 0);
-    if (c <= 0) return '—';
-    const g = Math.floor(c / 10000);
-    const s = Math.floor((c % 10000) / 100);
-    const k = c % 100;
-    if (g > 0) return `${g.toLocaleString('en-US')}g${s > 0 ? ` ${s}s` : ''}`;
-    if (s > 0) return `${s}s${k > 0 ? ` ${k}c` : ''}`;
-    return `${k}c`;
+    return c <= 0 ? '—' : `${Math.floor(c / 10000)}g`;
   }
 
   function esc(str) {
-    return String(str == null ? '' : str).replace(/[&<>"']/g, (ch) => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[ch]));
+    if (MT()?.esc) return MT().esc(str);
+    return String(str == null ? '' : str).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   }
 
   function ensureIndex() {
@@ -732,6 +771,7 @@
       if (state.onlyAH && !(window.WOW_MARKET_SCAN_DATA?.prices?.[r[0]]?.minBuyout > 0)) continue;
       if (state.onlyFlips && !flipIds.has(r[0])) continue;
       if (state.onlyDeals && !(mt && mt.isDeal(mt.price(r[0])))) continue;
+      if (state.onlySnipes && !(mt && mt.isSnipe(mt.price(r[0])))) continue;
       if (state.onlyWatch && !watchIds.has(r[0])) continue;
 
       const req = r[4] || 1;
@@ -778,12 +818,29 @@
       const ra = rows[a];
       const rb = rows[b];
       if (sortMode === 'name') {
-        return ra[1] < rb[1] ? -1 * dir : ra[1] > rb[1] ? 1 * dir : ra[0] - rb[0];
+        const cmp = COLLATOR.compare(ra[1], rb[1]);
+        return cmp !== 0 ? cmp * dir : ra[0] - rb[0];
       }
       if (sortMode === 'deal' && mt) {
         const da = mt.isDeal(mt.price(ra[0])) ? mt.discount(mt.price(ra[0])) : -1;
         const db = mt.isDeal(mt.price(rb[0])) ? mt.discount(mt.price(rb[0])) : -1;
         if (da !== db) return db - da;
+      } else if (sortMode === 'snipe' && mt) {
+        const sa = mt.snipeInfo(mt.price(ra[0]))?.totalProfit ?? -1;
+        const sb = mt.snipeInfo(mt.price(rb[0]))?.totalProfit ?? -1;
+        if (sa !== sb) return sb - sa;
+      } else if ((sortMode === 'trend_up' || sortMode === 'trend_down') && mt) {
+        const ea = mt.price(ra[0]);
+        const eb = mt.price(rb[0]);
+        const okA = ea && mt.isListed(ea) && mt.historyPoints(ea).length >= 3;
+        const okB = eb && mt.isListed(eb) && mt.historyPoints(eb).length >= 3;
+        const ta = okA ? mt.pctChange(ea) : (sortMode === 'trend_up' ? -999 : 999);
+        const tb = okB ? mt.pctChange(eb) : (sortMode === 'trend_up' ? -999 : 999);
+        if (ta !== tb) return sortMode === 'trend_up' ? tb - ta : ta - tb;
+      } else if (sortMode === 'supply') {
+        const qa = window.WOW_MARKET_SCAN_DATA?.prices?.[ra[0]]?.qty || 0;
+        const qb = window.WOW_MARKET_SCAN_DATA?.prices?.[rb[0]]?.qty || 0;
+        if (qa !== qb) return (qa > qb ? 1 : -1) * dir;
       } else if (sortMode === 'ah') {
         const pa = window.WOW_MARKET_SCAN_DATA?.prices?.[ra[0]]?.minBuyout || 0;
         const pb = window.WOW_MARKET_SCAN_DATA?.prices?.[rb[0]]?.minBuyout || 0;
@@ -852,14 +909,31 @@
     const marketPrice = marketEntry?.minBuyout || 0;
     const isArbitrage = marketPrice > 0 && sell > marketPrice;
     const mt = MT();
+    const ch = window.WOW_MARKET_CHARTS;
     const deal = mt && mt.isDeal(marketEntry);
+    const snipe = mt && mt.snipeInfo(marketEntry);
     const watched = mt && mt.watchlist.has(id);
     const flipQty = marketEntry?.qty || 1;
+    const delta = mt && marketEntry ? mt.pctChange(marketEntry) : 0;
+    const miniSpark = ch && marketEntry ? ch.miniSparklineSvg(marketEntry, 62, 18) : '';
+    const deltaHtml = miniSpark
+      ? `<span style="display:inline-flex;align-items:center;gap:0.3rem;margin-top:0.12rem;justify-content:flex-end;">${miniSpark}<span style="font-size:0.69rem;font-weight:700;color:${delta >= 0.08 ? '#4ade80' : (delta <= -0.08 ? '#f472b6' : '#94a3b8')};" title="Current price vs historical median">${mt.formatSignedPct(delta)}</span></span>`
+      : '';
     const priceDisplay = marketPrice > 0
-      ? `<span style="color:#facc15;font-weight:700;" title="Live PvE AH Buyout (${flipQty} available)">${formatCopper(marketPrice)}</span>${isArbitrage ? `<span style="display:block;color:#4ade80;font-size:0.72rem;font-weight:700;" title="Buy and vendor: ${formatCopper(sell - marketPrice)} each">+${formatCopper(sell - marketPrice)} Flip${flipQty > 1 ? ` (×${flipQty} = ${formatCopper((sell - marketPrice) * flipQty)})` : ''}</span>` : `<span style="display:block;color:#64748b;font-size:0.72rem;">${flipQty} on AH</span>`}${deal ? `<span style="display:block;color:#f472b6;font-size:0.72rem;font-weight:700;" title="Usually goes for about ${formatCopper(mt.typicalLow(marketEntry))} at the low end">🏷 −${Math.round(mt.discount(marketEntry) * 100)}% vs usual</span>` : ''}${mt && marketEntry ? `<span style="display:block;margin-top:0.15rem;">${mt.sellHintChip(marketEntry)}</span>` : ''}`
+      ? `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.06rem;">
+          <span style="color:#facc15;font-weight:700;" title="Live PvE AH Buyout (${flipQty} available${marketEntry?.s ? ` · Next tier ${formatCopper(marketEntry.s)}` : ''})">${formatCopper(marketPrice)}</span>
+          ${isArbitrage ? `<span style="color:#4ade80;font-size:0.72rem;font-weight:700;" title="Buy and vendor: ${formatCopper(sell - marketPrice)} each">+${formatCopper(sell - marketPrice)} Flip${flipQty > 1 ? ` (×${flipQty})` : ''}</span>` : `<span style="color:#64748b;font-size:0.71rem;">${flipQty.toLocaleString()} on AH</span>`}
+          ${deltaHtml}
+          ${snipe ? `<span style="color:#4ade80;font-size:0.7rem;font-weight:700;" title="Tier 1 is ${Math.round(snipe.pctOff * 100)}% under Tier 2 (${formatCopper(snipe.secondBuyout)})">⚡ Snipe +${formatCopper(snipe.unitProfit)}</span>` : ''}
+          ${deal ? `<span style="color:#f472b6;font-size:0.7rem;font-weight:700;" title="Usually goes for about ${formatCopper(mt.typicalLow(marketEntry))} at the low end">🏷 −${Math.round(mt.discount(marketEntry) * 100)}% vs usual</span>` : ''}
+          ${mt && marketEntry ? `<span>${mt.sellHintChip(marketEntry)}</span>` : ''}
+        </div>`
       : `<span style="color:#94a3b8;font-size:0.78rem;">Vendor: ${formatCopper(sell)}</span>`;
     const starBtn = mt && marketPrice > 0
       ? `<button type="button" data-star-id="${id}" aria-pressed="${watched}" aria-label="${watched ? 'Stop watching' : 'Watch'} ${esc(name)}" title="${watched ? 'Watching. Click to stop' : 'Watch this item for a price drop'}" style="background:none;border:none;padding:0 0.1rem;cursor:pointer;font-size:0.95rem;line-height:1;color:${watched ? '#fbbf24' : '#475569'};">${watched ? '★' : '☆'}</button>`
+      : '';
+    const listBtn = mt && marketPrice > 0
+      ? `<button type="button" class="mkt-mini-btn" data-db-shop-id="${id}" data-db-shop-name="${esc(name)}" title="Add to your shopping list for /fm list">+ List</button>`
       : '';
 
     const bindBadge = bind
@@ -882,8 +956,12 @@
             <div style="min-width:0;">
               <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
                 ${starBtn}
+                <button type="button" class="mkt-row-item-btn" data-inspect-id="${id}" data-inspect-name="${esc(name)}"
+                        style="color:${Q_COLORS[q]};">${esc(name)}</button>
                 <a href="https://www.wowhead.com/forever/item=${id}" target="_blank" rel="noopener noreferrer"
-                   style="color:${Q_COLORS[q]};font-weight:700;text-decoration:none;">${esc(name)}</a>
+                   title="Open ${esc(name)} on Wowhead Forever" aria-label="Open ${esc(name)} on Wowhead Forever"
+                   style="color:#64748b;font-size:0.72rem;text-decoration:none;">↗</a>
+                ${listBtn}
                 ${isNew ? '<span style="background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.4);padding:0.05rem 0.38rem;border-radius:4px;font-size:0.66rem;font-weight:800;letter-spacing:0.04em;">NEW IN FOREVER</span>' : ''}
                 ${window.WOW_GEAR_SETS_ITEM_MAP && window.WOW_GEAR_SETS_ITEM_MAP[id] ? `<button type="button" onclick="event.stopPropagation(); window.openGearSetModal(${window.WOW_GEAR_SETS_ITEM_MAP[id].setId})" style="background:rgba(168,85,247,0.18);color:#c084fc;border:1px solid rgba(168,85,247,0.38);padding:0.04rem 0.38rem;border-radius:4px;font-size:0.66rem;font-weight:700;cursor:pointer;" title="View Set Details">Set: ${esc(window.WOW_GEAR_SETS_ITEM_MAP[id].setName)}</button>` : ''}
                 <span style="color:#64748b;font-size:0.72rem;">#${id}</span>
@@ -940,7 +1018,7 @@
     }
   }
 
-  window.renderCodexItemDatabase = function () {
+  window.renderCodexItemDatabase = function (overrideState = null) {
     const mount = document.getElementById('codex-database-mount');
     if (!mount) return;
     const idx = ensureIndex();
@@ -952,6 +1030,28 @@
       return;
     }
 
+    if (overrideState && typeof overrideState === 'object') {
+      if (overrideState.preset && PRESETS[overrideState.preset]) {
+        state = { ...INITIAL_STATE, ...PRESETS[overrideState.preset].patch, preset: overrideState.preset };
+      } else {
+        state = { ...INITIAL_STATE, ...overrideState };
+      }
+    } else {
+      const requestedView = applyHashParams();
+      if (requestedView === 'pulse' && typeof window.renderMarketPulse === 'function') {
+        window.renderMarketPulse();
+        return;
+      }
+      if (requestedView === 'craft' && typeof window.renderCraftProfitFinder === 'function') {
+        window.renderCraftProfitFinder();
+        return;
+      }
+      if (requestedView === 'de' && typeof window.renderDisenchantFlips === 'function') {
+        window.renderDisenchantFlips();
+        return;
+      }
+    }
+
     const { db, meta } = idx;
     const instEntries = Object.entries(meta.inst || {});
     const market = window.WOW_MARKET_SCAN_DATA;
@@ -960,24 +1060,42 @@
     const scanDateStr = market?.lastScanTime ? new Date(market.lastScanTime * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
     const mtools = MT();
     const age = mtools ? mtools.scanAge() : null;
-    const dealCount = mtools ? Object.values(market?.prices || {}).filter((p) => mtools.isDeal(p)).length : 0;
+    const allMarketVals = Object.values(market?.prices || {});
+    const dealCount = mtools ? allMarketVals.filter((p) => mtools.isDeal(p)).length : 0;
+    const snipeCount = mtools ? allMarketVals.filter((p) => mtools.isSnipe(p)).length : 0;
     const pillStyle = (rgb, on) => `display:inline-flex;align-items:center;gap:0.35rem;padding:0.2rem 0.6rem;border-radius:999px;background:rgba(${rgb},${on ? 0.32 : 0.12});border:1px solid rgba(${rgb},0.45);font-size:0.75rem;font-weight:700;cursor:pointer;`;
     const watchLabel = () => {
       const n = mtools.watchlist.ids().length;
       const hits = mtools.watchlist.hits().length;
       return `Watchlist (${n})${hits ? ` · ${hits} at target!` : ''}`;
     };
+    const pulseStripHtml = typeof window.buildMarketPulseStripHtml === 'function' ? window.buildMarketPulseStripHtml() : '';
+    const colAriaSort = (key) => {
+      if (state.sort === key) return ` aria-sort="${state.dir === 1 ? 'ascending' : 'descending'}"`;
+      if (key === 'ah' && state.sort === 'ah_asc') return ' aria-sort="ascending"';
+      return '';
+    };
 
     mount.innerHTML = `
-      <div class="codex-db-wrapper" style="display:flex;flex-direction:column;gap:1.1rem;">
-        <div class="section-heading-bar" style="margin-bottom:0.25rem;">
+      <div class="codex-db-wrapper" style="display:flex;flex-direction:column;gap:1.05rem;">
+        <div class="section-heading-bar" style="margin-bottom:0.2rem;">
           <div>
             <h2><span>📦</span> WoW Forever Item Database &amp; Market (${db.totalItems.toLocaleString('en-US')} Items)</h2>
-            <p class="section-subtext">Search every weapon, armor piece, recipe, reagent, and boss drop extracted directly from the Build 1.60.1.71619 game client — including ${db.newInForeverItems.toLocaleString('en-US')} brand-new Classic+ items, ${db.revealedItems.toLocaleString('en-US')} detailed items, and live BoE auction valuations.</p>
-            <div style="display:flex;align-items:center;gap:0.6rem;margin-top:0.4rem;flex-wrap:wrap;">
+            <p class="section-subtext">Search every weapon, armor piece, recipe, reagent, and boss drop extracted directly from the Build 1.60.1.71619 game client — including ${db.newInForeverItems.toLocaleString('en-US')} brand-new Classic+ items, ${db.revealedItems.toLocaleString('en-US')} detailed items, live BoE valuations, and ${(market?.historyDays?.length || 14)}-scan price graphs.</p>
+            <div style="display:flex;align-items:center;gap:0.55rem;margin-top:0.45rem;flex-wrap:wrap;">
               <span style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.2rem 0.6rem;border-radius:999px;background:${age?.stale ? 'rgba(239,68,68,0.14)' : 'rgba(234,179,8,0.12)'};border:1px solid ${age?.stale ? 'rgba(239,68,68,0.4)' : 'rgba(234,179,8,0.3)'};color:${age?.stale ? '#fca5a5' : '#facc15'};font-size:0.75rem;font-weight:600;" title="${marketCount > 0 ? `Scanned ${scanDateStr} on ${market.activeRealm || 'PvE'}${market.sources > 1 ? ` from ${market.sources} players' scans` : ''}` : 'Requires ForeverMarket in-game scan'}">
-                <span>💰</span> ${marketCount > 0 ? `PvE AH: ${marketCount.toLocaleString('en-US')} Prices (scanned ${age ? age.ago : scanDateStr})${age?.stale ? ' · prices may have moved' : ''}` : 'AH Pricing Ready'}
+                <span>💰</span> ${marketCount > 0 ? `${esc(market.activeRealm || 'PvE AH')}: ${marketCount.toLocaleString('en-US')} Prices (${age ? age.ago : scanDateStr})${age?.stale ? ' · stale' : ''}` : 'AH Pricing Ready'}
               </span>
+              ${marketCount > 0 && typeof window.renderMarketPulse === 'function' ? `
+                <button type="button" id="codex-db-pulse-pill" style="${pillStyle('56,189,248', true)}color:#bae6fd;" title="Open Market Pulse: Raid Night Baskets, Movers, Snipes, Volatility & Weekly Timing">
+                  <span>📈</span> Market Pulse →
+                </button>
+              ` : ''}
+              ${mtools && marketCount > 0 && snipeCount > 0 ? `
+                <button type="button" id="codex-db-snipes-pill" aria-pressed="${state.onlySnipes}" style="${pillStyle('74,222,128', state.onlySnipes)}color:#4ade80;" title="Tier 1 buyout ≥22% below Tier 2 (instant relist snipes)">
+                  <span>⚡</span> ${snipeCount} Snipes ${state.onlySnipes ? '✓' : ''}
+                </button>
+              ` : ''}
               ${flipsCount > 0 ? `
                 <button type="button" id="codex-db-flips-pill" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.2rem 0.6rem;border-radius:999px;background:${state.onlyFlips ? 'rgba(249,115,22,0.35)' : 'rgba(249,115,22,0.14)'};border:1px solid rgba(249,115,22,0.5);color:#fb923c;font-size:0.75rem;font-weight:700;cursor:pointer;" title="Toggle guaranteed vendor arbitrage flips">
                   <span>🔥</span> ${flipsCount} Vendor Flips ${state.onlyFlips ? '✓' : ''}
@@ -1000,15 +1118,20 @@
                 <button type="button" id="codex-db-watch-pill" aria-pressed="${state.onlyWatch}" style="${pillStyle('251,191,36', state.onlyWatch)}color:#fbbf24;" title="Starred items. Click to filter; open your lists from the 🛒 button">
                   <span>⭐</span> <span id="codex-db-watch-label">${watchLabel()}</span> ${state.onlyWatch ? '✓' : ''}
                 </button>
-                <button type="button" id="codex-db-lists-pill" style="${pillStyle('56,189,248', false)}color:#7dd3fc;" title="Your watchlist alert prices and shopping list">
+                <button type="button" id="codex-db-lists-pill" style="${pillStyle('56,189,248', false)}color:#7dd3fc;" title="Your watchlist alert prices, shopping list, and My Realm AH upload">
                   <span>🛒</span> <span id="codex-db-shop-label">Lists (${mtools.shopping.count()})</span>
                 </button>
               ` : ''}
-              <span style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.2rem 0.6rem;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#7dd3fc;font-size:0.75rem;font-weight:600;">
-                <span>🏰</span> 28 Dungeon Boss Drop Tables
-              </span>
             </div>
           </div>
+        </div>
+
+        ${pulseStripHtml}
+
+        <!-- Quick Filter Presets -->
+        <div class="mkt-preset-bar" aria-label="Quick market presets">
+          <span style="font-size:0.72rem;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Quick Views:</span>
+          ${Object.entries(PRESETS).map(([k, p]) => `<button type="button" class="mkt-preset-btn ${state.preset === k ? 'active' : ''}" data-db-preset="${k}">${p.label}</button>`).join('')}
         </div>
 
         <!-- Filter Controls Bar -->
@@ -1037,17 +1160,17 @@
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;justify-content:space-between;">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;">
               <select id="codex-db-rar" aria-label="Filter items by minimum rarity" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:0.38rem 0.55rem;font-size:0.8rem;">
-                <option value="0">Any Rarity</option>
-                <option value="2">Uncommon (Green) &amp; Up</option>
-                <option value="3">Rare (Blue) &amp; Up</option>
-                <option value="4">Epic (Purple) &amp; Up</option>
-                <option value="5">Legendary Only</option>
+                <option value="0" ${state.minQuality === 0 ? 'selected' : ''}>Any Rarity</option>
+                <option value="2" ${state.minQuality === 2 ? 'selected' : ''}>Uncommon (Green) &amp; Up</option>
+                <option value="3" ${state.minQuality === 3 ? 'selected' : ''}>Rare (Blue) &amp; Up</option>
+                <option value="4" ${state.minQuality === 4 ? 'selected' : ''}>Epic (Purple) &amp; Up</option>
+                <option value="5" ${state.minQuality === 5 ? 'selected' : ''}>Legendary Only</option>
               </select>
 
               <select id="codex-db-bind" aria-label="Filter items by binding type" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:0.38rem 0.55rem;font-size:0.8rem;">
-                <option value="">Any Binding</option>
-                <option value="BoP">Bind on Pickup (BoP)</option>
-                <option value="BoE">Bind on Equip (BoE)</option>
+                <option value="" ${state.bind === '' ? 'selected' : ''}>Any Binding</option>
+                <option value="BoP" ${state.bind === 'BoP' ? 'selected' : ''}>Bind on Pickup (BoP)</option>
+                <option value="BoE" ${state.bind === 'BoE' ? 'selected' : ''}>Bind on Equip (BoE)</option>
               </select>
 
               <div style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;color:#cbd5e1;">
@@ -1078,18 +1201,23 @@
               </label>
             </div>
 
-            <div style="display:flex;align-items:center;gap:0.55rem;">
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
               <select id="codex-db-sort" aria-label="Sort item database results" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:0.38rem 0.55rem;font-size:0.8rem;">
                 <option value="new" ${state.sort === 'new' ? 'selected' : ''}>Sort: Newest / Forever First</option>
                 <option value="ah" ${state.sort === 'ah' ? 'selected' : ''}>Sort: AH Buyout (High → Low)</option>
                 <option value="ah_asc" ${state.sort === 'ah_asc' ? 'selected' : ''}>Sort: AH Buyout (Low → High)</option>
-                <option value="deal" ${state.sort === 'deal' ? 'selected' : ''}>Sort: Biggest Deal</option>
+                <option value="snipe" ${state.sort === 'snipe' ? 'selected' : ''}>Sort: Biggest Instant Snipe</option>
+                <option value="deal" ${state.sort === 'deal' ? 'selected' : ''}>Sort: Biggest Historical Deal</option>
+                <option value="trend_down" ${state.sort === 'trend_down' ? 'selected' : ''}>Sort: Trending Down (Biggest Dips)</option>
+                <option value="trend_up" ${state.sort === 'trend_up' ? 'selected' : ''}>Sort: Trending Up (Biggest Surges)</option>
+                <option value="supply" ${state.sort === 'supply' ? 'selected' : ''}>Sort: Most Listed (AH Supply)</option>
                 <option value="ilvl" ${state.sort === 'ilvl' ? 'selected' : ''}>Sort: Item Level (High → Low)</option>
                 <option value="req" ${state.sort === 'req' ? 'selected' : ''}>Sort: Req Level (High → Low)</option>
                 <option value="quality" ${state.sort === 'quality' ? 'selected' : ''}>Sort: Rarity (High → Low)</option>
                 <option value="sell" ${state.sort === 'sell' ? 'selected' : ''}>Sort: Vendor Value (High → Low)</option>
                 <option value="name" ${state.sort === 'name' ? 'selected' : ''}>Sort: Name (A → Z)</option>
               </select>
+              <button type="button" id="codex-db-share" style="background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35);border-radius:6px;padding:0.38rem 0.65rem;font-size:0.78rem;font-weight:600;cursor:pointer;" title="Copy shareable link to this filtered view">🔗 Share</button>
               <button type="button" id="codex-db-reset" style="background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid rgba(239,68,68,0.35);border-radius:6px;padding:0.38rem 0.7rem;font-size:0.78rem;font-weight:600;cursor:pointer;">Reset Filters</button>
             </div>
           </div>
@@ -1098,20 +1226,22 @@
         <!-- Results Status Bar -->
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;padding:0 0.25rem;">
           <strong id="codex-db-count" style="color:#f5d061;font-size:0.92rem;">Loading...</strong>
-          <span style="font-size:0.78rem;color:#94a3b8;">💡 Hover any item for its full tooltip, click the item name to view on Wowhead Forever, or click a Boss name to open its Dungeon Loot Table.</span>
+          <span role="status" id="codex-db-sort-status" class="mkt-sr-only"></span>
+          <span style="font-size:0.78rem;color:#94a3b8;">💡 Click any item name for full price charts, order-book depth &amp; craft analysis; hover for quick tooltip.</span>
         </div>
 
         <!-- Results Table -->
-        <div class="table-responsive-wrapper" style="background:rgba(15,23,42,0.65);border:1px solid var(--border-subtle);border-radius:var(--radius-md);overflow-x:auto;">
-          <table style="width:100%;border-collapse:collapse;">
+        <div class="mkt-table-region table-responsive-wrapper" tabindex="0" role="region" aria-labelledby="codex-db-count">
+          <table style="width:100%;border-collapse:collapse;min-width:660px;">
+            <caption class="mkt-sr-only">WoW Forever Item Database and Auction House Market</caption>
             <thead>
               <tr style="border-bottom:2px solid var(--border-subtle);text-align:left;font-size:0.76rem;color:var(--text-gold);text-transform:uppercase;letter-spacing:0.06em;background:rgba(0,0,0,0.25);">
-                <th style="padding:0.65rem;">Item &amp; Stats</th>
-                <th style="padding:0.65rem;">Drop Source / Instance</th>
-                <th style="padding:0.65rem;text-align:center;">Bind</th>
-                <th style="padding:0.65rem;text-align:right;">Req</th>
-                <th style="padding:0.65rem;text-align:right;">iLvl</th>
-                <th style="padding:0.65rem;text-align:right;">Value / AH</th>
+                <th scope="col"${colAriaSort('name')}><button type="button" class="mkt-sort-btn" data-col-sort="name" aria-description="Sortable">Item &amp; Stats</button></th>
+                <th scope="col" style="padding:0.65rem;">Drop Source / Instance</th>
+                <th scope="col" style="padding:0.65rem;text-align:center;">Bind</th>
+                <th scope="col"${colAriaSort('req')}><button type="button" class="mkt-sort-btn align-right" data-col-sort="req" aria-description="Sortable">Req</button></th>
+                <th scope="col"${colAriaSort('ilvl')}><button type="button" class="mkt-sort-btn align-right" data-col-sort="ilvl" aria-description="Sortable">iLvl</button></th>
+                <th scope="col"${colAriaSort('ah')}><button type="button" class="mkt-sort-btn align-right" data-col-sort="ah" aria-description="Sortable">Value / AH &amp; Trend</button></th>
               </tr>
             </thead>
             <tbody id="codex-db-tbody"></tbody>
@@ -1170,6 +1300,18 @@
         if (e.target.closest('button')) {
           hideCodexItemTooltip();
         }
+        const insp = e.target.closest('[data-inspect-id]');
+        if (insp && typeof window.openCodexItemModal === 'function') {
+          window.openCodexItemModal(Number(insp.dataset.inspectId), insp.dataset.inspectName || '');
+          return;
+        }
+        const shopBtn = e.target.closest('[data-db-shop-id]');
+        if (shopBtn && MT()) {
+          MT().shopping.add(Number(shopBtn.dataset.dbShopId), 1, 0, shopBtn.dataset.dbShopName || '');
+          shopBtn.textContent = '✓ Listed';
+          shopBtn.classList.add('added');
+          return;
+        }
         const star = e.target.closest('[data-star-id]');
         if (star && MT()) {
           const on = MT().watchlist.toggle(Number(star.dataset.starId));
@@ -1188,30 +1330,87 @@
       updateTableOnly(mount, false);
     };
 
+    // Pulse strip quick clicks & preset chips
+    mount.querySelectorAll('[data-pulse-inspect]').forEach((btn) => {
+      btn.addEventListener('click', () => window.openCodexItemModal?.(Number(btn.dataset.pulseInspect)));
+    });
+    mount.querySelector('#mkt-strip-open-pulse')?.addEventListener('click', () => {
+      hideCodexItemTooltip();
+      window.renderMarketPulse?.();
+    });
+    mount.querySelectorAll('[data-db-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.dbPreset;
+        if (state.preset === key) {
+          state = { ...INITIAL_STATE };
+        } else if (PRESETS[key]) {
+          state = { ...INITIAL_STATE, ...PRESETS[key].patch, preset: key };
+        }
+        window.renderCodexItemDatabase();
+      });
+    });
+
+    // Sortable column header buttons with aria-sort management
+    mount.querySelectorAll('[data-col-sort]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const colKey = btn.dataset.colSort;
+        if (state.sort === colKey) {
+          state.dir = state.dir === 1 ? -1 : 1;
+        } else if (colKey === 'ah' && state.sort === 'ah_asc') {
+          state.sort = 'ah';
+          state.dir = -1;
+        } else {
+          state.sort = colKey;
+          state.dir = colKey === 'name' ? 1 : -1;
+        }
+        const sortSel = mount.querySelector('#codex-db-sort');
+        if (sortSel) sortSel.value = state.sort;
+        mount.querySelectorAll('thead th').forEach((th) => th.removeAttribute('aria-sort'));
+        const activeTh = btn.closest('th');
+        const dirLabel = state.dir === 1 ? 'ascending' : 'descending';
+        if (activeTh) activeTh.setAttribute('aria-sort', dirLabel);
+        refresh();
+        const statusEl = mount.querySelector('#codex-db-sort-status');
+        if (statusEl) statusEl.textContent = `Sorted by ${btn.textContent.trim()}, ${dirLabel}, ${filteredIndices.length} items`;
+      });
+    });
+
     let timer = null;
     mount.querySelector('#codex-db-search')?.addEventListener('input', (e) => {
       state.q = e.target.value.trim();
+      state.preset = '';
       clearTimeout(timer);
       timer = setTimeout(refresh, 90);
     });
-    mount.querySelector('#codex-db-cat')?.addEventListener('change', (e) => { state.cat = e.target.value; refresh(); });
-    mount.querySelector('#codex-db-cls')?.addEventListener('change', (e) => { state.cls = Number(e.target.value); refresh(); });
-    mount.querySelector('#codex-db-inst')?.addEventListener('change', (e) => { state.inst = e.target.value; refresh(); });
-    mount.querySelector('#codex-db-rar')?.addEventListener('change', (e) => { state.minQuality = Number(e.target.value); refresh(); });
-    mount.querySelector('#codex-db-bind')?.addEventListener('change', (e) => { state.bind = e.target.value; refresh(); });
-    mount.querySelector('#codex-db-minlvl')?.addEventListener('input', (e) => { state.minLvl = Math.max(1, Math.min(60, Number(e.target.value) || 1)); refresh(); });
-    mount.querySelector('#codex-db-maxlvl')?.addEventListener('input', (e) => { state.maxLvl = Math.max(1, Math.min(60, Number(e.target.value) || 60)); refresh(); });
-    mount.querySelector('#codex-db-new')?.addEventListener('change', (e) => { state.onlyNew = e.target.checked; refresh(); });
-    mount.querySelector('#codex-db-drops')?.addEventListener('change', (e) => { state.onlyDrops = e.target.checked; refresh(); });
-    mount.querySelector('#codex-db-sets')?.addEventListener('change', (e) => { state.onlySets = e.target.checked; refresh(); });
-    mount.querySelector('#codex-db-ah')?.addEventListener('change', (e) => { state.onlyAH = e.target.checked; refresh(); });
+    mount.querySelector('#codex-db-cat')?.addEventListener('change', (e) => { state.cat = e.target.value; state.preset = ''; refresh(); });
+    mount.querySelector('#codex-db-cls')?.addEventListener('change', (e) => { state.cls = Number(e.target.value); state.preset = ''; refresh(); });
+    mount.querySelector('#codex-db-inst')?.addEventListener('change', (e) => { state.inst = e.target.value; state.preset = ''; refresh(); });
+    mount.querySelector('#codex-db-rar')?.addEventListener('change', (e) => { state.minQuality = Number(e.target.value); state.preset = ''; refresh(); });
+    mount.querySelector('#codex-db-bind')?.addEventListener('change', (e) => { state.bind = e.target.value; state.preset = ''; refresh(); });
+    mount.querySelector('#codex-db-minlvl')?.addEventListener('input', (e) => { state.minLvl = Math.max(1, Math.min(60, Number(e.target.value) || 1)); state.preset = ''; refresh(); });
+    mount.querySelector('#codex-db-maxlvl')?.addEventListener('input', (e) => { state.maxLvl = Math.max(1, Math.min(60, Number(e.target.value) || 60)); state.preset = ''; refresh(); });
+    mount.querySelector('#codex-db-new')?.addEventListener('change', (e) => { state.onlyNew = e.target.checked; state.preset = ''; refresh(); });
+    mount.querySelector('#codex-db-drops')?.addEventListener('change', (e) => { state.onlyDrops = e.target.checked; state.preset = ''; refresh(); });
+    mount.querySelector('#codex-db-sets')?.addEventListener('change', (e) => { state.onlySets = e.target.checked; state.preset = ''; refresh(); });
+    mount.querySelector('#codex-db-ah')?.addEventListener('change', (e) => { state.onlyAH = e.target.checked; state.preset = ''; refresh(); });
+    mount.querySelector('#codex-db-pulse-pill')?.addEventListener('click', () => {
+      hideCodexItemTooltip();
+      window.renderMarketPulse();
+    });
+    mount.querySelector('#codex-db-snipes-pill')?.addEventListener('click', () => {
+      state.onlySnipes = !state.onlySnipes;
+      state.preset = state.onlySnipes ? 'snipes' : '';
+      if (state.onlySnipes) { state.onlyAH = true; state.sort = 'snipe'; state.dir = -1; }
+      window.renderCodexItemDatabase();
+    });
     mount.querySelector('#codex-db-flips-pill')?.addEventListener('click', () => {
       state.onlyFlips = !state.onlyFlips;
+      state.preset = '';
       if (state.onlyFlips) {
         state.onlyAH = true;
         state.sort = 'ah_asc';
       }
-      refresh();
+      window.renderCodexItemDatabase();
     });
     mount.querySelector('#codex-db-craft-pill')?.addEventListener('click', () => {
       hideCodexItemTooltip();
@@ -1223,23 +1422,36 @@
     });
     mount.querySelector('#codex-db-deals-pill')?.addEventListener('click', () => {
       state.onlyDeals = !state.onlyDeals;
+      state.preset = '';
       if (state.onlyDeals) { state.sort = 'deal'; state.dir = -1; }
       window.renderCodexItemDatabase();
     });
     mount.querySelector('#codex-db-watch-pill')?.addEventListener('click', () => {
       state.onlyWatch = !state.onlyWatch;
+      state.preset = '';
       window.renderCodexItemDatabase();
     });
     mount.querySelector('#codex-db-lists-pill')?.addEventListener('click', () => {
       if (typeof window.openMarketPanel === 'function') window.openMarketPanel(MT()?.watchlist.hits().length ? 'watch' : 'shop');
     });
+    mount.querySelector('#codex-db-share')?.addEventListener('click', (e) => {
+      const url = buildShareUrl();
+      const btn = e.currentTarget;
+      try { history.replaceState(null, '', url.slice(url.indexOf('#'))); } catch { /* ignore */ }
+      const done = () => { btn.textContent = '✓ Link Copied'; setTimeout(() => { btn.textContent = '🔗 Share'; }, 1600); };
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(done, done);
+      else done();
+    });
     if (!listsListenerBound && mtools) {
       listsListenerBound = true;
-      window.addEventListener('wowf-market-change', () => {
+      window.addEventListener('wowf-market-change', (ev) => {
         const w = document.getElementById('codex-db-watch-label');
         const s = document.getElementById('codex-db-shop-label');
         if (w) w.textContent = watchLabel();
         if (s) s.textContent = `Lists (${MT().shopping.count()})`;
+        if (ev?.detail?.key === 'realm' && document.querySelector('#codex-database-mount .codex-db-wrapper')) {
+          window.renderCodexItemDatabase();
+        }
       });
     }
     mount.querySelector('#codex-db-sort')?.addEventListener('change', (e) => {
@@ -1249,6 +1461,7 @@
     });
     mount.querySelector('#codex-db-reset')?.addEventListener('click', () => {
       state = { ...INITIAL_STATE };
+      try { history.replaceState(null, '', '#database'); } catch { /* ignore */ }
       window.renderCodexItemDatabase();
     });
     mount.querySelector('#codex-db-more')?.addEventListener('click', () => {

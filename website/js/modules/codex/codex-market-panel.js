@@ -93,7 +93,10 @@
       </tr></thead><tbody>${rows}</tbody></table>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-top:0.7rem;">
         <strong style="color:#facc15;">Estimated cost: ${t.formatCopper(t.shopping.total(), { zero: true })}</strong>
-        <button type="button" id="mkt-shop-clear" style="background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid rgba(239,68,68,0.35);border-radius:6px;padding:0.3rem 0.65rem;font-size:0.76rem;cursor:pointer;">Clear list</button>
+        <div style="display:flex;gap:0.4rem;">
+          <button type="button" id="mkt-shop-copy-txt" style="background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35);border-radius:6px;padding:0.3rem 0.65rem;font-size:0.76rem;cursor:pointer;">📋 Copy Text</button>
+          <button type="button" id="mkt-shop-clear" style="background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid rgba(239,68,68,0.35);border-radius:6px;padding:0.3rem 0.65rem;font-size:0.76rem;cursor:pointer;">Clear list</button>
+        </div>
       </div>
       <div style="margin-top:0.9rem;padding:0.75rem;border-radius:8px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);">
         <div style="color:#7dd3fc;font-weight:700;font-size:0.82rem;margin-bottom:0.35rem;">Take it in game</div>
@@ -126,37 +129,122 @@
       </div>`;
   }
 
-  function applyCustomScanText(text, fileName) {
+  function parseLuaUpload(text, fileName) {
     const prices = {};
+    const daySet = new Set();
     let realmName = fileName.replace(/\.[^.]+$/, '') || 'Custom_Realm';
+    const rMatch = text.match(/\["([A-Za-z0-9_ -]+_(?:Horde|Alliance))"\]/);
+    if (rMatch) realmName = rMatch[1];
+    const scanMatch = text.match(/\["lastScanTime"\]\s*=\s*(\d+)/);
+    const lastScanTime = scanMatch ? Number(scanMatch[1]) : Math.floor(Date.now() / 1000);
+    const scanDay = Math.floor(lastScanTime / 86400);
+
+    // Walk top-level [itemId] = { ... } blocks so we capture order-book & history fields too
+    const startRe = /\[(\d+)\]\s*=\s*\{/g;
+    let m;
+    while ((m = startRe.exec(text)) !== null) {
+      const id = Number(m[1]);
+      if (!(id > 0)) continue;
+      let depth = 1;
+      let pos = m.index + m[0].length;
+      while (pos < text.length && depth > 0) {
+        const ch = text[pos++];
+        if (ch === '{') depth++;
+        else if (ch === '}') depth--;
+      }
+      const block = text.slice(m.index + m[0].length, pos - 1);
+      // Strip nested variants block so we read the item's own top-level metrics
+      const clean = block.replace(/\["variants"\]\s*=\s*\{[\s\S]*?\n\t+\},?/g, '');
+      const minM = clean.match(/\["minBuyout"\]\s*=\s*(\d+)/);
+      if (!minM) continue;
+      const minBuyout = Number(minM[1]);
+      if (!(minBuyout > 0)) continue;
+
+      const qty = Number(clean.match(/\["qty"\]\s*=\s*(\d+)/)?.[1]) || 1;
+      const minQty = Number(clean.match(/\["minQty"\]\s*=\s*(\d+)/)?.[1]) || 0;
+      const secondBuyout = Number(clean.match(/\["secondBuyout"\]\s*=\s*(\d+)/)?.[1]) || 0;
+      const listings = Number(clean.match(/\["listings"\]\s*=\s*(\d+)/)?.[1]) || 0;
+      const scanMed = Number(clean.match(/\["median"\]\s*=\s*(\d+)/)?.[1]) || 0;
+      const lastSeen = Number(clean.match(/\["lastSeen"\]\s*=\s*(\d+)/)?.[1]) || lastScanTime;
+      const nameM = clean.match(/\["name"\]\s*=\s*"([^"]+)"/);
+
+      const histMap = {};
+      const histBlock = clean.match(/\["history"\]\s*=\s*\{([^}]*)\}/);
+      if (histBlock) {
+        const hRe = /\[(?:"?)(\d+)(?:"?)\]\s*=\s*(\d+)/g;
+        let hm;
+        while ((hm = hRe.exec(histBlock[1])) !== null) {
+          const d = Number(hm[1]), p = Number(hm[2]);
+          if (d > 0 && p > 0) { histMap[d] = p; daySet.add(d); }
+        }
+      }
+      const histVals = Object.values(histMap).sort((a, b) => a - b);
+      const med14 = histVals.length ? histVals[Math.floor(histVals.length / 2)] : minBuyout;
+
+      const rec = { minBuyout, qty, med14, lastSeen, name: nameM ? nameM[1] : '' };
+      if (secondBuyout > minBuyout) rec.s = secondBuyout;
+      if (minQty > 0 && minQty < qty) rec.mq = minQty;
+      if (listings > 1) rec.l = listings;
+      if (scanMed > 0 && scanMed !== minBuyout) rec.m = scanMed;
+      if (/\["hasVariants"\]\s*=\s*true/.test(clean)) rec.v = 1;
+
+      const ladBlock = clean.match(/\["ladder"\]\s*=\s*\{([^}]*)\}/);
+      if (ladBlock) {
+        const nums = [...ladBlock[1].matchAll(/(?:\[\d+\]\s*=\s*)?(\d+)/g)].map((x) => Number(x[1])).slice(0, 12);
+        if (nums.length >= 4) rec.ld = nums;
+      }
+
+      if (histVals.length >= 3) {
+        const h = [];
+        for (let d = scanDay - 13; d <= scanDay; d++) {
+          h.push(histMap[d] > 0 ? Math.max(1, Math.round((histMap[d] / med14) * 100)) : 0);
+        }
+        while (h.length && h[0] === 0) h.shift();
+        if (h.length) rec.h = h;
+      }
+      prices[id] = rec;
+      startRe.lastIndex = pos;
+    }
+    return { prices, realmName, lastScanTime, historyDays: [...daySet].sort((a, b) => a - b).slice(-30) };
+  }
+
+  function applyCustomScanText(text, fileName) {
+    let prices = {};
+    let realmName = fileName.replace(/\.[^.]+$/, '') || 'Custom_Realm';
+    let lastScanTime = Math.floor(Date.now() / 1000);
+    let historyDays = [];
     try {
       const json = JSON.parse(text);
-      if (json && json.prices) Object.assign(prices, json.prices);
+      if (json && json.prices) prices = { ...json.prices };
       if (json && json.activeRealm) realmName = json.activeRealm;
+      if (json && json.lastScanTime) lastScanTime = json.lastScanTime;
+      if (Array.isArray(json?.historyDays)) historyDays = json.historyDays;
     } catch {
-      // Lightweight ForeverMarket.lua SavedVariables extractor
-      const rMatch = text.match(/\["([A-Za-z0-9_ -]+_(?:Horde|Alliance))"\]/);
-      if (rMatch) realmName = rMatch[1];
-      const itemRe = /\[(\d+)\]\s*=\s*\{[^}]*?\["minBuyout"\]\s*=\s*(\d+)/g;
-      let m;
-      while ((m = itemRe.exec(text)) !== null) {
-        const id = Number(m[1]), buyout = Number(m[2]);
-        if (id > 0 && buyout > 0) prices[id] = { minBuyout: buyout, med14: buyout, qty: 1, lastSeen: Math.floor(Date.now() / 1000) };
-      }
+      const parsed = parseLuaUpload(text, fileName);
+      prices = parsed.prices;
+      realmName = parsed.realmName;
+      lastScanTime = parsed.lastScanTime;
+      historyDays = parsed.historyDays;
     }
     const loaded = Object.keys(prices).length;
     if (loaded === 0) return { ok: false, count: 0 };
     if (!window._DEFAULT_WOW_MARKET_SCAN_DATA && window.WOW_MARKET_SCAN_DATA) {
       window._DEFAULT_WOW_MARKET_SCAN_DATA = window.WOW_MARKET_SCAN_DATA;
     }
+    const byName = {};
+    for (const p of Object.values(prices)) {
+      if (p?.name) byName[p.name.toLowerCase().trim()] = p;
+    }
     window.WOW_MARKET_SCAN_DATA = {
       ...(window.WOW_MARKET_SCAN_DATA || {}),
       activeRealm: `${realmName} (Local Upload)`,
+      lastScanTime,
+      historyDays,
       totalItems: loaded,
       prices,
-      byName: {}
+      byName
     };
-    window.dispatchEvent(new CustomEvent('wowf-market-change'));
+    window.dispatchEvent(new CustomEvent('wowf-market-change', { detail: { key: 'realm' } }));
     return { ok: true, count: loaded, realmName };
   }
 
@@ -217,9 +305,22 @@
       if (e.target.closest('#mkt-realm-reset')) {
         if (window._DEFAULT_WOW_MARKET_SCAN_DATA) {
           window.WOW_MARKET_SCAN_DATA = window._DEFAULT_WOW_MARKET_SCAN_DATA;
-          window.dispatchEvent(new CustomEvent('wowf-market-change'));
+          window.dispatchEvent(new CustomEvent('wowf-market-change', { detail: { key: 'realm' } }));
         }
         render(root);
+        return;
+      }
+      if (e.target.closest('#mkt-shop-copy-txt')) {
+        const btn = e.target.closest('#mkt-shop-copy-txt');
+        const lines = t.shopping.all().map((x) => {
+          const pe = t.price(x.id);
+          const pTxt = t.isListed(pe) ? t.formatCopper(pe.minBuyout * x.qty) : 'unlisted';
+          return `- ${x.qty}x ${x.name} (~${pTxt})`;
+        });
+        const txt = `**WoW Forever Shopping List** (Est. ${t.formatCopper(t.shopping.total(), { zero: true })})\n${lines.join('\n')}`;
+        const done = () => { btn.textContent = '✓ Copied'; setTimeout(() => { btn.textContent = '📋 Copy Text'; }, 1500); };
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done, done);
+        else done();
         return;
       }
       if (e.target.closest('#mkt-shop-clear')) { t.shopping.clear(); render(root); return; }

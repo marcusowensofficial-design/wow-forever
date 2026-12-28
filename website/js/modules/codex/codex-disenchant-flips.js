@@ -96,7 +96,8 @@
           <div style="display:flex;gap:0.6rem;align-items:flex-start;">
             <img src="${icon}" alt="" width="32" height="32" loading="lazy" style="border-radius:6px;border:1.5px solid ${Q_COLORS[r.q]};background:#0f172a;flex-shrink:0;">
             <div style="min-width:0;">
-              <a href="https://www.wowhead.com/forever/item=${r.id}" target="_blank" rel="noopener noreferrer" class="de-flip-item" data-item-id="${r.id}" data-item-name="${esc(r.name)}" style="color:${Q_COLORS[r.q]};font-weight:700;text-decoration:none;">${esc(r.name)}</a>
+              <button type="button" class="de-flip-item mkt-row-item-btn" data-item-id="${r.id}" data-item-name="${esc(r.name)}" style="color:${Q_COLORS[r.q]};">${esc(r.name)}</button>
+              <a href="https://www.wowhead.com/forever/item=${r.id}" target="_blank" rel="noopener noreferrer" title="View on Wowhead Forever" aria-label="View ${esc(r.name)} on Wowhead Forever" style="color:#64748b;font-size:0.72rem;text-decoration:none;margin-left:0.25rem;">↗</a>
               <div style="color:#94a3b8;font-size:0.74rem;">${Q_NAMES[r.q]} ${r.isWeapon ? 'weapon' : 'armor'} · iLvl ${r.ilvl} · Enchanting ${r.skill}</div>
               <div style="display:flex;flex-wrap:wrap;gap:0.15rem 0.35rem;margin-top:0.3rem;font-size:0.72rem;">${mats}</div>
               <button type="button" data-de-shop="${r.id}" style="margin-top:0.35rem;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;border-radius:999px;padding:0.08rem 0.5rem;font-size:0.68rem;font-weight:700;cursor:pointer;">🛒 Add to list</button>
@@ -189,6 +190,11 @@
     });
     const tbody = mount.querySelector('#de-flips-tbody');
     tbody.addEventListener('click', (e) => {
+      const itemBtn = e.target.closest('.de-flip-item');
+      if (itemBtn && typeof window.openCodexItemModal === 'function') {
+        window.openCodexItemModal(Number(itemBtn.dataset.itemId), itemBtn.dataset.itemName || '');
+        return;
+      }
       const b = e.target.closest('[data-de-shop]');
       const r = b && lastRows.get(Number(b.dataset.deShop));
       if (!r) return;

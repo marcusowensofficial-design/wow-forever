@@ -1638,7 +1638,7 @@ function loadMarketContext() {
     Date, Math, JSON, Object, Array, Number, String, Map, Set
   };
   vm.createContext(ctx);
-  for (const rel of ['js/data/market-data.js', 'js/data/disenchant-yields-data.js', 'js/modules/codex/codex-market-tools.js']) {
+  for (const rel of ['js/data/market-data.js', 'js/data/disenchant-yields-data.js', 'js/modules/codex/codex-market-tools.js', 'js/modules/codex/codex-market-charts.js']) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), ctx, { filename: rel });
   }
   return ctx.window;
@@ -1723,6 +1723,39 @@ check('Market helpers: deals, sell hints and shopping-list export behave', () =>
   const dustMax = Math.max(99, dust ? Math.round(Math.max(dust.minBuyout, dust.med14 || 0)) : 0);
   const s = t.shopping.exportString();
   if (s !== `FMSL1:10940,25,${dustMax};14047,40,691`) throw new Error(`Unexpected shopping export: ${s}`);
+});
+
+check('Market 2.0 analytics & SVG charts: snipes, ladder bulkCost, weekday timing, charts', () => {
+  const w = loadMarketContext();
+  const t = w.WOW_MARKET_TOOLS;
+  const ch = w.WOW_MARKET_CHARTS;
+  const M = w.WOW_MARKET_SCAN_DATA;
+  const now = M.lastScanTime;
+  if (!Array.isArray(M.historyDays) || M.historyDays.length < 10) {
+    throw new Error(`Expected >= 10 scan days in historyDays, got ${M.historyDays?.length}`);
+  }
+  const snipeItem = { minBuyout: 10000, s: 20000, mq: 3, qty: 10, med14: 20000, lastSeen: now, h: [100, 100, 50] };
+  const sn = t.snipeInfo(snipeItem);
+  if (!sn || sn.unitProfit !== 9000 || sn.qty !== 3) throw new Error(`Unexpected snipeInfo: ${JSON.stringify(sn)}`);
+  if (t.isSnipe({ ...snipeItem, v: 1 })) throw new Error('Random-suffix variant items must never trigger snipes');
+
+  const bl = M.prices[13468];
+  if (!bl || !Array.isArray(bl.ld) || bl.ld.length < 4) throw new Error('Black Lotus (13468) is missing order-book ladder');
+  const bc = t.bulkCost(13468, (bl.ld[1] || 1) + 5, null);
+  if (!(bc.total > bl.minBuyout * ((bl.ld[1] || 1) + 5))) throw new Error('bulkCost did not walk past Tier 1 on Black Lotus ladder');
+  const vendOverride = t.bulkCost(13468, 5, 100);
+  if (vendOverride.source !== 'Vendor' || vendOverride.total !== 500) throw new Error(`Vendor override failed: ${JSON.stringify(vendOverride)}`);
+
+  const histSvg = ch.priceHistoryChartSvg(bl, { id: 13468 });
+  const obHtml = ch.orderBookChartSvg(bl);
+  const miniSvg = ch.miniSparklineSvg(bl);
+  if (!histSvg.includes('<svg') || !obHtml.includes('mkt-ob-row') || !miniSvg.includes('<svg')) {
+    throw new Error('SVG market chart renderers returned empty or malformed output');
+  }
+  const dow = t.dayOfWeekProfile(bl);
+  if (!dow || !ch.dayOfWeekChartSvg(dow).includes('<svg')) {
+    throw new Error('Weekday buy/sell profile or chart failed on Black Lotus');
+  }
 });
 
 // check() is synchronous, so load the parser first (top-level await) and keep the check sync.

@@ -22,6 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -29,9 +30,13 @@ const __dirname = path.dirname(__filename);
 const WEBSITE_ROOT = path.resolve(__dirname, '..');
 const ITEM_DB_PATH = path.join(WEBSITE_ROOT, 'js', 'data', 'item-database-data.js');
 const OUT_MARKET_PATH = path.join(WEBSITE_ROOT, 'js', 'data', 'market-data.js');
+const ARCHIVE_PATH = path.join(WEBSITE_ROOT, 'data', 'market-history-archive.json');
 const DEFAULT_WTF_PATH = 'C:/Program Files (x86)/World of Warcraft/_forever_/WTF/Account/54273602#2/SavedVariables/ForeverMarket.lua';
 
 const HISTORY_DAYS = 14;
+const ARCHIVE_MAX_DAYS = 90;
+const MAX_SERIES_DAYS = 30;
+const MAX_LADDER_TIERS = 6;       // top 6 [price, qty] tiers (12 ints max)
 const MIN_HISTORY_POINTS = 3;     // fewer than this and a sparkline says nothing
 const FLIP_MIN_PROFIT = 50;       // copper per item...
 const FLIP_MIN_TOTAL = 10000;     // ...or 1g across every listed unit
@@ -145,6 +150,19 @@ export function parseSavedVariables(text) {
   return globals;
 }
 
+/** Extracts a clean flat [price, qty, ...] array (up to MAX_LADDER_TIERS tiers) from Lua table. */
+function normalizeLadder(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const arr = [];
+  for (let idx = 1; idx <= MAX_LADDER_TIERS * 2; idx += 2) {
+    const p = Number(raw[idx]);
+    const q = Number(raw[idx + 1]);
+    if (!(p > 0) || !(q > 0)) break;
+    arr.push(Math.round(p), Math.round(q));
+  }
+  return arr.length >= 4 ? arr : null;
+}
+
 /** Reads one ForeverMarket.lua into { bucketKey: { lastScanTime, items: { id: record } } }. */
 function readScan(file) {
   const db = parseSavedVariables(fs.readFileSync(file, 'utf8')).ForeverMarketDB;
@@ -158,11 +176,21 @@ function readScan(file) {
       if (!rec || !(rec.minBuyout > 0)) continue;
       const history = {};
       for (const [day, price] of Object.entries(rec.history || {})) {
-        if (price > 0) history[Number(day)] = price;
+        if (price > 0) history[Number(day)] = Math.round(price);
+      }
+      const scanDay = Math.floor((rec.lastSeen || bucket.lastScanTime || 0) / 86400);
+      if (scanDay > 0 && rec.lastSeen >= (bucket.lastScanTime || 0) - 86400) {
+        if (!(history[scanDay] <= rec.minBuyout)) history[scanDay] = Math.round(rec.minBuyout);
       }
       items[id] = {
-        minBuyout: rec.minBuyout,
-        qty: rec.qty || 1,
+        minBuyout: Math.round(rec.minBuyout),
+        qty: Math.max(1, Math.round(rec.qty || 1)),
+        minQty: rec.minQty > 0 ? Math.round(rec.minQty) : 0,
+        secondBuyout: rec.secondBuyout > 0 ? Math.round(rec.secondBuyout) : 0,
+        median: rec.median > 0 ? Math.round(rec.median) : 0,
+        listings: rec.listings > 0 ? Math.round(rec.listings) : 0,
+        hasVariants: !!rec.hasVariants,
+        ladder: normalizeLadder(rec.ladder),
         lastSeen: rec.lastSeen || bucket.lastScanTime || 0,
         name: rec.name || null,
         history
@@ -187,6 +215,12 @@ function mergeScans(scans) {
         if (rec.lastSeen > cur.lastSeen) {
           cur.minBuyout = rec.minBuyout;
           cur.qty = rec.qty;
+          cur.minQty = rec.minQty;
+          cur.secondBuyout = rec.secondBuyout;
+          cur.median = rec.median;
+          cur.listings = rec.listings;
+          cur.hasVariants = rec.hasVariants;
+          cur.ladder = rec.ladder;
           cur.lastSeen = rec.lastSeen;
           cur.name = rec.name || cur.name;
         }
@@ -199,6 +233,104 @@ function mergeScans(scans) {
   return merged;
 }
 
+function loadArchive() {
+  if (!fs.existsSync(ARCHIVE_PATH)) return { version: 1, realms: {} };
+  try {
+    const parsed = JSON.parse(fs.readFileSync(ARCHIVE_PATH, 'utf8'));
+    if (parsed && typeof parsed === 'object' && parsed.realms) return parsed;
+  } catch { /* start clean if malformed */ }
+  return { version: 1, realms: {} };
+}
+
+/** One-time backfill helper: imports daily price points from prior git commits of market-data.js. */
+function seedArchiveFromGit(archive) {
+  const repoRoot = path.resolve(WEBSITE_ROOT, '..');
+  let hashes;
+  try {
+    hashes = execFileSync('git', ['log', '--reverse', '--format=%H', '--', 'website/js/data/market-data.js'], {
+      cwd: repoRoot,
+      encoding: 'utf8'
+    }).trim().split(/\r?\n/).filter(Boolean);
+  } catch {
+    return 0;
+  }
+
+  let addedPoints = 0;
+  for (const hash of hashes) {
+    try {
+      const code = execFileSync('git', ['show', `${hash}:website/js/data/market-data.js`], {
+        cwd: repoRoot,
+        encoding: 'utf8',
+        maxBuffer: 50 * 1024 * 1024
+      });
+      const sb = { window: {} };
+      vm.createContext(sb);
+      vm.runInContext(code, sb);
+      const m = sb.window.WOW_MARKET_SCAN_DATA;
+      if (!m || !m.lastScanTime || !m.prices) continue;
+      const realmKey = m.activeRealm || 'PvE_Horde';
+      const realmStore = archive.realms[realmKey] || (archive.realms[realmKey] = { items: {} });
+      const scanDay = Math.floor(m.lastScanTime / 86400);
+      for (const [id, p] of Object.entries(m.prices)) {
+        const hist = realmStore.items[id] || (realmStore.items[id] = {});
+        if (Array.isArray(p.h) && p.h.length > 0 && p.med14 > 0) {
+          const startDay = scanDay - p.h.length + 1;
+          for (let k = 0; k < p.h.length; k++) {
+            const pct = p.h[k];
+            if (pct > 0) {
+              const d = String(startDay + k);
+              const price = Math.max(1, Math.round((pct / 100) * p.med14));
+              if (!hist[d]) { hist[d] = price; addedPoints++; }
+            }
+          }
+        }
+        if (p.minBuyout > 0 && (p.lastSeen || 0) >= m.lastScanTime - 86400) {
+          const d = String(scanDay);
+          const price = Math.round(p.minBuyout);
+          if (!hist[d] || price < hist[d]) {
+            if (!hist[d]) addedPoints++;
+            hist[d] = price;
+          }
+        }
+      }
+    } catch { /* skip unreadable commits */ }
+  }
+  return addedPoints;
+}
+
+/** Merges archived daily prices into current scan buckets and writes back the rolling 90-day archive. */
+function applyAndSaveArchive(merged, archive) {
+  for (const [bucketKey, bucket] of Object.entries(merged)) {
+    const scanDay = Math.floor((bucket.lastScanTime || 0) / 86400);
+    const minDay = scanDay - ARCHIVE_MAX_DAYS;
+    const realmStore = archive.realms[bucketKey] || (archive.realms[bucketKey] = { items: {} });
+
+    for (const [id, info] of Object.entries(bucket.items)) {
+      const archived = realmStore.items[id] || (realmStore.items[id] = {});
+      // Pull archived days into info.history
+      for (const [dayStr, price] of Object.entries(archived)) {
+        const d = Number(dayStr);
+        if (d >= minDay && d <= scanDay && price > 0) {
+          if (!(info.history[d] <= price)) info.history[d] = price;
+        }
+      }
+      // Push merged days back into archive and prune old days
+      for (const [dayStr, price] of Object.entries(info.history)) {
+        const d = Number(dayStr);
+        if (d >= minDay && d <= scanDay && price > 0) {
+          if (!(archived[dayStr] <= price)) archived[dayStr] = Math.round(price);
+        }
+      }
+      for (const dayStr of Object.keys(archived)) {
+        if (Number(dayStr) < minDay) delete archived[dayStr];
+      }
+    }
+  }
+  archive.updatedAt = new Date().toISOString();
+  fs.mkdirSync(path.dirname(ARCHIVE_PATH), { recursive: true });
+  fs.writeFileSync(ARCHIVE_PATH, JSON.stringify(archive), 'utf8');
+}
+
 function median(values) {
   if (!values || values.length === 0) return 0;
   const sorted = [...values].sort((a, b) => a - b);
@@ -206,8 +338,32 @@ function median(values) {
   return sorted.length % 2 !== 0 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
 }
 
+/** Walks ladder tiers strictly below vendorPrice so vendor flip qty & profit are exact. */
+function vendorFlipFromLadder(info, vendor) {
+  const ladder = info.ladder;
+  if (Array.isArray(ladder) && ladder.length >= 2) {
+    let units = 0;
+    let total = 0;
+    for (let idx = 0; idx < ladder.length - 1; idx += 2) {
+      const p = ladder[idx];
+      const q = ladder[idx + 1];
+      if (p < vendor && q > 0) {
+        units += q;
+        total += (vendor - p) * q;
+      } else if (p >= vendor) {
+        break;
+      }
+    }
+    if (units > 0) return { qty: units, total };
+  }
+  const qty = info.minQty > 0 ? info.minQty : info.qty;
+  return { qty, total: (vendor - info.minBuyout) * qty };
+}
+
 function resolveInputs(argv) {
   const files = [];
+  let seedGit = false;
+  let noArchive = false;
   for (let a = 0; a < argv.length; a++) {
     const arg = argv[a];
     if (arg === '--wtf') {
@@ -217,6 +373,10 @@ function resolveInputs(argv) {
       if (!fs.existsSync(dir)) throw new Error(`--dir folder not found: ${dir}`);
       const found = fs.readdirSync(dir).filter((f) => f.toLowerCase().endsWith('.lua')).map((f) => path.join(dir, f));
       files.push(...found);
+    } else if (arg === '--seed-git') {
+      seedGit = true;
+    } else if (arg === '--no-archive') {
+      noArchive = true;
     } else {
       files.push(arg);
     }
@@ -227,7 +387,7 @@ function resolveInputs(argv) {
   for (const f of files) {
     if (!fs.existsSync(f)) throw new Error(`Scan file not found: ${f}`);
   }
-  return files;
+  return { files, seedGit, noArchive };
 }
 
 export function buildOutput(merged, itemMap) {
@@ -237,6 +397,7 @@ export function buildOutput(merged, itemMap) {
     lastScanTime: 0,
     sources: 0,
     totalItems: 0,
+    historyDays: [],
     realms: {},
     prices: {},
     vendorFlips: []
@@ -247,6 +408,21 @@ export function buildOutput(merged, itemMap) {
     const firstDay = scanDay - HISTORY_DAYS + 1;
     const prices = {};
     const flips = [];
+
+    // Collect distinct observed scan days (up to MAX_SERIES_DAYS most recent days)
+    const dayCounts = new Map();
+    for (const info of Object.values(bucket.items)) {
+      for (const [dayStr, p] of Object.entries(info.history || {})) {
+        const d = Number(dayStr);
+        if (d > 0 && d <= scanDay && p > 0) dayCounts.set(d, (dayCounts.get(d) || 0) + 1);
+      }
+    }
+    // Keep days that have meaningful scan coverage (>= 25 items or the scanDay itself)
+    const historyDays = [...dayCounts.entries()]
+      .filter(([d, cnt]) => d === scanDay || cnt >= 25)
+      .map(([d]) => d)
+      .sort((a, b) => a - b)
+      .slice(-MAX_SERIES_DAYS);
 
     for (const [idStr, info] of Object.entries(bucket.items)) {
       const id = Number(idStr);
@@ -260,13 +436,32 @@ export function buildOutput(merged, itemMap) {
         h.push(p > 0 ? p : 0);
         if (p > 0) inWindow.push(p);
       }
+
+      const observedVals = [];
+      const htRaw = [];
+      for (const d of historyDays) {
+        const p = info.history[d];
+        htRaw.push(p > 0 ? p : 0);
+        if (p > 0) observedVals.push(p);
+      }
+
+      const med14 = median(inWindow.length ? inWindow : (observedVals.length ? observedVals.slice(-14) : [info.minBuyout]));
+      const medAll = observedVals.length >= MIN_HISTORY_POINTS ? median(observedVals) : med14;
+
       const rec = {
         minBuyout: info.minBuyout,
         qty: info.qty,
-        med14: median(inWindow.length ? inWindow : [info.minBuyout]),
+        med14,
         lastSeen: info.lastSeen,
         name
       };
+      if (info.secondBuyout > info.minBuyout) rec.s = info.secondBuyout;
+      if (info.minQty > 0 && info.minQty < info.qty) rec.mq = info.minQty;
+      if (info.listings > 1) rec.l = info.listings;
+      if (info.median > 0 && info.median !== info.minBuyout) rec.m = info.median;
+      if (info.hasVariants) rec.v = 1;
+      if (info.ladder && info.ladder.length >= 4) rec.ld = info.ladder;
+
       if (inWindow.length >= MIN_HISTORY_POINTS) {
         // Trim leading empty days; the array still ends on the scan day.
         while (h.length && h[0] === 0) h.shift();
@@ -274,13 +469,23 @@ export function buildOutput(merged, itemMap) {
         // and 2-3 digit numbers keep the download small. price ≈ h[i] / 100 * med14.
         rec.h = h.map((p) => (p > 0 ? Math.max(1, Math.round((p / rec.med14) * 100)) : 0));
       }
+
+      if (observedVals.length >= MIN_HISTORY_POINTS && historyDays.length > 0) {
+        while (htRaw.length && htRaw[0] === 0) htRaw.shift();
+        const base = medAll > 0 ? medAll : rec.med14;
+        if (medAll > 0 && medAll !== rec.med14) rec.ma = medAll;
+        rec.ht = htRaw.map((p) => (p > 0 ? Math.max(1, Math.round((p / base) * 100)) : 0));
+      }
+
       prices[id] = rec;
 
       const vendor = (meta && meta.vendorCopper) || 0;
       const profit = vendor - info.minBuyout;
-      const total = profit * info.qty;
-      if (profit > 0 && (profit >= FLIP_MIN_PROFIT || total >= FLIP_MIN_TOTAL)) {
-        flips.push({ id, name, buyout: info.minBuyout, vendor, profit, qty: info.qty, total });
+      if (profit > 0 && info.lastSeen >= bucket.lastScanTime - 86400) {
+        const flip = vendorFlipFromLadder(info, vendor);
+        if (profit >= FLIP_MIN_PROFIT || flip.total >= FLIP_MIN_TOTAL) {
+          flips.push({ id, name, buyout: info.minBuyout, vendor, profit, qty: flip.qty, total: flip.total });
+        }
       }
     }
     flips.sort((a, b) => b.total - a.total);
@@ -290,6 +495,7 @@ export function buildOutput(merged, itemMap) {
       lastScanTime: bucket.lastScanTime,
       sources: bucket.sources,
       itemCount: Object.keys(prices).length,
+      historyDaysCount: historyDays.length,
       vendorFlips: flips.slice(0, MAX_FLIPS)
     };
 
@@ -300,6 +506,7 @@ export function buildOutput(merged, itemMap) {
       output.lastScanTime = bucket.lastScanTime;
       output.sources = bucket.sources;
       output.totalItems = Object.keys(prices).length;
+      output.historyDays = historyDays;
       output.prices = prices;
       output.vendorFlips = flips.slice(0, MAX_FLIPS);
     }
@@ -308,9 +515,9 @@ export function buildOutput(merged, itemMap) {
 }
 
 function main() {
-  let files;
+  let opts;
   try {
-    files = resolveInputs(process.argv.slice(2));
+    opts = resolveInputs(process.argv.slice(2));
   } catch (err) {
     console.error(`✗ ${err.message}\n  market-data.js was NOT changed.`);
     process.exit(1);
@@ -320,7 +527,7 @@ function main() {
   console.log(`Loaded ${itemMap.size.toLocaleString()} items from item-database-data.js`);
 
   const scans = [];
-  for (const f of files) {
+  for (const f of opts.files) {
     try {
       const scan = readScan(f);
       const count = Object.values(scan).reduce((s, b) => s + Object.keys(b.items).length, 0);
@@ -332,16 +539,30 @@ function main() {
     }
   }
 
-  const output = buildOutput(mergeScans(scans), itemMap);
+  const merged = mergeScans(scans);
+  if (!opts.noArchive) {
+    const archive = loadArchive();
+    if (opts.seedGit) {
+      const seeded = seedArchiveFromGit(archive);
+      console.log(`  seeded ${seeded.toLocaleString()} historical price points from git snapshots`);
+    }
+    applyAndSaveArchive(merged, archive);
+  }
+
+  const output = buildOutput(merged, itemMap);
   if (output.totalItems === 0) {
     console.error('✗ The scan(s) contained no priced items. market-data.js was NOT changed.');
     process.exit(1);
   }
 
   fs.writeFileSync(OUT_MARKET_PATH, buildMarketJs(output), 'utf8');
-  const withHist = Object.values(output.prices).filter((p) => p.h).length;
+  const vals = Object.values(output.prices);
+  const withHist = vals.filter((p) => p.h).length;
+  const withFullHist = vals.filter((p) => p.ht && p.ht.filter((x) => x > 0).length >= 5).length;
+  const withLadder = vals.filter((p) => p.ld).length;
   console.log(`✓ Wrote ${OUT_MARKET_PATH}`);
-  console.log(`  ${output.totalItems.toLocaleString()} prices on ${output.activeRealm} from ${output.sources} scan file(s), ${withHist.toLocaleString()} with price history, ${output.vendorFlips.length} vendor flips`);
+  console.log(`  ${output.totalItems.toLocaleString()} prices on ${output.activeRealm} from ${output.sources} scan file(s)`);
+  console.log(`  ${output.historyDays.length} scan days in series, ${withHist.toLocaleString()} with 14d h, ${withFullHist.toLocaleString()} with 5+ scan days, ${withLadder.toLocaleString()} with order-book ladders, ${output.vendorFlips.length} vendor flips`);
   console.log('  Next: npm run stamp:data  (so browsers fetch the new file)');
 }
 
@@ -354,8 +575,10 @@ export function buildMarketJs(output) {
   return `/**
  * WoW Forever Live Server Market Scan Data
  * Auto-generated by scripts/sync-market-scan.mjs from ForeverMarket SavedVariables.
- * prices[id] = { minBuyout, qty, med14, lastSeen, name, h? } where h is the daily lowest
- * buyout for up to 14 days ending on the scan day, as a percent of med14 (0 = no data).
+ * prices[id] = { minBuyout, qty, med14, lastSeen, name, h?, ht?, ma?, s?, mq?, l?, m?, v?, ld? }
+ *   h  = daily lowest buyout for up to 14 calendar days (% of med14, 0 = no data)
+ *   ht = observed scan-day lowest buyouts aligned to tail of historyDays (% of ma || med14)
+ *   s = secondBuyout, mq = minQty, l = listings, m = scan median, v = hasVariants, ld = top-6 ladder
  * byName is rebuilt at load time from prices (see the snippet at the end).
  */
 window.WOW_MARKET_SCAN_DATA = ${JSON.stringify(shipped)};

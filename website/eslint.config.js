@@ -45,6 +45,8 @@ export default [
         ResizeObserver: 'readonly',
         HTMLElement: 'readonly',
         HTMLInputElement: 'readonly',
+        HTMLDialogElement: 'readonly',
+        Intl: 'readonly',
         Image: 'readonly',
         alert: 'readonly',
         confirm: 'readonly',

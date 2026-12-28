@@ -16,9 +16,9 @@
   // Item-database bind codes that make an item unsellable on the AH.
   const BOP_CODES = new Set([1, 4, 5]);
 
-  const DEFAULT_STATE = { prof: 'all', skill: 300, minProfit: 0, minListed: 3, q: '', sort: 'profit', includeVendor: true, showSpec: false, shown: 50 };
+  const DEFAULT_STATE = { prof: 'all', skill: 300, minProfit: 0, minListed: 3, batch: 1, q: '', sort: 'profit', includeVendor: true, onlyConsumables: false, showSpec: false, shown: 50 };
   let state = loadPrefs();
-  let cache = null; // { rows, scanTime } computed once per data load
+  let cache = null; // { rows, scanTime, realm, batch } computed per data load + batch size
   let lastRows = new Map(); // "slug:id" -> row, for the shopping-list buttons
 
   function loadPrefs() {
@@ -32,8 +32,8 @@
 
   function savePrefs() {
     try {
-      const { prof, skill, minProfit, minListed, sort, includeVendor } = state;
-      localStorage.setItem(PREFS_KEY, JSON.stringify({ prof, skill, minProfit, minListed, sort, includeVendor }));
+      const { prof, skill, minProfit, minListed, batch, sort, includeVendor, onlyConsumables } = state;
+      localStorage.setItem(PREFS_KEY, JSON.stringify({ prof, skill, minProfit, minListed, batch, sort, includeVendor, onlyConsumables }));
     } catch { /* storage blocked: prefs just won't persist */ }
   }
 
@@ -75,32 +75,38 @@
   }
 
   /**
-   * What one reagent unit costs. AH price is the current lowest buyout, but if the AH doesn't
-   * have enough units for one craft we fall back to the higher of lowest/median so a single
-   * cheap listing doesn't make a recipe look better than it is.
+   * True order-book cost for `reagent.count * batch` units using WOW_MARKET_TOOLS.bulkCost
+   * (walks saved AH price ladder tiers and automatically switches to vendor price when cheaper).
    */
-  function reagentUnitCost(reagent, prices, vendorPrices) {
+  function reagentBatchCost(reagent, batch, prices, vendorPrices) {
+    const need = Math.max(1, (Number(reagent.count) || 1) * batch);
+    const vend = vendorPrices[reagent.id] ?? null;
+    const mt = window.WOW_MARKET_TOOLS;
+    if (mt && typeof mt.bulkCost === 'function') {
+      const bc = mt.bulkCost(reagent.id, need, vend);
+      return { total: bc.total, unit: bc.avgUnit, src: bc.source, hasFullSupply: bc.hasFullSupply, totalCount: need };
+    }
     const ah = prices[reagent.id];
     let unit = Infinity;
     let src = '';
     if (ah && ah.minBuyout > 0) {
-      unit = ah.qty >= reagent.count ? ah.minBuyout : Math.max(ah.minBuyout, ah.med14 || 0);
+      unit = ah.qty >= need ? ah.minBuyout : Math.max(ah.minBuyout, ah.med14 || 0);
       src = 'AH';
     }
-    const vend = vendorPrices[reagent.id];
     if (vend != null && vend <= unit) {
       unit = vend;
       src = 'Vendor';
     }
-    return { unit, src };
+    return { total: unit * need, unit, src, hasFullSupply: src === 'Vendor' || (ah?.qty || 0) >= need, totalCount: need };
   }
 
-  function compute() {
+  function compute(batch = 1) {
     const profs = window.WOW_PROFESSIONS_DATA;
     const market = window.WOW_MARKET_SCAN_DATA;
     if (!profs || !market?.prices) return null;
     const prices = market.prices;
     const vendorPrices = buildVendorPrices();
+    const cats = window.WOW_ITEM_DATABASE?.meta?.cats || [];
 
     const dbRows = {};
     for (const r of window.WOW_ITEM_DATABASE?.rows || []) dbRows[r[0]] = r;
@@ -117,18 +123,23 @@
         const itemName = (dbRow?.[1] || ah?.name || '').toLowerCase().trim();
         if (!itemName || itemName !== String(recipe.name).toLowerCase().trim()) continue;
 
-        let cost = 0;
+        let batchCost = 0;
         let missing = 0;
+        let shortSupply = false;
         const parts = [];
         for (const g of recipe.reagents) {
-          const { unit, src } = reagentUnitCost(g, prices, vendorPrices);
-          if (!isFinite(unit)) { missing++; parts.push({ ...g, unit: 0, src: '?' }); continue; }
-          cost += unit * g.count;
-          parts.push({ ...g, unit, src });
+          const bc = reagentBatchCost(g, batch, prices, vendorPrices);
+          if (!isFinite(bc.total)) { missing++; parts.push({ ...g, unit: 0, total: 0, totalCount: (g.count || 1) * batch, src: '?', hasFullSupply: false }); continue; }
+          batchCost += bc.total;
+          if (!bc.hasFullSupply) shortSupply = true;
+          parts.push({ ...g, unit: bc.unit, total: bc.total, totalCount: bc.totalCount, src: bc.src, hasFullSupply: bc.hasFullSupply });
         }
         if (missing > 0) continue;
 
+        const cost = batchCost / batch;
         const bop = dbRow ? BOP_CODES.has(Number(dbRow[8])) : false;
+        const cat = dbRow ? (cats[dbRow[5]] || '') : '';
+        const isConsumable = cat.startsWith('consumable') || slug === 'alchemy' || slug === 'cooking';
         // Sell at the lower of current lowest buyout and 14-day median, so one overpriced
         // listing doesn't inflate the result.
         const ahSell = !bop && ah?.minBuyout > 0 ? Math.min(ah.minBuyout, ah.med14 || ah.minBuyout) : 0;
@@ -136,7 +147,7 @@
         const vendorSell = Number(dbRow?.[9]) || 0;
         const sellVia = ahNet >= vendorSell ? 'AH' : 'Vendor';
         const makes = Math.max(1, Number(recipe.createCount) || 1);
-        // Everything below is per craft: one craft can make several items (ammo makes 200).
+        // Everything below is per craft; batch totals are derived for display & shopping list.
         const net = Math.max(ahNet, vendorSell) * makes;
         if (net <= 0) continue;
         const mt = window.WOW_MARKET_TOOLS;
@@ -153,21 +164,36 @@
           learn: Number(recipe.learn) || 1,
           source: recipe.source || '',
           isNew: !!recipe.isNew,
+          isConsumable,
           parts,
           cost,
+          batchCost,
+          batch,
+          shortSupply,
           ahSell,
           vendorSell,
           sellVia,
           makes,
           net,
           profit: net - cost,
+          batchProfit: (net - cost) * batch,
           margin: cost > 0 ? (net - cost) / cost : 0,
           listed: listedNow,
           bop
         });
       }
     }
-    return { rows, scanTime: market.lastScanTime || 0 };
+    return { rows, scanTime: market.lastScanTime || 0, realm: market.activeRealm || '', batch };
+  }
+
+  function ensureCache() {
+    const m = window.WOW_MARKET_SCAN_DATA;
+    const sigMatch = cache
+      && cache.scanTime === (m?.lastScanTime || 0)
+      && cache.realm === (m?.activeRealm || '')
+      && cache.batch === state.batch;
+    if (!sigMatch) cache = compute(state.batch);
+    return cache;
   }
 
   /** AH sales backed by fewer than `minListed` listings are speculative: one listing sets the price. */
@@ -182,6 +208,7 @@
       if (r.learn > state.skill) return false;
       if (r.profit < state.minProfit * 10000) return false;
       if (!state.includeVendor && r.sellVia === 'Vendor') return false;
+      if (state.onlyConsumables && !r.isConsumable) return false;
       if (q && !r.name.toLowerCase().includes(q) && !r.parts.some((p) => String(p.name).toLowerCase().includes(q))) return false;
       return true;
     });
@@ -199,10 +226,10 @@
     const color = Q_COLORS[r.quality];
     const profitColor = r.profit > 0 ? '#4ade80' : '#f87171';
     const reagents = r.parts.map((p) => `
-      <span style="display:inline-flex;align-items:center;gap:0.25rem;white-space:nowrap;" title="${esc(p.name)}: ${esc(formatCopper(p.unit))} each (${esc(p.src)})">
+      <span style="display:inline-flex;align-items:center;gap:0.25rem;white-space:nowrap;" title="${esc(p.name)}: avg ${esc(formatCopper(p.unit))} each across order book (${esc(p.src)})${p.hasFullSupply ? '' : ' · AH supply below batch qty'}">
         <img src="${iconUrl(p.icon)}" alt="" width="16" height="16" loading="lazy" style="border-radius:3px;">
-        <span style="color:#cbd5e1;">${p.count}× ${esc(p.name)}</span>
-        <span style="color:${p.src === 'Vendor' ? '#7dd3fc' : '#facc15'};">${esc(formatCopper(p.unit * p.count))}</span>
+        <span style="color:${p.hasFullSupply ? '#cbd5e1' : '#fbbf24'};">${p.totalCount}× ${esc(p.name)}</span>
+        <span style="color:${p.src === 'Vendor' ? '#7dd3fc' : '#facc15'};">${esc(formatCopper(p.total))}</span>
       </span>`).join('<span style="color:#475569;"> · </span>');
 
     const thin = isSpeculative(r);
@@ -213,7 +240,10 @@
       ? `<span style="display:block;color:#94a3b8;font-size:0.72rem;" title="One craft makes ${r.makes}">${r.makes}× ${esc(formatCopper(r.net / r.makes))}</span>`
       : '';
     const shopBtn = window.WOW_MARKET_TOOLS
-      ? `<button type="button" data-shop-key="${esc(r.slug)}:${r.id}" title="Add one craft's reagents to your shopping list" style="margin-top:0.35rem;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;border-radius:999px;padding:0.08rem 0.5rem;font-size:0.68rem;font-weight:700;cursor:pointer;">🛒 Add reagents</button>`
+      ? `<button type="button" data-shop-key="${esc(r.slug)}:${r.id}" title="Add ${r.batch}× craft reagents to your shopping list" style="margin-top:0.35rem;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;border-radius:999px;padding:0.08rem 0.5rem;font-size:0.68rem;font-weight:700;cursor:pointer;">🛒 Add reagents${r.batch > 1 ? ` (${r.batch}×)` : ''}</button>`
+      : '';
+    const supplyWarn = r.shortSupply
+      ? '<span style="margin-left:0.3rem;color:#fbbf24;font-size:0.68rem;font-weight:700;" title="At least one AH reagent has fewer listed units than needed for this batch">⚠ Thin reagent supply</span>'
       : '';
 
     return `
@@ -224,25 +254,31 @@
                  style="border-radius:6px;border:1.5px solid ${color};background:#0f172a;flex-shrink:0;"
                  onerror="this.src='https://wow.zamimg.com/images/wow/icons/medium/inv_misc_questionmark.jpg'">
             <div style="min-width:0;">
+              <button type="button" class="craft-profit-item mkt-row-item-btn" data-item-id="${r.id}" data-item-name="${esc(r.name)}"
+                      style="color:${color};">${esc(r.name)}</button>
               <a href="https://www.wowhead.com/forever/item=${r.id}" target="_blank" rel="noopener noreferrer"
-                 class="craft-profit-item" data-item-id="${r.id}" data-item-name="${esc(r.name)}"
-                 style="color:${color};font-weight:700;text-decoration:none;">${esc(r.name)}</a>
+                 title="View on Wowhead Forever" aria-label="View ${esc(r.name)} on Wowhead Forever"
+                 style="color:#64748b;font-size:0.72rem;text-decoration:none;margin-left:0.25rem;">↗</a>
               ${r.isNew ? '<span style="margin-left:0.3rem;background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.4);padding:0.03rem 0.32rem;border-radius:4px;font-size:0.64rem;font-weight:800;">NEW</span>' : ''}
+              ${supplyWarn}
               <div style="color:#94a3b8;font-size:0.74rem;">${esc(r.profName)} ${r.learn} · ${esc(r.source || 'Unknown source')}</div>
               <div style="display:flex;flex-wrap:wrap;gap:0.15rem 0.35rem;margin-top:0.3rem;font-size:0.72rem;">${reagents}</div>
               ${shopBtn}
             </div>
           </div>
         </td>
-        <td style="padding:0.55rem 0.5rem;text-align:right;color:#cbd5e1;font-variant-numeric:tabular-nums;white-space:nowrap;">${formatCopper(r.cost)}</td>
+        <td style="padding:0.55rem 0.5rem;text-align:right;color:#cbd5e1;font-variant-numeric:tabular-nums;white-space:nowrap;">
+          <div>${formatCopper(r.batch > 1 ? r.batchCost : r.cost)}</div>
+          ${r.batch > 1 ? `<span style="display:block;color:#64748b;font-size:0.7rem;">${formatCopper(r.cost)}/craft</span>` : ''}
+        </td>
         <td style="padding:0.55rem 0.5rem;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;">
-          <span style="color:#facc15;font-weight:600;" title="${r.sellVia === 'AH' ? `AH ${formatCopper(r.ahSell)} minus 5% cut` : 'Vendor sell price'}">${formatCopper(r.net)}</span>
+          <span style="color:#facc15;font-weight:600;" title="${r.sellVia === 'AH' ? `AH ${formatCopper(r.ahSell)} minus 5% cut` : 'Vendor sell price'}">${formatCopper(r.net * r.batch)}</span>
           ${makesNote}
           ${sellNote}
         </td>
         <td style="padding:0.55rem 0.65rem;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;">
-          <span style="color:${profitColor};font-weight:800;">${r.profit > 0 ? '+' : ''}${formatCopper(r.profit)}</span>
-          <span style="display:block;color:#64748b;font-size:0.72rem;">${r.cost > 0 ? `${Math.round(r.margin * 100)}% margin` : ''}</span>
+          <span style="color:${profitColor};font-weight:800;">${r.profit > 0 ? '+' : ''}${formatCopper(r.batch > 1 ? r.batchProfit : r.profit)}</span>
+          <span style="display:block;color:#64748b;font-size:0.72rem;">${r.batch > 1 ? `${r.profit > 0 ? '+' : ''}${formatCopper(r.profit)}/ea · ` : ''}${r.cost > 0 ? `${Math.round(r.margin * 100)}% margin` : ''}</span>
         </td>
       </tr>`;
   }
@@ -333,8 +369,17 @@
             Min listed
             <input type="number" id="craft-profit-minlisted" aria-label="Minimum AH listings" min="1" max="50" value="${state.minListed}" style="${inputStyle}width:56px;text-align:center;">
           </label>
+          <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;color:#cbd5e1;" title="Walks the AH order-book ladder for N crafts so batch cost is accurate">
+            Batch
+            <select id="craft-profit-batch" aria-label="Number of crafts in batch" style="${inputStyle}">
+              ${[1, 5, 10, 20].map((b) => `<option value="${b}" ${state.batch === b ? 'selected' : ''}>${b}× craft${b === 1 ? '' : 's'}</option>`).join('')}
+            </select>
+          </label>
           <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;color:#7dd3fc;cursor:pointer;">
             <input type="checkbox" id="craft-profit-vendor" ${state.includeVendor ? 'checked' : ''}> Include vendor sales
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;color:#4ade80;cursor:pointer;">
+            <input type="checkbox" id="craft-profit-cons" ${state.onlyConsumables ? 'checked' : ''}> 🧪 Consumables only
           </label>
           <select id="craft-profit-sort" aria-label="Sort recipes" style="${inputStyle}">
             <option value="profit" ${state.sort === 'profit' ? 'selected' : ''}>Sort: Profit per craft</option>
@@ -379,6 +424,14 @@
     mount.querySelector('#craft-profit-skill').addEventListener('input', (e) => { state.skill = Math.max(1, Math.min(300, Number(e.target.value) || 300)); refresh(); });
     mount.querySelector('#craft-profit-min').addEventListener('input', (e) => { state.minProfit = Math.max(0, Number(e.target.value) || 0); refresh(); });
     mount.querySelector('#craft-profit-vendor').addEventListener('change', (e) => { state.includeVendor = e.target.checked; refresh(); });
+    mount.querySelector('#craft-profit-cons').addEventListener('change', (e) => { state.onlyConsumables = e.target.checked; refresh(); });
+    mount.querySelector('#craft-profit-batch').addEventListener('change', (e) => {
+      state.batch = Math.max(1, Number(e.target.value) || 1);
+      savePrefs();
+      ensureCache();
+      state.shown = 50;
+      updateTable(mount, false);
+    });
     mount.querySelector('#craft-profit-minlisted').addEventListener('input', (e) => { state.minListed = Math.max(1, Math.min(50, Number(e.target.value) || 3)); refresh(); });
     mount.querySelector('#craft-profit-sort').addEventListener('change', (e) => { state.sort = e.target.value; refresh(); });
     mount.querySelector('#craft-profit-more').addEventListener('click', () => { state.shown += 50; updateTable(mount, true); });
@@ -395,14 +448,19 @@
         updateTable(mount, false);
         return;
       }
+      const itemBtn = e.target.closest('.craft-profit-item');
+      if (itemBtn && typeof window.openCodexItemModal === 'function') {
+        window.openCodexItemModal(Number(itemBtn.dataset.itemId), itemBtn.dataset.itemName || '');
+        return;
+      }
       const btn = e.target.closest('[data-shop-key]');
       const r = btn && lastRows.get(btn.dataset.shopKey);
       if (r && window.WOW_MARKET_TOOLS) {
         for (const p of r.parts) {
           // Vendor reagents are cheapest from a vendor, so they don't go on an AH shopping list.
-          if (p.src === 'AH') window.WOW_MARKET_TOOLS.shopping.add(p.id, p.count, 0, p.name);
+          if (p.src !== 'Vendor') window.WOW_MARKET_TOOLS.shopping.add(p.id, p.totalCount, 0, p.name);
         }
-        btn.textContent = '✓ Added';
+        btn.textContent = `✓ Added${r.batch > 1 ? ` (${r.batch}×)` : ''}`;
         btn.disabled = true;
       }
     });
@@ -427,7 +485,11 @@
     updateTable(mount, false);
   }
 
-  window.renderCraftProfitFinder = function () {
+  window.renderCraftProfitFinder = function (opts = null) {
+    if (opts && typeof opts === 'object' && typeof opts.q === 'string') {
+      state.q = opts.q.trim();
+      state.prof = 'all';
+    }
     const mount = document.getElementById('codex-database-mount');
     if (!mount) return;
     mount.innerHTML = '<div style="padding:3rem 1rem;text-align:center;color:#94a3b8;">⚒️ Loading recipes and pricing every craft...</div>';
@@ -436,7 +498,7 @@
       ? Promise.all([loader.ensure('professions'), loader.ensure('database')])
       : Promise.resolve();
     ready.then(() => {
-      if (!cache) cache = compute();
+      ensureCache();
       if (!cache) {
         mount.innerHTML = '<div style="padding:3rem 1rem;text-align:center;color:#fca5a5;">Recipe or market data is missing, so profits can\'t be calculated.</div>';
         return;

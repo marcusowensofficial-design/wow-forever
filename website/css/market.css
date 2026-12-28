@@ -1,0 +1,451 @@
+/* ============================================================================
+ * WoW Forever - Item DB, Market Pulse, Charts & Native Dialog Inspector Styles
+ * ============================================================================ */
+
+/* Native <dialog> modal best practices (top-layer scroll containment) */
+dialog.mkt-dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  width: min(920px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  border-radius: 14px;
+  background: #0b1220;
+  color: #f8fafc;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+
+dialog.mkt-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.mkt-dialog::backdrop {
+  background: rgba(2, 6, 23, 0.76);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.mkt-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.75));
+}
+
+.mkt-dialog-title {
+  margin: 0;
+  font-size: 1.18rem;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.mkt-dialog-close {
+  flex-shrink: 0;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.8);
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.mkt-dialog-close:hover,
+.mkt-dialog-close:focus-visible {
+  border-color: #f59e0b;
+  color: #f8fafc;
+  outline: 2px solid rgba(245, 158, 11, 0.45);
+  outline-offset: 1px;
+}
+
+.mkt-dialog-body {
+  padding: 1rem 1.15rem 1.2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mkt-inspector-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+.mkt-card {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+}
+
+.mkt-card-title {
+  margin: 0 0 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f5d061;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* SVG Charts & Order Book */
+.mkt-svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mkt-mini-spark {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.mkt-chart-empty {
+  padding: 1rem 0.65rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  background: rgba(2, 6, 23, 0.35);
+  border-radius: 8px;
+}
+
+.mkt-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 0.5rem;
+}
+
+.mkt-stat-box {
+  background: rgba(2, 6, 23, 0.52);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+}
+
+.mkt-stat-label {
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+
+.mkt-stat-val {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.12rem;
+}
+
+.mkt-ob-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mkt-ob-row {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) 1fr minmax(58px, auto);
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.77rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mkt-ob-price {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mkt-ob-tag {
+  display: inline-block;
+  margin-left: 0.2rem;
+  padding: 0.02rem 0.28rem;
+  border-radius: 4px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  background: rgba(74, 222, 128, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: #4ade80;
+}
+
+.mkt-ob-bar-wrap {
+  position: relative;
+  height: 18px;
+  background: rgba(2, 6, 23, 0.55);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.mkt-ob-bar {
+  height: 100%;
+  opacity: 0.42;
+  border-radius: 4px;
+}
+
+.mkt-ob-qty {
+  position: absolute;
+  left: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f8fafc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.mkt-ob-cum {
+  text-align: right;
+  color: #94a3b8;
+  font-size: 0.73rem;
+  white-space: nowrap;
+}
+
+.mkt-ob-foot {
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+/* Quick Preset Bar & Live Pulse Strip inside Item DB */
+.mkt-preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.mkt-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(15, 23, 42, 0.82);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.mkt-preset-btn:hover,
+.mkt-preset-btn:focus-visible {
+  border-color: rgba(245, 158, 11, 0.65);
+  color: #f8fafc;
+}
+
+.mkt-preset-btn.active {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.65);
+  color: #fde68a;
+}
+
+.mkt-pulse-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 0.6rem;
+}
+
+.mkt-pulse-strip-card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.55));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Market Pulse Dashboard */
+.mkt-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+}
+
+.mkt-kpi-tile {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.6));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 10px;
+  padding: 0.72rem 0.85rem;
+}
+
+.mkt-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.55rem;
+}
+
+.mkt-cat-card {
+  text-align: left;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 9px;
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+  color: #f8fafc;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.mkt-cat-card:hover,
+.mkt-cat-card:focus-visible {
+  border-color: rgba(56, 189, 248, 0.55);
+  transform: translateY(-1px);
+}
+
+.mkt-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mkt-tab-btn {
+  padding: 0.42rem 0.82rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mkt-tab-btn.active {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+/* Sortable & Accessible Table Headers */
+.mkt-table-region {
+  overflow-x: auto;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--border-subtle, rgba(148, 163, 184, 0.2));
+  border-radius: var(--radius-md, 10px);
+}
+
+.mkt-table-region:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.mkt-table-region th:has(> button.mkt-sort-btn) {
+  padding: 0;
+}
+
+button.mkt-sort-btn {
+  width: 100%;
+  min-height: 36px;
+  padding: 0.62rem 0.55rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+button.mkt-sort-btn.align-right {
+  justify-content: flex-end;
+}
+
+button.mkt-sort-btn:hover,
+button.mkt-sort-btn:focus-visible {
+  background: rgba(245, 158, 11, 0.1);
+  color: #fde68a;
+  outline: 2px solid rgba(245, 158, 11, 0.5);
+  outline-offset: -2px;
+}
+
+th[aria-sort] button.mkt-sort-btn {
+  color: #fde68a;
+}
+
+th[aria-sort="ascending"] button.mkt-sort-btn::after {
+  content: "▲";
+  font-size: 0.62rem;
+  opacity: 0.9;
+}
+
+th[aria-sort="descending"] button.mkt-sort-btn::after {
+  content: "▼";
+  font-size: 0.62rem;
+  opacity: 0.9;
+}
+
+/* Inline row action buttons */
+.mkt-row-item-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mkt-row-item-btn:hover,
+.mkt-row-item-btn:focus-visible {
+  text-decoration: underline;
+}
+
+.mkt-mini-btn {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  color: #7dd3fc;
+  border-radius: 999px;
+  padding: 0.06rem 0.42rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mkt-mini-btn:hover,
+.mkt-mini-btn:focus-visible {
+  background: rgba(56, 189, 248, 0.24);
+  color: #e0f2fe;
+}
+
+.mkt-mini-btn.added {
+  background: rgba(74, 222, 128, 0.16);
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #4ade80;
+}
+
+.mkt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .mkt-inspector-grid {
+    grid-template-columns: 1fr;
+  }
+  dialog.mkt-dialog:modal {
+    width: calc(100vw - 12px);
+    max-height: calc(100dvh - 16px);
+  }
+}
