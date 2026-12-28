@@ -637,6 +637,7 @@ Check live prices in the **[Item Database Market](#database)** before buying —
 
   const HC_SURVIVAL_GUIDE = {
     id: 'guide-hardcore-self-found-survival',
+    interactiveWidget: 'hardcore-planner',
     category: 'Leveling & Quests',
     title: 'Hardcore Self-Found & Forever Danger-Zone Survival Guide (Feb 4, 2027)',
     source: 'Patch 1.60.2 PTR Testing · WoW Forever Dungeon & Zone Audits · Hardcore Legacy Checklist',

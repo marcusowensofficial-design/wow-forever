@@ -355,7 +355,9 @@
       return '<p class="bis-empty-text" style="color: var(--text-muted); font-size: 0.85rem; padding: 1rem;">No recommended enchants listed for this spec.</p>';
     }
 
-    return enchants.map(ench => {
+    if (typeof window !== 'undefined') window.__LAST_BIS_ENCHANTS = enchants;
+
+    const listHtml = enchants.map(ench => {
       const iconUrl = ench.icon && ench.icon.startsWith('http')
         ? ench.icon
         : `https://wow.zamimg.com/images/wow/icons/medium/${ench.icon || 'trade_engraving.jpg'}`;
@@ -374,6 +376,12 @@
         </div>
       `;
     }).join('');
+
+    const matTreeBtn = (typeof window.renderBisEnchantMatTreeBox === 'function')
+      ? window.renderBisEnchantMatTreeBox('', '', enchants.length, true)
+      : '';
+
+    return listHtml + matTreeBtn;
   }
 
   function renderConsumablesTable(consumables) {

@@ -50,4 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof initGuidesHub === 'function') initGuidesHub();
   if (typeof initMurlocCounter === 'function') initMurlocCounter();
   if (typeof initAddonHub === 'function') initAddonHub();
+  if (typeof window.initWeeklyDashboard === 'function') window.initWeeklyDashboard();
+  if (typeof window.initHardcorePlanner === 'function') window.initHardcorePlanner();
+  if (typeof window.initClassDiffBrief === 'function') window.initClassDiffBrief();
 });

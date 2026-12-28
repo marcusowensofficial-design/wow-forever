@@ -9259,3 +9259,97 @@ input:checked + .toggle-slider:before {
   color: #fde047;
   padding: 0.4rem 0;
 }
+
+/* ==========================================================================
+   WEEKLY LOCKOUTS, COMPLETIONIST, HARDCORE & CLASS DIFF STYLES
+   ========================================================================== */
+.wd-subnav, .wd-char-bar, .wd-char-pills, .wd-char-actions, .wd-events-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.wd-char-bar { justify-content: space-between; margin-top: 0.65rem; }
+.wd-events-strip {
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+.wd-events-label { font-size: 0.76rem; font-weight: 700; color: #fde047; }
+.wd-kpi-warn { border-color: rgba(239, 68, 68, 0.6) !important; background: rgba(127, 29, 29, 0.25) !important; }
+.wd-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.85rem;
+}
+.wd-card {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+.wd-card h4 { margin: 0 0 0.65rem; font-size: 0.92rem; color: #fef08a; }
+.wd-checklist { display: flex; flex-direction: column; gap: 0.45rem; }
+.wd-check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+.wd-check-row.is-done { opacity: 0.72; text-decoration: line-through; }
+.wd-check-row > span:nth-child(2) { flex: 1; }
+.wd-cd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 0.82rem;
+}
+.wd-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.5rem;
+}
+.cd-brief-card {
+  padding: 0.95rem 1.1rem;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+.cd-brief-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+.cd-tuning-bar {
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  background: rgba(234, 179, 8, 0.12);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  color: #fef08a;
+  font-size: 0.82rem;
+  margin-bottom: 0.65rem;
+}
+.cd-diff-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #e2e8f0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.cd-diff-list li { margin-bottom: 0.3rem; }

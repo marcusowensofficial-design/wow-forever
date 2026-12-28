@@ -496,19 +496,146 @@
     render();
   }
 
+  // =========================================================================
+  // 4. "AM I READY FOR HYJAL & UMBRINOTH?" THROUGHPUT & PARSE DIAGNOSTIC
+  // =========================================================================
+  const PARSE_KILLERS = {
+    Tank: [
+      'Pulling without Hit/Expertise — missed opening Shield Slam/Bloodthirst/Maul forces DPS to threat-cap.',
+      'Not tracking boss Parry-Haste or letting melee stand in front of Amethrax / Umbrinoth.',
+      'Running pure mitigation gear on farm bosses where threat is the real raid DPS bottleneck.',
+      'Skipping Skill-20 Camp Object buffs (Sharpening Wheel / Enchanted Lute) in 10m split raids.',
+      'Missing 5-second threat stabilization call on Onyxia P3 landing and Old Gloomlurker swaps.'
+    ],
+    Healer: [
+      'Spamming max-rank heals on 4–8 minute un-world-buffed fights instead of binding a downranked bread-and-butter rank.',
+      'Holding Major Mana Potion & Dark Rune until 10% mana instead of popping your first potion at 70% mana on cooldown.',
+      'Dispelling Hunter/Warlock pets on Umbrinoth (detonates the raid!) or dispelling Disease in melee on Ancient of Decay.',
+      'Skipping Pix Xizzix Serenity Field / Libram of Economy & Mana Well camp buff in 10-mans.',
+      'Not pre-casting into predictable tank bursts (Amethrax Jagged Wounds, Umbrinoth Infernal Slash, Wild King Dreamfall).'
+    ],
+    DPS: [
+      'Importing 2019 Classic World-Buffed crit stacking instead of capping Hit (9% melee/ranged, 16% minus talents for casters) & Expertise.',
+      'Skipping Skill-20 Camp Object buffs when your 10m split lacks a Druid, Paladin, or Shaman.',
+      'Ripping threat in the first 2 globals without Blessing of Salvation — dying at 92% costs 100% of your parse.',
+      'Forgetting Elixir of Demonslaying + saving burst CDs for Umbrinoth 20% Chaos Burn (8:30 hard berserk needs ~850–950+ DPS per DPS).',
+      'Holding 2–3 minute cooldowns too long instead of fitting an extra cast on 5–8 minute Tier 1 encounters.'
+    ]
+  };
+
+  function renderParseDiagnosticShell() {
+    const intel = getIntel();
+    const specs = intel?.specs || [];
+    return `
+      <section class="mc-widget" data-mc-widget="parse-diagnostic" aria-label="Hyjal and Umbrinoth Throughput Readiness Self-Diagnostic">
+        <div class="mc-widget-head">
+          <div>
+            <span class="mc-widget-kicker">UMBRINOTH 5,500 RAID DPS WALL · SELF-DIAGNOSTIC</span>
+            <h3 class="mc-widget-title">Am I Ready for Barrow Deeps, Hyjal Summit &amp; Umbrinoth?</h3>
+          </div>
+          <span class="mc-badge mc-badge-gold">Build 1.60.1.71619 Benchmarks</span>
+        </div>
+        <div class="mc-controls">
+          <label class="mc-field mc-field-grow">
+            <span>Your Spec</span>
+            <select class="mc-select" data-pd-spec aria-label="Select spec for readiness check">
+              ${specs.map(s => `<option value="${esc(s.label)}" data-role="${esc(s.role)}">${esc(s.label)} (${esc(s.role)})</option>`).join('')}
+            </select>
+          </label>
+          <label class="mc-field">
+            <span>Your Single-Target Boss Output (<strong data-pd-val>780</strong> <span data-pd-unit>DPS</span>)</span>
+            <input type="range" min="250" max="1400" step="25" value="780" data-pd-dps aria-label="Single target boss DPS or HPS" />
+          </label>
+        </div>
+        <div class="mc-pill-row" data-pd-checks>
+          <label class="mc-filter-pill"><input type="checkbox" data-pd-chk="hit" checked /> Hit / Expertise / Def Capped</label>
+          <label class="mc-filter-pill"><input type="checkbox" data-pd-chk="camp" checked /> Skill-20 Camp Buffs Active</label>
+          <label class="mc-filter-pill"><input type="checkbox" data-pd-chk="cons" /> Full Raid Elixirs / Mana Pots</label>
+          <label class="mc-filter-pill"><input type="checkbox" data-pd-chk="demon" /> Demonslaying / Dark Rune Burn</label>
+          <label class="mc-filter-pill"><input type="checkbox" data-pd-chk="pet" checked /> Pet-Safe Dispel &amp; Threat Discipline</label>
+        </div>
+        <div class="mc-kpi-grid" data-pd-kpis></div>
+        <div class="wd-card" style="margin-top:0.5rem;">
+          <h4 data-pd-killers-title>🎯 Top 5 Parse Killers to Fix First</h4>
+          <ul class="cd-diff-list" data-pd-killers></ul>
+        </div>
+      </section>
+    `;
+  }
+
+  function bindParseDiagnostic(root) {
+    const specSel = root.querySelector('[data-pd-spec]');
+    const dpsInp = root.querySelector('[data-pd-dps]');
+    const valEl = root.querySelector('[data-pd-val]');
+    const unitEl = root.querySelector('[data-pd-unit]');
+    const kpis = root.querySelector('[data-pd-kpis]');
+    const killersEl = root.querySelector('[data-pd-killers]');
+    const killersTitle = root.querySelector('[data-pd-killers-title]');
+
+    const render = () => {
+      const opt = specSel?.selectedOptions?.[0];
+      const rawRole = opt?.getAttribute('data-role') || 'DPS';
+      const roleBucket = /Tank/i.test(rawRole) ? 'Tank' : /Heal/i.test(rawRole) ? 'Healer' : 'DPS';
+      const val = Number(dpsInp?.value || 780);
+      if (valEl) valEl.textContent = String(val);
+      if (unitEl) unitEl.textContent = roleBucket === 'Healer' ? 'HPS' : 'DPS';
+
+      const checks = [...root.querySelectorAll('[data-pd-chk]')];
+      const checkedCount = checks.filter(c => c.checked).length;
+
+      // Target thresholds for Barrow W1 / Hyjal 20m / Umbrinoth 8:30 (5,500 raid DPS across 6 DPS + tank = ~850+ per DPS)
+      const targets = roleBucket === 'Tank' ? [350, 475, 575]
+        : roleBucket === 'Healer' ? [400, 575, 725]
+        : [525, 725, 900];
+
+      const effective = val + (checkedCount >= 4 ? 75 : checkedCount <= 2 ? -75 : 0);
+      const tier = effective >= targets[2] && checkedCount >= 4 ? 'UMBRINOTH READY (S)'
+        : effective >= targets[1] && checkedCount >= 3 ? 'HYJAL 13/13 READY (A)'
+        : effective >= targets[0] ? 'BARROW WING 1 + ONYXIA (B)'
+        : 'NEEDS PRE-BIS / SKIP UPGRADES (C)';
+
+      const gap = Math.max(0, targets[2] - effective);
+      if (kpis) {
+        kpis.innerHTML = `
+          <div class="mc-kpi"><span class="mc-kpi-label">Tier 1 Readiness Grade</span><strong class="mc-kpi-val" style="font-size:1.05rem;">${esc(tier)}</strong><span class="mc-sub">${checkedCount}/5 Forever execution checks passed</span></div>
+          <div class="mc-kpi"><span class="mc-kpi-label">Umbrinoth 8:30 Benchmark</span><strong class="mc-kpi-val">${targets[2]}+ ${roleBucket === 'Healer' ? 'HPS' : 'DPS'}</strong><span class="mc-sub">${gap === 0 ? '✓ Clears 5,500 Raid DPS share cleanly!' : `Need ~+${gap} ${roleBucket === 'Healer' ? 'HPS' : 'DPS'} (or full consumes/caps)`}</span></div>
+          <div class="mc-kpi"><span class="mc-kpi-label">Hyjal Summit 20m Target</span><strong class="mc-kpi-val">${targets[1]}+ ${roleBucket === 'Healer' ? 'HPS' : 'DPS'}</strong><span class="mc-sub">Post-Dec-16 nerf comfortable clear</span></div>
+        `;
+      }
+      if (killersTitle) killersTitle.textContent = `🎯 Top 5 ${roleBucket} Parse Killers in WoW Forever 1.60.1`;
+      if (killersEl) {
+        killersEl.innerHTML = (PARSE_KILLERS[roleBucket] || PARSE_KILLERS.DPS).map(k => `<li>${esc(k)}</li>`).join('');
+      }
+    };
+
+    if (specSel) specSel.addEventListener('change', render);
+    if (dpsInp) dpsInp.addEventListener('input', render);
+    root.querySelectorAll('[data-pd-chk]').forEach(c => c.addEventListener('change', render));
+    render();
+  }
+
   window.renderEndgameMasterclassWidget = function (widgetKey) {
     if (widgetKey === 'loot-contention') return renderLootContentionShell();
     if (widgetKey === 'raid-budget') return renderRaidBudgetShell();
     if (widgetKey === 'boss-dispel-matrix') return renderBossDispelShell();
+    if (widgetKey === 'parse-diagnostic') return renderParseDiagnosticShell();
+    if (widgetKey === 'hardcore-planner' && typeof window.renderHardcorePlannerMarkup === 'function') {
+      return window.renderHardcorePlannerMarkup();
+    }
     return '';
   };
 
   window.bindEndgameMasterclassWidget = function (widgetKey, mountElem) {
     if (!mountElem || !widgetKey) return;
+    if (widgetKey === 'hardcore-planner' && typeof window.bindHardcorePlanner === 'function') {
+      window.bindHardcorePlanner(mountElem);
+      return;
+    }
     const root = mountElem.querySelector(`[data-mc-widget="${widgetKey}"]`);
     if (!root) return;
     if (widgetKey === 'loot-contention') bindLootContention(root);
     else if (widgetKey === 'raid-budget') bindRaidBudget(root);
     else if (widgetKey === 'boss-dispel-matrix') bindBossDispel(root);
+    else if (widgetKey === 'parse-diagnostic') bindParseDiagnostic(root);
   };
 })();

@@ -66,6 +66,7 @@ Because **World Buffs have no effect inside raids** and **Blessing of Salvation 
       pinned: 2,
       pinLabel: '1.60.1 Math',
       added: '2026-12-27',
+      interactiveWidget: 'parse-diagnostic',
       title: 'Classic Myth vs. Forever 1.60.1 Reality: Combat Math, Threat & Camp Buffs',
       category: 'Classes & Specs',
       source: 'Build 1.60.1.71619 Live Mechanics · Patch 1.60.2 PTR Preview',
