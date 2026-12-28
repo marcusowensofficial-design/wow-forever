@@ -672,3 +672,23 @@ circumvents Blizzard's instance-coordinate restriction by cycling
 C_SuperTrack.SetSuperTrackedMapPin across outdoor taxi nodes), breadcrumb UI,
 DarkMode, BossJump, RunLog, PvP, TierSets, GamePad, HomeEdit, CharacterExport.
 Not yet verified in game.
+
+2026-12-11 Raid loot sync (Barrow Deeps & Hyjal Summit)
+=======================================================
+Sources: https://www.wowhead.com/forever/npc=<id> (Onyxia + Barrow Deeps bosses),
+https://wowtbc.gg/warcraftforever/loot-tables/raids/{barrow-deeps,hyjal-summit,onyxia-s-lair}/,
+https://foreverchanges.pro/raids/{barrow-deeps,hyjal-summit,onyxias-lair}, and
+https://nether.wowhead.com/forever/tooltip/item/<id> (279513, 279304, 279321).
+- Barrow Deeps (10): added 11 boss drops (Khalith +1, Amethrax +3, Elder
+  Tangleclaw +1, Well of Sorrow +6) and 2 trash recipes (279304, 279321).
+  Watchers-gated bosses (Ravus and Darlissa, Del'lynar Songwood, Sonya
+  Darkhallow) still have 0 recorded drops across all sources.
+- Hyjal Summit (20): added 36 confirmed boss drops across 11 bosses, replaced
+  Overgrowth Leggings placeholder ID 0 with 279516, and added 5 trash epics
+  (279513-279515, 279517-279518). 34 additional Hyjal Summit epics still listed
+  under "Unknown" boss on wowtbc.gg were held back until boss attribution is
+  confirmed.
+- Onyxia's Lair (40): all 23 boss drops already matched Wowhead Forever and
+  wowtbc.gg (no changes).
+- Data/ItemReqLevels.lua: added required-level entries for all 55 new/fixed
+  raid item IDs.
