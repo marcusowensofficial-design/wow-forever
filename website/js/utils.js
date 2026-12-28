@@ -122,12 +122,140 @@ function positionTooltip(event, tooltip) {
   tooltip.style.top = `${top}px`;
 }
 
+const RICH_Q_COLORS = { 0: '#9d9d9d', 1: '#ffffff', 2: '#1eff00', 3: '#0070dd', 4: '#a335ee', 5: '#ff8000' };
+
+function formatSellPriceLine(line) {
+  const m = String(line).match(/^Sell Price:\s*(\d+)\s+(\d+)\s+(\d+)$/i);
+  if (m) {
+    return `Sell Price: <span style="color:#facc15;">${m[1]}g</span> <span style="color:#e2e8f0;">${m[2]}s</span> <span style="color:#fb923c;">${m[3]}c</span>`;
+  }
+  return escapeHtml(line);
+}
+
+function buildRichItemTooltipHtml(item) {
+  if (!item) return '';
+  const qColor = RICH_Q_COLORS[item.quality] || '#a335ee';
+  const rawIcon = String(item.icon || 'inv_misc_orb_05').replace(/\.(jpg|png|webp)$/i, '');
+  const iconSrc = /^https?:\/\//i.test(rawIcon)
+    ? rawIcon
+    : `https://wow.zamimg.com/images/wow/icons/medium/${rawIcon}.jpg`;
+  const lines = Array.isArray(item.lines) ? item.lines : [];
+
+  let bodyHtml = '';
+  if (lines.length > 0) {
+    bodyHtml = `<div class="wow-tip-lines" style="border-top:1px solid rgba(255,255,255,0.1);padding-top:0.4rem;">`;
+    for (const rawLine of lines) {
+      const t = String(rawLine || '').trim();
+      if (!t || t === item.name || t.startsWith('Item Level')) continue;
+      if (t.includes('\t')) {
+        const [left, right] = t.split('\t');
+        bodyHtml += `<div class="wow-tip-type-row"><span>${escapeHtml(left)}</span><span>${escapeHtml(right)}</span></div>`;
+      } else if (/^(Binds when|Quest Item|Unique)/i.test(t)) {
+        bodyHtml += `<div class="wow-tip-bind">${escapeHtml(t)}</div>`;
+      } else if (/^\([\d.]+\s+damage per second\)$/i.test(t)) {
+        bodyHtml += `<div class="wow-tip-dps">${escapeHtml(t)}</div>`;
+      } else if (/^(Equip:|Use:|Chance on hit:)/i.test(t)) {
+        bodyHtml += `<div class="wow-tip-equip">${escapeHtml(t)}</div>`;
+      } else if (/^\(\d+\)\s*Set\s*:/i.test(t)) {
+        bodyHtml += `<div class="wow-tip-equip" style="margin-top:0.18rem;">${escapeHtml(t)}</div>`;
+      } else if (/\(\d+\/\d+\)$/.test(t)) {
+        bodyHtml += `<div style="color:#fde047;font-weight:700;font-size:0.8rem;margin-top:0.45rem;">${escapeHtml(t)}</div>`;
+      } else if (/^Requires Level|^Classes:/i.test(t)) {
+        bodyHtml += `<div style="color:#e2e8f0;font-size:0.79rem;margin:0.15rem 0;">${escapeHtml(t)}</div>`;
+      } else if (/^Durability\s/i.test(t)) {
+        bodyHtml += `<div style="color:#94a3b8;font-size:0.76rem;margin-top:0.15rem;">${escapeHtml(t)}</div>`;
+      } else if (/^Sell Price:/i.test(t)) {
+        bodyHtml += `<div style="color:#94a3b8;font-size:0.75rem;margin-top:0.28rem;">${formatSellPriceLine(t)}</div>`;
+      } else if (/^\+\d+/.test(t) || /^\d+\s+(Armor|Block)/i.test(t)) {
+        bodyHtml += `<div style="color:#ffffff;font-size:0.82rem;font-weight:500;">${escapeHtml(t)}</div>`;
+      } else {
+        bodyHtml += `<div style="color:#cbd5e1;font-size:0.79rem;">${escapeHtml(t)}</div>`;
+      }
+    }
+    bodyHtml += `</div>`;
+  } else if (item.stats) {
+    bodyHtml = `<div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:0.4rem;color:#4ade80;font-size:0.82rem;line-height:1.45;">${escapeHtml(item.stats)}</div>`;
+  }
+
+  const footerParts = [];
+  if (item.source) footerParts.push(`📍 ${escapeHtml(item.source)}`);
+  if (item.costLabel) footerParts.push(`🪙 ${escapeHtml(item.costLabel)}`);
+  if (item.extraNote) footerParts.push(escapeHtml(item.extraNote));
+  const footerHtml = footerParts.length
+    ? `<div class="wow-tip-source" style="margin-top:0.45rem;padding-top:0.35rem;border-top:1px dashed rgba(255,255,255,0.12);font-size:0.74rem;color:#93c5fd;">${footerParts.join('<br>')}</div>`
+    : '';
+
+  return `
+    <div style="display:flex;align-items:flex-start;gap:0.6rem;margin-bottom:0.4rem;">
+      <img src="${escapeHtml(iconSrc)}" alt="" width="36" height="36"
+           style="border-radius:5px;border:1.5px solid ${qColor};background:#0f172a;flex-shrink:0;"
+           onerror="this.src='https://wow.zamimg.com/images/wow/icons/medium/inv_misc_questionmark.jpg'">
+      <div style="min-width:0;flex:1;">
+        <div style="color:${qColor};font-weight:700;font-size:0.95rem;line-height:1.25;">${escapeHtml(item.name)}</div>
+        <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-top:0.15rem;">
+          ${item.ilvl ? `<span style="color:#facc15;font-size:0.75rem;font-weight:600;">Item Level ${escapeHtml(item.ilvl)}</span>` : ''}
+          ${item.slot ? `<span style="color:#94a3b8;font-size:0.73rem;">${escapeHtml(item.slot)}</span>` : ''}
+          ${item.buffedDec14 ? '<span style="background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.4);padding:0.02rem 0.3rem;border-radius:3px;font-size:0.62rem;font-weight:800;">▲ DEC 14 BUFF</span>' : ''}
+        </div>
+      </div>
+    </div>
+    ${bodyHtml}
+    ${footerHtml}
+  `;
+}
+
+function getTooltipEventCoords(event) {
+  if (event && typeof event.clientX === 'number' && (event.clientX || event.clientY)) return event;
+  const rect = event?.currentTarget?.getBoundingClientRect?.() || event?.target?.getBoundingClientRect?.();
+  if (rect) return { clientX: rect.right, clientY: rect.top };
+  return { clientX: 200, clientY: 200 };
+}
+
+function showRichItemTooltip(event, item) {
+  if (typeof document === 'undefined' || !item) return;
+  let tooltip = document.getElementById('wow-item-tooltip');
+  if (!tooltip) {
+    tooltip = document.createElement('div');
+    tooltip.id = 'wow-item-tooltip';
+    tooltip.className = 'wow-floating-tooltip';
+    document.body.appendChild(tooltip);
+  }
+  tooltip.innerHTML = buildRichItemTooltipHtml(item);
+  tooltip.removeAttribute('hidden');
+  tooltip.style.display = 'block';
+  tooltip.style.opacity = '1';
+  tooltip.style.pointerEvents = 'none';
+  tooltip.style.zIndex = '9999999';
+  positionTooltip(getTooltipEventCoords(event), tooltip);
+}
+
+function moveRichItemTooltip(event) {
+  if (typeof document === 'undefined') return;
+  const tooltip = document.getElementById('wow-item-tooltip');
+  if (tooltip && tooltip.style.display === 'block') {
+    positionTooltip(getTooltipEventCoords(event), tooltip);
+  }
+}
+
+function hideRichItemTooltip() {
+  if (typeof document === 'undefined') return;
+  const tooltip = document.getElementById('wow-item-tooltip');
+  if (tooltip) {
+    tooltip.setAttribute('hidden', '');
+    tooltip.style.display = 'none';
+    tooltip.style.opacity = '0';
+  }
+}
+
 if (typeof window !== 'undefined') {
   window.escapeHtml = escapeHtml;
   window.formatInlineEmphasis = formatInlineEmphasis;
   window.copyTextToClipboard = copyTextToClipboard;
   window.showToast = showToast;
   window.positionTooltip = positionTooltip;
+  window.showRichItemTooltip = showRichItemTooltip;
+  window.moveRichItemTooltip = moveRichItemTooltip;
+  window.hideRichItemTooltip = hideRichItemTooltip;
 
   // Universal image error fallback for WoW icon CDNs with contextual material placeholder resolution
   window.addEventListener('error', (event) => {

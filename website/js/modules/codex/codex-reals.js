@@ -110,18 +110,26 @@
         </select>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0.55rem;margin-bottom:1.25rem;">
-        ${filtered.map(r => {
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:0.55rem;margin-bottom:1.25rem;">
+        ${filtered.map((r, idx) => {
           const qColor = Q_COLORS[r.quality] || '#0070dd';
+          const cleanIcon = String(r.icon || 'inv_misc_orb_05').replace(/\.(jpg|png|webp)$/i, '');
+          const iconSrc = `https://wow.zamimg.com/images/wow/icons/medium/${cleanIcon}.jpg`;
           return `
-            <div style="background:#0f172a;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:0.7rem;display:flex;justify-content:space-between;align-items:center;gap:0.6rem;">
-              <div style="min-width:0;">
-                <a href="https://www.wowhead.com/forever/item=${r.id}" target="_blank" rel="noopener noreferrer" style="color:${qColor};font-weight:700;font-size:0.86rem;text-decoration:none;">${esc(r.name)}</a>
-                <div style="font-size:0.73rem;color:#94a3b8;margin-top:0.15rem;">
-                  ${esc(r.slot)} · iLvl ${r.ilvl} · ${r.classes.includes('ALL') ? 'All Classes' : r.classes.map(c => c.charAt(0) + c.slice(1).toLowerCase()).join(', ')}
+            <div class="codex-hover-item-card" data-real-idx="${idx}" tabindex="0"
+                 style="background:#0f172a;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:0.65rem 0.7rem;display:flex;justify-content:space-between;align-items:center;gap:0.6rem;cursor:pointer;transition:border-color 0.15s ease;">
+              <div style="display:flex;align-items:center;gap:0.55rem;min-width:0;flex:1;">
+                <img src="${iconSrc}" alt="" width="30" height="30" loading="lazy"
+                     style="border-radius:5px;border:1.5px solid ${qColor};flex-shrink:0;background:#0b1120;">
+                <div style="min-width:0;flex:1;">
+                  <a href="https://www.wowhead.com/forever/item=${r.id}" target="_blank" rel="noopener noreferrer" style="color:${qColor};font-weight:700;font-size:0.86rem;text-decoration:none;">${esc(r.name)}</a>
+                  <div style="font-size:0.72rem;color:#94a3b8;margin-top:0.1rem;">
+                    ${esc(r.slot)} · iLvl ${r.ilvl} · ${r.classes.includes('ALL') ? 'All Classes' : r.classes.map(c => c.charAt(0) + c.slice(1).toLowerCase()).join(', ')}
+                  </div>
+                  ${r.stats ? `<div style="font-size:0.72rem;color:#86efac;margin-top:0.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.stats)}</div>` : ''}
                 </div>
               </div>
-              <span style="background:rgba(245,158,11,0.16);color:#fbbf24;border:1px solid rgba(245,158,11,0.38);padding:0.22rem 0.5rem;border-radius:6px;font-size:0.76rem;font-weight:800;white-space:nowrap;">
+              <span style="background:rgba(245,158,11,0.16);color:#fbbf24;border:1px solid rgba(245,158,11,0.38);padding:0.22rem 0.5rem;border-radius:6px;font-size:0.76rem;font-weight:800;white-space:nowrap;flex-shrink:0;">
                 ${r.cost} Reals
               </span>
             </div>
@@ -139,8 +147,8 @@
             <strong>Dec 11 Hotfix Buff:</strong> Higher yields weighted toward raid herbs, boosted rare bonus chance, added <strong>Dark Rune</strong> &amp; <strong>Death Lotus</strong>, and removed Winter Squid, Stonescale Eel, Devilsaur Leather &amp; Huge Emerald. True EV is higher than pre-buff baseline rates below.
           </p>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0.35rem;font-size:0.75rem;">
-            ${crateRows.map(c => `
-              <div style="display:flex;justify-content:space-between;padding:0.28rem 0.45rem;border-radius:5px;background:rgba(255,255,255,0.03);">
+            ${crateRows.map((c, cIdx) => `
+              <div class="codex-hover-item-card" data-crate-idx="${cIdx}" style="display:flex;justify-content:space-between;padding:0.28rem 0.45rem;border-radius:5px;background:rgba(255,255,255,0.03);cursor:pointer;">
                 <a href="https://www.wowhead.com/forever/item=${c.id}" target="_blank" rel="noopener noreferrer" style="color:${Q_COLORS[c.quality] || '#e2e8f0'};text-decoration:none;font-weight:600;">${esc(c.name)}</a>
                 <span style="color:${c.isNewDec11 ? '#34d399' : '#94a3b8'};">${c.isNewDec11 ? 'New Dec 11' : `${c.minQty === c.maxQty ? c.minQty : `${c.minQty}–${c.maxQty}`}× · ${c.chancePct}%`}</span>
               </div>
@@ -157,6 +165,42 @@
         </div>
       </div>
     `;
+
+    mount.querySelectorAll('[data-real-idx]').forEach(el => {
+      const r = filtered[Number(el.dataset.realIdx)];
+      if (!r || typeof window.showRichItemTooltip !== 'function') return;
+      const tipPayload = {
+        ...r,
+        source: `${v.name} · ${v.zone} (${v.coords})`,
+        costLabel: `${r.cost} Tarnished Undermine ${r.cost === 1 ? 'Real' : 'Reals'}`
+      };
+      el.addEventListener('mouseenter', e => window.showRichItemTooltip(e, tipPayload));
+      el.addEventListener('mousemove', e => window.moveRichItemTooltip(e));
+      el.addEventListener('mouseleave', () => window.hideRichItemTooltip());
+      el.addEventListener('focus', e => window.showRichItemTooltip(e, tipPayload));
+      el.addEventListener('blur', () => window.hideRichItemTooltip());
+    });
+
+    mount.querySelectorAll('[data-crate-idx]').forEach(el => {
+      const c = crateRows[Number(el.dataset.crateIdx)];
+      if (!c || typeof window.showRichItemTooltip !== 'function') return;
+      const unitG = c.unit > 0 ? `${(c.unit / 10000).toFixed(2)}g live AH buyout` : 'AH scan loading';
+      const tipPayload = {
+        id: c.id,
+        name: c.name,
+        quality: c.quality || 2,
+        ilvl: 60,
+        icon: c.icon || 'inv_crate_03',
+        slot: 'Crate Drop',
+        stats: c.isNewDec11
+          ? `Added in Dec 11 Hotfix · ${unitG}`
+          : `Qty: ${c.minQty === c.maxQty ? c.minQty : `${c.minQty}–${c.maxQty}`} · Drop Chance: ${c.chancePct}% · ${unitG}`,
+        source: 'Damaged Undermine Supply Crate (5 Reals)'
+      };
+      el.addEventListener('mouseenter', e => window.showRichItemTooltip(e, tipPayload));
+      el.addEventListener('mousemove', e => window.moveRichItemTooltip(e));
+      el.addEventListener('mouseleave', () => window.hideRichItemTooltip());
+    });
 
     mount.querySelectorAll('.reals-cls-btn').forEach(btn => btn.addEventListener('click', () => { state.cls = btn.dataset.cls; render(); }));
     const searchEl = document.getElementById('codex-reals-search');

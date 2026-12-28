@@ -23,7 +23,7 @@
     "js/data/professions-data.js": "98d89bf242",
     "js/data/spec-coach-data.js": "cf4ca6769b",
     "js/data/tier1-raids-data.js": "bc903b6cb9",
-    "js/data/undermine-reals-data.js": "0b76bb093d"
+    "js/data/undermine-reals-data.js": "8354be64e6"
   };
   // FILE_VERSIONS:END
   const inflight = new Map();

@@ -27,8 +27,28 @@
     return `https://wow.zamimg.com/images/wow/icons/medium/${clean}.jpg`;
   }
 
-  function renderItemRow(item) {
+  let tooltipRegistry = [];
+
+  function registerTooltipItem(payload) {
+    const idx = tooltipRegistry.length;
+    tooltipRegistry.push(payload);
+    return idx;
+  }
+
+  function renderItemRow(item, sourceLabel) {
     const qColor = Q_COLORS[item.quality] || '#a335ee';
+    const tipIdx = registerTooltipItem({
+      id: item.id,
+      name: item.name,
+      quality: item.quality || 4,
+      ilvl: item.ilvl || 65,
+      icon: item.icon,
+      slot: item.slot || 'Loot',
+      stats: item.stats || '',
+      lines: item.lines || [],
+      buffedDec14: !!item.buffedDec14,
+      source: sourceLabel || ''
+    });
     const badges = [
       item.isToken ? '<span style="background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);padding:0.05rem 0.35rem;border-radius:3px;font-size:0.65rem;font-weight:800;">T1 TOKEN</span>' : '',
       item.isLegendary ? '<span style="background:rgba(249,115,22,0.22);color:#fb923c;border:1px solid rgba(249,115,22,0.5);padding:0.05rem 0.35rem;border-radius:3px;font-size:0.65rem;font-weight:800;">LEGENDARY</span>' : '',
@@ -37,7 +57,8 @@
 
     const href = item.id > 0 ? `https://www.wowhead.com/forever/item=${item.id}` : '#';
     return `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.4rem 0.55rem;border-radius:6px;background:rgba(15,23,42,0.65);border:1px solid rgba(255,255,255,0.06);">
+      <div class="codex-hover-item-card" data-raid-tip-idx="${tipIdx}" tabindex="0"
+           style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.4rem 0.55rem;border-radius:6px;background:rgba(15,23,42,0.65);border:1px solid rgba(255,255,255,0.06);cursor:pointer;transition:border-color 0.15s ease;">
         <div style="display:flex;align-items:center;gap:0.5rem;min-width:0;">
           <img src="${iconUrl(item.icon)}" alt="" width="24" height="24" loading="lazy" style="border-radius:4px;border:1px solid ${qColor};flex-shrink:0;">
           <div style="min-width:0;">
@@ -98,7 +119,7 @@
             <span style="font-size:0.74rem;color:#94a3b8;white-space:nowrap;">${filteredLoot.length} ${filteredLoot.length === 1 ? 'drop' : 'drops'}</span>
           </div>
           ${filteredLoot.length > 0
-            ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:0.45rem;">${filteredLoot.map(renderItemRow).join('')}</div>`
+            ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:0.45rem;">${filteredLoot.map(it => renderItemRow(it, `${b.name} — ${raid.name} (${raid.size}m)`)).join('')}</div>`
             : `<div style="font-size:0.8rem;color:#64748b;font-style:italic;padding:0.4rem 0;">Loot table pending live player kill verification (item stats unlock dynamically in Forever as bosses are cleared).</div>`}
         </div>
       `;
@@ -109,7 +130,7 @@
       <div style="background:#0f172a;border:1px solid rgba(52,211,153,0.28);border-radius:10px;padding:1rem;">
         <h4 style="margin:0 0 0.6rem;color:#34d399;font-size:1rem;">🗑️ ${esc(raid.name)} Trash Drops &amp; Recipes (${trashFiltered.length})</h4>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:0.45rem;">
-          ${trashFiltered.map(renderItemRow).join('')}
+          ${trashFiltered.map(it => renderItemRow(it, `${raid.name} Trash Drop`)).join('')}
         </div>
       </div>
     ` : '';
@@ -281,16 +302,29 @@
             </div>
 
             <div style="display:flex;flex-direction:column;gap:0.3rem;">
-              ${s.pieces.map(p => `
-                <a href="https://www.wowhead.com/forever/item=${p.itemId}" target="_blank" rel="noopener noreferrer"
-                   style="display:flex;align-items:center;justify-content:space-between;gap:0.45rem;padding:0.25rem 0.45rem;border-radius:5px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);text-decoration:none;">
+              ${s.pieces.map(p => {
+                const tipIdx = registerTooltipItem({
+                  id: p.itemId,
+                  name: p.name,
+                  quality: p.quality || 4,
+                  ilvl: p.ilvl || 65,
+                  icon: p.icon,
+                  slot: p.slotName,
+                  stats: p.stats || '',
+                  lines: p.lines || [],
+                  buffedDec14: !!p.buffedDec14,
+                  source: `${s.name} (${s.className} · ${s.spec})`
+                });
+                return `
+                <a class="codex-hover-item-card" data-raid-tip-idx="${tipIdx}" href="https://www.wowhead.com/forever/item=${p.itemId}" target="_blank" rel="noopener noreferrer"
+                   style="display:flex;align-items:center;justify-content:space-between;gap:0.45rem;padding:0.25rem 0.45rem;border-radius:5px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);text-decoration:none;transition:border-color 0.15s ease;">
                   <div style="min-width:0;">
                     <div style="font-size:0.74rem;color:#c084fc;font-weight:700;"><span style="color:#94a3b8;font-weight:500;font-size:0.68rem;">${esc(p.slotName)}</span> ${esc(p.name)}</div>
                     ${p.stats ? `<div style="font-size:0.68rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px;">${esc(p.stats)}</div>` : ''}
                   </div>
                   <span style="font-size:0.67rem;font-weight:700;color:${(p.ilvl || 65) >= 72 ? '#fbbf24' : ((p.ilvl || 65) >= 68 ? '#34d399' : '#64748b')};white-space:nowrap;">iLvl ${p.ilvl || 65}</span>
-                </a>
-              `).join('')}
+                </a>`;
+              }).join('')}
             </div>
 
             <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:0.55rem;display:flex;flex-direction:column;gap:0.28rem;">
@@ -321,6 +355,8 @@
       }
       return;
     }
+
+    tooltipRegistry = [];
 
     mount.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
@@ -379,6 +415,15 @@
     if (slotEl) {
       slotEl.addEventListener('change', (e) => { state.slotFilter = e.target.value; render(); });
     }
+    mount.querySelectorAll('[data-raid-tip-idx]').forEach(el => {
+      const tipItem = tooltipRegistry[Number(el.dataset.raidTipIdx)];
+      if (!tipItem || typeof window.showRichItemTooltip !== 'function') return;
+      el.addEventListener('mouseenter', e => window.showRichItemTooltip(e, tipItem));
+      el.addEventListener('mousemove', e => window.moveRichItemTooltip(e));
+      el.addEventListener('mouseleave', () => window.hideRichItemTooltip());
+      el.addEventListener('focus', e => window.showRichItemTooltip(e, tipItem));
+      el.addEventListener('blur', () => window.hideRichItemTooltip());
+    });
   }
 
   window.initCodexRaids = function () {

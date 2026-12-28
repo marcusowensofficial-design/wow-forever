@@ -9353,3 +9353,10 @@ input:checked + .toggle-slider:before {
   line-height: 1.5;
 }
 .cd-diff-list li { margin-bottom: 0.3rem; }
+
+.codex-hover-item-card:hover,
+.codex-hover-item-card:focus-visible {
+  border-color: rgba(250, 204, 21, 0.55) !important;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.14);
+  outline: none;
+}
