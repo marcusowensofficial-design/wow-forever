@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-27T15:53:56.373Z",
- "sources": 3,
+ "updatedAt": "2026-12-29T17:52:17.704Z",
+ "sources": 4,
  "items": {
   "36": {
    "name": "Worn Mace",
@@ -227,8 +227,8 @@
   "236": {
    "name": "Cured Leather Armor",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797306061,
+   "build": "1.60.1.71619",
+   "seen": 1798480400,
    "lines": [
     "Cured Leather Armor",
     "Chest\tLeather",
@@ -240,8 +240,8 @@
   "237": {
    "name": "Cured Leather Pants",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797306061,
+   "build": "1.60.1.71619",
+   "seen": 1798480400,
    "lines": [
     "Cured Leather Pants",
     "Legs\tLeather",
@@ -253,8 +253,8 @@
   "238": {
    "name": "Cured Leather Boots",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797306061,
+   "build": "1.60.1.71619",
+   "seen": 1798480400,
    "lines": [
     "Cured Leather Boots",
     "Feet\tLeather",
@@ -266,8 +266,8 @@
   "239": {
    "name": "Cured Leather Gloves",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797306061,
+   "build": "1.60.1.71619",
+   "seen": 1798480400,
    "lines": [
     "Cured Leather Gloves",
     "Hands\tLeather",
@@ -318,8 +318,8 @@
   "414": {
    "name": "Dalaran Sharp",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797303991,
+   "build": "1.60.1.71619",
+   "seen": 1798471622,
    "lines": [
     "Dalaran Sharp",
     "Use: Restores 294 health over 21 sec.  Must remain seated while eating.",
@@ -386,8 +386,8 @@
   "730": {
    "name": "Murloc Eye",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796938868,
+   "build": "1.60.1.71619",
+   "seen": 1798409517,
    "lines": [
     "Murloc Eye",
     "Crafting Reagent"
@@ -663,8 +663,8 @@
   "843": {
    "name": "Tanned Leather Boots",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797135388,
+   "build": "1.60.1.71619",
+   "seen": 1798480400,
    "lines": [
     "Tanned Leather Boots",
     "Feet\tLeather",
@@ -676,8 +676,8 @@
   "844": {
    "name": "Tanned Leather Gloves",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797135388,
+   "build": "1.60.1.71619",
+   "seen": 1798480400,
    "lines": [
     "Tanned Leather Gloves",
     "Hands\tLeather",
@@ -689,8 +689,8 @@
   "845": {
    "name": "Tanned Leather Pants",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797135388,
+   "build": "1.60.1.71619",
+   "seen": 1798480400,
    "lines": [
     "Tanned Leather Pants",
     "Legs\tLeather",
@@ -701,8 +701,8 @@
   "846": {
    "name": "Tanned Leather Jerkin",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797135388,
+   "build": "1.60.1.71619",
+   "seen": 1798480400,
    "lines": [
     "Tanned Leather Jerkin",
     "Chest\tLeather",
@@ -793,6 +793,22 @@
     "+7 Strength",
     "+7 Nature Resistance",
     "Requires Level 18"
+   ]
+  },
+  "888": {
+   "name": "Naga Battle Gloves",
+   "quality": 3,
+   "build": "1.60.1.71619",
+   "seen": 1798409899,
+   "lines": [
+    "Naga Battle Gloves",
+    "Binds when picked up",
+    "Hands\tLeather",
+    "61 Armor",
+    "+4 Strength",
+    "+4 Stamina",
+    "Equip: Increases healing done by up to 15 and damage done by up to 5 for all magical spells and effects.",
+    "Requires Level 22"
    ]
   },
   "924": {
@@ -1421,6 +1437,16 @@
     "Requires Level 2"
    ]
   },
+  "1468": {
+   "name": "Murloc Fin",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798409517,
+   "lines": [
+    "Murloc Fin",
+    "Crafting Reagent"
+   ]
+  },
   "1475": {
    "name": "Small Venom Sac",
    "quality": 1,
@@ -1654,6 +1680,17 @@
     "Long Soft Tail"
    ]
   },
+  "1707": {
+   "name": "Stormwind Brie",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798471622,
+   "lines": [
+    "Stormwind Brie",
+    "Use: Restores 1,054 health over 27 sec.  Must remain seated while eating.",
+    "Requires Level 25"
+   ]
+  },
   "1708": {
    "name": "Sweet Nectar",
    "quality": 1,
@@ -1795,6 +1832,18 @@
     "Requires Level 20"
    ]
   },
+  "1747": {
+   "name": "Linked Chain Boots",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798472273,
+   "lines": [
+    "Linked Chain Boots",
+    "Feet\tMail",
+    "106 Armor",
+    "Requires Level 16"
+   ]
+  },
   "1748": {
    "name": "Linked Chain Bracers",
    "quality": 0,
@@ -1829,6 +1878,18 @@
     "Chest\tMail",
     "156 Armor",
     "Requires Level 17"
+   ]
+  },
+  "1760": {
+   "name": "Reinforced Chain Shoulderpads",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798394533,
+   "lines": [
+    "Reinforced Chain Shoulderpads",
+    "Shoulder\tMail",
+    "128 Armor",
+    "Requires Level 22"
    ]
   },
   "1764": {
@@ -1901,6 +1962,54 @@
     "Shoulder\tCloth",
     "24 Armor",
     "Requires Level 17"
+   ]
+  },
+  "1778": {
+   "name": "Brocade Vest",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798410958,
+   "lines": [
+    "Brocade Vest",
+    "Chest\tCloth",
+    "33 Armor",
+    "Requires Level 18"
+   ]
+  },
+  "1782": {
+   "name": "Cross-stitched Cloak",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798482833,
+   "lines": [
+    "Cross-stitched Cloak",
+    "Back",
+    "19 Armor",
+    "Requires Level 25"
+   ]
+  },
+  "1784": {
+   "name": "Cross-stitched Pants",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798484104,
+   "lines": [
+    "Cross-stitched Pants",
+    "Legs\tCloth",
+    "32 Armor",
+    "Requires Level 22"
+   ]
+  },
+  "1786": {
+   "name": "Cross-stitched Vest",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798395349,
+   "lines": [
+    "Cross-stitched Vest",
+    "Chest\tCloth",
+    "38 Armor",
+    "Requires Level 24"
    ]
   },
   "1787": {
@@ -1977,6 +2086,18 @@
     "Requires Level 15"
    ]
   },
+  "1795": {
+   "name": "Rawhide Belt",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798472409,
+   "lines": [
+    "Rawhide Belt",
+    "Waist\tLeather",
+    "42 Armor",
+    "Requires Level 19"
+   ]
+  },
   "1797": {
    "name": "Rawhide Bracers",
    "quality": 0,
@@ -1990,6 +2111,30 @@
     "You haven't collected this appearance"
    ]
   },
+  "1800": {
+   "name": "Rawhide Pants",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798388974,
+   "lines": [
+    "Rawhide Pants",
+    "Legs\tLeather",
+    "66 Armor",
+    "Requires Level 19"
+   ]
+  },
+  "1801": {
+   "name": "Rawhide Shoulderpads",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798408689,
+   "lines": [
+    "Rawhide Shoulderpads",
+    "Shoulder\tLeather",
+    "58 Armor",
+    "Requires Level 20"
+   ]
+  },
   "1802": {
    "name": "Rawhide Tunic",
    "quality": 0,
@@ -2000,6 +2145,18 @@
     "Chest\tLeather",
     "71 Armor",
     "Requires Level 16"
+   ]
+  },
+  "1805": {
+   "name": "Tough Leather Bracers",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798474824,
+   "lines": [
+    "Tough Leather Bracers",
+    "Wrist\tLeather",
+    "35 Armor",
+    "Requires Level 22"
    ]
   },
   "1811": {
@@ -2066,6 +2223,19 @@
     "7 - 14 Damage\tSpeed 1.80",
     "(5.8 damage per second)",
     "Requires Level 14"
+   ]
+  },
+  "1818": {
+   "name": "Standard Claymore",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798389575,
+   "lines": [
+    "Standard Claymore",
+    "Two-Hand\tSword",
+    "23 - 35 Damage\tSpeed 3.00",
+    "(9.7 damage per second)",
+    "Requires Level 19"
    ]
   },
   "1819": {
@@ -2159,8 +2329,8 @@
   "1843": {
    "name": "Tanned Leather Belt",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797135388,
+   "build": "1.60.1.71619",
+   "seen": 1798480400,
    "lines": [
     "Tanned Leather Belt",
     "Waist\tLeather",
@@ -2171,8 +2341,8 @@
   "1844": {
    "name": "Tanned Leather Bracers",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797135388,
+   "build": "1.60.1.71619",
+   "seen": 1798480400,
    "lines": [
     "Tanned Leather Bracers",
     "Wrist\tLeather",
@@ -2184,8 +2354,8 @@
   "1849": {
    "name": "Cured Leather Belt",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797306061,
+   "build": "1.60.1.71619",
+   "seen": 1798480400,
    "lines": [
     "Cured Leather Belt",
     "Waist\tLeather",
@@ -2197,8 +2367,8 @@
   "1850": {
    "name": "Cured Leather Bracers",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797306061,
+   "build": "1.60.1.71619",
+   "seen": 1798480400,
    "lines": [
     "Cured Leather Bracers",
     "Wrist\tLeather",
@@ -2322,8 +2492,8 @@
   "2070": {
    "name": "Darnassian Bleu",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797300472,
+   "build": "1.60.1.71619",
+   "seen": 1798471622,
    "lines": [
     "Darnassian Bleu",
     "Use: Restores 72 health over 18 sec.  Must remain seated while eating."
@@ -2787,8 +2957,8 @@
   "2219": {
    "name": "Small Round Shield",
    "quality": 0,
-   "build": "1.60.1.71427",
-   "seen": 1797305142,
+   "build": "1.60.1.71619",
+   "seen": 1798410266,
    "lines": [
     "Small Round Shield",
     "Off Hand\tShield",
@@ -2887,8 +3057,8 @@
   "2320": {
    "name": "Coarse Thread",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797296687,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Coarse Thread",
     "Crafting Reagent"
@@ -2897,8 +3067,8 @@
   "2321": {
    "name": "Fine Thread",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918393,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Fine Thread",
     "Crafting Reagent"
@@ -2907,8 +3077,8 @@
   "2324": {
    "name": "Bleach",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797296687,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Bleach",
     "Crafting Reagent"
@@ -2917,8 +3087,8 @@
   "2325": {
    "name": "Black Dye",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918393,
+   "build": "1.60.1.71619",
+   "seen": 1798481029,
    "lines": [
     "Black Dye",
     "Crafting Reagent"
@@ -3853,8 +4023,8 @@
   "2510": {
    "name": "Solid Blunderbuss",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796936559,
+   "build": "1.60.1.71619",
+   "seen": 1798414852,
    "lines": [
     "Solid Blunderbuss",
     "Ranged\tGun",
@@ -3879,8 +4049,8 @@
   "2512": {
    "name": "Rough Arrow",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797296685,
+   "build": "1.60.1.71619",
+   "seen": 1798473546,
    "lines": [
     "Rough Arrow",
     "Projectile\tArrow",
@@ -3890,8 +4060,8 @@
   "2515": {
    "name": "Sharp Arrow",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797306805,
+   "build": "1.60.1.71619",
+   "seen": 1798473546,
    "lines": [
     "Sharp Arrow",
     "Projectile\tArrow",
@@ -4175,8 +4345,8 @@
   "2593": {
    "name": "Flask of Stormwind Tawny",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797121179,
+   "build": "1.60.1.71619",
+   "seen": 1798419901,
    "lines": [
     "Flask of Stormwind Tawny",
     "Use: A typical alcoholic beverage. (10 |4Sec:Sec; Cooldown)"
@@ -4185,8 +4355,8 @@
   "2594": {
    "name": "Flagon of Dwarven Honeymead",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797121179,
+   "build": "1.60.1.71619",
+   "seen": 1798419901,
    "lines": [
     "Flagon of Dwarven Honeymead",
     "Use: A strong alcoholic beverage. (10 |4Sec:Sec; Cooldown)"
@@ -4195,8 +4365,8 @@
   "2595": {
    "name": "Jug of Badlands Bourbon",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797121179,
+   "build": "1.60.1.71619",
+   "seen": 1798419901,
    "lines": [
     "Jug of Badlands Bourbon",
     "Use: A strong alcoholic beverage. (10 |4Sec:Sec; Cooldown)"
@@ -4205,8 +4375,8 @@
   "2596": {
    "name": "Skin of Dwarven Stout",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797121179,
+   "build": "1.60.1.71619",
+   "seen": 1798419901,
    "lines": [
     "Skin of Dwarven Stout",
     "Use: A typical alcoholic beverage. (10 |4Sec:Sec; Cooldown)"
@@ -4215,8 +4385,8 @@
   "2604": {
    "name": "Red Dye",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797296687,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Red Dye",
     "Crafting Reagent"
@@ -4225,8 +4395,8 @@
   "2605": {
    "name": "Green Dye",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918393,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Green Dye",
     "Crafting Reagent"
@@ -4391,6 +4561,26 @@
     "Crafting Reagent"
    ]
   },
+  "2674": {
+   "name": "Crawler Meat",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798411709,
+   "lines": [
+    "Crawler Meat",
+    "Crafting Reagent"
+   ]
+  },
+  "2675": {
+   "name": "Crawler Claw",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798411206,
+   "lines": [
+    "Crawler Claw",
+    "Crafting Reagent"
+   ]
+  },
   "2678": {
    "name": "Mild Spices",
    "quality": 1,
@@ -4440,8 +4630,8 @@
   "2723": {
    "name": "Bottle of Dalaran Noir",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797121179,
+   "build": "1.60.1.71619",
+   "seen": 1798419901,
    "lines": [
     "Bottle of Dalaran Noir",
     "Use: A fairly weak alcoholic beverage. (10 |4Sec:Sec; Cooldown)"
@@ -4565,6 +4755,19 @@
     "Requires Level 13"
    ]
   },
+  "2782": {
+   "name": "Mishandled Recurve Bow",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798409607,
+   "lines": [
+    "Mishandled Recurve Bow",
+    "Ranged\tBow",
+    "9 - 18 Damage\tSpeed 2.40",
+    "(5.6 damage per second)",
+    "Requires Level 19"
+   ]
+  },
   "2783": {
    "name": "Shoddy Blunderbuss",
    "quality": 0,
@@ -4633,8 +4836,8 @@
   "2838": {
    "name": "Heavy Stone",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796948859,
+   "build": "1.60.1.71619",
+   "seen": 1798415545,
    "lines": [
     "Heavy Stone",
     "Crafting Reagent"
@@ -4653,8 +4856,8 @@
   "2841": {
    "name": "Bronze Bar",
    "quality": 1,
-   "build": "1.60.1.71139",
-   "seen": 1796483442,
+   "build": "1.60.1.71619",
+   "seen": 1798415545,
    "lines": [
     "Bronze Bar",
     "Crafting Reagent"
@@ -5027,8 +5230,8 @@
   "3026": {
    "name": "Reinforced Bow",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918500,
+   "build": "1.60.1.71619",
+   "seen": 1798473546,
    "lines": [
     "Reinforced Bow",
     "Ranged\tBow",
@@ -5041,8 +5244,8 @@
   "3027": {
    "name": "Heavy Recurve Bow",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918500,
+   "build": "1.60.1.71619",
+   "seen": 1798473546,
    "lines": [
     "Heavy Recurve Bow",
     "Ranged\tBow",
@@ -5055,8 +5258,8 @@
   "3030": {
    "name": "Razor Arrow",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797306805,
+   "build": "1.60.1.71619",
+   "seen": 1798473546,
    "lines": [
     "Razor Arrow",
     "Projectile\tArrow",
@@ -5306,8 +5509,8 @@
   "3202": {
    "name": "Forest Leather Bracers",
    "quality": 2,
-   "build": "1.60.1.71346",
-   "seen": 1797121081,
+   "build": "1.60.1.71619",
+   "seen": 1798414921,
    "lines": [
     "Forest Leather Bracers",
     "Binds when equipped",
@@ -5696,8 +5899,8 @@
   "3371": {
    "name": "Empty Vial",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797296687,
+   "build": "1.60.1.71619",
+   "seen": 1798515758,
    "lines": [
     "Empty Vial",
     "Crafting Reagent"
@@ -5706,8 +5909,8 @@
   "3372": {
    "name": "Leaded Vial",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918393,
+   "build": "1.60.1.71619",
+   "seen": 1798515758,
    "lines": [
     "Leaded Vial",
     "Crafting Reagent"
@@ -5759,6 +5962,18 @@
     "Wrist\tCloth",
     "13 Armor",
     "Requires Level 14"
+   ]
+  },
+  "3379": {
+   "name": "Brocade Bracers",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798388849,
+   "lines": [
+    "Brocade Bracers",
+    "Wrist\tCloth",
+    "14 Armor",
+    "Requires Level 17"
    ]
   },
   "3382": {
@@ -6545,6 +6760,28 @@
     "Crafting Reagent"
    ]
   },
+  "3825": {
+   "name": "Elixir of Lesser Fortitude",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798480384,
+   "lines": [
+    "Elixir of Lesser Fortitude",
+    "Use: Increases the player's maximum health by 120 for 1 |4hour:hrs;.",
+    "Requires Level 25"
+   ]
+  },
+  "3826": {
+   "name": "Troll's Blood Elixir",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798480379,
+   "lines": [
+    "Troll's Blood Elixir",
+    "Use: Regenerate 12 health every 5 sec for 1 |4hour:hrs;.",
+    "Requires Level 26"
+   ]
+  },
   "3833": {
    "name": "Adept's Cloak",
    "quality": 1,
@@ -6650,6 +6887,17 @@
     "102 Armor",
     "Requires Level 45",
     "You haven't collected this appearance"
+   ]
+  },
+  "3927": {
+   "name": "Fine Aged Cheddar",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798471622,
+   "lines": [
+    "Fine Aged Cheddar",
+    "Use: Restores 1,673 health over 30 sec.  Must remain seated while eating.",
+    "Requires Level 35"
    ]
   },
   "3928": {
@@ -6907,6 +7155,21 @@
     "You haven't collected this appearance"
    ]
   },
+  "4055": {
+   "name": "Insignia Boots",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798415271,
+   "lines": [
+    "Insignia Boots",
+    "Binds when equipped",
+    "Feet\tLeather",
+    "69 Armor",
+    "+8 Agility",
+    "+4 Stamina",
+    "Requires Level 29"
+   ]
+  },
   "4088": {
    "name": "Dreadblade",
    "quality": 2,
@@ -6974,6 +7237,16 @@
     "Crafting Reagent"
    ]
   },
+  "4234": {
+   "name": "Heavy Leather",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798419824,
+   "lines": [
+    "Heavy Leather",
+    "Crafting Reagent"
+   ]
+  },
   "4238": {
    "name": "Linen Bag",
    "quality": 1,
@@ -7025,6 +7298,17 @@
     "You haven't collected this appearance"
    ]
   },
+  "4265": {
+   "name": "Heavy Armor Kit",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798505864,
+   "lines": [
+    "Heavy Armor Kit",
+    "Use: Permanently increase the Stamina value by 3 and armor value by 24 of an item worn on the chest, legs, hands or feet. Only usable on items level 15 and above. (1 |4Sec:Sec; Cooldown)",
+    "Requires Level 20"
+   ]
+  },
   "4289": {
    "name": "Salt",
    "quality": 1,
@@ -7038,8 +7322,8 @@
   "4291": {
    "name": "Silken Thread",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918393,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Silken Thread",
     "Crafting Reagent"
@@ -7103,8 +7387,8 @@
   "4340": {
    "name": "Gray Dye",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918393,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Gray Dye",
     "Crafting Reagent"
@@ -7113,8 +7397,8 @@
   "4341": {
    "name": "Yellow Dye",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918393,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Yellow Dye",
     "Crafting Reagent"
@@ -7123,8 +7407,8 @@
   "4342": {
    "name": "Purple Dye",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918393,
+   "build": "1.60.1.71619",
+   "seen": 1798481029,
    "lines": [
     "Purple Dye",
     "Crafting Reagent"
@@ -7217,14 +7501,24 @@
     "Requires Engineering (100)"
    ]
   },
+  "4377": {
+   "name": "Heavy Blasting Powder",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798417291,
+   "lines": [
+    "Heavy Blasting Powder",
+    "Crafting Reagent"
+   ]
+  },
   "4380": {
    "name": "Big Bronze Bomb",
    "quality": 1,
-   "build": "1.60.1.71309",
-   "seen": 1796668720,
+   "build": "1.60.1.71619",
+   "seen": 1798417646,
    "lines": [
     "Big Bronze Bomb",
-    "Use: Inflicts 85 to 115 Fire damage and stuns targets in a 5 yard radius for 2 sec. Any damage will break the effect.",
+    "Use: Inflicts 86 to 118 Fire damage and stuns targets in a 5 yard radius for 2 sec. Any damage will break the effect.",
     "Requires Engineering (140)"
    ]
   },
@@ -7239,11 +7533,32 @@
     "5 |4Charge:Charges;"
    ]
   },
+  "4389": {
+   "name": "Gyrochronatom",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798417264,
+   "lines": [
+    "Gyrochronatom",
+    "Crafting Reagent"
+   ]
+  },
+  "4398": {
+   "name": "Large Seaforium Charge",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798420516,
+   "lines": [
+    "Large Seaforium Charge",
+    "Use: Blasts open difficult locked doors. (1 |4Sec:Sec; Cooldown)",
+    "Requires Engineering (200)"
+   ]
+  },
   "4399": {
    "name": "Wooden Stock",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918393,
+   "build": "1.60.1.71619",
+   "seen": 1798417264,
    "lines": [
     "Wooden Stock",
     "Crafting Reagent"
@@ -7252,8 +7567,8 @@
   "4400": {
    "name": "Heavy Stock",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918393,
+   "build": "1.60.1.71619",
+   "seen": 1798417264,
    "lines": [
     "Heavy Stock",
     "Crafting Reagent"
@@ -7278,6 +7593,21 @@
     "Accurate Scope",
     "Use: Attaches a permanent scope to a bow or gun that increases its damage by 3.",
     "Requires Level 20"
+   ]
+  },
+  "4417": {
+   "name": "Schematic: Large Seaforium Charge",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798419824,
+   "lines": [
+    "Schematic: Large Seaforium Charge",
+    "\nLarge Seaforium Charge",
+    "Use: Blasts open difficult locked doors. (1 |4Sec:Sec; Cooldown)",
+    "Requires Engineering (200)",
+    "Use: Teaches you how to make a Large Seaforium Charge.",
+    "Solid Blasting Powder (2), Heavy Leather (2), Refreshing Spring Water",
+    "Requires Engineering (200)"
    ]
   },
   "4425": {
@@ -7401,8 +7731,8 @@
   "4538": {
    "name": "Snapvine Watermelon",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797351280,
+   "build": "1.60.1.71619",
+   "seen": 1798388937,
    "lines": [
     "Snapvine Watermelon",
     "Use: Restores 664 health over 24 sec.  Must remain seated while eating.",
@@ -7423,8 +7753,8 @@
   "4540": {
    "name": "Tough Hunk of Bread",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796830984,
+   "build": "1.60.1.71619",
+   "seen": 1798415285,
    "lines": [
     "Tough Hunk of Bread",
     "Use: Restores 72 health over 18 sec.  Must remain seated while eating."
@@ -7433,8 +7763,8 @@
   "4541": {
    "name": "Freshly Baked Bread",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796962433,
+   "build": "1.60.1.71619",
+   "seen": 1798415285,
    "lines": [
     "Freshly Baked Bread",
     "Use: Restores 294 health over 21 sec.  Must remain seated while eating.",
@@ -7455,8 +7785,8 @@
   "4544": {
    "name": "Mulgore Spice Bread",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796962433,
+   "build": "1.60.1.71619",
+   "seen": 1798415285,
    "lines": [
     "Mulgore Spice Bread",
     "Use: Restores 1,054 health over 27 sec.  Must remain seated while eating.",
@@ -7683,8 +8013,8 @@
   "4601": {
    "name": "Soft Banana Bread",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796962433,
+   "build": "1.60.1.71619",
+   "seen": 1798415285,
    "lines": [
     "Soft Banana Bread",
     "Use: Restores 1,673 health over 30 sec.  Must remain seated while eating.",
@@ -7705,8 +8035,8 @@
   "4603": {
    "name": "Raw Spotted Yellowtail",
    "quality": 1,
-   "build": "1.60.1.71309",
-   "seen": 1796777368,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
    "lines": [
     "Raw Spotted Yellowtail",
     "Use: Restores 1,054 health over 27 sec.  Must remain seated while eating.",
@@ -7777,6 +8107,17 @@
     "Ornate Bronze Lockbox",
     "Locked",
     "Requires Pick Lock (1)"
+   ]
+  },
+  "4633": {
+   "name": "Heavy Bronze Lockbox",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798411469,
+   "lines": [
+    "Heavy Bronze Lockbox",
+    "Locked",
+    "Requires Pick Lock (25)"
    ]
   },
   "4640": {
@@ -7916,6 +8257,15 @@
     "+5 Stamina",
     "Requires Level 13",
     "You haven't collected this appearance"
+   ]
+  },
+  "4784": {
+   "name": "Lifeless Stone",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798516142,
+   "lines": [
+    "Lifeless Stone"
    ]
   },
   "4787": {
@@ -9260,8 +9610,8 @@
   "5117": {
    "name": "Vibrant Plume",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796856734,
+   "build": "1.60.1.71619",
+   "seen": 1798474848,
    "lines": [
     "Vibrant Plume"
    ]
@@ -9368,10 +9718,19 @@
   "5136": {
    "name": "Torn Furry Ear",
    "quality": 0,
-   "build": "1.60.1.71427",
-   "seen": 1797350459,
+   "build": "1.60.1.71619",
+   "seen": 1798483975,
    "lines": [
     "Torn Furry Ear"
+   ]
+  },
+  "5137": {
+   "name": "Bright Eyeball",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798475503,
+   "lines": [
+    "Bright Eyeball"
    ]
   },
   "5140": {
@@ -9813,8 +10172,8 @@
   "5355": {
    "name": "Beastmaster's Girdle",
    "quality": 2,
-   "build": "1.60.1.71346",
-   "seen": 1797267085,
+   "build": "1.60.1.71619",
+   "seen": 1798408545,
    "lines": [
     "Beastmaster's Girdle",
     "Binds when picked up",
@@ -9850,11 +10209,26 @@
     "Unique"
    ]
   },
+  "5404": {
+   "name": "Serpent's Shoulders",
+   "quality": 3,
+   "build": "1.60.1.71619",
+   "seen": 1798480409,
+   "lines": [
+    "Serpent's Shoulders",
+    "Binds when picked up",
+    "Shoulder\tLeather",
+    "68 Armor",
+    "+5 Agility",
+    "+7 Spirit",
+    "Requires Level 18"
+   ]
+  },
   "5439": {
    "name": "Small Quiver",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796832006,
+   "build": "1.60.1.71619",
+   "seen": 1798473546,
    "lines": [
     "Small Quiver",
     "8 Slot Quiver",
@@ -9948,6 +10322,16 @@
    "lines": [
     "Stag Meat",
     "Crafting Reagent"
+   ]
+  },
+  "5481": {
+   "name": "Satyr Horns",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798394500,
+   "lines": [
+    "Satyr Horns",
+    "Quest Item"
    ]
   },
   "5483": {
@@ -10059,8 +10443,8 @@
   "5524": {
    "name": "Thick-shelled Clam",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797266760,
+   "build": "1.60.1.71619",
+   "seen": 1798408689,
    "lines": [
     "Thick-shelled Clam"
    ]
@@ -10206,6 +10590,15 @@
     "Unique"
    ]
   },
+  "5741": {
+   "name": "Rock Chip",
+   "quality": 0,
+   "build": "1.60.1.71619",
+   "seen": 1798516142,
+   "lines": [
+    "Rock Chip"
+   ]
+  },
   "5758": {
    "name": "Mithril Lockbox",
    "quality": 2,
@@ -10262,8 +10655,8 @@
   "5772": {
    "name": "Pattern: Red Woolen Bag",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796943513,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Pattern: Red Woolen Bag",
     "\nRed Woolen Bag",
@@ -10294,6 +10687,119 @@
    "lines": [
     "Slimy Murloc Scale",
     "Crafting Reagent"
+   ]
+  },
+  "5799": {
+   "name": "Kravel's Parts Order",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798516276,
+   "lines": [
+    "Kravel's Parts Order",
+    "Quest Item",
+    "Unique",
+    "<This item can be read>"
+   ]
+  },
+  "5800": {
+   "name": "Kravel's Parts",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798564018,
+   "lines": [
+    "Kravel's Parts",
+    "Quest Item",
+    "Unique"
+   ]
+  },
+  "5837": {
+   "name": "Steelsnap's Rib",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798483938,
+   "lines": [
+    "Steelsnap's Rib",
+    "Quest Item",
+    "Unique"
+   ]
+  },
+  "5838": {
+   "name": "Kodo Skin Scroll",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798505416,
+   "lines": [
+    "Kodo Skin Scroll",
+    "Quest Item",
+    "Unique",
+    "<This item can be read>"
+   ]
+  },
+  "5843": {
+   "name": "Grenka's Claw",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798475352,
+   "lines": [
+    "Grenka's Claw",
+    "Quest Item",
+    "Unique"
+   ]
+  },
+  "5844": {
+   "name": "Fragments of Rok'Alim",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798507117,
+   "lines": [
+    "Fragments of Rok'Alim",
+    "Quest Item",
+    "Unique"
+   ]
+  },
+  "5867": {
+   "name": "Etched Phial",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798393491,
+   "lines": [
+    "Etched Phial",
+    "Quest Item",
+    "Unique",
+    "Use: Fill the Etched Phial at the Ashenvale moonwell."
+   ]
+  },
+  "5868": {
+   "name": "Filled Etched Phial",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798408018,
+   "lines": [
+    "Filled Etched Phial",
+    "Quest Item",
+    "Unique"
+   ]
+  },
+  "5869": {
+   "name": "Cloven Hoof",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798472789,
+   "lines": [
+    "Cloven Hoof",
+    "Quest Item",
+    "Unique"
+   ]
+  },
+  "5881": {
+   "name": "Head of Kelris",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798411526,
+   "lines": [
+    "Head of Kelris",
+    "Quest Item",
+    "Unique"
    ]
   },
   "5897": {
@@ -10387,6 +10893,22 @@
     "Nature Protection Potion",
     "Use: Absorbs 1,350 to 2,250 nature damage.  Lasts 2 min.",
     "Requires Level 28"
+   ]
+  },
+  "6057": {
+   "name": "Recipe: Nature Protection Potion",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798515758,
+   "lines": [
+    "Recipe: Nature Protection Potion",
+    "Binds when picked up",
+    "\nNature Protection Potion",
+    "Use: Absorbs 1,350 to 2,250 nature damage.  Lasts 2 min.",
+    "Requires Level 28",
+    "Use: Teaches you how to make a Nature Protection Potion.",
+    "Liferoot, Stranglekelp, Leaded Vial",
+    "Requires Alchemy (190)"
    ]
   },
   "6060": {
@@ -10492,8 +11014,8 @@
   "6219": {
    "name": "Arclight Spanner",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796830984,
+   "build": "1.60.1.71619",
+   "seen": 1798415540,
    "lines": [
     "Arclight Spanner",
     "Main Hand",
@@ -10522,8 +11044,8 @@
   "6256": {
    "name": "Fishing Pole",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797296687,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
    "lines": [
     "Fishing Pole",
     "Two-Hand\tFishing Pole",
@@ -10534,8 +11056,8 @@
   "6260": {
    "name": "Blue Dye",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797296687,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Blue Dye",
     "Crafting Reagent"
@@ -10544,8 +11066,8 @@
   "6261": {
    "name": "Orange Dye",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796943513,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Orange Dye",
     "Crafting Reagent"
@@ -10580,8 +11102,8 @@
   "6270": {
    "name": "Pattern: Blue Linen Vest",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796943513,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Pattern: Blue Linen Vest",
     "\nBlue Linen Vest",
@@ -10600,8 +11122,8 @@
   "6274": {
    "name": "Pattern: Blue Overalls",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796943513,
+   "build": "1.60.1.71619",
+   "seen": 1798481029,
    "lines": [
     "Pattern: Blue Overalls",
     "\nBlue Overalls",
@@ -10653,8 +11175,8 @@
   "6289": {
    "name": "Raw Longjaw Mud Snapper",
    "quality": 1,
-   "build": "1.60.1.71309",
-   "seen": 1796777368,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
    "lines": [
     "Raw Longjaw Mud Snapper",
     "Use: Restores 72 health over 18 sec.  Must remain seated while eating.",
@@ -10721,8 +11243,8 @@
   "6303": {
    "name": "Raw Slitherskin Mackerel",
    "quality": 1,
-   "build": "1.60.1.71309",
-   "seen": 1796777368,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
    "lines": [
     "Raw Slitherskin Mackerel",
     "Use: Restores 37 health over 15 sec.  Must remain seated while eating.",
@@ -10732,8 +11254,8 @@
   "6308": {
    "name": "Raw Bristle Whisker Catfish",
    "quality": 1,
-   "build": "1.60.1.71309",
-   "seen": 1796777368,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
    "lines": [
     "Raw Bristle Whisker Catfish",
     "Use: Restores 294 health over 21 sec.  Must remain seated while eating.",
@@ -10874,8 +11396,8 @@
   "6362": {
    "name": "Raw Rockscale Cod",
    "quality": 1,
-   "build": "1.60.1.71309",
-   "seen": 1796777368,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
    "lines": [
     "Raw Rockscale Cod",
     "Use: Restores 664 health over 24 sec.  Must remain seated while eating.",
@@ -10895,6 +11417,21 @@
     "Use: Teaches you how to cook Rainbow Fin Albacore.",
     "Raw Rainbow Fin Albacore",
     "Requires Cooking (50)"
+   ]
+  },
+  "6369": {
+   "name": "Recipe: Rockscale Cod",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
+   "lines": [
+    "Recipe: Rockscale Cod",
+    "\nRockscale Cod",
+    "Use: Restores 1,054 health over 27 sec.  Must remain seated while eating. If you spend at least 10 sec eating, you will become well fed and gain 12 Fishing Skill for 15 min. Additionally, experience gained from kills is increased by 5%. (1 |4Sec:Sec; Cooldown)",
+    "Requires Level 25",
+    "Use: Teaches you how to cook Rockscale Cod.",
+    "Raw Rockscale Cod",
+    "Requires Cooking (175)"
    ]
   },
   "6371": {
@@ -10933,8 +11470,8 @@
   "6444": {
    "name": "Forked Tongue",
    "quality": 0,
-   "build": "1.60.1.71346",
-   "seen": 1797121839,
+   "build": "1.60.1.71619",
+   "seen": 1798473020,
    "lines": [
     "Forked Tongue"
    ]
@@ -10967,8 +11504,8 @@
   "6449": {
    "name": "Glowing Lizardscale Cloak",
    "quality": 3,
-   "build": "1.60.1.71346",
-   "seen": 1797122606,
+   "build": "1.60.1.71619",
+   "seen": 1798415277,
    "lines": [
     "Glowing Lizardscale Cloak",
     "Binds when picked up",
@@ -11166,8 +11703,8 @@
   "6529": {
    "name": "Shiny Bauble",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797296687,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
    "lines": [
     "Shiny Bauble",
     "Use: When applied to your fishing pole, increases Fishing by 25 for 10 min."
@@ -11176,8 +11713,8 @@
   "6530": {
    "name": "Nightcrawlers",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797303991,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
    "lines": [
     "Nightcrawlers",
     "Use: When applied to your fishing pole, increases Fishing by 50 for 10 min.",
@@ -11187,8 +11724,8 @@
   "6532": {
    "name": "Bright Baubles",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918393,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
    "lines": [
     "Bright Baubles",
     "Use: When applied to your fishing pole, increases Fishing by 75 for 10 minutes.",
@@ -11344,11 +11881,26 @@
     "Requires Alchemy (90)"
    ]
   },
+  "6739": {
+   "name": "Cliffrunner's Aim",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798473533,
+   "lines": [
+    "Cliffrunner's Aim",
+    "Binds when picked up",
+    "Ranged\tBow",
+    "19 - 36 Damage\tSpeed 2.30",
+    "(12.0 damage per second)",
+    "+2 Agility",
+    "+2 Intellect"
+   ]
+  },
   "6826": {
    "name": "Brilliant Scale",
    "quality": 0,
-   "build": "1.60.1.71139",
-   "seen": 1795787722,
+   "build": "1.60.1.71619",
+   "seen": 1798473020,
    "lines": [
     "Brilliant Scale"
    ]
@@ -11362,6 +11914,21 @@
     "Spotted Yellowtail",
     "Use: Restores 1,673 health over 30 sec.  Must remain seated while eating. If you spend at least 10 sec eating, you will become well fed and gain 22 Spell Damage for 15 min.  (1 |4Sec:Sec; Cooldown)",
     "Requires Level 35"
+   ]
+  },
+  "6909": {
+   "name": "Strike of the Hydra",
+   "quality": 3,
+   "build": "1.60.1.71619",
+   "seen": 1798411847,
+   "lines": [
+    "Strike of the Hydra",
+    "Binds when picked up",
+    "Two-Hand\tSword",
+    "67 - 102 Damage\tSpeed 3.30",
+    "(25.6 damage per second)",
+    "Chance on hit: Inflict 42.8 Fire and 14.3 Frost damage, slow the target by 50% for 5 sec, reduce armor by 50, and inflict 7.1 Nature damage every 3 sec for 12 sec.",
+    "Requires Level 26"
    ]
   },
   "6948": {
@@ -11618,6 +12185,32 @@
     "Requires Level 30"
    ]
   },
+  "7407": {
+   "name": "Infiltrator Armor",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798415271,
+   "lines": [
+    "Infiltrator Armor",
+    "Binds when equipped",
+    "Chest\tLeather",
+    "102 Armor",
+    "Requires Level 30"
+   ]
+  },
+  "7408": {
+   "name": "Infiltrator Shoulders",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798480379,
+   "lines": [
+    "Infiltrator Shoulders",
+    "Binds when equipped",
+    "Shoulder\tLeather",
+    "74 Armor",
+    "Requires Level 28"
+   ]
+  },
   "7412": {
    "name": "Infiltrator Gloves",
    "quality": 2,
@@ -11760,8 +12353,8 @@
   "7912": {
    "name": "Solid Stone",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797036105,
+   "build": "1.60.1.71619",
+   "seen": 1798419819,
    "lines": [
     "Solid Stone",
     "Crafting Reagent"
@@ -12394,8 +12987,8 @@
   "8343": {
    "name": "Heavy Silken Thread",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796918393,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Heavy Silken Thread",
     "Crafting Reagent"
@@ -12577,8 +13170,8 @@
   "8925": {
    "name": "Crystal Vial",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797007534,
+   "build": "1.60.1.71619",
+   "seen": 1798515758,
    "lines": [
     "Crystal Vial",
     "Crafting Reagent"
@@ -12587,8 +13180,8 @@
   "8932": {
    "name": "Alterac Swiss",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1797014117,
+   "build": "1.60.1.71619",
+   "seen": 1798471622,
    "lines": [
     "Alterac Swiss",
     "Use: Restores 2,584 health over 30 sec.  Must remain seated while eating.",
@@ -12620,8 +13213,8 @@
   "8950": {
    "name": "Homemade Cherry Pie",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796962433,
+   "build": "1.60.1.71619",
+   "seen": 1798415285,
    "lines": [
     "Homemade Cherry Pie",
     "Use: Restores 2,584 health over 30 sec.  Must remain seated while eating.",
@@ -12664,8 +13257,8 @@
   "8959": {
    "name": "Raw Spinefin Halibut",
    "quality": 1,
-   "build": "1.60.1.71309",
-   "seen": 1796777368,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
    "lines": [
     "Raw Spinefin Halibut",
     "Use: Restores 1,673 health over 30 sec.  Must remain seated while eating.",
@@ -12727,6 +13320,21 @@
     "Use: Teaches you how to make an Elixir of Shadow Power.",
     "Ghost Mushroom (3), Crystal Vial",
     "Requires Alchemy (250)"
+   ]
+  },
+  "9302": {
+   "name": "Recipe: Ghost Dye",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798515758,
+   "lines": [
+    "Recipe: Ghost Dye",
+    "Binds when picked up",
+    "\nGhost Dye",
+    "Crafting Reagent",
+    "Use: Teaches you how to make Ghost Dye.",
+    "Ghost Mushroom (2), Purple Dye, Crystal Vial",
+    "Requires Alchemy (245)"
    ]
   },
   "9369": {
@@ -12918,6 +13526,19 @@
     "Requires Level 20"
    ]
   },
+  "9867": {
+   "name": "Renegade Cloak",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798415271,
+   "lines": [
+    "Renegade Cloak",
+    "Binds when equipped",
+    "Back",
+    "23 Armor",
+    "Requires Level 28"
+   ]
+  },
   "9942": {
    "name": "Abjurer's Pants",
    "quality": 2,
@@ -13091,6 +13712,19 @@
     "Legs\tCloth",
     "66 Armor",
     "Requires Level 53"
+   ]
+  },
+  "10104": {
+   "name": "Councillor's Tunic",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798483469,
+   "lines": [
+    "Councillor's Tunic",
+    "Binds when equipped",
+    "Chest\tCloth",
+    "76 Armor",
+    "Requires Level 54"
    ]
   },
   "10105": {
@@ -13763,8 +14397,8 @@
   "10290": {
    "name": "Pink Dye",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796943513,
+   "build": "1.60.1.71619",
+   "seen": 1798481029,
    "lines": [
     "Pink Dye",
     "Crafting Reagent"
@@ -13803,8 +14437,8 @@
   "10314": {
    "name": "Pattern: Lavender Mageweave Shirt",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796943513,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Pattern: Lavender Mageweave Shirt",
     "\nLavender Mageweave Shirt",
@@ -13838,8 +14472,8 @@
   "10317": {
    "name": "Pattern: Pink Mageweave Shirt",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796943513,
+   "build": "1.60.1.71619",
+   "seen": 1798481029,
    "lines": [
     "Pattern: Pink Mageweave Shirt",
     "\nPink Mageweave Shirt",
@@ -14154,6 +14788,40 @@
     "Unique"
    ]
   },
+  "10498": {
+   "name": "Gyromatic Micro-Adjustor",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798421345,
+   "lines": [
+    "Gyromatic Micro-Adjustor"
+   ]
+  },
+  "10501": {
+   "name": "Catseye Ultra Goggles",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798421393,
+   "lines": [
+    "Catseye Ultra Goggles",
+    "Binds when equipped",
+    "Head\tCloth",
+    "47 Armor",
+    "Equip: Increases your effective stealth detection level by 3.",
+    "Requires Engineering (220)",
+    "You haven't collected this appearance"
+   ]
+  },
+  "10505": {
+   "name": "Solid Blasting Powder",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798419937,
+   "lines": [
+    "Solid Blasting Powder",
+    "Crafting Reagent"
+   ]
+  },
   "10515": {
    "name": "Torch of Retribution",
    "quality": 1,
@@ -14212,6 +14880,16 @@
     "Unique"
    ]
   },
+  "10558": {
+   "name": "Gold Power Core",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798419167,
+   "lines": [
+    "Gold Power Core",
+    "Crafting Reagent"
+   ]
+  },
   "10561": {
    "name": "Mithril Casing",
    "quality": 1,
@@ -14220,6 +14898,17 @@
    "lines": [
     "Mithril Casing",
     "Crafting Reagent"
+   ]
+  },
+  "10592": {
+   "name": "Catseye Draught",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798421244,
+   "lines": [
+    "Catseye Draught",
+    "Use: Slightly increases your stealth detection for 10 min.",
+    "Requires Level 30"
    ]
   },
   "10597": {
@@ -14233,11 +14922,31 @@
     "Unique"
    ]
   },
+  "10603": {
+   "name": "Schematic: Catseye Ultra Goggles",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798421064,
+   "lines": [
+    "Schematic: Catseye Ultra Goggles",
+    "\nCatseye Ultra Goggles",
+    "Binds when equipped",
+    "Head\tCloth",
+    "47 Armor",
+    "Equip: Increases your effective stealth detection level by 3.",
+    "Requires Engineering (220)",
+    "You haven't collected this appearance",
+    "Use: Teaches you how to make Catseye Ultra Goggles.",
+    "Thick Leather (4), Aquamarine (2), Catseye Draught",
+    "Requires Engineering (220)",
+    "Already known"
+   ]
+  },
   "10620": {
    "name": "Thorium Ore",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796925378,
+   "build": "1.60.1.71619",
+   "seen": 1798559780,
    "lines": [
     "Thorium Ore",
     "Crafting Reagent"
@@ -14259,8 +14968,8 @@
   "10647": {
    "name": "Engineer's Ink",
    "quality": 1,
-   "build": "1.60.1.71309",
-   "seen": 1796654284,
+   "build": "1.60.1.71619",
+   "seen": 1798417264,
    "lines": [
     "Engineer's Ink",
     "Crafting Reagent"
@@ -14269,8 +14978,8 @@
   "10648": {
    "name": "Blank Parchment",
    "quality": 1,
-   "build": "1.60.1.71309",
-   "seen": 1796654284,
+   "build": "1.60.1.71619",
+   "seen": 1798417264,
    "lines": [
     "Blank Parchment",
     "Crafting Reagent"
@@ -14981,8 +15690,8 @@
   "11285": {
    "name": "Jagged Arrow",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797306805,
+   "build": "1.60.1.71619",
+   "seen": 1798473546,
    "lines": [
     "Jagged Arrow",
     "Projectile\tArrow",
@@ -15048,8 +15757,8 @@
   "11304": {
    "name": "Fine Longbow",
    "quality": 2,
-   "build": "1.60.1.71346",
-   "seen": 1796938148,
+   "build": "1.60.1.71619",
+   "seen": 1798473546,
    "lines": [
     "Fine Longbow",
     "Binds when equipped",
@@ -15063,8 +15772,8 @@
   "11362": {
    "name": "Medium Quiver",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796832001,
+   "build": "1.60.1.71619",
+   "seen": 1798473546,
    "lines": [
     "Medium Quiver",
     "10 Slot Quiver",
@@ -15113,8 +15822,8 @@
   "11407": {
    "name": "Torn Bear Pelt",
    "quality": 1,
-   "build": "1.60.1.71427",
-   "seen": 1797303991,
+   "build": "1.60.1.71619",
+   "seen": 1798387266,
    "lines": [
     "Torn Bear Pelt"
    ]
@@ -15648,6 +16357,18 @@
     "Duration: 5 min"
    ]
   },
+  "11886": {
+   "name": "Urgent Message",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798422251,
+   "lines": [
+    "Urgent Message",
+    "Quest Item",
+    "Unique",
+    "<This item can be read>"
+   ]
+  },
   "11903": {
    "name": "Cat Carrier (Corrupted Kitten)",
    "quality": 1,
@@ -15856,6 +16577,18 @@
     "Binds when equipped",
     "Finger",
     "Requires Level 50"
+   ]
+  },
+  "12009": {
+   "name": "Tundra Ring",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798415271,
+   "lines": [
+    "Tundra Ring",
+    "Binds when equipped",
+    "Finger",
+    "Requires Level 28"
    ]
   },
   "12016": {
@@ -16231,6 +16964,16 @@
     "Unique"
    ]
   },
+  "12356": {
+   "name": "Highperch Wyvern Egg",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798475753,
+   "lines": [
+    "Highperch Wyvern Egg",
+    "Quest Item"
+   ]
+  },
   "12358": {
    "name": "Darkstone Tablet",
    "quality": 1,
@@ -16264,8 +17007,8 @@
   "12365": {
    "name": "Dense Stone",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796925378,
+   "build": "1.60.1.71619",
+   "seen": 1798559780,
    "lines": [
     "Dense Stone",
     "Crafting Reagent"
@@ -16298,6 +17041,18 @@
     "+15 Fire Resistance",
     "Equip: Increases damage and healing done by magical spells and effects by up to 12.",
     "Requires Level 48"
+   ]
+  },
+  "12467": {
+   "name": "Alien Egg",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798473031,
+   "lines": [
+    "Alien Egg",
+    "Quest Item",
+    "Unique",
+    "\"Something seems to shake from within\""
    ]
   },
   "12472": {
@@ -16674,6 +17429,16 @@
     "<This item can be read>"
    ]
   },
+  "12732": {
+   "name": "Incendia Agave",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798501205,
+   "lines": [
+    "Incendia Agave",
+    "Quest Item"
+   ]
+  },
   "12735": {
    "name": "Frayed Abomination Stitching",
    "quality": 2,
@@ -16726,6 +17491,42 @@
     "Binds when picked up"
    ]
   },
+  "12765": {
+   "name": "Secret Note #1",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798514268,
+   "lines": [
+    "Secret Note #1",
+    "Quest Item",
+    "Unique",
+    "<This item can be read>"
+   ]
+  },
+  "12766": {
+   "name": "Secret Note #2",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798514358,
+   "lines": [
+    "Secret Note #2",
+    "Quest Item",
+    "Unique",
+    "<This item can be read>"
+   ]
+  },
+  "12768": {
+   "name": "Secret Note #3",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798514419,
+   "lines": [
+    "Secret Note #3",
+    "Quest Item",
+    "Unique",
+    "<This item can be read>"
+   ]
+  },
   "12771": {
    "name": "Empty Firewater Flask",
    "quality": 1,
@@ -16737,6 +17538,17 @@
     "Unique",
     "This Item Begins a Quest",
     "Requires Level 52"
+   ]
+  },
+  "12785": {
+   "name": "Incendia Powder",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798505486,
+   "lines": [
+    "Incendia Powder",
+    "Quest Item",
+    "Use: Toss the Incendia Powder into the sacred fire of life."
    ]
   },
   "12800": {
@@ -16922,6 +17734,16 @@
     "Binds when picked up"
    ]
   },
+  "12884": {
+   "name": "Arnak's Hoof",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798514696,
+   "lines": [
+    "Arnak's Hoof",
+    "Quest Item"
+   ]
+  },
   "12905": {
    "name": "Wildfire Cape",
    "quality": 3,
@@ -16970,6 +17792,16 @@
     "Binds when picked up",
     "Unique",
     "Use: This container should be filled with water from the corrupt moon well in Jaedenar."
+   ]
+  },
+  "12925": {
+   "name": "Arikara Serpent Skin",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798514585,
+   "lines": [
+    "Arikara Serpent Skin",
+    "Quest Item"
    ]
   },
   "12926": {
@@ -17066,6 +17898,29 @@
     "(2) Set: +50 Attack Power.",
     " ",
     "Requires Level 58"
+   ]
+  },
+  "12942": {
+   "name": "Panther Cage Key",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798482781,
+   "lines": [
+    "Panther Cage Key",
+    "Quest Item",
+    "Unique",
+    "Use: Opens Panther Cage (1 |4Sec:Sec; Cooldown)"
+   ]
+  },
+  "12946": {
+   "name": "Hypercapacitor Gizmo",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798483779,
+   "lines": [
+    "Hypercapacitor Gizmo",
+    "Quest Item",
+    "Unique"
    ]
   },
   "12952": {
@@ -19456,8 +20311,8 @@
   "14128": {
    "name": "Wizardweave Robe",
    "quality": 2,
-   "build": "1.60.1.71346",
-   "seen": 1796943606,
+   "build": "1.60.1.71619",
+   "seen": 1798481098,
    "lines": [
     "Wizardweave Robe",
     "Binds when equipped",
@@ -19649,8 +20504,8 @@
   "14341": {
    "name": "Rune Thread",
    "quality": 1,
-   "build": "1.60.1.71346",
-   "seen": 1796943513,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "lines": [
     "Rune Thread",
     "Crafting Reagent"
@@ -20151,8 +21006,8 @@
   "14568": {
    "name": "Bristlebark Boots",
    "quality": 2,
-   "build": "1.60.1.71346",
-   "seen": 1797121081,
+   "build": "1.60.1.71619",
+   "seen": 1798415277,
    "lines": [
     "Bristlebark Boots",
     "Binds when equipped",
@@ -20161,6 +21016,21 @@
     "+5 Agility",
     "+3 Stamina",
     "Requires Level 18"
+   ]
+  },
+  "14570": {
+   "name": "Bristlebark Blouse",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798415277,
+   "lines": [
+    "Bristlebark Blouse",
+    "Binds when equipped",
+    "Chest\tLeather",
+    "90 Armor",
+    "+7 Agility",
+    "+6 Stamina",
+    "Requires Level 23"
    ]
   },
   "14577": {
@@ -20524,6 +21394,45 @@
     "Requires Level 17"
    ]
   },
+  "15126": {
+   "name": "Robust Leggings",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798480409,
+   "lines": [
+    "Robust Leggings",
+    "Binds when equipped",
+    "Legs\tLeather",
+    "80 Armor",
+    "Requires Level 24"
+   ]
+  },
+  "15132": {
+   "name": "Cutthroat's Armguards",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798514323,
+   "lines": [
+    "Cutthroat's Armguards",
+    "Binds when equipped",
+    "Wrist\tLeather",
+    "40 Armor",
+    "Requires Level 24"
+   ]
+  },
+  "15139": {
+   "name": "Cutthroat's Pants",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798480379,
+   "lines": [
+    "Cutthroat's Pants",
+    "Binds when equipped",
+    "Legs\tLeather",
+    "86 Armor",
+    "Requires Level 28"
+   ]
+  },
   "15210": {
    "name": "Raider Shortsword",
    "quality": 2,
@@ -20681,8 +21590,8 @@
   "15275": {
    "name": "Thaumaturgist Staff",
    "quality": 2,
-   "build": "1.60.1.71139",
-   "seen": 1796437009,
+   "build": "1.60.1.71619",
+   "seen": 1798483469,
    "lines": [
     "Thaumaturgist Staff",
     "Binds when equipped",
@@ -20843,6 +21752,19 @@
     "Requires Level 35"
    ]
   },
+  "15336": {
+   "name": "Wrangler's Leggings",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798410752,
+   "lines": [
+    "Wrangler's Leggings",
+    "Binds when equipped",
+    "Legs\tLeather",
+    "78 Armor",
+    "Requires Level 22"
+   ]
+  },
   "15407": {
    "name": "Cured Rugged Hide",
    "quality": 1,
@@ -20930,6 +21852,92 @@
     "141 Armor",
     "+3 Strength",
     "+3 Spirit"
+   ]
+  },
+  "15458": {
+   "name": "Tundra Boots",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798515912,
+   "lines": [
+    "Tundra Boots",
+    "Binds when picked up",
+    "Feet\tLeather",
+    "62 Armor",
+    "+2 Stamina",
+    "+6 Intellect",
+    "+3 Spirit"
+   ]
+  },
+  "15461": {
+   "name": "Lightheel Boots",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798482881,
+   "lines": [
+    "Lightheel Boots",
+    "Binds when picked up",
+    "Feet\tCloth",
+    "27 Armor",
+    "+4 Intellect",
+    "+4 Spirit"
+   ]
+  },
+  "15464": {
+   "name": "Brute Hammer",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798515310,
+   "lines": [
+    "Brute Hammer",
+    "Binds when picked up",
+    "Two-Hand\tMace",
+    "50 - 76 Damage\tSpeed 3.30",
+    "(19.1 damage per second)",
+    "+4 Strength",
+    "+1 Agility",
+    "+8 Stamina"
+   ]
+  },
+  "15467": {
+   "name": "Inventor's League Ring",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798484190,
+   "lines": [
+    "Inventor's League Ring",
+    "Binds when picked up",
+    "Finger",
+    "+4 Stamina",
+    "+4 Spirit"
+   ]
+  },
+  "15468": {
+   "name": "Windsong Drape",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798515937,
+   "lines": [
+    "Windsong Drape",
+    "Binds when picked up",
+    "Back",
+    "21 Armor",
+    "+4 Spirit",
+    "Equip: Increases damage and healing done by magical spells and effects by up to 5."
+   ]
+  },
+  "15470": {
+   "name": "Plainsguard Leggings",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798515923,
+   "lines": [
+    "Plainsguard Leggings",
+    "Binds when picked up",
+    "Legs\tMail",
+    "171 Armor",
+    "+7 Strength",
+    "+8 Stamina"
    ]
   },
   "15476": {
@@ -21025,8 +22033,8 @@
   "15512": {
    "name": "Grunt's Shield",
    "quality": 2,
-   "build": "1.60.1.71346",
-   "seen": 1797122339,
+   "build": "1.60.1.71619",
+   "seen": 1798409607,
    "lines": [
     "Grunt's Shield",
     "Binds when equipped",
@@ -21034,6 +22042,32 @@
     "478 Armor",
     "9 Block",
     "Requires Level 19"
+   ]
+  },
+  "15527": {
+   "name": "Sentry's Gloves",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798411638,
+   "lines": [
+    "Sentry's Gloves",
+    "Binds when equipped",
+    "Hands\tMail",
+    "118 Armor",
+    "Requires Level 22"
+   ]
+  },
+  "15529": {
+   "name": "Sentry's Leggings",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798474719,
+   "lines": [
+    "Sentry's Leggings",
+    "Binds when equipped",
+    "Legs\tMail",
+    "171 Armor",
+    "Requires Level 24"
    ]
   },
   "15640": {
@@ -21411,6 +22445,22 @@
     "Unique"
    ]
   },
+  "15894": {
+   "name": "Bristlebark Buckler",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798409649,
+   "lines": [
+    "Bristlebark Buckler",
+    "Binds when equipped",
+    "Off Hand\tShield",
+    "495 Armor",
+    "9 Block",
+    "+2 Agility",
+    "+4 Intellect",
+    "Requires Level 20"
+   ]
+  },
   "15917": {
    "name": "Taming Rod",
    "quality": 1,
@@ -21515,8 +22565,8 @@
   "16041": {
    "name": "Schematic: Thorium Grenade",
    "quality": 1,
-   "build": "1.60.1.71139",
-   "seen": 1796483049,
+   "build": "1.60.1.71619",
+   "seen": 1798417264,
    "lines": [
     "Schematic: Thorium Grenade",
     "\nThorium Grenade",
@@ -21529,8 +22579,8 @@
   "16042": {
    "name": "Schematic: Thorium Widget",
    "quality": 1,
-   "build": "1.60.1.71139",
-   "seen": 1796483049,
+   "build": "1.60.1.71619",
+   "seen": 1798417264,
    "lines": [
     "Schematic: Thorium Widget",
     "\nThorium Widget",
@@ -21714,6 +22764,32 @@
     "Requires Enchanting (300)"
    ]
   },
+  "16303": {
+   "name": "Ursangous's Paw",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798387683,
+   "lines": [
+    "Ursangous's Paw",
+    "Binds when picked up",
+    "Unique",
+    "This Item Begins a Quest",
+    "Requires Level 20"
+   ]
+  },
+  "16304": {
+   "name": "Shadumbra's Head",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798393758,
+   "lines": [
+    "Shadumbra's Head",
+    "Binds when picked up",
+    "Unique",
+    "This Item Begins a Quest",
+    "Requires Level 20"
+   ]
+  },
   "16305": {
    "name": "Sharptalon's Claw",
    "quality": 2,
@@ -21807,6 +22883,16 @@
    "seen": 1796922518,
    "lines": [
     "Demonic Figurine"
+   ]
+  },
+  "16602": {
+   "name": "Troll Charm",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798389275,
+   "lines": [
+    "Troll Charm",
+    "Quest Item"
    ]
   },
   "16642": {
@@ -21960,6 +23046,21 @@
    "lines": [
     "Shredder Operating Manual - Page 12",
     "Use: Bind pages 9-12 into Chapter 3 of the Shredder Operating Manual."
+   ]
+  },
+  "16658": {
+   "name": "Wildhunter Cloak",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798408307,
+   "lines": [
+    "Wildhunter Cloak",
+    "Binds when picked up",
+    "Back",
+    "22 Armor",
+    "+2 Stamina",
+    "Equip: +10 Attack Power.",
+    "Equip: +9 Attack Power against Beasts."
    ]
   },
   "16663": {
@@ -23614,6 +24715,40 @@
     "Broken Lock"
    ]
   },
+  "16762": {
+   "name": "Fathom Core",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798410896,
+   "lines": [
+    "Fathom Core",
+    "Quest Item",
+    "Unique"
+   ]
+  },
+  "16782": {
+   "name": "Strange Water Globe",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798410878,
+   "lines": [
+    "Strange Water Globe",
+    "Binds when picked up",
+    "Unique",
+    "This Item Begins a Quest",
+    "Requires Level 21"
+   ]
+  },
+  "16784": {
+   "name": "Sapphire of Aku'Mai",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798408705,
+   "lines": [
+    "Sapphire of Aku'Mai",
+    "Quest Item"
+   ]
+  },
   "16785": {
    "name": "Rexxar's Testament",
    "quality": 1,
@@ -23647,6 +24782,19 @@
     "Unique",
     "Neck",
     "Use: Use to disguise yourself as a member of the Black Dragonflight."
+   ]
+  },
+  "16790": {
+   "name": "Damp Note",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798408689,
+   "lines": [
+    "Damp Note",
+    "Binds when picked up",
+    "Unique",
+    "This Item Begins a Quest",
+    "Requires Level 17"
    ]
   },
   "16869": {
@@ -23691,6 +24839,20 @@
     "The Skull of Axtroz",
     "Quest Item",
     "Unique"
+   ]
+  },
+  "16886": {
+   "name": "Outlaw Sabre",
+   "quality": 3,
+   "build": "1.60.1.71619",
+   "seen": 1798414344,
+   "lines": [
+    "Outlaw Sabre",
+    "Binds when picked up",
+    "One-Hand\tSword",
+    "38 - 72 Damage\tSpeed 2.70",
+    "(20.4 damage per second)",
+    "Equip: +16 Attack Power."
    ]
   },
   "16888": {
@@ -23840,6 +25002,30 @@
     "Crafting Reagent"
    ]
   },
+  "17057": {
+   "name": "Shiny Fish Scales",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798411206,
+   "lines": [
+    "Shiny Fish Scales"
+   ]
+  },
+  "17062": {
+   "name": "Recipe: Mithril Head Trout",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
+   "lines": [
+    "Recipe: Mithril Head Trout",
+    "\nMithril Head Trout",
+    "Use: Restores 1,054 health over 27 sec.  Must remain seated while eating. If you spend at least 10 sec eating, you will become well fed and gain 20 Attack Power for 15 min. Additionally, experience gained from kills is increased by 5%. (1 |4Sec:Sec; Cooldown)",
+    "Requires Level 25",
+    "Use: Teaches you how to cook Mithril Head Trout.",
+    "Raw Mithril Head Trout",
+    "Requires Cooking (175)"
+   ]
+  },
   "17183": {
    "name": "Dented Buckler",
    "quality": 1,
@@ -23984,6 +25170,19 @@
     "Requires Level 50"
    ]
   },
+  "17694": {
+   "name": "Band of the Fist",
+   "quality": 2,
+   "build": "1.60.1.71619",
+   "seen": 1798414335,
+   "lines": [
+    "Band of the Fist",
+    "Binds when picked up",
+    "Finger",
+    "+4 Strength",
+    "+4 Agility"
+   ]
+  },
   "18044": {
    "name": "Hurley's Tankard",
    "quality": 3,
@@ -24098,8 +25297,8 @@
   "18256": {
    "name": "Imbued Vial",
    "quality": 1,
-   "build": "1.60.1.71309",
-   "seen": 1796668790,
+   "build": "1.60.1.71619",
+   "seen": 1798515758,
    "lines": [
     "Imbued Vial",
     "Crafting Reagent"
@@ -24367,11 +25566,12 @@
   "18647": {
    "name": "Schematic: Red Firework",
    "quality": 1,
-   "build": "1.60.1.71139",
-   "seen": 1796483049,
+   "build": "1.60.1.71619",
+   "seen": 1798417264,
    "lines": [
     "Schematic: Red Firework",
     "\nRed Firework",
+    "Use: Shoots a firework into the air that bursts into a thousand red stars. (1 |4Sec:Sec; Cooldown)",
     "Use: Teaches you how to make a Red Firework.",
     "Heavy Blasting Powder, Heavy Leather",
     "Requires Engineering (150)"
@@ -26791,6 +27991,18 @@
     "Requires Level 16"
    ]
   },
+  "215683": {
+   "name": "Geomancy: The Stone-Cold Truth",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798514332,
+   "lines": [
+    "Geomancy: The Stone-Cold Truth",
+    "Binds when picked up",
+    "Unique",
+    "\"Theories on the origin and usage of elemental magic. A fine addition to any library's collection.\""
+   ]
+  },
   "216483": {
    "name": "Witherbark Mallet",
    "quality": 1,
@@ -27535,8 +28747,8 @@
   "249426": {
    "name": "Pitchblende",
    "quality": 2,
-   "build": "1.60.1.71309",
-   "seen": 1796616841,
+   "build": "1.60.1.71619",
+   "seen": 1798560283,
    "lines": [
     "Pitchblende",
     "|cFF87ABFFScarce|r",
@@ -27649,6 +28861,17 @@
     "Use: Teaches you how to cook Tasty Raptor Bites.",
     "Raptor Egg, Mild Spices (4)",
     "Requires Cooking (25)"
+   ]
+  },
+  "250340": {
+   "name": "Lesser Mageblood Elixir",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798480379,
+   "lines": [
+    "Lesser Mageblood Elixir",
+    "Use: Drink to regenerate 6 mana every 5 sec. Lasts for 1 |4hour:hrs;.",
+    "Requires Level 25"
    ]
   },
   "250341": {
@@ -28002,6 +29225,32 @@
     "Requires Leatherworking (110)"
    ]
   },
+  "252814": {
+   "name": "Pattern: Brawler's Leather Helm",
+   "quality": 3,
+   "build": "1.60.1.71619",
+   "seen": 1798411847,
+   "lines": [
+    "Pattern: Brawler's Leather Helm",
+    "Retrieving item information",
+    "Use: Teaches you how to craft Brawler's Leather Helm.",
+    "Medium Leather (12), Cured Medium Hide (2), Shadowgem (3)",
+    "Requires Leatherworking (125)"
+   ]
+  },
+  "252816": {
+   "name": "Pattern: Defender's Leather Helm",
+   "quality": 3,
+   "build": "1.60.1.71619",
+   "seen": 1798410878,
+   "lines": [
+    "Pattern: Defender's Leather Helm",
+    "Retrieving item information",
+    "Use: Teaches you how to craft Defender's Leather Helm.",
+    "Medium Leather (12), Cured Medium Hide (2), Elixir of Minor Fortitude (3)",
+    "Requires Leatherworking (125)"
+   ]
+  },
   "252930": {
    "name": "Pattern: Charged Scorpid Gauntlets",
    "quality": 2,
@@ -28121,8 +29370,8 @@
   "253665": {
    "name": "Pattern: Linen Reagent Bag",
    "quality": 2,
-   "build": "1.60.1.71346",
-   "seen": 1796943513,
+   "build": "1.60.1.71619",
+   "seen": 1798481029,
    "lines": [
     "Pattern: Linen Reagent Bag",
     "\nLinen Reagent Bag",
@@ -28137,8 +29386,8 @@
   "253668": {
    "name": "Pattern: Woolen Reagent Bag",
    "quality": 2,
-   "build": "1.60.1.71346",
-   "seen": 1796943513,
+   "build": "1.60.1.71619",
+   "seen": 1798481029,
    "lines": [
     "Pattern: Woolen Reagent Bag",
     "\nWoolen Reagent Bag",
@@ -28461,6 +29710,18 @@
    "lines": [
     "Bear Berries",
     "Quest Item"
+   ]
+  },
+  "262888": {
+   "name": "Sealed Journeyman's Writ",
+   "quality": 3,
+   "build": "1.60.1.71619",
+   "seen": 1798388774,
+   "lines": [
+    "Sealed Journeyman's Writ",
+    "Use: Tear open the envelope to reveal the writ. The resulting order will be for a Journeyman craftsman.",
+    "Requires Level 10",
+    "\"A pending crafting order intercepted in transit. Perhaps you can be the means to its end.\""
    ]
   },
   "262889": {
@@ -28809,6 +30070,20 @@
     "142 Armor",
     "+4 Stamina",
     "+5 Spirit"
+   ]
+  },
+  "270032": {
+   "name": "Cultist's Armguards",
+   "quality": 3,
+   "build": "1.60.1.71619",
+   "seen": 1798414915,
+   "lines": [
+    "Cultist's Armguards",
+    "Binds when picked up",
+    "Wrist\tLeather",
+    "44 Armor",
+    "+7 Stamina",
+    "Equip: +10 Attack Power."
    ]
   },
   "270081": {
@@ -29753,13 +31028,43 @@
   "273636": {
    "name": "Chef's Knife",
    "quality": 1,
-   "build": "1.60.1.71309",
-   "seen": 1796654284,
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
    "lines": [
     "Chef's Knife",
     "Use: Use on unique fish to prepare them in a special way.",
     "Requires Level 35",
     "Requires Fishing (275)"
+   ]
+  },
+  "273839": {
+   "name": "Spiked Shell Band",
+   "quality": 3,
+   "build": "1.60.1.71619",
+   "seen": 1798409690,
+   "lines": [
+    "Spiked Shell Band",
+    "Binds when picked up",
+    "Unique-Equipped",
+    "Finger",
+    "+5 Stamina",
+    "Equip: When struck in combat, inflicts 2 Nature damage to the attacker.",
+    "Requires Level 22"
+   ]
+  },
+  "273841": {
+   "name": "Twilight Maul",
+   "quality": 3,
+   "build": "1.60.1.71619",
+   "seen": 1798410582,
+   "lines": [
+    "Twilight Maul",
+    "Binds when picked up",
+    "Two-Hand\tMace",
+    "60 - 91 Damage\tSpeed 3.30",
+    "(22.9 damage per second)",
+    "Equip: Increases damage and healing done by magical spells and effects by up to 12.",
+    "Requires Level 23"
    ]
   },
   "273845": {
@@ -31412,6 +32717,16 @@
     "Unstable Potion",
     "Quest Item",
     "Unique"
+   ]
+  },
+  "279383": {
+   "name": "Stolen Freewind Supplies",
+   "quality": 1,
+   "build": "1.60.1.71619",
+   "seen": 1798474501,
+   "lines": [
+    "Stolen Freewind Supplies",
+    "Quest Item"
    ]
   },
   "279843": {
@@ -34334,50 +35649,50 @@
    "name": "Taur Stonehoof",
    "mapId": 1456,
    "zone": "Thunder Bluff",
-   "x": 40,
-   "y": 55.4,
+   "x": 39.9,
+   "y": 55.6,
    "side": "Horde",
    "build": "1.60.1.71619",
-   "seen": 1798310507,
+   "seen": 1798501665,
    "partial": false,
    "sells": {
     "2880": {
-     "price": 100,
+     "price": 90,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
     "2901": {
-     "price": 10,
+     "price": 9,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
     "3466": {
-     "price": 2000,
+     "price": 1800,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
     "3857": {
-     "price": 500,
+     "price": 450,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
     "5956": {
-     "price": 18,
+     "price": 17,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
     "18567": {
-     "price": 150000,
+     "price": 135000,
      "stack": 1,
      "limited": null,
      "cost": null,
@@ -34546,11 +35861,11 @@
    "name": "Fyr Mistrunner",
    "mapId": 1456,
    "zone": "Thunder Bluff",
-   "x": 41.2,
-   "y": 53.5,
+   "x": 41.6,
+   "y": 53.4,
    "side": "Horde",
-   "build": "1.60.1.71346",
-   "seen": 1797265291,
+   "build": "1.60.1.71619",
+   "seen": 1798415285,
    "partial": false,
    "sells": {
     "4540": {
@@ -34684,6 +35999,168 @@
      "cost": null,
      "requires": [
       "Requires Level 10"
+     ]
+    }
+   }
+  },
+  "3018": {
+   "name": "Hogor Thunderhoof",
+   "mapId": 1456,
+   "zone": "Thunder Bluff",
+   "x": 55.5,
+   "y": 56.9,
+   "side": "Horde",
+   "build": "1.60.1.71619",
+   "seen": 1798414852,
+   "partial": false,
+   "sells": {
+    "2509": {
+     "price": 414,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 4"
+     ]
+    },
+    "2510": {
+     "price": 41,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "2511": {
+     "price": 1324,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 9"
+     ]
+    },
+    "2516": {
+     "price": 10,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "2519": {
+     "price": 50,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 10"
+     ]
+    },
+    "3023": {
+     "price": 3771,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 16"
+     ]
+    },
+    "3024": {
+     "price": 7098,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 21"
+     ]
+    },
+    "3033": {
+     "price": 300,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "5441": {
+     "price": 100,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "11284": {
+     "price": 1000,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 40"
+     ]
+    }
+   }
+  },
+  "3053": {
+   "name": "Synge",
+   "mapId": 1441,
+   "zone": "Thousand Needles",
+   "x": 80.4,
+   "y": 77,
+   "side": "Horde",
+   "build": "1.60.1.71619",
+   "seen": 1798516295,
+   "partial": false,
+   "sells": {
+    "2516": {
+     "price": 10,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "2519": {
+     "price": 50,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 10"
+     ]
+    },
+    "3023": {
+     "price": 3771,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 16"
+     ]
+    },
+    "3024": {
+     "price": 7098,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 21"
+     ]
+    },
+    "3033": {
+     "price": 300,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "11284": {
+     "price": 1000,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 40"
      ]
     }
    }
@@ -35815,11 +37292,11 @@
    "name": "Kaja",
    "mapId": 1454,
    "zone": "Orgrimmar",
-   "x": 52.1,
+   "x": 52.2,
    "y": 62.2,
    "side": "Horde",
    "build": "1.60.1.71619",
-   "seen": 1798385610,
+   "seen": 1798421682,
    "partial": false,
    "sells": {
     "2509": {
@@ -36298,11 +37775,11 @@
    "name": "Borya",
    "mapId": 1454,
    "zone": "Orgrimmar",
-   "x": 63,
+   "x": 62.9,
    "y": 51.1,
    "side": "Horde",
-   "build": "1.60.1.71346",
-   "seen": 1797030164,
+   "build": "1.60.1.71619",
+   "seen": 1798481028,
    "partial": false,
    "sells": {
     "2320": {
@@ -36893,68 +38370,75 @@
    "x": 75.6,
    "y": 25.3,
    "side": "Horde",
-   "build": "1.60.1.71139",
-   "seen": 1796485491,
+   "build": "1.60.1.71619",
+   "seen": 1798418089,
    "partial": false,
    "sells": {
     "2880": {
-     "price": 100,
+     "price": 90,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
     "2901": {
-     "price": 10,
+     "price": 9,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
     "3466": {
-     "price": 2000,
+     "price": 1800,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
+    "4389": {
+     "price": 2700,
+     "stack": 1,
+     "limited": 1,
+     "cost": null,
+     "requires": []
+    },
     "4399": {
-     "price": 200,
+     "price": 180,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
     "4400": {
-     "price": 2000,
+     "price": 1800,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
     "5956": {
-     "price": 18,
+     "price": 17,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
     "10647": {
-     "price": 2000,
+     "price": 1800,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
     "10648": {
-     "price": 500,
+     "price": 450,
      "stack": 1,
      "limited": null,
      "cost": null,
      "requires": []
     },
     "16041": {
-     "price": 12000,
+     "price": 10800,
      "stack": 1,
      "limited": null,
      "cost": null,
@@ -36964,7 +38448,7 @@
      ]
     },
     "16042": {
-     "price": 12000,
+     "price": 10800,
      "stack": 1,
      "limited": null,
      "cost": null,
@@ -36973,7 +38457,7 @@
      ]
     },
     "18647": {
-     "price": 1800,
+     "price": 1620,
      "stack": 1,
      "limited": null,
      "cost": null,
@@ -38147,6 +39631,123 @@
      "cost": null,
      "requires": [
       "Requires Level 18"
+     ]
+    }
+   }
+  },
+  "3689": {
+   "name": "Laer Stepperunner",
+   "mapId": 1441,
+   "zone": "Thousand Needles",
+   "x": 21.1,
+   "y": 31.9,
+   "side": "Horde",
+   "build": "1.60.1.71619",
+   "seen": 1798476815,
+   "partial": false,
+   "sells": {
+    "159": {
+     "price": 25,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "1179": {
+     "price": 125,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 5"
+     ]
+    },
+    "1205": {
+     "price": 500,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 15"
+     ]
+    },
+    "1645": {
+     "price": 2000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 35"
+     ]
+    },
+    "1708": {
+     "price": 1000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "4540": {
+     "price": 25,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "4541": {
+     "price": 125,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 5"
+     ]
+    },
+    "4542": {
+     "price": 500,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 15"
+     ]
+    },
+    "4544": {
+     "price": 1000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "4601": {
+     "price": 2000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 35"
+     ]
+    },
+    "8766": {
+     "price": 4000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 45"
+     ]
+    },
+    "8950": {
+     "price": 4000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 45"
      ]
     }
    }
@@ -41186,10 +42787,10 @@
    "mapId": 1454,
    "zone": "Orgrimmar",
    "x": 54.4,
-   "y": 68,
+   "y": 67.8,
    "side": "Horde",
-   "build": "1.60.1.71346",
-   "seen": 1797121179,
+   "build": "1.60.1.71619",
+   "seen": 1798419901,
    "partial": false,
    "sells": {
     "117": {
@@ -42997,6 +44598,123 @@
     }
    }
   },
+  "6746": {
+   "name": "Innkeeper Pala",
+   "mapId": 1456,
+   "zone": "Thunder Bluff",
+   "x": 45.7,
+   "y": 64.2,
+   "side": "Horde",
+   "build": "1.60.1.71619",
+   "seen": 1798505378,
+   "partial": false,
+   "sells": {
+    "159": {
+     "price": 23,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "414": {
+     "price": 113,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 5"
+     ]
+    },
+    "422": {
+     "price": 450,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 15"
+     ]
+    },
+    "1179": {
+     "price": 113,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 5"
+     ]
+    },
+    "1205": {
+     "price": 450,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 15"
+     ]
+    },
+    "1645": {
+     "price": 1800,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 35"
+     ]
+    },
+    "1707": {
+     "price": 900,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "1708": {
+     "price": 900,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "2070": {
+     "price": 23,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "3927": {
+     "price": 1800,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 35"
+     ]
+    },
+    "8766": {
+     "price": 3600,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 45"
+     ]
+    },
+    "8932": {
+     "price": 3600,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 45"
+     ]
+    }
+   }
+  },
   "6929": {
    "name": "Innkeeper Gryshka",
    "mapId": 1454,
@@ -43781,6 +45499,66 @@
     }
    }
   },
+  "8158": {
+   "name": "Bronk",
+   "mapId": 1444,
+   "zone": "Feralas",
+   "x": 76.1,
+   "y": 43.3,
+   "side": "Horde",
+   "build": "1.60.1.71619",
+   "seen": 1798515758,
+   "partial": false,
+   "sells": {
+    "3371": {
+     "price": 18,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "3372": {
+     "price": 180,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "6057": {
+     "price": 1800,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 28",
+      "Requires Alchemy (190)"
+     ]
+    },
+    "8925": {
+     "price": 2250,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "9302": {
+     "price": 8100,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Alchemy (245)"
+     ]
+    },
+    "18256": {
+     "price": 27000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    }
+   }
+  },
   "8358": {
    "name": "Hewa",
    "mapId": 1456,
@@ -43920,6 +45698,127 @@
      "limited": null,
      "cost": null,
      "requires": []
+    }
+   }
+  },
+  "8359": {
+   "name": "Ahanu",
+   "mapId": 1456,
+   "zone": "Thunder Bluff",
+   "x": 45.8,
+   "y": 55.9,
+   "side": "Horde",
+   "build": "1.60.1.71619",
+   "seen": 1798480412,
+   "partial": false,
+   "sells": {
+    "236": {
+     "price": 2516,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 17"
+     ]
+    },
+    "237": {
+     "price": 2525,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 17"
+     ]
+    },
+    "238": {
+     "price": 1901,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 17"
+     ]
+    },
+    "239": {
+     "price": 1272,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 17"
+     ]
+    },
+    "843": {
+     "price": 970,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 12"
+     ]
+    },
+    "844": {
+     "price": 648,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 12"
+     ]
+    },
+    "845": {
+     "price": 1303,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 12"
+     ]
+    },
+    "846": {
+     "price": 1307,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 12"
+     ]
+    },
+    "1843": {
+     "price": 653,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 12"
+     ]
+    },
+    "1844": {
+     "price": 656,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 12"
+     ]
+    },
+    "1849": {
+     "price": 1250,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 17"
+     ]
+    },
+    "1850": {
+     "price": 1254,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 17"
+     ]
     }
    }
   },
@@ -44521,6 +46420,173 @@
     }
    }
   },
+  "9551": {
+   "name": "Starn",
+   "mapId": 1441,
+   "zone": "Thousand Needles",
+   "x": 45,
+   "y": 50.7,
+   "side": "Horde",
+   "build": "1.60.1.71619",
+   "seen": 1798473546,
+   "partial": false,
+   "sells": {
+    "2509": {
+     "price": 414,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 4"
+     ]
+    },
+    "2511": {
+     "price": 1324,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 9"
+     ]
+    },
+    "2512": {
+     "price": 10,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "2515": {
+     "price": 50,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 10"
+     ]
+    },
+    "2516": {
+     "price": 10,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "2519": {
+     "price": 50,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 10"
+     ]
+    },
+    "3023": {
+     "price": 3771,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 16"
+     ]
+    },
+    "3024": {
+     "price": 7098,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 21"
+     ]
+    },
+    "3026": {
+     "price": 3812,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 16"
+     ]
+    },
+    "3027": {
+     "price": 6349,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 20"
+     ]
+    },
+    "3030": {
+     "price": 300,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "3033": {
+     "price": 300,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "5439": {
+     "price": 100,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "5441": {
+     "price": 100,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "11284": {
+     "price": 1000,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 40"
+     ]
+    },
+    "11285": {
+     "price": 1000,
+     "stack": 200,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 40"
+     ]
+    },
+    "11304": {
+     "price": 4861,
+     "stack": 1,
+     "limited": 1,
+     "cost": null,
+     "requires": [
+      "Requires Level 14"
+     ]
+    },
+    "11362": {
+     "price": 1000,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 10"
+     ]
+    }
+   }
+  },
   "10361": {
    "name": "Gruul Darkblade",
    "mapId": 1447,
@@ -44804,6 +46870,123 @@
      "cost": null,
      "requires": [
       "Requires Level 12"
+     ]
+    }
+   }
+  },
+  "11116": {
+   "name": "Innkeeper Abeqwa",
+   "mapId": 1441,
+   "zone": "Thousand Needles",
+   "x": 46,
+   "y": 51.5,
+   "side": "Horde",
+   "build": "1.60.1.71619",
+   "seen": 1798471622,
+   "partial": false,
+   "sells": {
+    "159": {
+     "price": 25,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "414": {
+     "price": 125,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 5"
+     ]
+    },
+    "422": {
+     "price": 500,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 15"
+     ]
+    },
+    "1179": {
+     "price": 125,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 5"
+     ]
+    },
+    "1205": {
+     "price": 500,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 15"
+     ]
+    },
+    "1645": {
+     "price": 2000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 35"
+     ]
+    },
+    "1707": {
+     "price": 1000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "1708": {
+     "price": 1000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "2070": {
+     "price": 25,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "3927": {
+     "price": 2000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 35"
+     ]
+    },
+    "8766": {
+     "price": 4000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 45"
+     ]
+    },
+    "8932": {
+     "price": 4000,
+     "stack": 5,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 45"
      ]
     }
    }
@@ -46952,7 +49135,7 @@
    "y": 60.7,
    "side": "Horde",
    "build": "1.60.1.71619",
-   "seen": 1798385038,
+   "seen": 1798399219,
    "partial": false,
    "sells": {
     "117": {
@@ -47817,6 +50000,133 @@
      "cost": null,
      "requires": [
       "Requires Level 35"
+     ]
+    }
+   }
+  },
+  "12962": {
+   "name": "Wik'Tar",
+   "mapId": 1440,
+   "zone": "Ashenvale",
+   "x": 11.8,
+   "y": 34.1,
+   "side": "Horde",
+   "build": "1.60.1.71619",
+   "seen": 1798414359,
+   "partial": false,
+   "sells": {
+    "4603": {
+     "price": 72,
+     "stack": 1,
+     "limited": 5,
+     "cost": null,
+     "requires": [
+      "Requires Level 35"
+     ]
+    },
+    "6256": {
+     "price": 21,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "6289": {
+     "price": 18,
+     "stack": 1,
+     "limited": 5,
+     "cost": null,
+     "requires": [
+      "Requires Level 5"
+     ]
+    },
+    "6303": {
+     "price": 18,
+     "stack": 1,
+     "limited": 5,
+     "cost": null,
+     "requires": []
+    },
+    "6308": {
+     "price": 36,
+     "stack": 1,
+     "limited": 5,
+     "cost": null,
+     "requires": [
+      "Requires Level 15"
+     ]
+    },
+    "6362": {
+     "price": 72,
+     "stack": 1,
+     "limited": 5,
+     "cost": null,
+     "requires": [
+      "Requires Level 25"
+     ]
+    },
+    "6369": {
+     "price": 1980,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25",
+      "Requires Cooking (175)"
+     ]
+    },
+    "6529": {
+     "price": 45,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": []
+    },
+    "6530": {
+     "price": 90,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Fishing (50)"
+     ]
+    },
+    "6532": {
+     "price": 225,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Fishing (100)"
+     ]
+    },
+    "8959": {
+     "price": 2880,
+     "stack": 1,
+     "limited": 5,
+     "cost": null,
+     "requires": [
+      "Requires Level 45"
+     ]
+    },
+    "17062": {
+     "price": 1980,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 25",
+      "Requires Cooking (175)"
+     ]
+    },
+    "273636": {
+     "price": 270,
+     "stack": 1,
+     "limited": null,
+     "cost": null,
+     "requires": [
+      "Requires Level 35",
+      "Requires Fishing (275)"
      ]
     }
    }
@@ -63252,6 +65562,236 @@
      "seen": 1796925849,
      "items": {
       "4554": 1
+     }
+    }
+   }
+  },
+  "48:1": {
+   "name": "Blackfathom Deeps",
+   "type": "party",
+   "size": 5,
+   "difficulty": 1,
+   "kills": {
+    "Creature-0-26839-48-1344851-4823-2D308CDFA9": {
+     "encounter": null,
+     "source": "npc4823",
+     "seen": 1798411709,
+     "items": {
+      "2674": 1,
+      "2675": 1,
+      "5524": 1
+     }
+    },
+    "Creature-0-70-48-6193275-4814-866EE666FA": {
+     "encounter": null,
+     "source": "npc4814",
+     "seen": 1798411468,
+     "items": {
+      "4633": 1
+     }
+    },
+    "Creature-0-50344-48-10359614-4805-1F3E881E82": {
+     "encounter": null,
+     "source": "npc4805",
+     "seen": 1798409795,
+     "items": {
+      "5524": 1
+     }
+    },
+    "Creature-0-15834-48-8782568-4798-05D7D45E2E": {
+     "encounter": null,
+     "source": "npc4798",
+     "seen": 1798410266,
+     "items": {
+      "2219": 1
+     }
+    },
+    "Creature-0-10639-48-7079109-4799-E34AAA2D2B": {
+     "encounter": null,
+     "source": "npc4799",
+     "seen": 1798410127,
+     "items": {
+      "2592": 3
+     }
+    },
+    "Creature-0-63439-48-3067917-4818-8ACB26126D": {
+     "encounter": null,
+     "source": "npc4818",
+     "seen": 1798409606,
+     "items": {
+      "1468": 1,
+      "2782": 1,
+      "5524": 1,
+      "15512": 1
+     }
+    },
+    "Creature-0-17661-48-10427836-4807-F3CEFCD684": {
+     "encounter": null,
+     "source": "npc4807",
+     "seen": 1798410293,
+     "items": {
+      "5524": 1
+     }
+    },
+    "Creature-0-15157-48-2617252-4815-C188EEC182": {
+     "encounter": null,
+     "source": "npc4815",
+     "seen": 1798409649,
+     "items": {
+      "15894": 1
+     }
+    },
+    "Creature-0-24374-48-16560632-4978-2D7843D315": {
+     "encounter": null,
+     "source": "npc4978",
+     "seen": 1798411638,
+     "items": {
+      "15527": 1
+     }
+    },
+    "Creature-0-30346-48-1376009-4805-49D8A37E6A": {
+     "encounter": null,
+     "source": "npc4805",
+     "seen": 1798409732,
+     "items": {
+      "929": 1,
+      "5524": 1
+     }
+    },
+    "Creature-0-181-48-11913483-4798-84E8F00A55": {
+     "encounter": null,
+     "source": "npc4798",
+     "seen": 1798410625,
+     "items": {
+      "2592": 3
+     }
+    },
+    "Creature-0-13709-48-1694840-4818-DE778CFD04": {
+     "encounter": null,
+     "source": "npc4818",
+     "seen": 1798409516,
+     "items": {
+      "730": 1,
+      "1468": 1
+     }
+    },
+    "Creature-0-53298-48-405860-4819-BC9CD8B63F": {
+     "encounter": null,
+     "source": "npc4819",
+     "seen": 1798410459,
+     "items": {
+      "5524": 1
+     }
+    },
+    "Creature-0-8432-48-7997854-4887-57E93B2E8F": {
+     "encounter": "Ghamoo-ra",
+     "source": "npc4887",
+     "seen": 1798409690,
+     "items": {
+      "273839": 1
+     }
+    },
+    "Creature-0-14822-48-2016128-4823-7D1E29E257": {
+     "encounter": null,
+     "source": "npc4823",
+     "seen": 1798411206,
+     "items": {
+      "2675": 1,
+      "5524": 1,
+      "17057": 1
+     }
+    },
+    "Creature-0-21106-48-415666-4820-B6957CF32A": {
+     "encounter": "Geilhast",
+     "source": "npc4820",
+     "seen": 1798410454,
+     "items": {
+      "1468": 1
+     }
+    },
+    "Creature-0-10905-48-8077655-12902-B67BA16E9C": {
+     "encounter": null,
+     "source": "npc12902",
+     "seen": 1798410582,
+     "items": {
+      "273841": 1
+     }
+    },
+    "Creature-0-10647-48-15838154-4798-79951CAC8F": {
+     "encounter": null,
+     "source": "npc4798",
+     "seen": 1798410223,
+     "items": {
+      "2592": 4
+     }
+    },
+    "GameObject-0-53199-48-13232042-177964-AE3131D5E0": {
+     "encounter": null,
+     "source": "go177964",
+     "seen": 1798410895,
+     "items": {
+      "16762": 1
+     }
+    },
+    "Creature-0-40880-48-15666585-12876-77F1752F7D": {
+     "encounter": null,
+     "source": "npc12876",
+     "seen": 1798410875,
+     "items": {
+      "16782": 1,
+      "252816": 1
+     }
+    },
+    "Creature-0-49565-48-759000-4805-128785E7E0": {
+     "encounter": null,
+     "source": "npc4805",
+     "seen": 1798410752,
+     "items": {
+      "5524": 1,
+      "15336": 1
+     }
+    },
+    "Creature-0-61043-48-8485696-4831-C0CAF26BF8": {
+     "encounter": "Lady Sarevess",
+     "source": "npc4831",
+     "seen": 1798409899,
+     "items": {
+      "888": 1,
+      "2782": 1
+     }
+    },
+    "Creature-0-38540-48-4876031-4799-A8E67355FC": {
+     "encounter": null,
+     "source": "npc4799",
+     "seen": 1798410595,
+     "items": {
+      "1824": 1,
+      "2589": 2
+     }
+    },
+    "Creature-0-60274-48-14695146-4809-C3F5AB4BB9": {
+     "encounter": null,
+     "source": "npc4809",
+     "seen": 1798410958,
+     "items": {
+      "1778": 1
+     }
+    },
+    "Creature-0-53681-48-15354424-4832-56D20B1CE7": {
+     "encounter": "Twilight Lord Kelris",
+     "source": "npc4832",
+     "seen": 1798411525,
+     "items": {
+      "5881": 1
+     }
+    },
+    "Creature-0-26112-48-2923859-4829-EA37DD142A": {
+     "encounter": "Aku'mai",
+     "source": "npc4829",
+     "seen": 1798411847,
+     "items": {
+      "6909": 1,
+      "252814": 1
      }
     }
    }

@@ -703,7 +703,7 @@ The 12 Hardcore Legacy Points include **5 Solo Elite / Boss Trials** (1 pt per l
     source: 'Patch 1.60.2 PTR (Opened Dec 15–16, 2026) · Kaivax Dec 19 Developer Letter · Live Client Datamining',
     icon: 'https://render.worldofwarcraft.com/us/icons/56/ability_warrior_sunder.jpg',
     summary: 'Living Patch 1.60.2 PTR tracker: Hardcore Ruleset launch (Feb 4, 2027), Self-Found & Free Mortal Transfers, unified Sundered Armor debuff rework for Warriors & Rogues, Skyborne SD/HD model updates, datamined mounts, and Blizzard\'s January 2027 roadmap preview.',
-    content: `### Patch 1.60.2 Status Overview (As of December 27, 2026)
+    content: `### Patch 1.60.2 Status Overview (As of December 29, 2026)
 
 - **Live Realms:** Running **Build 1.60.1.71619** (Dec 15–23 hotfixes, Tier 1 raid nerfs, Vord'anaar Prison + Secret Boss Umbrinoth, Dec 22 Arcane/Fire Mage buffs, Winter Veil through Jan 2).
 - **Public Test Realm (PTR):** **Patch 1.60.2 PTR** opened **December 15–16, 2026** with **Hardcore Ruleset** testing active right now.
@@ -720,6 +720,7 @@ The 12 Hardcore Legacy Points include **5 Solo Elite / Boss Trials** (1 pt per l
 | **🛡️ Unified "Sundered Armor" Debuff** | **Sunder Armor** (Warrior) and **Expose Armor** (Rogue) no longer conflict or require awkward overwrite rules — both apply and refresh a single shared **Sundered Armor** debuff stacking up to **5 times**! Major raid QoL win for physical DPS comps. |
 | **🧝 Skyborne SD & HD Model Updates** | PTR client quietly added updated **Skyborne SD character models** alongside HD polish for players using Classic visual settings or Classic Purist mode. |
 | **🐓 Datamined New Mounts** | **Golden Rooster** and **Golden Sea Turtle** mounts spotted in 1.60.2 PTR strings (acquisition methods not yet confirmed by Blizzard). |
+| **🎒 Profession Titles & 40-Slot Reagent Bag** | 1.60.2 PTR datamining also surfaced **profession mastery titles** and a **40-slot reagent bag** (acquisition details still unconfirmed ahead of the January 2027 roadmap). |
 
 ---
 

@@ -9,13 +9,15 @@
   'use strict';
   if (typeof window === 'undefined') return;
   const DATES = {
+    '2026-12-29': [
+      'guide-patch-1602-ptr-hub'
+    ],
     '2026-12-27': [
       'guide-t1-loot-contention-sr-matrix',
       'guide-forever-combat-math-myths',
       'guide-fresh-60-skip-matrix',
       'guide-post-deflation-raid-economy',
       'guide-t1-raid-leader-playbook',
-      'guide-patch-1602-ptr-hub',
       'guide-hardcore-self-found-survival',
       'guide-tier05-dungeon-set-2',
       'guide-gold-making-60',
