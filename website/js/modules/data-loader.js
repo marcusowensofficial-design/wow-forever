@@ -19,7 +19,7 @@
     "js/data/forever-instances-data.js": "49bfc9a573",
     "js/data/gear-sets-data.js": "5ab90a179e",
     "js/data/item-database-data.js": "3489fc68a7",
-    "js/data/market-data.js": "887441edd6",
+    "js/data/market-data.js": "416020a1c7",
     "js/data/professions-data.js": "98d89bf242",
     "js/data/spec-coach-data.js": "cf4ca6769b",
     "js/data/tier1-raids-data.js": "bc903b6cb9",

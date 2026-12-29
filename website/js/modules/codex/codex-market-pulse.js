@@ -400,7 +400,8 @@
               ${iconTag(it.icon, it.q, 30)}
               <div style="min-width:0;">
                 <button type="button" class="mkt-row-item-btn" data-pulse-inspect="${it.id}" style="color:${Q_COLORS[it.q]};">${t.esc(it.name)}</button>
-                <div style="font-size:0.72rem;color:#94a3b8;">${t.esc(it.kind || 'Item')} · <span style="color:${it.liq.color};">${t.esc(it.liq.label)}</span></div>
+                <a href="${t.esc(t.umbralItemUrl(it.id))}" target="_blank" rel="noopener noreferrer" title="View on Umbral Market" aria-label="View ${t.esc(it.name)} on Umbral Market" style="color:#64748b;font-size:0.68rem;text-decoration:none;margin-left:0.25rem;">UM↗</a>
+                <div style="font-size:0.72rem;color:#94a3b8;">${t.esc(it.kind || 'Item')} · <span style="color:${it.liq.color};">${t.esc(it.liq.label)}</span>${it.e?.sr > 0 ? ` · ${it.e.sr}% sold` : ''}</div>
               </div>
             </div>
           </td>
@@ -444,6 +445,7 @@
               <button type="button" id="mkt-pulse-lists" class="mkt-preset-btn">🛒 Lists (${t.shopping.count()}) / My Realm AH</button>
               <button type="button" id="mkt-pulse-craft" class="mkt-preset-btn">⚒️ Craft Profit Finder →</button>
               <button type="button" id="mkt-pulse-de" class="mkt-preset-btn">✨ Disenchant Flips →</button>
+              ${t.attributionHtml()}
             </div>
           </div>
         </div>

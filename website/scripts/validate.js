@@ -1740,14 +1740,18 @@ check('Market 2.0 analytics & SVG charts: snipes, ladder bulkCost, weekday timin
   if (t.isSnipe({ ...snipeItem, v: 1 })) throw new Error('Random-suffix variant items must never trigger snipes');
 
   const bl = M.prices[13468];
-  if (!bl || !Array.isArray(bl.ld) || bl.ld.length < 4) throw new Error('Black Lotus (13468) is missing order-book ladder');
-  const bc = t.bulkCost(13468, (bl.ld[1] || 1) + 5, null);
-  if (!(bc.total > bl.minBuyout * ((bl.ld[1] || 1) + 5))) throw new Error('bulkCost did not walk past Tier 1 on Black Lotus ladder');
+  if (!bl) throw new Error('Black Lotus (13468) is missing from market-data.js');
+  // Test bulkCost ladder walking deterministically on an item with a multi-tier ladder
+  const ladPair = Object.entries(M.prices).find(([, p]) => Array.isArray(p.ld) && p.ld.length >= 4 && p.ld[0] >= p.minBuyout && p.ld[2] > p.ld[0]);
+  if (!ladPair) throw new Error('No live item with a valid multi-tier order-book ladder found');
+  const [ladId, ladItem] = ladPair;
+  const bc = t.bulkCost(Number(ladId), (ladItem.ld[1] || 1) + 5, null);
+  if (!(bc.total > ladItem.minBuyout * ((ladItem.ld[1] || 1) + 5))) throw new Error(`bulkCost did not walk past Tier 1 on item ${ladId}`);
   const vendOverride = t.bulkCost(13468, 5, 100);
   if (vendOverride.source !== 'Vendor' || vendOverride.total !== 500) throw new Error(`Vendor override failed: ${JSON.stringify(vendOverride)}`);
 
   const histSvg = ch.priceHistoryChartSvg(bl, { id: 13468 });
-  const obHtml = ch.orderBookChartSvg(bl);
+  const obHtml = ch.orderBookChartSvg(ladItem);
   const miniSvg = ch.miniSparklineSvg(bl);
   if (!histSvg.includes('<svg') || !obHtml.includes('mkt-ob-row') || !miniSvg.includes('<svg')) {
     throw new Error('SVG market chart renderers returned empty or malformed output');

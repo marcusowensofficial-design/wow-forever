@@ -293,17 +293,36 @@
     };
   }
 
-  /** Liquidity classification based on separate listings, quantity, and scan consistency. */
+  /** Liquidity classification based on TSM sales velocity, separate listings, qty, and scan history. */
   function liquidityInfo(entry) {
     if (!entry) return { tier: 'none', label: 'No data', color: '#64748b' };
     const listed = isListed(entry);
     const listings = entry.l || (listed ? 1 : 0);
     const qty = listed ? (entry.qty || 0) : 0;
     const pts = historyPoints(entry).length;
+    const spd = entry.spd || 0;
     if (!listed) return { tier: 'absent', label: 'Not listed', color: '#64748b' };
-    if ((listings >= 15 || qty >= 100) && pts >= 5) return { tier: 'high', label: 'High liquidity', color: '#4ade80' };
-    if ((listings >= 5 || qty >= 15) && pts >= 3) return { tier: 'medium', label: 'Active', color: '#38bdf8' };
-    return { tier: 'thin', label: 'Thin supply', color: '#fbbf24' };
+    if (spd >= 10 || ((listings >= 15 || qty >= 100) && pts >= 5)) return { tier: 'high', label: spd >= 10 ? `Fast (${spd >= 100 ? Math.round(spd) : spd}/d)` : 'High liquidity', color: '#4ade80' };
+    if (spd >= 1 || ((listings >= 5 || qty >= 15) && pts >= 3)) return { tier: 'medium', label: spd >= 1 ? `Active (${spd}/d)` : 'Active', color: '#38bdf8' };
+    return { tier: 'thin', label: spd > 0 ? `Slow (${spd}/d)` : 'Thin supply', color: '#fbbf24' };
+  }
+
+  /** Compact TSM sales velocity string, e.g. "97.6/day · 87% sold". */
+  function formatVelocity(entry) {
+    if (!entry || !(entry.spd > 0)) return '';
+    const spdStr = entry.spd >= 100 ? `${Math.round(entry.spd)}/d` : `${entry.spd}/d`;
+    return entry.sr > 0 ? `${spdStr} · ${entry.sr}% sold` : spdStr;
+  }
+
+  function umbralItemUrl(id) {
+    return `https://umbralmarket.com/forever/item/${encodeURIComponent(String(id))}`;
+  }
+
+  /** Visible credit link required by Umbral Market API terms whenever Umbral prices are shown. */
+  function attributionHtml() {
+    const attr = market()?.attribution;
+    if (!attr?.url) return '';
+    return `<a href="${esc(attr.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.25rem;padding:0.2rem 0.55rem;border-radius:999px;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;font-size:0.72rem;font-weight:600;text-decoration:none;">📊 ${esc(attr.credit || 'Data by Umbral Market')} ↗</a>`;
   }
 
   /**
@@ -646,6 +665,9 @@
     volatility,
     dayOfWeekProfile,
     liquidityInfo,
+    formatVelocity,
+    umbralItemUrl,
+    attributionHtml,
     bulkCost,
     sellHint,
     sellHintChip,

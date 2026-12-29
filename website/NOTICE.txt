@@ -13,6 +13,12 @@ were derived from open data published by ForeverDB.net (https://foreverdb.net) u
 In compliance with GPL-3.0 Section 7(b), this attribution notice is preserved and surfaced publicly on
 the live website footer.
 
-3. Community References
+3. Umbral Market Auction House Attribution
+Historical daily Auction House series and regional sales velocity metrics on the Item Database &
+Market views incorporate free public API data from Umbral Market (https://umbralmarket.com/forever),
+merged alongside in-game ForeverMarket order-book scans. Attribution ("Data by Umbral Market") and
+item links to https://umbralmarket.com/forever/item/{id} are preserved wherever market data is displayed.
+
+4. Community References
 Additional game mechanics, patch notes, and drop verifications reference public Blizzard Entertainment
 announcements and community testing across WoW Forever live realms.

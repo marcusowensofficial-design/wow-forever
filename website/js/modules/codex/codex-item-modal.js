@@ -334,6 +334,12 @@
           <div class="mkt-stat-val" style="font-size:0.84rem;color:#cbd5e1;">${vol ? `${t.esc(t.formatGoldShort(vol.low))} – ${t.esc(t.formatGoldShort(vol.high))}` : '—'}</div>
           <div style="font-size:0.7rem;color:${liq.color};font-weight:600;">${t.esc(liq.label)}${vol ? ` · ${Math.round(vol.swingPct * 100)}% swing` : ''}</div>
         </div>
+        ${e.spd > 0 ? `
+        <div class="mkt-stat-box">
+          <div class="mkt-stat-label">Sales Velocity (TSM)</div>
+          <div class="mkt-stat-val" style="color:#4ade80;">${e.spd >= 100 ? Math.round(e.spd) : e.spd}/day</div>
+          <div style="font-size:0.7rem;color:#94a3b8;">${e.sr > 0 ? `${e.sr}% sell-through rate` : 'Region average'}</div>
+        </div>` : ''}
       </div>
 
       <div class="mkt-inspector-grid">
@@ -416,6 +422,8 @@
                 <button type="button" id="mkt-insp-shop" class="mkt-preset-btn">🛒 Add to List</button>
               </div>
               <a href="https://www.wowhead.com/forever/item=${itemId}" target="_blank" rel="noopener noreferrer" class="mkt-preset-btn" style="text-decoration:none;">Wowhead Forever ↗</a>
+              <a href="${t.esc(t.umbralItemUrl(itemId))}" target="_blank" rel="noopener noreferrer" class="mkt-preset-btn" style="text-decoration:none;">Umbral Market ↗</a>
+              ${t.attributionHtml()}
             </div>
           </div>
         </div>

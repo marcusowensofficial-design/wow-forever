@@ -922,7 +922,7 @@
     const priceDisplay = marketPrice > 0
       ? `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.06rem;">
           <span style="color:#facc15;font-weight:700;" title="Live PvE AH Buyout (${flipQty} available${marketEntry?.s ? ` · Next tier ${formatCopper(marketEntry.s)}` : ''})">${formatCopper(marketPrice)}</span>
-          ${isArbitrage ? `<span style="color:#4ade80;font-size:0.72rem;font-weight:700;" title="Buy and vendor: ${formatCopper(sell - marketPrice)} each">+${formatCopper(sell - marketPrice)} Flip${flipQty > 1 ? ` (×${flipQty})` : ''}</span>` : `<span style="color:#64748b;font-size:0.71rem;">${flipQty.toLocaleString()} on AH</span>`}
+          ${isArbitrage ? `<span style="color:#4ade80;font-size:0.72rem;font-weight:700;" title="Buy and vendor: ${formatCopper(sell - marketPrice)} each">+${formatCopper(sell - marketPrice)} Flip${flipQty > 1 ? ` (×${flipQty})` : ''}</span>` : `<span style="color:#64748b;font-size:0.71rem;">${flipQty.toLocaleString()} on AH${marketEntry?.spd > 0 ? ` · <span style="color:#38bdf8;" title="Estimated daily sales & sale rate">${esc(mt.formatVelocity(marketEntry))}</span>` : ''}</span>`}
           ${deltaHtml}
           ${snipe ? `<span style="color:#4ade80;font-size:0.7rem;font-weight:700;" title="Tier 1 is ${Math.round(snipe.pctOff * 100)}% under Tier 2 (${formatCopper(snipe.secondBuyout)})">⚡ Snipe +${formatCopper(snipe.unitProfit)}</span>` : ''}
           ${deal ? `<span style="color:#f472b6;font-size:0.7rem;font-weight:700;" title="Usually goes for about ${formatCopper(mt.typicalLow(marketEntry))} at the low end">🏷 −${Math.round(mt.discount(marketEntry) * 100)}% vs usual</span>` : ''}
@@ -961,6 +961,7 @@
                 <a href="https://www.wowhead.com/forever/item=${id}" target="_blank" rel="noopener noreferrer"
                    title="Open ${esc(name)} on Wowhead Forever" aria-label="Open ${esc(name)} on Wowhead Forever"
                    style="color:#64748b;font-size:0.72rem;text-decoration:none;">↗</a>
+                ${marketPrice > 0 && mt ? `<a href="${esc(mt.umbralItemUrl(id))}" target="_blank" rel="noopener noreferrer" title="View ${esc(name)} on Umbral Market" aria-label="View ${esc(name)} on Umbral Market" style="color:#94a3b8;font-size:0.68rem;text-decoration:none;">UM↗</a>` : ''}
                 ${listBtn}
                 ${isNew ? '<span style="background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.4);padding:0.05rem 0.38rem;border-radius:4px;font-size:0.66rem;font-weight:800;letter-spacing:0.04em;">NEW IN FOREVER</span>' : ''}
                 ${window.WOW_GEAR_SETS_ITEM_MAP && window.WOW_GEAR_SETS_ITEM_MAP[id] ? `<button type="button" onclick="event.stopPropagation(); window.openGearSetModal(${window.WOW_GEAR_SETS_ITEM_MAP[id].setId})" style="background:rgba(168,85,247,0.18);color:#c084fc;border:1px solid rgba(168,85,247,0.38);padding:0.04rem 0.38rem;border-radius:4px;font-size:0.66rem;font-weight:700;cursor:pointer;" title="View Set Details">Set: ${esc(window.WOW_GEAR_SETS_ITEM_MAP[id].setName)}</button>` : ''}
@@ -1121,6 +1122,7 @@
                 <button type="button" id="codex-db-lists-pill" style="${pillStyle('56,189,248', false)}color:#7dd3fc;" title="Your watchlist alert prices, shopping list, and My Realm AH upload">
                   <span>🛒</span> <span id="codex-db-shop-label">Lists (${mtools.shopping.count()})</span>
                 </button>
+                ${mtools.attributionHtml()}
               ` : ''}
             </div>
           </div>

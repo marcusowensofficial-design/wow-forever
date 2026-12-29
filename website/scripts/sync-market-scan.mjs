@@ -34,13 +34,15 @@ const ARCHIVE_PATH = path.join(WEBSITE_ROOT, 'data', 'market-history-archive.jso
 const DEFAULT_WTF_PATH = 'C:/Program Files (x86)/World of Warcraft/_forever_/WTF/Account/54273602#2/SavedVariables/ForeverMarket.lua';
 
 const HISTORY_DAYS = 14;
-const ARCHIVE_MAX_DAYS = 90;
-const MAX_SERIES_DAYS = 30;
+const ARCHIVE_MAX_DAYS = 120;
+const MAX_SERIES_DAYS = 60;
 const MAX_LADDER_TIERS = 6;       // top 6 [price, qty] tiers (12 ints max)
 const MIN_HISTORY_POINTS = 3;     // fewer than this and a sparkline says nothing
 const FLIP_MIN_PROFIT = 50;       // copper per item...
 const FLIP_MIN_TOTAL = 10000;     // ...or 1g across every listed unit
 const MAX_FLIPS = 100;
+const UMBRAL_BASE = 'https://umbralmarket.com/api/forever/v1';
+const UMBRAL_UA = 'WoWForeverPortal/1.60.1 (+https://wow-forever.onrender.com)';
 
 function loadItemDatabaseMap() {
   if (!fs.existsSync(ITEM_DB_PATH)) return new Map();
@@ -189,8 +191,11 @@ function readScan(file) {
         secondBuyout: rec.secondBuyout > 0 ? Math.round(rec.secondBuyout) : 0,
         median: rec.median > 0 ? Math.round(rec.median) : 0,
         listings: rec.listings > 0 ? Math.round(rec.listings) : 0,
+        vendorPrice: rec.vendorPrice > 0 ? Math.round(rec.vendorPrice) : 0,
         hasVariants: !!rec.hasVariants,
         ladder: normalizeLadder(rec.ladder),
+        soldPerDay: 0,
+        saleRate: 0,
         lastSeen: rec.lastSeen || bucket.lastScanTime || 0,
         name: rec.name || null,
         history
@@ -201,7 +206,146 @@ function readScan(file) {
   return out;
 }
 
-/** Merges scans: newest sighting wins the current price; histories keep the lowest per day. */
+/**
+ * Fetches full daily price history (up to 90 days) and live hourly prices + TSM sales velocity
+ * from Umbral Market's free public WoW Forever API in 2 polite bulk GET requests.
+ * Attribution: Data by Umbral Market (https://umbralmarket.com/forever).
+ */
+async function fetchUmbralScan({ region = 'us', set = 'B', faction = 'horde', house = 114, bucketKey = 'PvE_Horde' } = {}) {
+  const headers = { 'User-Agent': UMBRAL_UA, Accept: 'application/json' };
+  const [histRes, itemsRes] = await Promise.all([
+    fetch(`${UMBRAL_BASE}/history?region=${encodeURIComponent(region)}&house=${encodeURIComponent(house)}`, { headers }),
+    fetch(`${UMBRAL_BASE}/items?region=${encodeURIComponent(region)}&set=${encodeURIComponent(set)}&faction=${encodeURIComponent(faction)}`, { headers })
+  ]);
+  if (!histRes.ok) throw new Error(`Umbral history HTTP ${histRes.status}`);
+  if (!itemsRes.ok) throw new Error(`Umbral items HTTP ${itemsRes.status}`);
+  const [histJson, itemsJson] = await Promise.all([histRes.json(), itemsRes.json()]);
+
+  const scanTs = Number(itemsJson.scanned || itemsJson.updated || histJson.scanned || Math.floor(Date.now() / 1000));
+  const scanDay = Math.floor(scanTs / 86400);
+  const items = {};
+
+  // 1. Seed daily history (up to 90 consecutive days since launch)
+  const dayEpochs = (histJson.days || []).map((ts) => Math.floor(Number(ts) / 86400));
+  for (const [idStr, series] of Object.entries(histJson.items || {})) {
+    if (!Array.isArray(series)) continue;
+    const history = {};
+    let lastP = 0;
+    let lastQ = 1;
+    let lastDay = 0;
+    for (let k = 0; k < series.length && k < dayEpochs.length; k++) {
+      const row = series[k];
+      const d = dayEpochs[k];
+      if (!Array.isArray(row) || !(row[0] > 0) || !(d > 0)) continue;
+      const p = Math.round(Number(row[0]));
+      history[d] = p;
+      lastP = p;
+      lastQ = Math.max(1, Math.round(Number(row[3]) || 1));
+      lastDay = d;
+    }
+    if (lastP > 0) {
+      items[idStr] = {
+        minBuyout: lastP,
+        qty: lastQ,
+        minQty: 0,
+        secondBuyout: 0,
+        median: 0,
+        listings: 0,
+        vendorPrice: 0,
+        hasVariants: false,
+        ladder: null,
+        soldPerDay: 0,
+        saleRate: 0,
+        lastSeen: Math.min(scanTs - 1, lastDay * 86400),
+        name: null,
+        history
+      };
+    }
+  }
+
+  // 2. Overlay current hourly scan + TSM sales velocity (sold_per_day, sale_rate)
+  const fields = itemsJson.fields || [];
+  const fIdx = Object.fromEntries(fields.map((f, idx) => [f, idx]));
+  const seenInLive = new Set();
+  for (const row of itemsJson.rows || []) {
+    if (!Array.isArray(row)) continue;
+    const id = String(row[fIdx.id]);
+    const minp = Math.round(Number(row[fIdx.minp]) || 0);
+    if (!(minp > 0)) continue;
+    const bkey = String(row[fIdx.bkey] || '');
+    const sfx = String(row[fIdx.sfx] || '');
+    const isVariant = bkey.length > 0 || sfx.length > 0;
+    const name = String(row[fIdx.name] || '').replace(/\s+of\s+.+$/i, (m) => (isVariant ? '' : m));
+    const med = Math.round(Number(row[fIdx.med]) || 0);
+    const qty = Math.max(1, Math.round(Number(row[fIdx.qty]) || 1));
+    const nListings = Math.max(1, Math.round(Number(row[fIdx.n]) || 1));
+    const spd = Number(row[fIdx.sold_per_day]) || 0;
+    const sr = Number(row[fIdx.sale_rate]) || 0;
+
+    const cur = items[id];
+    if (!cur) {
+      const history = {};
+      history[scanDay] = minp;
+      items[id] = {
+        minBuyout: minp,
+        qty,
+        minQty: 0,
+        secondBuyout: 0,
+        median: med,
+        listings: nListings,
+        vendorPrice: 0,
+        hasVariants: isVariant,
+        ladder: null,
+        soldPerDay: spd,
+        saleRate: sr,
+        lastSeen: scanTs,
+        name: name || null,
+        history
+      };
+      seenInLive.add(id);
+    } else if (!seenInLive.has(id)) {
+      seenInLive.add(id);
+      cur.minBuyout = minp;
+      cur.qty = qty;
+      cur.median = med || cur.median;
+      cur.listings = nListings;
+      cur.hasVariants = isVariant;
+      cur.soldPerDay = spd || cur.soldPerDay;
+      cur.saleRate = sr || cur.saleRate;
+      cur.lastSeen = scanTs;
+      cur.name = cur.name || name || null;
+      if (!(cur.history[scanDay] <= minp)) cur.history[scanDay] = minp;
+    } else {
+      // Multiple suffix variants for the same base item id in this scan
+      cur.hasVariants = true;
+      cur.qty += qty;
+      cur.listings += nListings;
+      if (minp < cur.minBuyout) cur.minBuyout = minp;
+      if (spd > cur.soldPerDay) cur.soldPerDay = spd;
+      if (sr > cur.saleRate) cur.saleRate = sr;
+      if (!(cur.history[scanDay] <= cur.minBuyout)) cur.history[scanDay] = cur.minBuyout;
+    }
+  }
+
+  return {
+    [bucketKey]: {
+      lastScanTime: scanTs,
+      umbralDays: dayEpochs.length,
+      items
+    }
+  };
+}
+
+function filterLadderAtFloor(ladder, floorPrice) {
+  if (!Array.isArray(ladder) || ladder.length < 4) return null;
+  const out = [];
+  for (let i = 0; i < ladder.length - 1; i += 2) {
+    if (ladder[i] >= floorPrice && ladder[i + 1] > 0) out.push(ladder[i], ladder[i + 1]);
+  }
+  return out.length >= 4 && out[0] <= floorPrice * 1.05 ? out : null;
+}
+
+/** Merges scans: newest sighting wins the current price; histories keep the lowest per day; preserves ladders, live vendorPrice & TSM velocity. */
 function mergeScans(scans) {
   const merged = {};
   for (const scan of scans) {
@@ -212,18 +356,35 @@ function mergeScans(scans) {
       for (const [id, rec] of Object.entries(bucket.items)) {
         const cur = into.items[id];
         if (!cur) { into.items[id] = { ...rec, history: { ...rec.history } }; continue; }
-        if (rec.lastSeen > cur.lastSeen) {
+        const recIsNewer = rec.lastSeen > cur.lastSeen;
+        if (recIsNewer) {
+          const prevMin = cur.minBuyout;
+          const prevLadder = cur.ladder;
+          const prevSecond = cur.secondBuyout;
+          const prevMinQty = cur.minQty;
+          const withinDay = Math.abs(rec.lastSeen - cur.lastSeen) <= 86400;
+          const priceMatch = prevMin > 0 && Math.abs(rec.minBuyout - prevMin) / prevMin <= 0.03;
           cur.minBuyout = rec.minBuyout;
           cur.qty = rec.qty;
-          cur.minQty = rec.minQty;
-          cur.secondBuyout = rec.secondBuyout;
-          cur.median = rec.median;
-          cur.listings = rec.listings;
-          cur.hasVariants = rec.hasVariants;
-          cur.ladder = rec.ladder;
+          cur.minQty = rec.minQty || (withinDay && priceMatch ? prevMinQty : 0);
+          cur.secondBuyout = rec.secondBuyout || (withinDay && priceMatch && prevSecond > rec.minBuyout ? prevSecond : 0);
+          cur.median = rec.median || cur.median;
+          cur.listings = rec.listings || cur.listings;
+          cur.hasVariants = cur.hasVariants || rec.hasVariants;
+          cur.ladder = rec.ladder || (withinDay ? filterLadderAtFloor(prevLadder, rec.minBuyout) : null);
           cur.lastSeen = rec.lastSeen;
           cur.name = rec.name || cur.name;
+        } else {
+          const withinDay = Math.abs(cur.lastSeen - rec.lastSeen) <= 86400;
+          const priceMatch = rec.minBuyout > 0 && Math.abs(cur.minBuyout - rec.minBuyout) / rec.minBuyout <= 0.03;
+          if (!cur.ladder && rec.ladder && withinDay) cur.ladder = filterLadderAtFloor(rec.ladder, cur.minBuyout);
+          if (!cur.secondBuyout && rec.secondBuyout > cur.minBuyout && withinDay && priceMatch) cur.secondBuyout = rec.secondBuyout;
+          if (!cur.minQty && rec.minQty && withinDay && priceMatch) cur.minQty = rec.minQty;
+          cur.hasVariants = cur.hasVariants || rec.hasVariants;
         }
+        if (rec.vendorPrice > 0) cur.vendorPrice = rec.vendorPrice;
+        if (rec.soldPerDay > 0) cur.soldPerDay = rec.soldPerDay;
+        if (rec.saleRate > 0) cur.saleRate = rec.saleRate;
         for (const [day, price] of Object.entries(rec.history)) {
           if (!(cur.history[day] <= price)) cur.history[day] = price;
         }
@@ -364,6 +525,11 @@ function resolveInputs(argv) {
   const files = [];
   let seedGit = false;
   let noArchive = false;
+  let umbral = false;
+  let umbralRegion = 'us';
+  let umbralSet = 'B';
+  let umbralFaction = 'horde';
+  let umbralHouse = 114;
   for (let a = 0; a < argv.length; a++) {
     const arg = argv[a];
     if (arg === '--wtf') {
@@ -377,17 +543,27 @@ function resolveInputs(argv) {
       seedGit = true;
     } else if (arg === '--no-archive') {
       noArchive = true;
+    } else if (arg === '--umbral') {
+      umbral = true;
+    } else if (arg === '--umbral-region') {
+      umbralRegion = argv[++a] || 'us';
+    } else if (arg === '--umbral-set') {
+      umbralSet = argv[++a] || 'B';
+    } else if (arg === '--umbral-faction') {
+      umbralFaction = argv[++a] || 'horde';
+    } else if (arg === '--umbral-house') {
+      umbralHouse = Number(argv[++a]) || 114;
     } else {
       files.push(arg);
     }
   }
-  if (files.length === 0) {
-    throw new Error('No scan file given. Pass a ForeverMarket.lua path, --dir <folder>, or --wtf.');
+  if (files.length === 0 && !umbral) {
+    throw new Error('No scan input given. Pass a ForeverMarket.lua path, --dir <folder>, --wtf, or --umbral.');
   }
   for (const f of files) {
     if (!fs.existsSync(f)) throw new Error(`Scan file not found: ${f}`);
   }
-  return { files, seedGit, noArchive };
+  return { files, seedGit, noArchive, umbral, umbralRegion, umbralSet, umbralFaction, umbralHouse };
 }
 
 export function buildOutput(merged, itemMap) {
@@ -461,6 +637,8 @@ export function buildOutput(merged, itemMap) {
       if (info.median > 0 && info.median !== info.minBuyout) rec.m = info.median;
       if (info.hasVariants) rec.v = 1;
       if (info.ladder && info.ladder.length >= 4) rec.ld = info.ladder;
+      if (info.soldPerDay > 0) rec.spd = Math.round(info.soldPerDay * 10) / 10;
+      if (info.saleRate > 0) rec.sr = Math.min(100, Math.round(info.saleRate * 100));
 
       if (inWindow.length >= MIN_HISTORY_POINTS) {
         // Trim leading empty days; the array still ends on the scan day.
@@ -479,7 +657,8 @@ export function buildOutput(merged, itemMap) {
 
       prices[id] = rec;
 
-      const vendor = (meta && meta.vendorCopper) || 0;
+      // Prefer live in-game client vendorPrice (from ForeverMarket.lua) over static DB vendorCopper
+      const vendor = info.vendorPrice > 0 ? info.vendorPrice : ((meta && meta.vendorCopper) || 0);
       const profit = vendor - info.minBuyout;
       if (profit > 0 && info.lastSeen >= bucket.lastScanTime - 86400) {
         const flip = vendorFlipFromLadder(info, vendor);
@@ -514,7 +693,7 @@ export function buildOutput(merged, itemMap) {
   return output;
 }
 
-function main() {
+async function main() {
   let opts;
   try {
     opts = resolveInputs(process.argv.slice(2));
@@ -539,6 +718,25 @@ function main() {
     }
   }
 
+  if (opts.umbral) {
+    try {
+      const uScan = await fetchUmbralScan({
+        region: opts.umbralRegion,
+        set: opts.umbralSet,
+        faction: opts.umbralFaction,
+        house: opts.umbralHouse,
+        bucketKey: 'PvE_Horde'
+      });
+      const b = uScan.PvE_Horde;
+      console.log(`  fetched Umbral Market (${opts.umbralRegion.toUpperCase()} house ${opts.umbralHouse}: ${Object.keys(b.items).length.toLocaleString()} items, ${b.umbralDays} daily history points)`);
+      scans.push(uScan);
+    } catch (err) {
+      console.error(`✗ Could not fetch Umbral Market data: ${err.message}`);
+      if (scans.length === 0) process.exit(1);
+      console.error('  Continuing with local scan file(s) only.');
+    }
+  }
+
   const merged = mergeScans(scans);
   if (!opts.noArchive) {
     const archive = loadArchive();
@@ -550,6 +748,14 @@ function main() {
   }
 
   const output = buildOutput(merged, itemMap);
+  if (opts.umbral) {
+    output.attribution = {
+      name: 'Umbral Market',
+      credit: 'Data by Umbral Market',
+      url: 'https://umbralmarket.com/forever',
+      itemUrlPattern: 'https://umbralmarket.com/forever/item/{id}'
+    };
+  }
   if (output.totalItems === 0) {
     console.error('✗ The scan(s) contained no priced items. market-data.js was NOT changed.');
     process.exit(1);
@@ -560,9 +766,10 @@ function main() {
   const withHist = vals.filter((p) => p.h).length;
   const withFullHist = vals.filter((p) => p.ht && p.ht.filter((x) => x > 0).length >= 5).length;
   const withLadder = vals.filter((p) => p.ld).length;
+  const withVel = vals.filter((p) => p.spd > 0).length;
   console.log(`✓ Wrote ${OUT_MARKET_PATH}`);
-  console.log(`  ${output.totalItems.toLocaleString()} prices on ${output.activeRealm} from ${output.sources} scan file(s)`);
-  console.log(`  ${output.historyDays.length} scan days in series, ${withHist.toLocaleString()} with 14d h, ${withFullHist.toLocaleString()} with 5+ scan days, ${withLadder.toLocaleString()} with order-book ladders, ${output.vendorFlips.length} vendor flips`);
+  console.log(`  ${output.totalItems.toLocaleString()} prices on ${output.activeRealm} from ${output.sources} source(s)`);
+  console.log(`  ${output.historyDays.length} scan days in series, ${withHist.toLocaleString()} with 14d h, ${withFullHist.toLocaleString()} with 5+ scan days, ${withLadder.toLocaleString()} with ladders, ${withVel.toLocaleString()} with TSM sales velocity, ${output.vendorFlips.length} vendor flips`);
   console.log('  Next: npm run stamp:data  (so browsers fetch the new file)');
 }
 

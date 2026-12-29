@@ -22,8 +22,8 @@ if exist "market-scans\*.lua" (
   set "EXTRA_ARGS=--dir market-scans"
 )
 
-echo [1/3] Reading ForeverMarket.lua and updating 90-day history archive...
-node scripts/sync-market-scan.mjs --wtf %EXTRA_ARGS%
+echo [1/3] Merging ForeverMarket.lua + live Umbral Market history...
+node scripts/sync-market-scan.mjs --wtf --umbral %EXTRA_ARGS%
 if errorlevel 1 (
   echo.
   echo [ERROR] Market sync failed. Nothing was changed.

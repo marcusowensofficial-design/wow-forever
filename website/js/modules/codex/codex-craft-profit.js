@@ -347,6 +347,7 @@
               <span style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.2rem 0.6rem;border-radius:999px;background:${stale ? 'rgba(239,68,68,0.14)' : 'rgba(234,179,8,0.12)'};border:1px solid ${stale ? 'rgba(239,68,68,0.4)' : 'rgba(234,179,8,0.3)'};color:${stale ? '#fca5a5' : '#facc15'};font-size:0.75rem;font-weight:600;">
                 💰 AH scan from ${esc(scanStr)}${scanAgeDays != null ? ` (${scanAgeDays === 0 ? 'today' : `${scanAgeDays} day${scanAgeDays === 1 ? '' : 's'} ago`})` : ''}${stale ? ' · prices may have moved' : ''}
               </span>
+              ${window.WOW_MARKET_TOOLS?.attributionHtml?.() || ''}
             </div>
           </div>
         </div>
