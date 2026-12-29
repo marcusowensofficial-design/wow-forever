@@ -995,8 +995,20 @@
     countEl.textContent = `${total.toLocaleString('en-US')} item${total === 1 ? '' : 's'} matched`;
 
     if (total === 0) {
+      const hasFilters = state.cat !== 'all' || state.cls >= 0 || state.minQuality > 0 || !!state.bind || !!state.inst
+        || state.onlyNew || state.onlyDrops || state.onlySets || state.onlyAH || state.onlyFlips
+        || state.onlyDeals || state.onlySnipes || state.onlyWatch || state.minLvl > 1 || state.maxLvl < 60;
+      let unfilteredHits = 0;
+      if (state.q && hasFilters && indexCache) {
+        const ws = state.q.toLowerCase().split(/\s+/).map((w) => { const c = w.replace(/^\+/, ''); return ALIAS[c] || c; }).filter(Boolean);
+        for (let i = 0; i < indexCache.n; i++) {
+          if (ws.every((w) => indexCache.hay[i].indexOf(w) >= 0 || (/^\d+$/.test(w) && indexCache.rows[i][0] === Number(w)))) unfilteredHits++;
+        }
+      }
       const totalDbItems = (window.WOW_ITEM_DATABASE?.totalItems || 23975).toLocaleString('en-US');
-      tbody.innerHTML = `<tr><td colspan="6" style="padding:2rem;text-align:center;color:#94a3b8;">No items match your current filters. Click "Reset Filters" to view all ${totalDbItems} items.</td></tr>`;
+      tbody.innerHTML = unfilteredHits > 0
+        ? `<tr><td colspan="6" style="padding:2rem;text-align:center;color:#cbd5e1;">No items match <strong>"${esc(state.q)}"</strong> under your active filters — but <strong style="color:#4ade80;">${unfilteredHits.toLocaleString('en-US')} item${unfilteredHits === 1 ? '' : 's'}</strong> match across all ${totalDbItems} items.<div style="margin-top:0.75rem;"><button type="button" data-clear-keep-q="1" class="btn-primary" style="padding:0.45rem 1.05rem;font-size:0.82rem;border-radius:999px;cursor:pointer;">Show all ${unfilteredHits.toLocaleString('en-US')} match${unfilteredHits === 1 ? '' : 'es'} for "${esc(state.q)}"</button></div></td></tr>`
+        : `<tr><td colspan="6" style="padding:2rem;text-align:center;color:#94a3b8;">No items match your current filters. Click "Reset Filters" to view all ${totalDbItems} items.</td></tr>`;
       moreBtn.style.display = 'none';
       return;
     }
@@ -1023,13 +1035,7 @@
     const mount = document.getElementById('codex-database-mount');
     if (!mount) return;
     const idx = ensureIndex();
-    if (!idx) {
-      // The item database is lazy-loaded (WOW_DATA_LOADER 'database'). Leave the mount EMPTY: the
-      // tab handlers in navigation.js show their own loading message and only render into an empty
-      // mount, so a placeholder written here (e.g. by codex.js at startup) blocked the real render.
-      mount.innerHTML = '';
-      return;
-    }
+    if (!idx) return;
 
     if (overrideState && typeof overrideState === 'object') {
       if (overrideState.preset && PRESETS[overrideState.preset]) {
@@ -1302,6 +1308,10 @@
         if (e.target.closest('button')) {
           hideCodexItemTooltip();
         }
+        if (e.target.closest('[data-clear-keep-q]')) {
+          window.renderCodexItemDatabase({ q: state.q });
+          return;
+        }
         const insp = e.target.closest('[data-inspect-id]');
         if (insp && typeof window.openCodexItemModal === 'function') {
           window.openCodexItemModal(Number(insp.dataset.inspectId), insp.dataset.inspectName || '');
@@ -1377,24 +1387,29 @@
       });
     });
 
+    const clearPresetUi = () => {
+      state.preset = '';
+      mount.querySelectorAll('.mkt-preset-btn.active').forEach((b) => b.classList.remove('active'));
+    };
+
     let timer = null;
     mount.querySelector('#codex-db-search')?.addEventListener('input', (e) => {
       state.q = e.target.value.trim();
-      state.preset = '';
+      clearPresetUi();
       clearTimeout(timer);
       timer = setTimeout(refresh, 90);
     });
-    mount.querySelector('#codex-db-cat')?.addEventListener('change', (e) => { state.cat = e.target.value; state.preset = ''; refresh(); });
-    mount.querySelector('#codex-db-cls')?.addEventListener('change', (e) => { state.cls = Number(e.target.value); state.preset = ''; refresh(); });
-    mount.querySelector('#codex-db-inst')?.addEventListener('change', (e) => { state.inst = e.target.value; state.preset = ''; refresh(); });
-    mount.querySelector('#codex-db-rar')?.addEventListener('change', (e) => { state.minQuality = Number(e.target.value); state.preset = ''; refresh(); });
-    mount.querySelector('#codex-db-bind')?.addEventListener('change', (e) => { state.bind = e.target.value; state.preset = ''; refresh(); });
-    mount.querySelector('#codex-db-minlvl')?.addEventListener('input', (e) => { state.minLvl = Math.max(1, Math.min(60, Number(e.target.value) || 1)); state.preset = ''; refresh(); });
-    mount.querySelector('#codex-db-maxlvl')?.addEventListener('input', (e) => { state.maxLvl = Math.max(1, Math.min(60, Number(e.target.value) || 60)); state.preset = ''; refresh(); });
-    mount.querySelector('#codex-db-new')?.addEventListener('change', (e) => { state.onlyNew = e.target.checked; state.preset = ''; refresh(); });
-    mount.querySelector('#codex-db-drops')?.addEventListener('change', (e) => { state.onlyDrops = e.target.checked; state.preset = ''; refresh(); });
-    mount.querySelector('#codex-db-sets')?.addEventListener('change', (e) => { state.onlySets = e.target.checked; state.preset = ''; refresh(); });
-    mount.querySelector('#codex-db-ah')?.addEventListener('change', (e) => { state.onlyAH = e.target.checked; state.preset = ''; refresh(); });
+    mount.querySelector('#codex-db-cat')?.addEventListener('change', (e) => { state.cat = e.target.value; clearPresetUi(); refresh(); });
+    mount.querySelector('#codex-db-cls')?.addEventListener('change', (e) => { state.cls = Number(e.target.value); clearPresetUi(); refresh(); });
+    mount.querySelector('#codex-db-inst')?.addEventListener('change', (e) => { state.inst = e.target.value; clearPresetUi(); refresh(); });
+    mount.querySelector('#codex-db-rar')?.addEventListener('change', (e) => { state.minQuality = Number(e.target.value); clearPresetUi(); refresh(); });
+    mount.querySelector('#codex-db-bind')?.addEventListener('change', (e) => { state.bind = e.target.value; clearPresetUi(); refresh(); });
+    mount.querySelector('#codex-db-minlvl')?.addEventListener('input', (e) => { state.minLvl = Math.max(1, Math.min(60, Number(e.target.value) || 1)); clearPresetUi(); refresh(); });
+    mount.querySelector('#codex-db-maxlvl')?.addEventListener('input', (e) => { state.maxLvl = Math.max(1, Math.min(60, Number(e.target.value) || 60)); clearPresetUi(); refresh(); });
+    mount.querySelector('#codex-db-new')?.addEventListener('change', (e) => { state.onlyNew = e.target.checked; clearPresetUi(); refresh(); });
+    mount.querySelector('#codex-db-drops')?.addEventListener('change', (e) => { state.onlyDrops = e.target.checked; clearPresetUi(); refresh(); });
+    mount.querySelector('#codex-db-sets')?.addEventListener('change', (e) => { state.onlySets = e.target.checked; clearPresetUi(); refresh(); });
+    mount.querySelector('#codex-db-ah')?.addEventListener('change', (e) => { state.onlyAH = e.target.checked; clearPresetUi(); refresh(); });
     mount.querySelector('#codex-db-pulse-pill')?.addEventListener('click', () => {
       hideCodexItemTooltip();
       window.renderMarketPulse();

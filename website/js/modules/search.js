@@ -602,16 +602,15 @@ function setupSearchModalEvents() {
     }
     if (!lazyWarmed && window.WOW_DATA_LOADER) {
       lazyWarmed = true;
-      Promise.all([
-        window.WOW_DATA_LOADER.ensure('professions'),
-        window.WOW_DATA_LOADER.ensure('changes'),
-        window.WOW_DATA_LOADER.ensure('database')
-      ]).then(() => {
-        buildSearchIndex();
+      const onLoaded = (rebuild) => {
+        if (rebuild) buildSearchIndex();
         if (modal.classList.contains('is-open')) {
           performSearch(input.value.trim());
         }
-      }).catch(() => {});
+      };
+      window.WOW_DATA_LOADER.ensure('database').then(() => onLoaded(false)).catch(() => {});
+      window.WOW_DATA_LOADER.ensure('professions').then(() => onLoaded(true)).catch(() => {});
+      window.WOW_DATA_LOADER.ensure('changes').then(() => onLoaded(true)).catch(() => {});
     }
     modal.classList.add('is-open');
     modal.removeAttribute('hidden');
@@ -705,11 +704,13 @@ function performSearch(query) {
     if (qLower.length >= 2 && window.WOW_ITEM_DATABASE?.rows) {
       const db = window.WOW_ITEM_DATABASE;
       const prices = window.WOW_MARKET_SCAN_DATA?.prices || {};
+      const words = qLower.split(/\s+/).filter(Boolean);
       const itemHits = [];
       for (let i = 0; i < db.rows.length && itemHits.length < 10; i++) {
         const r = db.rows[i];
         const name = String(r[1] || '');
-        if (!name.toLowerCase().includes(qLower)) continue;
+        const lowerName = name.toLowerCase();
+        if (!words.every((w) => lowerName.includes(w) || (/^\d+$/.test(w) && r[0] === Number(w)))) continue;
         const id = r[0];
         const qual = r[2] || 1;
         const ilvl = r[3] || 0;
@@ -732,6 +733,16 @@ function performSearch(query) {
   }
 
   if (results.length === 0) {
+    if (query.length >= 2 && !window.WOW_ITEM_DATABASE?.rows && window.WOW_DATA_LOADER) {
+      container.innerHTML = `
+        <div class="search-empty-state">
+          <span style="font-size: 2rem;">⚡</span>
+          <p>Loading 24,375-item database to search for "<strong>${escapeHtml(query)}</strong>"...</p>
+          <small>Results will appear automatically in a moment.</small>
+        </div>
+      `;
+      return;
+    }
     container.innerHTML = `
       <div class="search-empty-state">
         <span style="font-size: 2rem;">🔍</span>
@@ -815,13 +826,12 @@ window.handleSearchResultClick = function(elem) {
 
   // If jumping to an item in the 24,375-item Database
   if (tab === 'database' && itemSearchName) {
-    setTimeout(() => {
-      const dbInput = document.getElementById('codex-db-search') || document.querySelector('#codex-database-mount input[type="text"], #codex-database-mount input[type="search"]');
-      if (dbInput) {
-        dbInput.value = itemSearchName;
-        dbInput.dispatchEvent(new Event('input', { bubbles: true }));
+    const ready = window.WOW_DATA_LOADER ? window.WOW_DATA_LOADER.ensureForTab('database') : Promise.resolve();
+    ready.then(() => {
+      if (typeof window.renderCodexItemDatabase === 'function') {
+        window.renderCodexItemDatabase({ q: itemSearchName });
       }
-    }, 200);
+    }).catch(() => {});
   }
 
   // If selecting a BiS spec

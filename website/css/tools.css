@@ -196,6 +196,8 @@
 }
 
 .search-input-field {
+  min-width: 0;
+  padding-right: 0.5rem;
   flex: 1;
   background: transparent;
   border: none;
