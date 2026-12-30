@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Core Dataset
- * Up-to-date as of December 25, 2026 (Live build 1.60.1.71619 · Patch 1.60.2 PTR Active)
+ * Up-to-date as of December 30, 2026 (Live build 1.60.1.71619 · Patch 1.60.2 PTR Active)
  * Includes beta schedule, countdowns, news, zones, dungeons, camping, stats, and milestones.
  */
 
@@ -23,7 +23,7 @@ const WOW_FOREVER_DATA = {
     "currentBetaCap": 60,
     "preloadSize": "~50 GB (Battle.net)",
     "legacyPointsAtLaunch": 16,
-    "lastUpdated": "December 27, 2026"
+    "lastUpdated": "December 30, 2026"
   },
   "betaSchedule": {
     "totalDays": 37,

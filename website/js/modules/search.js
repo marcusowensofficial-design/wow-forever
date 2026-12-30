@@ -282,10 +282,10 @@ function buildSearchIndex() {
   });
 
   searchIndex.push({
-    title: 'Complete Item Database & Market (23,975 Items & 28 Dungeon Loot Tables)',
+    title: 'Complete Item Database & Market (24,070 Items & 28 Dungeon Loot Tables)',
     category: 'Database & Loot',
     icon: '📦',
-    desc: 'Search all 23,975 items, 4,639 new Forever items, BoE auction market valuations, and 28 dungeon boss drop tables.',
+    desc: 'Search all 24,070 items, 8,817 new Forever items, BoE auction market valuations, and 28 dungeon boss drop tables.',
     tab: 'database',
     targetId: 'tab-database'
   });
@@ -755,7 +755,7 @@ function performSearch(query) {
       container.innerHTML = `
         <div class="search-empty-state">
           <span style="font-size: 2rem;">⚡</span>
-          <p>Loading 24,375-item database to search for "<strong>${escapeHtml(query)}</strong>"...</p>
+          <p>Loading 24,070-item database to search for "<strong>${escapeHtml(query)}</strong>"...</p>
           <small>Results will appear automatically in a moment.</small>
         </div>
       `;
