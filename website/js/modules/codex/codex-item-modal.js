@@ -356,6 +356,7 @@
     const gathering = getGatheringZones(name);
     const exactFloor = !!(e && e.s > e.minBuyout && t.formatCopper(e.minBuyout) === t.formatCopper(e.s));
     const age = t.scanAge();
+    const altMkt = !e ? t.findAlternateMarketItem?.(itemId, name) : null;
 
     // Drop & Vendor sources
     const drops = [];
@@ -459,6 +460,14 @@
       <div class="mkt-card">
         <h2 class="mkt-card-title"><span>💰 Auction House Data</span></h2>
         <div style="color:#94a3b8;font-size:0.82rem;">No live AH listings recorded for this item${bind === 'BoP' ? ' (Bind on Pickup)' : ''}.${sell > 0 ? ` Vendor sell value: <strong style="color:#facc15;">${t.esc(t.formatCopper(sell))}</strong>.` : ''}</div>
+        ${altMkt ? `
+          <div style="margin-top:0.55rem;padding:0.55rem 0.7rem;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.38);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+            <span style="font-size:0.8rem;color:#e0f2fe;">
+              💡 <strong>Live AH version found:</strong> ${t.esc(altMkt.entry.name || name)} (#${altMkt.id}) — <strong style="color:#facc15;">${t.esc(t.formatCopper(altMkt.entry.minBuyout))}</strong>${altMkt.listed ? ` · ${altMkt.entry.qty.toLocaleString()} listed` : ' (recent scan)'}
+            </span>
+            <button type="button" class="mkt-mini-btn" data-insp-jump-id="${altMkt.id}">Open Live AH Data →</button>
+          </div>
+        ` : ''}
       </div>
     `;
 

@@ -315,6 +315,108 @@
     return { days, label: `${fmt} supply (plentiful)`, color: '#94a3b8' };
   }
 
+  const altMarketIndex = { src: null, map: new Map() };
+
+  function ensureAltMarketIndex() {
+    const m = market();
+    if (!m) return null;
+    if (altMarketIndex.src === m) return altMarketIndex.map;
+    const map = new Map();
+    for (const [idStr, p] of Object.entries(m.prices || {})) {
+      if (!p?.name || !(p.minBuyout > 0)) continue;
+      const key = String(p.name).toLowerCase().trim();
+      const id = Number(idStr);
+      const listed = isListed(p);
+      const prev = map.get(key);
+      if (!prev
+        || (listed && !prev.listed)
+        || (listed === prev.listed && (p.qty || 0) > (prev.entry.qty || 0))) {
+        map.set(key, { id, entry: p, listed });
+      }
+    }
+    altMarketIndex.src = m;
+    altMarketIndex.map = map;
+    return map;
+  }
+
+  /**
+   * Finds another item ID with the exact same name that has AH market data (used to redirect
+   * Blizzard's unpriced beta/starter clone IDs to their real tradeable AH counterparts).
+   */
+  function findAlternateMarketItem(itemId, name) {
+    if (!name) return null;
+    const map = ensureAltMarketIndex();
+    if (!map) return null;
+    const hit = map.get(String(name).toLowerCase().trim());
+    if (!hit || hit.id === Number(itemId)) return null;
+    return hit;
+  }
+
+  /**
+   * True for Blizzard's high-ID (260000+) Req<=1 beta/starter/test item clones that have
+   * no AH data, no boss drops, no gear set, and duplicate an active AH item by exact name.
+   */
+  function isUnpricedClone(row) {
+    if (!row) return false;
+    const id = Number(row[0]);
+    if (id < 260000 || (row[4] || 0) > 1) return false;
+    if (price(id)?.minBuyout > 0) return false;
+    if (Array.isArray(row[13]) && row[13].length > 0) return false;
+    if (window.WOW_GEAR_SETS_ITEM_MAP?.[id]) return false;
+    return !!findAlternateMarketItem(id, row[1]);
+  }
+
+  /**
+   * Relevance/activity score for Item DB default sort and Universal Search.
+   * Keeps live AH & real droppable items ahead of unpriced internal/beta/template entries.
+   */
+  function itemSortScore(row, queryLower = '') {
+    const id = Number(row[0]);
+    const nameLower = String(row[1] || '').toLowerCase().trim();
+    const p = price(id);
+    const listed = isListed(p);
+    const hasMkt = !!(p && p.minBuyout > 0);
+    const isNew = (row[10] & 1) !== 0;
+    const hasDrop = Array.isArray(row[13]) && row[13].length > 0;
+    const hasSet = !!(window.WOW_GEAR_SETS_ITEM_MAP?.[id]);
+    const qtyScore = Math.min(9999, p?.qty || 0);
+    const qual = Number(row[2]) || 0;
+    const ilvl = Number(row[3]) || 0;
+
+    if (queryLower) {
+      let tier;
+      if (String(id) === queryLower) {
+        tier = 60;
+      } else if (nameLower === queryLower) {
+        if (listed) tier = 50;
+        else if (hasMkt) tier = 45;
+        else if (hasDrop || hasSet) tier = 35;
+        else tier = findAlternateMarketItem(id, row[1]) ? 8 : 24;
+      } else if (nameLower.startsWith(queryLower)) {
+        if (listed) tier = 32;
+        else if (hasMkt) tier = 28;
+        else if (hasDrop || hasSet) tier = 20;
+        else tier = findAlternateMarketItem(id, row[1]) ? 6 : 14;
+      } else if (listed) {
+        tier = 18;
+      } else if (hasMkt) {
+        tier = 15;
+      } else if (hasDrop || hasSet) {
+        tier = 12;
+      } else {
+        tier = findAlternateMarketItem(id, row[1]) ? 2 : 5;
+      }
+      return tier * 1e9 + (isNew ? 5e7 : 0) + qtyScore * 1e3 + qual * 100 + ilvl;
+    }
+
+    let bucket = 0;
+    if (isNew && (listed || hasDrop || hasSet)) bucket = 4;
+    else if (isNew && hasMkt) bucket = 3;
+    else if (!isNew && (listed || hasDrop || hasSet)) bucket = 2;
+    else if (isNew) bucket = 1;
+    return bucket * 1e9 + (listed ? 1e8 : 0) + qual * 1e6 + ilvl * 1e4 + qtyScore;
+  }
+
   /** Liquidity classification based on TSM sales velocity, separate listings, qty, and scan history. */
   function liquidityInfo(entry) {
     if (!entry) return { tier: 'none', label: 'No data', color: '#64748b' };
@@ -687,6 +789,9 @@
     volatility,
     dayOfWeekProfile,
     daysOfSupply,
+    findAlternateMarketItem,
+    isUnpricedClone,
+    itemSortScore,
     liquidityInfo,
     formatVelocity,
     umbralItemUrl,

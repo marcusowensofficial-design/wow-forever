@@ -125,7 +125,9 @@
       idToRow.set(Number(r[0]), i);
       if (r[1]) {
         const lower = String(r[1]).toLowerCase();
-        if (!nameToRow.has(lower)) nameToRow.set(lower, i);
+        const prev = nameToRow.get(lower);
+        const mktP = window.WOW_MARKET_SCAN_DATA?.prices;
+        if (prev == null || (mktP?.[r[0]]?.minBuyout > 0 && !(mktP?.[rows[prev][0]]?.minBuyout > 0))) nameToRow.set(lower, i);
       }
       const sList = r[13] || [];
       const srcNames = sList.map((k) => {
@@ -742,8 +744,8 @@
       catOk[c] = (state.cat === 'all' || key === state.cat || key.startsWith(state.cat + ':')) ? 1 : 0;
     }
 
-    const words = state.q
-      .toLowerCase()
+    const rawQ = state.q.toLowerCase().trim();
+    const words = rawQ
       .split(/\s+/)
       .map((w) => w.replace(/^\+/, ''))
       .filter(Boolean)
@@ -773,6 +775,7 @@
       if (state.onlyDeals && !(mt && mt.isDeal(mt.price(r[0])))) continue;
       if (state.onlySnipes && !(mt && mt.isSnipe(mt.price(r[0])))) continue;
       if (state.onlyWatch && !watchIds.has(r[0])) continue;
+      if (!/^\d+$/.test(rawQ) && mt?.isUnpricedClone?.(r)) continue;
 
       const req = r[4] || 1;
       if (hasLvlFilter && (req < minL || req > maxL)) continue;
@@ -867,8 +870,8 @@
         va = ra[2];
         vb = rb[2];
       } else {
-        va = (ra[10] & 1) * 1e7 + ra[0];
-        vb = (rb[10] & 1) * 1e7 + rb[0];
+        va = mt?.itemSortScore ? mt.itemSortScore(ra, rawQ) : ((ra[10] & 1) * 1e7 + ra[0]);
+        vb = mt?.itemSortScore ? mt.itemSortScore(rb, rawQ) : ((rb[10] & 1) * 1e7 + rb[0]);
       }
       if (va !== vb) return (va > vb ? 1 : -1) * dir;
       if (ra[2] !== rb[2]) return rb[2] - ra[2];

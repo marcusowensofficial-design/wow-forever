@@ -1786,6 +1786,32 @@ check('Market 2.0 analytics & SVG charts: snipes, ladder bulkCost, weekday timin
   if (!outDow || outDow.bestSellAvg > 120000) {
     throw new Error(`Weekday median failed to resist single-day 10x outlier: ${JSON.stringify(outDow)}`);
   }
+  // Canonical AH resolution & beta-clone deduplication (Superior Mana Potion #13443 vs #288897, Swiftness Potion #2459 vs #288898)
+  const altMana = t.findAlternateMarketItem(288897, 'Superior Mana Potion');
+  if (!altMana || altMana.id !== 13443) {
+    throw new Error(`Expected Superior Mana Potion #288897 to resolve to #13443, got ${JSON.stringify(altMana)}`);
+  }
+  const cloneRow = [288897, 'Superior Mana Potion', 1, 10, 1, 6, 0, 0, 0, 0, 1, -1, -1, []];
+  const realRow = [13443, 'Superior Mana Potion', 1, 51, 41, 6, 0, 0, 0, 0, 4, -1, -1, []];
+  if (!t.isUnpricedClone(cloneRow) || t.isUnpricedClone(realRow)) {
+    throw new Error('isUnpricedClone failed to distinguish beta clone #288897 from real AH item #13443');
+  }
+  if (!(t.itemSortScore(realRow, 'superior mana potion') > t.itemSortScore(cloneRow, 'superior mana potion'))) {
+    throw new Error('itemSortScore failed to rank live AH Superior Mana Potion #13443 above unpriced clone #288897');
+  }
+  // Verify unobtainable QA/beta/placeholder IDs remain purged from item-database-data.js while legitimate pairs stay intact
+  const dbCtx = loadDataFiles(['data/item-database-data.js']);
+  const itemDb = dbCtx.WOW_ITEM_DATABASE;
+  if (!itemDb || itemDb.totalItems !== itemDb.rows.length) {
+    throw new Error(`item-database-data.js totalItems (${itemDb?.totalItems}) does not match rows.length (${itemDb?.rows?.length})`);
+  }
+  const dbIds = new Set(itemDb.rows.map((r) => Number(r[0])));
+  const bannedSample = [287966, 287975, 288896, 288897, 288898, 289081, 289334, 274712, 278069, 273458];
+  const leaked = bannedSample.filter((id) => dbIds.has(id));
+  if (leaked.length > 0) throw new Error(`Purged QA/beta/placeholder item IDs leaked back into item-database-data.js: ${leaked.join(', ')}`);
+  const keptRequired = [6563, 277238, 23199, 272432, 13443, 2459];
+  const missingKept = keptRequired.filter((id) => !dbIds.has(id));
+  if (missingKept.length > 0) throw new Error(`Legitimate item IDs missing from item-database-data.js: ${missingKept.join(', ')}`);
 });
 
 // check() is synchronous, so load the parser first (top-level await) and keep the check sync.

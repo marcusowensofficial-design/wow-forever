@@ -704,29 +704,47 @@ function performSearch(query) {
     if (qLower.length >= 2 && window.WOW_ITEM_DATABASE?.rows) {
       const db = window.WOW_ITEM_DATABASE;
       const prices = window.WOW_MARKET_SCAN_DATA?.prices || {};
+      const mt = window.WOW_MARKET_TOOLS;
       const words = qLower.split(/\s+/).filter(Boolean);
-      const itemHits = [];
-      for (let i = 0; i < db.rows.length && itemHits.length < 10; i++) {
+      const isNumericQ = /^\d+$/.test(qLower);
+      const matched = [];
+      for (let i = 0; i < db.rows.length; i++) {
         const r = db.rows[i];
         const name = String(r[1] || '');
         const lowerName = name.toLowerCase();
         if (!words.every((w) => lowerName.includes(w) || (/^\d+$/.test(w) && r[0] === Number(w)))) continue;
+        if (!isNumericQ && mt?.isUnpricedClone?.(r)) continue;
+        const score = mt?.itemSortScore
+          ? mt.itemSortScore(r, qLower)
+          : ((prices[r[0]]?.minBuyout > 0 ? 1e9 : 0) + (lowerName === qLower ? 5e8 : 0) + (r[3] || 0));
+        matched.push({ r, name, lowerName, score });
+      }
+      matched.sort((a, b) => b.score - a.score);
+      const seenNames = new Set();
+      const itemHits = [];
+      for (const hit of matched) {
+        if (!isNumericQ && seenNames.has(hit.lowerName)) continue;
+        seenNames.add(hit.lowerName);
+        const r = hit.r;
         const id = r[0];
         const qual = r[2] || 1;
         const ilvl = r[3] || 0;
         const reqLvl = r[4] || 0;
         const p = prices[id];
-        const priceNote = p?.minBuyout ? ` · AH ${Math.floor(p.minBuyout / 10000)}g ${Math.floor((p.minBuyout % 10000) / 100)}s` : '';
+        const priceNote = p?.minBuyout
+          ? ` · AH ${mt?.formatCopper ? mt.formatCopper(p.minBuyout) : `${Math.floor(p.minBuyout / 10000)}g ${Math.floor((p.minBuyout % 10000) / 100)}s`}`
+          : '';
         itemHits.push({
-          title: name,
+          title: hit.name,
           category: `Item DB · #${id}`,
           icon: qual >= 4 ? '🟣' : (qual === 3 ? '🔵' : (qual === 2 ? '🟢' : '📦')),
           desc: `iLvl ${ilvl}${reqLvl ? ` · Req Lv ${reqLvl}` : ''}${priceNote} · Click to inspect in Item Database`,
           tab: 'database',
           targetId: 'codex-database-mount',
-          itemSearchName: name,
+          itemSearchName: hit.name,
           itemId: id
         });
+        if (itemHits.length >= 10) break;
       }
       results = [...results.slice(0, 8), ...itemHits];
     }
