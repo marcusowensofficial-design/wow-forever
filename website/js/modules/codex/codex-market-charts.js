@@ -47,13 +47,28 @@
   /**
    * Full labeled price history area + line chart with real gold Y-axis, scan dates X-axis,
    * median dashed reference line, low-quartile buy-zone shading, and hover <title> per point.
+   * Supports optional `opts.days` (e.g. 14 or 30) to zoom into recent trading range.
    */
   function priceHistoryChartSvg(entry, opts = {}) {
     const t = T();
     if (!t || !entry) return '';
-    const pts = t.historyPoints(entry);
-    if (pts.length < 2) {
+    const allPts = t.historyPoints(entry);
+    if (allPts.length < 2) {
       return '<div class="mkt-chart-empty">Not enough historical scans yet to plot a price curve (needs at least 2 scan days).</div>';
+    }
+
+    const windowDays = Number(opts.days) > 0 ? Math.round(Number(opts.days)) : 0;
+    let pts = allPts;
+    let isSliced = false;
+    if (windowDays > 0 && allPts.length > 2) {
+      const lastDay = allPts[allPts.length - 1].day;
+      const sliced = lastDay > 0
+        ? allPts.filter((p) => p.day >= lastDay - windowDays + 1)
+        : allPts.slice(-windowDays);
+      if (sliced.length >= 2 && sliced.length < allPts.length) {
+        pts = sliced;
+        isSliced = true;
+      }
     }
 
     const w = opts.width || 620;
@@ -66,8 +81,16 @@
     const plotH = h - padT - padB;
 
     const vals = pts.map((p) => p.price);
-    const med = entry.ma || entry.med14 || 0;
-    const typLow = t.typicalLow(entry);
+    const sortedVals = [...vals].sort((a, b) => a - b);
+    const midIdx = Math.floor(sortedVals.length / 2);
+    const windowMed = sortedVals.length % 2 !== 0
+      ? sortedVals[midIdx]
+      : Math.round((sortedVals[midIdx - 1] + sortedVals[midIdx]) / 2);
+    const med = isSliced ? windowMed : (entry.ma || entry.med14 || windowMed);
+    const typLow = isSliced
+      ? (sortedVals.length >= 5 ? sortedVals[Math.floor((sortedVals.length - 1) * 0.25)] : 0)
+      : t.typicalLow(entry);
+    const medLabel = isSliced ? `${windowDays}d Med` : 'Median';
     const minVal = Math.min(...vals, med > 0 ? med : Infinity);
     const maxVal = Math.max(...vals, med);
     const padVal = Math.max(1, (maxVal - minVal) * 0.12 || maxVal * 0.15);
@@ -113,7 +136,7 @@
       const my = yFor(med).toFixed(1);
       medHtml = `
         <line x1="${padL}" x2="${w - padR}" y1="${my}" y2="${my}" stroke="#facc15" stroke-opacity="0.55" stroke-dasharray="5 4"/>
-        <text x="${padL + 6}" y="${(Number(my) - 4).toFixed(1)}" fill="#facc15" font-size="9.5" font-weight="600">Median ${t.esc(t.formatGoldShort(med))}</text>
+        <text x="${padL + 6}" y="${(Number(my) - 4).toFixed(1)}" fill="#facc15" font-size="9.5" font-weight="600">${t.esc(medLabel)} ${t.esc(t.formatGoldShort(med))}</text>
       `;
     }
 
@@ -196,17 +219,28 @@
     }
     if (tiers.length === 0) return '';
 
+    // Show exact copper whenever truncated gold+silver strings would collide across tiers
+    const seenLabels = new Set();
+    let needsExactCopper = false;
+    for (const tr of tiers) {
+      const lbl = t.formatCopper(tr.price);
+      if (seenLabels.has(lbl)) { needsExactCopper = true; break; }
+      seenLabels.add(lbl);
+    }
+    const fmtTier = (p) => t.formatCopper(p, needsExactCopper ? { exact: true } : {});
+
     const snipe = t.snipeInfo(entry);
     const rowsHtml = tiers.map((tr, idx) => {
       const pct = Math.max(6, Math.round((tr.qty / (maxQty || 1)) * 100));
       const isSnipeTier = idx === 0 && snipe;
       const barColor = isSnipeTier ? '#4ade80' : (idx === 0 ? '#38bdf8' : '#f59e0b');
+      const priceLabel = fmtTier(tr.price);
       return `
         <div class="mkt-ob-row">
           <div class="mkt-ob-price" style="color:${isSnipeTier ? '#4ade80' : '#facc15'};">
-            ${t.esc(t.formatCopper(tr.price))}${isSnipeTier ? ' <span class="mkt-ob-tag">SNIPE</span>' : ''}
+            ${t.esc(priceLabel)}${isSnipeTier ? ' <span class="mkt-ob-tag">SNIPE</span>' : ''}
           </div>
-          <div class="mkt-ob-bar-wrap" title="${tr.qty.toLocaleString()} units @ ${t.esc(t.formatCopper(tr.price))} · Cumulative cost through Tier ${idx + 1}: ${t.esc(t.formatCopper(tr.cumCost))}">
+          <div class="mkt-ob-bar-wrap" title="${tr.qty.toLocaleString()} units @ ${t.esc(priceLabel)} · Cumulative cost through Tier ${idx + 1}: ${t.esc(t.formatCopper(tr.cumCost))}">
             <div class="mkt-ob-bar" style="width:${pct}%;background:${barColor};"></div>
             <span class="mkt-ob-qty">${tr.qty.toLocaleString()}×</span>
           </div>
@@ -262,14 +296,14 @@
       return `
         <g>
           <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${fill}" fill-opacity="${isBuy || isSell ? '0.9' : '0.55'}">
-            <title>${d.label}: avg ${t.esc(t.formatCopper(d.avg))} (${d.count} scan${d.count === 1 ? '' : 's'})</title>
+            <title>${d.label}: median ${t.esc(t.formatCopper(d.avg))} (${d.count} scan${d.count === 1 ? '' : 's'})</title>
           </rect>
           <text x="${cx.toFixed(1)}" y="${(by - 4).toFixed(1)}" text-anchor="middle" fill="${isBuy ? '#4ade80' : (isSell ? '#fbbf24' : '#94a3b8')}" font-size="9" font-weight="${isBuy || isSell ? '700' : '400'}">${t.esc(t.formatGoldShort(d.avg))}</text>
           <text x="${cx.toFixed(1)}" y="${h - 6}" text-anchor="middle" fill="${isBuy ? '#4ade80' : (isSell ? '#fbbf24' : '#cbd5e1')}" font-size="10" font-weight="${isBuy || isSell ? '700' : '500'}">${d.label}</text>
         </g>`;
     }).join('');
 
-    return `<svg class="mkt-svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Average price by day of week: cheapest ${profile.bestBuyDay}, highest ${profile.bestSellDay}">${bars}</svg>`;
+    return `<svg class="mkt-svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Typical median price by day of week: cheapest ${profile.bestBuyDay}, highest ${profile.bestSellDay}">${bars}</svg>`;
   }
 
   /**

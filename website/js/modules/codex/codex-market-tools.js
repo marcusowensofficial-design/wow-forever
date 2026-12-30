@@ -56,8 +56,10 @@
     const s = Math.floor((c % 10000) / 100);
     const k = c % 100;
     let out;
-    if (g > 0) out = `${g.toLocaleString('en-US')}g${s > 0 ? ` ${s}s` : ''}`;
-    else if (s > 0) out = `${s}s${k > 0 ? ` ${k}c` : ''}`;
+    if (g > 0) {
+      if (opts.exact && k > 0) out = `${g.toLocaleString('en-US')}g ${s}s ${k}c`;
+      else out = `${g.toLocaleString('en-US')}g${s > 0 ? ` ${s}s` : ''}`;
+    } else if (s > 0) out = `${s}s${k > 0 ? ` ${k}c` : ''}`;
     else out = `${k}c`;
     return (neg ? '-' : opts.sign && raw > 0 ? '+' : '') + out;
   }
@@ -259,6 +261,7 @@
 
   /**
    * Day-of-week pattern across observed scan days (requires >= 7 points across >= 4 weekdays).
+   * Uses per-weekday medians so single launch-week spikes do not skew buy/sell targets.
    * Returns { bestBuyDay, bestSellDay, bestBuyAvg, bestSellAvg, spreadPct, byDay }.
    */
   function dayOfWeekProfile(entry) {
@@ -266,11 +269,17 @@
     if (pts.length < 7) return null;
     const buckets = Array.from({ length: 7 }, () => []);
     for (const p of pts) buckets[p.dow].push(p.price);
+    const calcMedian = (arr) => {
+      if (!arr.length) return 0;
+      const s = [...arr].sort((a, b) => a - b);
+      const mid = Math.floor(s.length / 2);
+      return s.length % 2 !== 0 ? s[mid] : Math.round((s[mid - 1] + s[mid]) / 2);
+    };
     const byDay = buckets.map((arr, dow) => ({
       dow,
       label: DOW_SHORT[dow],
       count: arr.length,
-      avg: arr.length ? Math.round(arr.reduce((s, v) => s + v, 0) / arr.length) : 0
+      avg: calcMedian(arr)
     }));
     const active = byDay.filter((d) => d.count > 0);
     if (active.length < 4) return null;
@@ -291,6 +300,19 @@
       spreadPct,
       byDay
     };
+  }
+
+  /**
+   * Estimates how many days of active AH supply are currently listed (`qty / soldPerDay`).
+   * Returns null when unlisted or TSM velocity is unavailable.
+   */
+  function daysOfSupply(entry) {
+    if (!isListed(entry) || !(entry.qty > 0) || !(entry.spd > 0)) return null;
+    const days = entry.qty / entry.spd;
+    const fmt = days < 0.1 ? '<0.1d' : (days < 10 ? `${days.toFixed(1)}d` : `${Math.round(days)}d`);
+    if (days < 1) return { days, label: `${fmt} supply (tight)`, color: '#fbbf24' };
+    if (days <= 5) return { days, label: `${fmt} supply listed`, color: '#4ade80' };
+    return { days, label: `${fmt} supply (plentiful)`, color: '#94a3b8' };
   }
 
   /** Liquidity classification based on TSM sales velocity, separate listings, qty, and scan history. */
@@ -664,6 +686,7 @@
     trend,
     volatility,
     dayOfWeekProfile,
+    daysOfSupply,
     liquidityInfo,
     formatVelocity,
     umbralItemUrl,

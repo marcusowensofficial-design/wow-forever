@@ -1751,14 +1751,40 @@ check('Market 2.0 analytics & SVG charts: snipes, ladder bulkCost, weekday timin
   if (vendOverride.source !== 'Vendor' || vendOverride.total !== 500) throw new Error(`Vendor override failed: ${JSON.stringify(vendOverride)}`);
 
   const histSvg = ch.priceHistoryChartSvg(bl, { id: 13468 });
+  const hist14Svg = ch.priceHistoryChartSvg(bl, { id: 13468, days: 14 });
   const obHtml = ch.orderBookChartSvg(ladItem);
   const miniSvg = ch.miniSparklineSvg(bl);
-  if (!histSvg.includes('<svg') || !obHtml.includes('mkt-ob-row') || !miniSvg.includes('<svg')) {
+  if (!histSvg.includes('<svg') || !hist14Svg.includes('14d Med') || !obHtml.includes('mkt-ob-row') || !miniSvg.includes('<svg')) {
     throw new Error('SVG market chart renderers returned empty or malformed output');
+  }
+  // Exact copper disambiguation when close gold-tier prices collide at silver rounding
+  if (t.formatCopper(78975, { exact: true }) !== '7g 89s 75c') {
+    throw new Error(`Expected exact copper formatting '7g 89s 75c', got '${t.formatCopper(78975, { exact: true })}'`);
+  }
+  const tightLadderOb = ch.orderBookChartSvg({ minBuyout: 78971, qty: 100, lastSeen: now, ld: [78975, 22, 78998, 39] });
+  if (!tightLadderOb.includes('7g 89s 75c') || !tightLadderOb.includes('7g 89s 98c')) {
+    throw new Error('Order-book chart failed to preserve copper when gold+silver tiers collide');
+  }
+  // Days-of-supply metric on items with TSM velocity
+  const sup = t.daysOfSupply({ minBuyout: 78971, qty: 500, spd: 250, lastSeen: now });
+  if (!sup || Math.abs(sup.days - 2) > 0.01 || !sup.label.includes('2.0d')) {
+    throw new Error(`Unexpected daysOfSupply result: ${JSON.stringify(sup)}`);
   }
   const dow = t.dayOfWeekProfile(bl);
   if (!dow || !ch.dayOfWeekChartSvg(dow).includes('<svg')) {
     throw new Error('Weekday buy/sell profile or chart failed on Black Lotus');
+  }
+  // Median weekday aggregation must resist a single extreme outlier spike
+  const outlierEntry = {
+    minBuyout: 80000,
+    med14: 80000,
+    ma: 80000,
+    lastSeen: now,
+    ht: Array.from({ length: 28 }, (_, i) => (i === 0 ? 1000 : 100))
+  };
+  const outDow = t.dayOfWeekProfile(outlierEntry);
+  if (!outDow || outDow.bestSellAvg > 120000) {
+    throw new Error(`Weekday median failed to resist single-day 10x outlier: ${JSON.stringify(outDow)}`);
   }
 });
 

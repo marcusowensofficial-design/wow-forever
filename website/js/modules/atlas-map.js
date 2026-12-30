@@ -19,6 +19,8 @@
       quests: true,
       nodes: false
     },
+    nodeFilter: null,
+    nodeFilterLabel: '',
     selectedPin: null
   };
 
@@ -127,7 +129,11 @@
     }
 
     // 5. Gathering Nodes (sample/all coords from WOW_GATHERING_ZONES_DATA)
+    const activeNodeFilter = Array.isArray(state.nodeFilter) && state.nodeFilter.length > 0
+      ? new Set(state.nodeFilter.map((s) => String(s).toLowerCase()))
+      : null;
     for (const n of zone.nodes || []) {
+      if (activeNodeFilter && !activeNodeFilter.has(String(n.name || '').toLowerCase())) continue;
       for (const [x, y] of (n.coords || []).slice(0, 120)) {
         pins.nodes.push({
           id: `node-${n.id}-${x}-${y}`,
@@ -191,13 +197,19 @@
           </div>
         </div>
 
-        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;margin-bottom:0.75rem;">
           ${layerDefs.map(l => `
             <button type="button" data-map-layer="${l.key}"
               style="padding:0.32rem 0.65rem;border-radius:999px;font-size:0.76rem;font-weight:700;cursor:pointer;border:1px solid ${state.layers[l.key] ? l.color : 'rgba(255,255,255,0.12)'};background:${state.layers[l.key] ? 'rgba(15,23,42,0.95)' : 'rgba(15,23,42,0.35)'};color:${state.layers[l.key] ? l.color : '#64748b'};">
               ${l.label}
             </button>
           `).join('')}
+          ${state.layers.nodes && Array.isArray(state.nodeFilter) && state.nodeFilter.length > 0 ? `
+            <span style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.24rem 0.6rem;border-radius:999px;font-size:0.74rem;font-weight:700;background:rgba(74,222,128,0.14);border:1px solid rgba(74,222,128,0.45);color:#4ade80;">
+              Showing: ${esc(state.nodeFilterLabel || state.nodeFilter[0])} (${pins.nodes.length})
+              <button type="button" id="atlas-map-clear-node-filter" style="background:none;border:none;color:#e2e8f0;font-size:0.72rem;font-weight:700;cursor:pointer;text-decoration:underline;padding:0 0.15rem;">Show all</button>
+            </span>
+          ` : ''}
         </div>
 
         <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.85rem;">
@@ -279,8 +291,17 @@
       btn.addEventListener('click', () => {
         const k = btn.dataset.mapLayer;
         state.layers[k] = !state.layers[k];
+        if (k === 'nodes' && !state.layers.nodes) {
+          state.nodeFilter = null;
+          state.nodeFilterLabel = '';
+        }
         renderAtlasMap();
       });
+    });
+    mount.querySelector('#atlas-map-clear-node-filter')?.addEventListener('click', () => {
+      state.nodeFilter = null;
+      state.nodeFilterLabel = '';
+      renderAtlasMap();
     });
     mount.querySelectorAll('circle[data-pin-idx]').forEach(c => {
       c.addEventListener('click', () => {
@@ -304,4 +325,25 @@
   }
 
   window.initAtlasInteractiveMap = renderAtlasMap;
+  window.openAtlasZoneMap = function (zoneSlug, opts = {}) {
+    if (zoneSlug) state.zoneSlug = zoneSlug;
+    state.zoom = 1;
+    state.selectedPin = null;
+    if (opts.nodes) state.layers.nodes = true;
+    if (opts.nodeFilter) {
+      state.nodeFilter = Array.isArray(opts.nodeFilter) ? opts.nodeFilter : [opts.nodeFilter];
+      state.nodeFilterLabel = opts.nodeFilterLabel || state.nodeFilter[0] || '';
+    } else {
+      state.nodeFilter = null;
+      state.nodeFilterLabel = '';
+    }
+    document.querySelector('.nav-tab-btn[data-tab="atlas"]')?.click();
+    document.querySelector('.atlas-subnav-btn[data-subtab="map"]')?.click();
+    renderAtlasMap();
+    const mount = document.getElementById('atlas-interactive-map-mount');
+    if (mount?.scrollIntoView) {
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+      mount.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
 })();

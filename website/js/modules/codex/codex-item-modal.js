@@ -17,7 +17,28 @@
   let rowLookup = null;
   let vendorPriceCache = null;
   let recipeIndexCache = null;
+  let gatheringIndexCache = null;
   let currentItemId = 0;
+
+  const GATHERING_ALIASES = {
+    'copper ore': ['Copper Vein'],
+    'rough stone': ['Copper Vein'],
+    'tin ore': ['Tin Vein'],
+    'coarse stone': ['Tin Vein'],
+    'silver ore': ['Silver Vein', 'Ooze Covered Silver Vein'],
+    'iron ore': ['Iron Deposit'],
+    'heavy stone': ['Iron Deposit'],
+    'gold ore': ['Gold Vein', 'Ooze Covered Gold Vein'],
+    'mithril ore': ['Mithril Deposit', 'Ooze Covered Mithril Deposit'],
+    'solid stone': ['Mithril Deposit', 'Ooze Covered Mithril Deposit'],
+    'truesilver ore': ['Truesilver Deposit', 'Ooze Covered Truesilver Deposit'],
+    'dark iron ore': ['Dark Iron Deposit'],
+    'thorium ore': ['Small Thorium Vein', 'Rich Thorium Vein', 'Ooze Covered Rich Thorium Vein'],
+    'dense stone': ['Small Thorium Vein', 'Rich Thorium Vein', 'Ooze Covered Rich Thorium Vein'],
+    'arcane crystal': ['Rich Thorium Vein', 'Ooze Covered Rich Thorium Vein'],
+    swiftthistle: ['Briarthorn', 'Mageroyal'],
+    wildvine: ['Purple Lotus']
+  };
 
   function T() { return window.WOW_MARKET_TOOLS; }
   function C() { return window.WOW_MARKET_CHARTS; }
@@ -66,6 +87,57 @@
     }
     out.sort((a, b) => (a.price || 1e9) - (b.price || 1e9));
     return out.slice(0, 6);
+  }
+
+  function ensureGatheringIndex() {
+    const atlas = window.WOW_GATHERING_ZONES_DATA;
+    if (!atlas?.zones) return null;
+    if (gatheringIndexCache && gatheringIndexCache.src === atlas) return gatheringIndexCache;
+    const byNode = new Map();
+    for (const z of Object.values(atlas.zones)) {
+      for (const n of z.nodes || []) {
+        if (!n?.name || !(n.count > 0)) continue;
+        const key = n.name.toLowerCase();
+        if (!byNode.has(key)) byNode.set(key, { nodeName: n.name, kind: n.kind || 'herb', skill: Number(n.skill) || 1, zones: [] });
+        byNode.get(key).zones.push({ slug: z.slug, name: z.name, count: n.count });
+      }
+    }
+    gatheringIndexCache = { src: atlas, byNode };
+    return gatheringIndexCache;
+  }
+
+  function getGatheringZones(itemName) {
+    if (!itemName) return null;
+    const idx = ensureGatheringIndex();
+    if (!idx) return null;
+    const lower = String(itemName).toLowerCase().trim();
+    const targetNames = GATHERING_ALIASES[lower] || [itemName];
+    const zoneTotals = new Map();
+    const matchedNodes = [];
+    let kind = 'herb';
+    let minSkill = Infinity;
+
+    for (const nodeName of targetNames) {
+      const rec = idx.byNode.get(nodeName.toLowerCase());
+      if (!rec) continue;
+      matchedNodes.push(rec.nodeName);
+      kind = rec.kind;
+      if (rec.skill < minSkill) minSkill = rec.skill;
+      for (const z of rec.zones) {
+        const cur = zoneTotals.get(z.slug);
+        if (cur) cur.count += z.count;
+        else zoneTotals.set(z.slug, { slug: z.slug, name: z.name, count: z.count });
+      }
+    }
+    if (zoneTotals.size === 0) return null;
+    const zones = [...zoneTotals.values()].sort((a, b) => b.count - a.count).slice(0, 6);
+    return {
+      kind,
+      skill: isFinite(minSkill) ? minSkill : 1,
+      nodeNames: matchedNodes,
+      totalZones: zoneTotals.size,
+      zones
+    };
   }
 
   function ensureRecipeIndex() {
@@ -266,6 +338,7 @@
     const sell = row ? (row[9] || 0) : 0;
     const isNew = row ? (row[10] & 1) !== 0 : false;
     const stats = row ? (row[14] || '') : '';
+    const consumableTip = window.WOW_CONSUMABLE_TOOLTIPS?.[String(itemId)] || '';
     const sList = row ? (row[13] || []) : [];
 
     const listed = t.isListed(e);
@@ -275,10 +348,14 @@
     const vol = t.volatility(e);
     const dow = t.dayOfWeekProfile(e);
     const liq = t.liquidityInfo(e);
+    const supply = t.daysOfSupply(e);
     const delta = t.pctChange(e);
     const pts = t.historyPoints(e);
     const baseMed = e ? (e.ma || e.med14 || 0) : 0;
     const setInfo = window.WOW_GEAR_SETS_ITEM_MAP?.[itemId];
+    const gathering = getGatheringZones(name);
+    const exactFloor = !!(e && e.s > e.minBuyout && t.formatCopper(e.minBuyout) === t.formatCopper(e.s));
+    const age = t.scanAge();
 
     // Drop & Vendor sources
     const drops = [];
@@ -316,12 +393,12 @@
       <div class="mkt-stat-strip">
         <div class="mkt-stat-box">
           <div class="mkt-stat-label">${listed ? 'Live AH Buyout' : 'Last Known Buyout'}</div>
-          <div class="mkt-stat-val" style="color:#facc15;">${t.esc(t.formatCopper(e.minBuyout))}</div>
+          <div class="mkt-stat-val" style="color:#facc15;">${t.esc(t.formatCopper(e.minBuyout, exactFloor ? { exact: true } : {}))}</div>
           <div style="font-size:0.7rem;color:#94a3b8;">${listed ? `${(e.mq || e.qty || 1).toLocaleString()} at min · ${e.qty.toLocaleString()} total` : 'Not in latest scan'}</div>
         </div>
         <div class="mkt-stat-box">
           <div class="mkt-stat-label">Next Price Tier</div>
-          <div class="mkt-stat-val" style="color:#e2e8f0;">${e.s ? t.esc(t.formatCopper(e.s)) : '—'}</div>
+          <div class="mkt-stat-val" style="color:#e2e8f0;">${e.s ? t.esc(t.formatCopper(e.s, exactFloor ? { exact: true } : {})) : '—'}</div>
           <div style="font-size:0.7rem;color:#94a3b8;">${e.l ? `${e.l} separate auctions` : liq.label}</div>
         </div>
         <div class="mkt-stat-box">
@@ -338,17 +415,26 @@
         <div class="mkt-stat-box">
           <div class="mkt-stat-label">Sales Velocity (TSM)</div>
           <div class="mkt-stat-val" style="color:#4ade80;">${e.spd >= 100 ? Math.round(e.spd) : e.spd}/day</div>
-          <div style="font-size:0.7rem;color:#94a3b8;">${e.sr > 0 ? `${e.sr}% sell-through rate` : 'Region average'}</div>
+          <div style="font-size:0.7rem;color:#94a3b8;">${e.sr > 0 ? `${e.sr}% sell-through` : 'Region average'}${supply ? ` · <span style="color:${supply.color};font-weight:600;">${t.esc(supply.label)}</span>` : ''}</div>
         </div>` : ''}
       </div>
 
       <div class="mkt-inspector-grid">
         <div class="mkt-card">
           <h2 class="mkt-card-title">
-            <span>📈 Price History (${pts.length} Scan Days)</span>
-            <span>${t.sellHintChip(e)}</span>
+            <span id="mkt-insp-hist-label">📈 Price History (${pts.length} Scan Days)</span>
+            <span style="display:inline-flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+              ${pts.length > 14 ? `
+                <span class="mkt-range-group" role="group" aria-label="Price history timeframe">
+                  <button type="button" class="mkt-range-btn" data-insp-range="14" aria-pressed="false">14D</button>
+                  ${pts.length > 30 ? '<button type="button" class="mkt-range-btn" data-insp-range="30" aria-pressed="false">30D</button>' : ''}
+                  <button type="button" class="mkt-range-btn" data-insp-range="0" aria-pressed="true">All</button>
+                </span>
+              ` : ''}
+              ${t.sellHintChip(e)}
+            </span>
           </h2>
-          ${ch ? ch.priceHistoryChartSvg(e, { id: itemId }) : ''}
+          <div id="mkt-insp-hist-svg">${ch ? ch.priceHistoryChartSvg(e, { id: itemId }) : ''}</div>
           ${t.sellHint(e) ? `<div style="margin-top:0.45rem;font-size:0.76rem;color:#cbd5e1;">💡 ${t.esc(t.sellHint(e).why)}</div>` : ''}
         </div>
         <div class="mkt-card">
@@ -363,7 +449,7 @@
       ${dow ? `
         <div class="mkt-card">
           <h2 class="mkt-card-title">
-            <span>📅 Weekly Buy / Sell Pattern</span>
+            <span>📅 Weekly Buy / Sell Pattern (Median)</span>
             <span style="font-size:0.74rem;font-weight:700;color:#4ade80;">Buy ${dow.bestBuyDay} (${t.esc(t.formatGoldShort(dow.bestBuyAvg))}) · Sell ${dow.bestSellDay} (${t.esc(t.formatGoldShort(dow.bestSellAvg))}) · +${Math.round(dow.spreadPct * 100)}% spread</span>
           </h2>
           ${ch ? ch.dayOfWeekChartSvg(dow, { width: 520, height: 112 }) : ''}
@@ -376,13 +462,22 @@
       </div>
     `;
 
-    const sourcesHtml = (drops.length > 0 || vendors.length > 0 || stats) ? `
+    const sourcesHtml = (drops.length > 0 || vendors.length > 0 || stats || gathering) ? `
       <div class="mkt-card">
         <h2 class="mkt-card-title"><span>📦 Item Details &amp; Acquisition</span></h2>
         ${stats ? `<div style="color:#38bdf8;font-size:0.82rem;margin-bottom:0.45rem;">${t.esc(stats)}</div>` : ''}
         ${sell > 0 ? `<div style="color:#94a3b8;font-size:0.78rem;margin-bottom:0.4rem;">Vendor Sell Price: <strong style="color:#f8fafc;">${t.esc(t.formatCopper(sell))}</strong></div>` : ''}
-        ${drops.length > 0 ? `
+        ${gathering ? `
           <div style="margin-top:0.35rem;">
+            <div style="font-size:0.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.28rem;">
+              Where to Farm (${gathering.kind === 'herb' ? 'Herbalism' : 'Mining'} ${gathering.skill} · Top ${gathering.zones.length}${gathering.totalZones > gathering.zones.length ? ` of ${gathering.totalZones}` : ''} Zones — click to open map)
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+              ${gathering.zones.map((z) => `<button type="button" class="mkt-mini-btn" data-insp-gather-zone="${t.esc(z.slug)}" data-insp-gather-nodes="${t.esc(gathering.nodeNames.join('|'))}" data-insp-gather-label="${t.esc(name)}">${gathering.kind === 'herb' ? '🌿' : '⛏️'} ${t.esc(z.name)} (${z.count})</button>`).join('')}
+            </div>
+          </div>` : ''}
+        ${drops.length > 0 ? `
+          <div style="margin-top:0.45rem;">
             <div style="font-size:0.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.25rem;">Boss &amp; Dungeon Drops</div>
             <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
               ${drops.map((d) => `<button type="button" class="mkt-mini-btn" data-insp-dungeon="${t.esc(d.slug)}">🏰 ${t.esc(d.boss)} (${t.esc(d.inst)})</button>`).join('')}
@@ -395,6 +490,13 @@
               ${vendors.map((v) => `<span style="padding:0.15rem 0.45rem;border-radius:6px;background:rgba(2,6,23,0.55);border:1px solid rgba(56,189,248,0.25);font-size:0.74rem;color:#cbd5e1;">🏪 ${t.esc(v.name)}${v.zone ? ` (${t.esc(v.zone)})` : ''}${v.price > 0 ? ` — <strong style="color:#7dd3fc;">${t.esc(t.formatCopper(v.price))}${v.stack > 1 ? ` / ${v.stack}` : ''}</strong>` : ''}</span>`).join('')}
             </div>
           </div>` : ''}
+      </div>
+    ` : '';
+
+    const footerHtml = (e && (age || t.attributionHtml())) ? `
+      <div class="mkt-dialog-footer">
+        <span>${age ? `Latest AH scan: <strong>${t.esc(age.dateStr)}</strong> (${t.esc(age.ago)})` : 'Live AH market snapshot'}</span>
+        ${t.attributionHtml()}
       </div>
     ` : '';
 
@@ -423,18 +525,19 @@
               </div>
               <a href="https://www.wowhead.com/forever/item=${itemId}" target="_blank" rel="noopener noreferrer" class="mkt-preset-btn" style="text-decoration:none;">Wowhead Forever ↗</a>
               <a href="${t.esc(t.umbralItemUrl(itemId))}" target="_blank" rel="noopener noreferrer" class="mkt-preset-btn" style="text-decoration:none;">Umbral Market ↗</a>
-              ${t.attributionHtml()}
             </div>
           </div>
         </div>
         <button type="button" class="mkt-dialog-close" id="mkt-insp-close" autofocus aria-label="Close item inspector">✕</button>
       </div>
       <div class="mkt-dialog-body">
+        ${consumableTip ? `<div class="mkt-consumable-effect">🧪 ${t.esc(consumableTip)}</div>` : ''}
         ${banners.join('')}
         ${marketSection}
         ${renderCraftingSection(itemId, e)}
         ${renderDisenchantSection(row, e)}
         ${sourcesHtml}
+        ${footerHtml}
       </div>
     `;
   }
@@ -518,6 +621,34 @@
         if (typeof window.renderCraftProfitFinder === 'function') {
           window.renderCraftProfitFinder({ q: query });
         }
+        return;
+      }
+      const rangeBtn = ev.target.closest('[data-insp-range]');
+      if (rangeBtn && t && currentItemId) {
+        const days = Number(rangeBtn.dataset.inspRange) || 0;
+        const entry = t.price(currentItemId);
+        const ch = C();
+        const svgWrap = dialog.querySelector('#mkt-insp-hist-svg');
+        const lblEl = dialog.querySelector('#mkt-insp-hist-label');
+        if (entry && ch && svgWrap) {
+          svgWrap.innerHTML = ch.priceHistoryChartSvg(entry, { id: currentItemId, days });
+          dialog.querySelectorAll('[data-insp-range]').forEach((b) => {
+            b.setAttribute('aria-pressed', b === rangeBtn ? 'true' : 'false');
+          });
+          if (lblEl) {
+            const totalPts = t.historyPoints(entry).length;
+            lblEl.textContent = days > 0 ? `📈 Price History (${days}D)` : `📈 Price History (${totalPts} Scan Days)`;
+          }
+        }
+        return;
+      }
+      const gatherBtn = ev.target.closest('[data-insp-gather-zone]');
+      if (gatherBtn && typeof window.openAtlasZoneMap === 'function') {
+        const slug = gatherBtn.dataset.inspGatherZone;
+        const nodes = (gatherBtn.dataset.inspGatherNodes || '').split('|').filter(Boolean);
+        const label = gatherBtn.dataset.inspGatherLabel || '';
+        dialog.close();
+        window.openAtlasZoneMap(slug, { nodes: true, nodeFilter: nodes, nodeFilterLabel: label });
         return;
       }
       const dgBtn = ev.target.closest('[data-insp-dungeon]');
