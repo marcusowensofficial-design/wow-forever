@@ -1,7 +1,7 @@
 /**
  * World of Warcraft: Forever - World Events & Holiday Schedules Dataset
  * Datamined from WoW Forever Client (Build 1.60.1.71619)
- * Ingested from ForeverDB open data under GPL-3.0 attribution (Updated 2026-12-26)
+ * Ingested from ForeverDB open data under GPL-3.0 attribution (Updated 2026-12-30)
  */
 (function () {
   'use strict';
@@ -10,8 +10,8 @@
   "meta": {
     "totalEvents": 15,
     "build": "1.60.1.71619",
-    "extracted": "2026-11-22",
-    "updatedAt": "2026-12-26"
+    "extracted": "2026-12-28",
+    "updatedAt": "2026-12-30"
   },
   "events": [
     {
@@ -704,7 +704,7 @@
       "name": "Feast of Winter Veil",
       "desc": "Greatfather Winter is visiting the cities of Ironforge and Orgrimmar, courtesy of Smokywood Pastures. And throughout Azeroth, it is the season to be jolly!",
       "kind": "holiday",
-      "icon": 132640,
+      "icon": 133170,
       "isNewInForever": false,
       "minLevel": 1,
       "schedules": [
@@ -739,29 +739,10 @@
       "battleground": null,
       "factions": [],
       "challenge": null,
-      "questsCount": 31,
-      "itemsCount": 25,
+      "questsCount": 32,
+      "itemsCount": 28,
       "vendorsCount": 0,
-      "posts": [
-        {
-          "id": "hotfix-2026-12-25-presents",
-          "date": "2026-12-25",
-          "title": "Feast of Winter Veil Presents Open (Dec 25 – Jan 2)",
-          "quote": "Wrapped Winter Veil presents beneath the trees in Ironforge and Orgrimmar unlock starting December 25 through January 2, 2027."
-        },
-        {
-          "id": "hotfix-2026-12-18-wonderform",
-          "date": "2026-12-18",
-          "title": "WoW: Forever Hotfixes — December 18, 2026",
-          "quote": "Fixed an issue causing Powderfuse Port's Winter Wonderform holiday disguise not to function properly during Winter Veil."
-        },
-        {
-          "id": "hotfix-2026-12-17-hats",
-          "date": "2026-12-17",
-          "title": "WoW: Forever Hotfixes — December 17, 2026",
-          "quote": "Red and Green Winter Hats have been converted from Cloth armor to Cosmetic items so every armor class can wear them during Winter Veil."
-        }
-      ]
+      "posts": []
     },
     {
       "slug": "fireworks-spectacular",
@@ -947,7 +928,7 @@
       "challenge": null,
       "questsCount": 8,
       "itemsCount": 81,
-      "vendorsCount": 3,
+      "vendorsCount": 1,
       "posts": []
     },
     {
@@ -1232,11 +1213,11 @@
     {
       "slug": "stranglethorn-fishing-extravaganza",
       "name": "Stranglethorn Fishing Extravaganza",
-      "desc": "A fishing tournament, held along the coasts of Stranglethorn Vale. Catch as many tastyfish as you can!\n\nWill you be the master fisherman who catches forty fish first and wins the grand prize?\n\nForever update (Dec 3, 2026): Tastyfish schools now continue to spawn for the remainder of the 2-hour event even after all winners have been declared.",
+      "desc": "A fishing tournament, held along the coasts of Stranglethorn Vale. Catch as many tastyfish as you can!\n\nWill you be the master fisherman who catches forty fish first and wins the grand prize?",
       "kind": "weekly",
       "icon": 136245,
       "isNewInForever": false,
-      "minLevel": 60,
+      "minLevel": 1,
       "schedules": [
         {
           "holiday": 301,
@@ -1255,8 +1236,14 @@
       "challenge": null,
       "questsCount": 1,
       "itemsCount": 4,
-      "vendorsCount": 0,
+      "vendorsCount": 1,
       "posts": [
+        {
+          "id": "forums-us-31171534",
+          "date": "2026-12-04",
+          "title": "WoW: Forever Hotfixes - December 3, 2026",
+          "quote": "Stranglethorn Fishing Extravaganza"
+        },
         {
           "id": "forums-us-30899768",
           "date": "2026-11-14",
@@ -1561,10 +1548,23 @@
       "battleground": null,
       "factions": [],
       "challenge": null,
-      "questsCount": 6,
-      "itemsCount": 22,
+      "questsCount": 31,
+      "itemsCount": 47,
       "vendorsCount": 4,
-      "posts": []
+      "posts": [
+        {
+          "id": "forums-us-31256593",
+          "date": "2026-12-09",
+          "title": "WoW: Forever Hotfixes - December 9, 2026",
+          "quote": "Darkmoon Faire Decks are now operational."
+        },
+        {
+          "id": "forums-us-31039019",
+          "date": "2026-11-24",
+          "title": "WoW: Forever Hotfixes - November 23, 2026",
+          "quote": "Fixed an issue where Darkmoon Faire buffs were granting twice as much power as intended."
+        }
+      ]
     }
   ]
 };

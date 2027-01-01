@@ -404,7 +404,7 @@
         overall: [
           '**Tanks Back to Wall & Swap Every `Forceful Kick`:** *Forceful Kick* punts the tank across the room and strips armor severely — anchor with backs to a wall and **taunt-swap on every single kick**.',
           '**Spread 13+ Yards for `Fan of Knives`:** Maintain loose 13+ yard spacing during normal phases to avoid overlapping bleed/knife damage and drop shadow pools cleanly.',
-          '**Dark Phases (75% / 50% / 25%):** When the lights go out, **tight-stack on the designated raid marker**, watch for invisible spawning shadow traps, and move together as one pack whenever she blinks.',
+          '**Dark Phases (75% / 50% / 25%):** When the lights go out, **tight-stack on the designated raid marker**, watch for invisible spawning shadow traps, and move together as one pack whenever she blinks. *(Dec 22 hotfix: *Shadow Sphere* damage reduced 25%, `24 → 18`.)*',
           '**20% `Avatar of Vengeance` Hard-Swap:** At ~20% HP she summons the Avatar, granting Sonya **99% damage reduction**. **Immediately hard-swap, stun/disarm, and burn the Avatar down** with offensive cooldowns before finishing Sonya. *(After killing her, cast a Resurrection spell on her corpse to unlock **Umbrinoth**!)*'
         ],
         roles: {

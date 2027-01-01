@@ -1,6 +1,6 @@
 /**
  * World of Warcraft: Forever - Core Dataset
- * Up-to-date as of December 30, 2026 (Live build 1.60.1.71619 · Patch 1.60.2 PTR Active)
+ * Up-to-date as of January 1, 2027 (Live build 1.60.1.71619 · Patch 1.60.2 PTR Active)
  * Includes beta schedule, countdowns, news, zones, dungeons, camping, stats, and milestones.
  */
 
@@ -23,7 +23,7 @@ const WOW_FOREVER_DATA = {
     "currentBetaCap": 60,
     "preloadSize": "~50 GB (Battle.net)",
     "legacyPointsAtLaunch": 16,
-    "lastUpdated": "December 30, 2026"
+    "lastUpdated": "January 1, 2027"
   },
   "betaSchedule": {
     "totalDays": 37,
@@ -200,8 +200,43 @@ const WOW_FOREVER_DATA = {
   ],
   "newsFeed": [
     {
+      "id": "news-123",
+      "title": "New Year 2027 Live Briefing: Final 24 Hours of Winter Veil (Ends Jan 2), Wuber Addon Retires (v4.2.0) & Mailbox Anti-RMT Safety Advisory",
+      "source": "WoW Forever Live Community & Forum Digest (Dec 31, 2026 – Jan 1, 2027)",
+      "sourceType": "community",
+      "author": "WoW Forever Compendium",
+      "date": "January 1, 2027",
+      "tag": "Community & Safety",
+      "url": "https://us.forums.blizzard.com/en/wow/",
+      "guideId": "guide-winter-veil-forever",
+      "summary": "Happy New Year 2027! Feast of Winter Veil closes tomorrow (Jan 2) — grab your presents and cosmetic hats now. Plus: Wuber v4.2.0 officially retires after ~1.6M downloads (Dec 31), a mailbox safety warning against unsolicited-mail RMT griefing, and Blizzard's January roadmap preview ahead of Hardcore (Feb 4).",
+      "content": `Ringing in **January 1, 2027** across Azeroth with three time-sensitive updates for WoW Forever players:
+
+• **🎄 Final 24 Hours of Feast of Winter Veil (Ends Jan 2):** Unwrap your presents under the Ironforge and Orgrimmar trees (\`quest=99145\`) and collect the now-Cosmetic **Red/Green Winter Hats** before the holiday wraps tomorrow. Full checklist in our [Feast of Winter Veil Guide](#guides/guide-winter-veil-forever).
+• **🚕 Wuber Addon Officially Retires (Dec 31, 2026):** After roughly **1.6 million downloads**, developer *AnitaLift* shipped **v4.2.0** as the final release of the Warlock summoning-network addon (*"Every road has a last ride, and this one was mine"*). The addon remains functional for now but will receive no further updates or support.
+• **⚠️ Mailbox Anti-RMT Safety Advisory:** Following late-December anti-botting and RMT enforcement waves, players have reported griefers mailing unsolicited gold or items to trigger false-positive automated economy flags on recipients using one-click auto-loot mail addons. **Disable "Open All" mail automation** and inspect/return unexpected mail from unknown senders.
+• **🗓️ Up Next in January 2027:** Blizzard's holiday tuning pause lifts in January with the promised **2027 Content Roadmap**, the next **WoW Forever Podcast**, and final **Patch 1.60.2 PTR** testing ahead of **Hardcore Launch on February 4, 2027**.`
+    },
+    {
+      "id": "news-120",
+      "title": "Patch 1.60.2 PTR Datamining (Profession Titles & 40-Slot Reagent Bag) + Compendium Market 2.0 & 6 New Level 60 Hubs",
+      "source": "Patch 1.60.2 PTR · WoW Forever Compendium (Dec 27–30, 2026)",
+      "sourceType": "community",
+      "author": "WoW Forever Compendium",
+      "date": "December 30, 2026",
+      "tag": "PTR & Site Update",
+      "url": "https://www.wowhead.com/forever",
+      "guideId": "guide-patch-1602-ptr-hub",
+      "summary": "Late-December Patch 1.60.2 PTR datamining revealed new profession titles and a 40-slot reagent bag alongside Hardcore testing (Feb 4, 2027). Plus on the Compendium: Item DB & Market 2.0 (53-day Umbral history, TSM velocity, Item Inspector), 5 Level 60 Masterclass Guides, and 6 interactive endgame hubs.",
+      "content": `Closing out December 2026 with fresh **Patch 1.60.2 PTR** discoveries and a major wave of endgame tools on the Compendium:
+
+• **Patch 1.60.2 PTR Datamining (Dec 29):** Client files on the 1.60.2 PTR surfaced upcoming **profession mastery titles** and a **40-slot reagent bag**, joining the Hardcore ruleset (launching **February 4, 2027**), unified *Sundered Armor*, and datamined 200g gold mounts (*Golden Rooster*, *Golden Sea Turtle*). See the living [Patch 1.60.2 PTR Hub](#guides/guide-patch-1602-ptr-hub).
+• **Item DB & Market 2.0 (Dec 28–30):** Live AH analytics powered by 53 scan days of **Umbral Market** history + local scans, TSM sales velocity, days-of-supply gauges, order-book depth ladders, 14D/30D/All price charts, and one-click Atlas farming zone jumps inside the [Item DB & Market](#codex/database).
+• **6 New Level 60 Interactive Hubs & 5 Masterclass Guides (Dec 27–28):** Track Weekly Lockouts & Undermine Reals, plan Hardcore runs, build BiS Enchant shopping lists (\`FMSL1:\` export to ForeverMarket), and explore our 28-spec SR Matrix, Raid Budget Calculator, and 23-Boss Dispel/Macro Grid.`
+    },
+    {
       "id": "news-119",
-      "title": "Feast of Winter Veil Presents OPEN TODAY (Dec 25) + Holiday Hotfixes: Cosmetic Winter Hats & Winter Wonderform Restored",
+      "title": "Feast of Winter Veil Presents Open (Ends Jan 2) + Holiday Hotfixes: Cosmetic Winter Hats & Winter Wonderform Restored",
       "source": "Blizzard Live Events & Hotfixes (Dec 15–25, 2026)",
       "sourceType": "blizzard",
       "author": "Blizzard Entertainment",
@@ -209,15 +244,39 @@ const WOW_FOREVER_DATA = {
       "tag": "Holiday Event",
       "url": "https://www.wowhead.com/forever/event=141/feast-of-winter-veil",
       "guideId": "guide-winter-veil-forever",
-      "summary": "Merry Winter Veil! Wrapped presents under the trees in Ironforge and Orgrimmar unlock TODAY (December 25 through January 2, 2027). Plus holiday hotfixes: Red & Green Winter Hats converted from Cloth to Cosmetic for all classes (Dec 17) and Powderfuse Port's Winter Wonderform fixed (Dec 18).",
-      "content": `Happy Feast of Winter Veil, Azeroth! **December 25** brings the opening of the holiday presents beneath the Winter Veil trees in **Ironforge** and **Orgrimmar** (available through **January 2, 2027**):
+      "summary": "Final days of Winter Veil! Wrapped presents under the trees in Ironforge and Orgrimmar remain open through January 2, 2027. Plus holiday hotfixes: Red & Green Winter Hats converted from Cloth to Cosmetic for all classes (Dec 17) and Powderfuse Port's Winter Wonderform fixed (Dec 18).",
+      "content": `Feast of Winter Veil runs through **January 2, 2027** — don't forget to unwrap the holiday presents beneath the Winter Veil trees in **Ironforge** and **Orgrimmar** before the event closes:
 
-• **Open Your Presents Today (Dec 25 – Jan 2):** Visit Greatfather Winter's trees in Ironforge (The Commons) or Orgrimmar (Valley of Strength) on every character to unwrap seasonal gifts, including the new Patch 1.60.1 quest **A Winter Veil Gift** (\`quest=99145\`), *Gently Shaken Gift*, and *Carefully Wrapped Present*.
+• **Unwrap Your Presents (Dec 25 – Jan 2):** Visit Greatfather Winter's trees in Ironforge (The Commons) or Orgrimmar (Valley of Strength) on every character to unwrap seasonal gifts, including the new Patch 1.60.1 quest **A Winter Veil Gift** (\`quest=99145\`), *Gently Shaken Gift*, and *Carefully Wrapped Present*.
 • **Dec 17–18 Winter Veil Hotfixes:**
   - **Cosmetic Winter Hats (Dec 17):** **Red Winter Hat** (\`item=21524\`) and **Green Winter Hat** (\`item=21525\`) were converted from *Cloth* to **Cosmetic** so Plate, Mail, and Leather classes can equip and transmog them freely!
   - **Winter Wonderform Restored (Dec 18):** The goblins of Powderfuse Port fixed the *Winter Wonderform* so players can transform into winter helpers again.
   - **Winter Reveler Fixes (Dec 17):** Winter Revelers no longer transform into non-festive humans when slain, and dead Winter Revelers no longer spread cheer under the mistletoe.
 • **Full Holiday Walkthrough:** Check our updated [Feast of Winter Veil 2026 Guide](#guides/guide-winter-veil-forever) for quests, cookies, and all 4 Festive Transmog sets.`
+    },
+    {
+      "id": "news-122",
+      "title": "Unannounced Hotfixes — December 22, 2026: Mana Food & Drink Up ~25%, Sonya Darkhallow's Shadow Sphere Nerfed & Felblood Soul Bag Holds 36 Shards",
+      "source": "ForeverChanges.pro (client & cache diffs)",
+      "sourceType": "community",
+      "author": "ForeverChanges.pro",
+      "date": "December 22, 2026",
+      "tag": "Unconfirmed Hotfix",
+      "url": "https://foreverchanges.pro/patch-notes",
+      "summary": "Server-side changes found with the December 22 maintenance that Blizzard has not announced: most level 45–60 mana food and drink restores about 25% more mana, Sonya Darkhallow's Shadow Sphere in Barrow Deeps hits 25% softer, the Felblood Soul Bag holds 36 shards, and several consumable and item-proc spells no longer scale with spell power.",
+      "content": `ForeverChanges.pro found these changes in live-realm caches and client build **1.60.1.71619** around the December 22 maintenance. Apart from the Mage buffs and the *Volley*/*Blizzard* line-of-sight change (see our Dec 22 Mage tuning post), **Blizzard has not posted notes for them**, so treat them as unconfirmed.
+
+• **Raids (Barrow Deeps):** *Sonya Darkhallow*'s *Shadow Sphere* now deals **18** damage (was 24), **25% less**.
+• **Items — Mana Food & Drink (about +25% mana, health unchanged):**
+  - *Blessed Sunfruit Juice*, *Bottled Alterac Spring Water*, *Enriched Manna Biscuit*, *Essence Mango*, *Alterac Manna Biscuit* and the *Enriched Rations* of Warsong Gulch, Arathi Basin and Darkspear Islands: **919** mana over 30 sec (was 735).
+  - *Iron Rations*: **689** (was 551) · *Soulbound Morning Glory Dew*: **611** (was 489) · *Field Rations*: **459** (was 367).
+  - *Fizzy Energy Drink*: **375** over 21 sec (was 300) · *Raw Greater Sagefish*: **263** (was 210) · *Raw Sagefish*: **94** (was 75).
+• **Items — No More Spell Power Scaling:** These now deal base damage only (spell power coefficient set to **0**): *Dragonbreath Chili* (was 1), *Shadow Oil*'s *Shadow Bolt* (was 0.56), *Frost Oil*'s *Frostbolt* (was 0.269), *Arcane Infused Gem*'s *Arcane Detonation* (was 1) and *Venomhide Poison* (was 0.25). Four item procs that cast *Fireball*, *Frostbolt*, *Chain Lightning* or *Lightning Shield* also lost spell power scaling.
+• **Items — Other:**
+  - *Felblood Soul Bag*: holds **36** Soul Shards (was 30).
+  - *Magic Candle* now casts its own *Fireball* for **15–23** Fire damage plus 2 over 4 sec (was the Mage's rank 1 *Fireball*, 16–25). *Sprouted Frond* now casts its own *Lesser Heal* with the same **89–106** healing.
+  - *Scarlet Judge's Mace* was also updated in the client cache.
+• **UI:** A new **Prefer TCP** network option was added to the game settings.`
     },
     {
       "id": "news-118",
@@ -244,8 +303,31 @@ const WOW_FOREVER_DATA = {
 • **Client Build 1.60.1.71619 Rollups & Datamined Live Changes:**
   - **Pet Creature-Type Scaling (Hunter & Warlock):** Hunter pets, *Summon Hawk*, and Warlock demons now inherit master Attack Power (and Warlock demon Spell Damage) against **8 specific creature types** (*Beast, Dragonkin, Demon, Elemental, Giant, Undead, Humanoid, Mechanical* — e.g., Beastslayer, Argent Avenger, Blessed Wizard Oil).
   - **Arcanum of Rapidity Buff:** Now grants **+1% Haste** affecting **both Attack Speed and Spell Casting Speed** (huge caster head/leg enchant option!).
-  - **Spell & Economy Cleanups:** Shared cooldown enforced across *Sniper Shot* ranks; explicit line-of-sight rules coded into *Volley* and *Blizzard*; consumable damage scaling with raw spell power capped; *Shaper's Terrace* outlier gold farm nerfed.
+  - **Spell & Economy Cleanups:** Shared cooldown enforced across *Sniper Shot* ranks; explicit line-of-sight rules coded into *Volley* and *Blizzard*; spell power coefficient set to **0** on *Dragonbreath Chili*, *Shadow/Frost Oil*, *Arcane Infused Gem*, and *Venomhide Poison*; *Shaper's Terrace* outlier gold farm nerfed.
 • **⚠️ Known Client Bug in Build 1.60.1.71619:** Players in large battlegrounds (especially Alterac Valley) are reporting an **Error #132** (\`ACCESS_VIOLATION\` in \`Blizzard_Menu / SecureTypes.lua\`) triggered when \`PLAYER_FLAGS_CHANGED\` updates Friends/Ignore dropdown menus during heavy BG combat.`
+    },
+    {
+      "id": "news-121",
+      "title": "Unannounced Hotfixes — December 21, 2026: Dreamless Sleep Potions & Lily Root Heal 25% More, New Barrow Deeps Epics & Bastion Tooltip Fix",
+      "source": "ForeverChanges.pro (client & cache diffs)",
+      "sourceType": "community",
+      "author": "ForeverChanges.pro",
+      "date": "December 21, 2026",
+      "tag": "Unconfirmed Hotfix",
+      "url": "https://foreverchanges.pro/patch-notes",
+      "summary": "A December 21 server hotfix with no Blizzard notes: Dreamless Sleep and Greater Dreamless Sleep Potions, Lily Root and Blessed Sunfruit heal 25% more, new Barrow Deeps epics plus the Ravenlock's War Horn trinket appeared in the data, and the Warrior Bastion tooltip now clarifies Physical damage.",
+      "content": `ForeverChanges.pro first saw these changes at **18:11 UTC on December 21** in the game cache of the December 18 client. **Blizzard has not posted notes for this hotfix**, so treat it as unconfirmed.
+
+• **Items — Healing Consumables (+25% health):**
+  - *Dreamless Sleep Potion*: **1,500** health over its sleep (was 1,200). Mana unchanged at 1,200.
+  - *Greater Dreamless Sleep Potion*: **2,624** health (was 2,100). Mana unchanged at 2,100.
+  - *Lily Root*: **1,000** health (was 800).
+  - *Blessed Sunfruit*: **25%** more health over its duration.
+• **Raids (Barrow Deeps):** New epic items appeared in the game data (**drop sources not yet confirmed**):
+  - *Destructive Bindings*, *Worldbreaker Belt*, and *Doomwarden Spaulders* (item level **72**, in the data since Dec 19).
+  - *Ravenlock's War Horn*: epic trinket (item level **65**) that summons *Loren Ravenlock* to fight *Umbrinoth*.
+• **Classes:**
+  - **Warrior (Protection):** The *Bastion* tooltip now clarifies it increases all **Physical** damage dealt by **2/4/6/8/10%** while a shield is equipped (verified in client build 1.60.1.71619; the 1.60.2 PTR carries the same wording).`
     },
     {
       "id": "news-117",

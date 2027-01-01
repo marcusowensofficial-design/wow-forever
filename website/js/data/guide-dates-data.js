@@ -9,7 +9,7 @@
   'use strict';
   if (typeof window === 'undefined') return;
   const DATES = {
-    '2026-12-29': [
+    '2027-01-01': [
       'guide-patch-1602-ptr-hub'
     ],
     '2026-12-27': [

@@ -55,12 +55,13 @@ async function build() {
     };
   });
 
+  const today = new Date().toISOString().slice(0, 10);
   const dataset = {
     meta: {
       totalEvents: enrichedEvents.length,
-      build: data.build || '1.60.1.70959',
-      extracted: data.extracted || '2026-11-20',
-      updatedAt: '2026-11-20'
+      build: data.build || '1.60.1.71619',
+      extracted: data.extracted || today,
+      updatedAt: today
     },
     events: enrichedEvents
   };
@@ -71,7 +72,7 @@ async function build() {
   const jsContent = `/**
  * World of Warcraft: Forever - World Events & Holiday Schedules Dataset
  * Datamined from WoW Forever Client (Build ${dataset.meta.build})
- * Ingested from ForeverDB open data under GPL-3.0 attribution (Updated 2026-11-20)
+ * Ingested from ForeverDB open data under GPL-3.0 attribution (Updated ${today})
  */
 (function () {
   'use strict';
