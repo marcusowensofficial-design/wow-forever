@@ -1812,6 +1812,15 @@ check('Market 2.0 analytics & SVG charts: snipes, ladder bulkCost, weekday timin
   const keptRequired = [6563, 277238, 23199, 272432, 13443, 2459];
   const missingKept = keptRequired.filter((id) => !dbIds.has(id));
   if (missingKept.length > 0) throw new Error(`Legitimate item IDs missing from item-database-data.js: ${missingKept.join(', ')}`);
+  // Unlimited vendor pricing must exclude limited-stock (s.lim) vendors like Darkmoon Faire's Lhara (4s Dreamfoil)
+  const vendCtx = loadDataFiles(['data/vendors-data.js', 'modules/codex/codex-market-tools.js']);
+  const uvp = vendCtx.WOW_MARKET_TOOLS.unlimitedVendorPrices();
+  if (uvp['13463'] != null || uvp['14256'] != null) {
+    throw new Error(`Limited-stock reagents leaked into unlimitedVendorPrices: Dreamfoil=${uvp['13463']}, Felcloth=${uvp['14256']}`);
+  }
+  if (!(uvp['8925'] > 0)) {
+    throw new Error('Unlimited vendor reagent Crystal Vial (8925) missing from unlimitedVendorPrices');
+  }
 });
 
 // check() is synchronous, so load the parser first (top-level await) and keep the check sync.

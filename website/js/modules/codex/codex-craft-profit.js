@@ -60,13 +60,16 @@
     return `https://wow.zamimg.com/images/wow/icons/medium/${esc(icon || 'inv_misc_questionmark')}.jpg`;
   }
 
-  /** Cheapest per-unit vendor price for each item. Vendor `p` is the price for a stack of `n`. */
+  /** Cheapest per-unit price for unlimited-stock vendor items (excludes limited-stock `s.lim`). */
   function buildVendorPrices() {
+    if (window.WOW_MARKET_TOOLS?.unlimitedVendorPrices) {
+      return window.WOW_MARKET_TOOLS.unlimitedVendorPrices();
+    }
     const out = {};
     const vendors = window.WOW_VENDORS_DATA?.vendors || {};
     for (const v of Object.values(vendors)) {
       for (const [id, s] of Object.entries(v.sells || {})) {
-        if (s.c || !(s.p > 0)) continue; // token/currency costs aren't gold
+        if (s.c || s.lim || !(s.p > 0)) continue; // skip token costs and limited-stock vendors
         const unit = s.p / (s.n || 1);
         if (out[id] == null || unit < out[id]) out[id] = unit;
       }

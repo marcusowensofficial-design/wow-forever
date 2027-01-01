@@ -56,12 +56,13 @@
   }
 
   function getVendorPrices() {
+    if (T()?.unlimitedVendorPrices) return T().unlimitedVendorPrices();
     if (vendorPriceCache && vendorPriceCache.src === window.WOW_VENDORS_DATA) return vendorPriceCache.map;
     const map = {};
     const vendors = window.WOW_VENDORS_DATA?.vendors || {};
     for (const v of Object.values(vendors)) {
       for (const [id, s] of Object.entries(v.sells || {})) {
-        if (s.c || !(s.p > 0)) continue;
+        if (s.c || s.lim || !(s.p > 0)) continue;
         const unit = s.p / (s.n || 1);
         if (map[id] == null || unit < map[id]) map[id] = unit;
       }
@@ -82,6 +83,7 @@
         zone: v.z || '',
         price: s.p || 0,
         stack: s.n || 1,
+        lim: s.lim || 0,
         currency: s.c || ''
       });
     }
@@ -496,7 +498,7 @@
           <div style="margin-top:0.45rem;">
             <div style="font-size:0.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.25rem;">Sold by Vendors</div>
             <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
-              ${vendors.map((v) => `<span style="padding:0.15rem 0.45rem;border-radius:6px;background:rgba(2,6,23,0.55);border:1px solid rgba(56,189,248,0.25);font-size:0.74rem;color:#cbd5e1;">🏪 ${t.esc(v.name)}${v.zone ? ` (${t.esc(v.zone)})` : ''}${v.price > 0 ? ` — <strong style="color:#7dd3fc;">${t.esc(t.formatCopper(v.price))}${v.stack > 1 ? ` / ${v.stack}` : ''}</strong>` : ''}</span>`).join('')}
+              ${vendors.map((v) => `<span style="padding:0.15rem 0.45rem;border-radius:6px;background:rgba(2,6,23,0.55);border:1px solid rgba(56,189,248,0.25);font-size:0.74rem;color:#cbd5e1;">🏪 ${t.esc(v.name)}${v.zone ? ` (${t.esc(v.zone)})` : ''}${v.price > 0 ? ` — <strong style="color:#7dd3fc;">${t.esc(t.formatCopper(v.price))}${v.stack > 1 ? ` / ${v.stack}` : ''}</strong>` : ''}${v.lim > 0 ? ` <span style="color:#fbbf24;font-size:0.68rem;">(lim ${v.lim})</span>` : ''}</span>`).join('')}
             </div>
           </div>` : ''}
       </div>

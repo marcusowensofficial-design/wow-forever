@@ -527,6 +527,30 @@
     return { total, avgUnit: total / need, hasFullSupply, source, tiersUsed };
   }
 
+  const unlimVendorCache = { src: null, map: {} };
+
+  /**
+   * Cheapest per-unit gold price for UNLIMITED-stock vendor items only (excludes currency-only
+   * `s.c` and limited-stock `s.lim` vendors like Darkmoon Faire's Lhara so 1-stock herbs/mats
+   * never create phantom crafting profits).
+   */
+  function unlimitedVendorPrices() {
+    const src = window.WOW_VENDORS_DATA;
+    if (!src?.vendors) return {};
+    if (unlimVendorCache.src === src) return unlimVendorCache.map;
+    const map = {};
+    for (const v of Object.values(src.vendors)) {
+      for (const [id, s] of Object.entries(v.sells || {})) {
+        if (s.c || s.lim || !(s.p > 0)) continue;
+        const unit = s.p / (s.n || 1);
+        if (map[id] == null || unit < map[id]) map[id] = unit;
+      }
+    }
+    unlimVendorCache.src = src;
+    unlimVendorCache.map = map;
+    return map;
+  }
+
   /**
    * Should a seller list now or wait? { key: 'sell'|'hold'|'normal', label, why }.
    * Compares the current lowest buyout to the 14-day median, and notes the recent trend.
@@ -797,6 +821,7 @@
     umbralItemUrl,
     attributionHtml,
     bulkCost,
+    unlimitedVendorPrices,
     sellHint,
     sellHintChip,
     sparklineSvg,
